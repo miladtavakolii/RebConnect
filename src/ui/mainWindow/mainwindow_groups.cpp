@@ -368,6 +368,7 @@ void MainWindow::show_group(int gid) {
     });
 
     Configs::dataManager->settingsRepo->refreshing_group = false;
+    scheduleServerListSync(false);
 }
 
 void MainWindow::refresh_groups() {
@@ -410,6 +411,7 @@ void MainWindow::refresh_groups() {
     }
 
     Configs::dataManager->settingsRepo->refreshing_group_list = false;
+    scheduleServerListSync(true);
     QTimer::singleShot(0, this, [this] { refresh_group_list_button(); });
 }
 
