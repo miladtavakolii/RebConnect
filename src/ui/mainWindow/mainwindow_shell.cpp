@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <QGroupBox>
 #include <QTimer>
+#include "include/ui/widget/DataView.hpp"
 #include "include/ui/mainwindow.h"
 
 #include <QApplication>
@@ -272,6 +273,14 @@ void MainWindow::setupShell() {
             l->setObjectName(l->objectName());
             sl->addWidget(l);
         }
+        // What the app is busy with (tests, downloads, scans) with its progress; hidden while idle.
+        auto *activity = new DataView(box);
+        activity->setObjectName(QStringLiteral("sidebarActivity"));
+        activity->hide();
+        // Its links (stop tests, restart…) go through the same handler as the top bar's view.
+        connect(activity, &DataView::actionTriggered, ui->data_view, &DataView::actionTriggered);
+        sl->addSpacing(4);
+        sl->addWidget(activity);
         ui->label_running->setProperty("statusRole", "title");
         ui->sidebarLayout->addWidget(box);
         ui->horizontalLayout->setContentsMargins(0, 0, 0, 0);

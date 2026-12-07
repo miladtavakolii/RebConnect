@@ -1,3 +1,4 @@
+#include "include/ui/widget/DataView.hpp"
 #include "include/ui/mainwindow.h"
 #include "NkrVersion.h"
 
@@ -113,6 +114,11 @@ void MainWindow::UpdateDataView(bool force)
     auto content = dataViewGenerator_.build();
     runOnUiThread([content = std::move(content), this] {
         ui->data_view->setContent(content);
+        // The same status, repeated under the sidebar's status card.
+        if (auto *activity = findChild<DataView *>(QStringLiteral("sidebarActivity"))) {
+            activity->setContent(content);
+            activity->setVisible(!content.isEmpty());
+        }
     }, true);
     lastUpdatedMs.store(QDateTime::currentMSecsSinceEpoch());
 }
