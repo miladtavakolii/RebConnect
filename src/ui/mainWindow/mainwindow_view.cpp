@@ -150,6 +150,7 @@ void MainWindow::testPanelSeeded(Engine::TestKind kind, int totalProfiles, const
     }
     runOnUiThread([this] {
         ui->menu_stop_testing->setEnabled(true);
+        clearSidebarTestError();
         if (m_testSummaryTimer != nullptr) m_testSummaryTimer->stop();
     });
     if (column < 0 || profileIds.isEmpty()) return;
