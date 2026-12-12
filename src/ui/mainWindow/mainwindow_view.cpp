@@ -87,11 +87,6 @@ void MainWindow::applyTopBarMetrics() {
     auto* centralLayout = centralWidget()->layout();
     // Nested layouts keep stale minimums until the next layout pass.
     centralLayout->activate();
-    const QMargins margins = centralLayout->contentsMargins();
-    // Top bar only: the rows below show profile names, and an explicit minimum never shrinks back (#2081).
-    const int sidebarWidth = ui->sidebar->minimumWidth() + ui->rootLayout->spacing();
-    const int topBarWidth = ui->horizontalLayout_2->minimumSize().width() + margins.left() + margins.right() + sidebarWidth;
-    Q_UNUSED(topBarWidth)
     // The old toolbar row is hidden; the window may shrink down to the design floor.
     setMinimumSize(designMinimumSize);
 }
@@ -117,7 +112,7 @@ void MainWindow::UpdateDataView(bool force)
     runOnUiThread([content = std::move(content), this] {
         ui->data_view->setContent(content);
         // The same status, repeated under the sidebar's status card.
-        if (auto *activity = findChild<DataView *>(QStringLiteral("sidebarActivity"))) {
+        if (auto *activity = m_sidebarActivity) {
             activity->setContent(content);
             activity->setVisible(!content.isEmpty());
         }
@@ -153,7 +148,7 @@ void MainWindow::testPanelSeeded(Engine::TestKind kind, int totalProfiles, const
     runOnUiThread([this] {
         ui->menu_stop_testing->setEnabled(true);
         clearSidebarTestError();
-        if (auto *l = findChild<QLabel *>(QStringLiteral("sidebarExitInfo"))) l->hide();
+        if (m_sidebarExitInfo != nullptr) m_sidebarExitInfo->hide();
         if (m_testSummaryTimer != nullptr) m_testSummaryTimer->stop();
     });
     if (column < 0 || profileIds.isEmpty()) return;
@@ -271,7 +266,7 @@ void MainWindow::testedProfilesChanged(const QList<int> &profileIds)
 
 void MainWindow::showSidebarExitInfo(const QString &text)
 {
-    if (auto *label = findChild<QLabel *>(QStringLiteral("sidebarExitInfo"))) {
+    if (auto *label = m_sidebarExitInfo) {
         label->setText(text);
         label->setToolTip(text);
         label->show();
