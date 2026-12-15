@@ -202,7 +202,7 @@ namespace Engine::Bootstrap {
     }
 
     void SetSoftwareNames() {
-        software_name = "Throne";
+        software_name = "RebConnect";
         software_core_name = "sing-box";
     }
 

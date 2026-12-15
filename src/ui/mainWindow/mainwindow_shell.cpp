@@ -198,7 +198,7 @@ void MainWindow::setupShell() {
         connect(scan, &QToolButton::clicked, ui->menu_scan_qr, &QAction::trigger);
         bar->addWidget(scan);
         bar->addStretch(1);
-        auto *title = new QLabel(QStringLiteral("Throne"), ui->pageHome);
+        auto *title = new QLabel(software_name, ui->pageHome);
         title->setObjectName(QStringLiteral("appTitle"));
         title->setAlignment(Qt::AlignCenter);
         bar->addWidget(title);

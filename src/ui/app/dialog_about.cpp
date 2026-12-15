@@ -90,7 +90,7 @@ DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
     icon->setPixmap(QIcon(QStringLiteral(":/Throne/Throne.png")).pixmap(72));
     icon->setAlignment(Qt::AlignCenter);
     hero->addWidget(icon);
-    auto *title = new QLabel(QStringLiteral("Throne"), this);
+    auto *title = new QLabel(software_name, this);
     title->setObjectName(QStringLiteral("pageTitle"));
     title->setAlignment(Qt::AlignCenter);
     hero->addWidget(title);
@@ -135,10 +135,8 @@ DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
         links->layout()->addWidget(row);
         if (!last) addSeparator(links);
     };
-    addLink(QStringLiteral("globe"), QStringLiteral("GitHub"), QStringLiteral("https://github.com/throneproj/Throne"), false);
-    addLink(QStringLiteral("rss"), QStringLiteral("Telegram"), QStringLiteral("https://t.me/ThroneProj"), false);
-    addLink(QStringLiteral("zap"), tr("Support Throne"),
-            QStringLiteral("https://github.com/throneproj/Throne/blob/dev/.github/donate/Donate.md"), true);
+    addLink(QStringLiteral("globe"), QStringLiteral("GitHub"), QStringLiteral("https://github.com/rebeccapanel/RebConnect"), false);
+    addLink(QStringLiteral("zap"), QStringLiteral("Rebecca"), QStringLiteral("https://github.com/rebeccapanel/Rebecca"), true);
     root->addWidget(links);
     root->addSpacing(8);
 
@@ -147,7 +145,7 @@ DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
     auto *copyRow = new AboutRow(QStringLiteral("copy"), tr("Copy version info"), copyCard);
     copyRow->makeLink();
     copyRow->onClick = [=] {
-        QApplication::clipboard()->setText(QStringLiteral("Throne %1\nsing-box %2\nXray-core %3\nGo %4\nQt %5")
+        QApplication::clipboard()->setText(software_name + QStringLiteral(" %1\nsing-box %2\nXray-core %3\nGo %4\nQt %5")
                                                .arg(QStringLiteral(NKR_VERSION), singBoxVersion->text(), xrayVersion->text(), goVersion->text(),
                                                     QString::fromLatin1(qVersion())));
     };
