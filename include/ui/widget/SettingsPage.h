@@ -28,6 +28,7 @@ public:
     explicit SettingsPage(const QList<Section> &sections, QWidget *parent = nullptr);
 
     void setCurrentTheme(const QString &theme);
+    void setHomeLayoutTable(bool table);
     // A rounded card with one row per action, for pages that compose their own layout.
     static QWidget *cardOf(const QList<QAction *> &actions, QWidget *parent);
     // The small upper-case caption above a card.
@@ -43,9 +44,11 @@ public:
 
 signals:
     void themePicked(const QString &theme);
+    void homeLayoutPicked(bool table);
 
 private:
     QComboBox *themeCombo = nullptr;
+    QComboBox *homeLayoutCombo = nullptr;
 };
 
 // A clickable row of a card: a leading picture, a title with a detail line, an optional badge and any number of

@@ -27,7 +27,7 @@ RebConnect is the desktop client of the [Rebecca](https://github.com/rebeccapane
 
 ## Features
 
-- A clean, dark, Shadowrocket-like interface: Home, Routing, Subscriptions, Logs, Connections and Settings in one sidebar
+- A clean, dark interface: Home, Routing, Subscriptions, Logs, Connections and Settings in one sidebar
 - Subscription groups that update themselves, with a change report after each refresh
 - Rule-based routing profiles, with ready-made profiles you can download
 - Exit IP and country lookup after a latency test, shown with a flag

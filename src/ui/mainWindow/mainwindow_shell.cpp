@@ -20,6 +20,7 @@
 #include <QScrollArea>
 #include <QToolButton>
 #include <QLineEdit>
+#include <QShortcut>
 #include <QTabWidget>
 #include <QAction>
 #include <QVBoxLayout>
@@ -38,14 +39,14 @@
 
 
 namespace {
-    // Popup menus get rounded, shadow-less, translucent windows so the QSS radius shows; Shadowrocket theme only.
+    // Popup menus get rounded, shadow-less, translucent windows so the QSS radius shows; default theme only.
     class MenuStyler : public QObject {
     public:
         using QObject::QObject;
 
     protected:
         bool eventFilter(QObject *watched, QEvent *event) override {
-            if (event->type() == QEvent::Polish && themeManager()->current_theme.compare(QStringLiteral("shadowrocket"), Qt::CaseInsensitive) == 0) {
+            if (event->type() == QEvent::Polish && themeManager()->current_theme.compare(QStringLiteral("default"), Qt::CaseInsensitive) == 0) {
                 if (auto *menu = qobject_cast<QMenu *>(watched); menu != nullptr && !menu->isVisible() && !menu->testAttribute(Qt::WA_TranslucentBackground)) {
                     menu->setWindowFlags(menu->windowFlags() | Qt::FramelessWindowHint | Qt::NoDropShadowWindowHint);
                     menu->setAttribute(Qt::WA_TranslucentBackground);
@@ -173,26 +174,6 @@ void MainWindow::setupShell() {
         bl->setContentsMargins(0, 4, 6, 10);
         bl->setSpacing(14);
         bl->addWidget(connectCard);
-        homeSearch = new QLineEdit(body);
-        homeSearch->setObjectName(QStringLiteral("homeSearch"));
-        homeSearch->setPlaceholderText(tr("Search configs"));
-        homeSearch->setClearButtonEnabled(true);
-        {
-            auto *icon = new QAction(homeSearch);
-            const auto paintSearch = [this, icon] {
-                const auto c = ShellColors::from(qApp->palette());
-                icon->setIcon(Lucide::icon(QStringLiteral("search"), c.muted, c.muted, 16));
-            };
-            paintSearch();
-            connect(themeManager(), &ThemeManager::themeChanged, homeSearch, paintSearch);
-            homeSearch->addAction(icon, QLineEdit::LeadingPosition);
-        }
-        homeSearch->setToolTip(tr("Find configs by name, address or type"));
-        connect(homeSearch, &QLineEdit::textChanged, this, [this](const QString &text) {
-            serverModel->setFilter(text);
-            for (const int gid : std::as_const(m_serverExpanded)) serverList->expandGroup(gid);
-        });
-        bl->addWidget(homeSearch);
         bl->addWidget(serverList);
         bl->addStretch(1);
         scroll->setWidget(body);
@@ -253,18 +234,63 @@ void MainWindow::setupShell() {
             add(QStringLiteral("folders"), tr("New group"), ui->actionAdd_New_Group);
             menu.exec(plus->mapToGlobal(QPoint(plus->width() - menu.sizeHint().width(), plus->height() + 4)));
         });
-        homeViewButton = new QToolButton(ui->pageHome);
-        homeViewButton->setObjectName(QStringLiteral("plusButton"));
-        homeViewButton->setCursor(Qt::PointingHandCursor);
-        homeViewButton->setFixedSize(30, 30);
-        connect(homeViewButton, &QToolButton::clicked, this, [this] {
-            auto &settings = *Configs::dataManager->settingsRepo;
-            settings.home_table_view = !settings.home_table_view;
-            settings.Save();
-            applyHomeView();
+        // Search: a button beside "+" that turns the title into a search field; the list below is filtered as you type.
+        homeSearch = new QLineEdit(ui->pageHome);
+        homeSearch->setObjectName(QStringLiteral("homeSearch"));
+        homeSearch->setPlaceholderText(tr("Search configs"));
+        homeSearch->setToolTip(tr("Find configs by name, address or type"));
+        homeSearch->setMaximumWidth(420);
+        homeSearch->hide();
+        bar->insertWidget(bar->indexOf(title), homeSearch, 3);
+        const auto closeSearch = [this, title] {
+            homeSearch->clear();
+            homeSearch->hide();
+            title->show();
+        };
+        connect(homeSearch, &QLineEdit::textChanged, this, [this](const QString &text) {
+            serverModel->setFilter(text);
+            for (const int gid : std::as_const(m_serverExpanded)) serverList->expandGroup(gid);
         });
-        connect(themeManager(), &ThemeManager::themeChanged, homeViewButton, [this] { applyHomeView(); });
-        bar->addWidget(homeViewButton);
+        {
+            auto *esc = new QShortcut(QKeySequence(Qt::Key_Escape), homeSearch);
+            esc->setContext(Qt::WidgetShortcut);
+            connect(esc, &QShortcut::activated, this, closeSearch);
+            auto *icon = new QAction(homeSearch);
+            const auto paintIcon = [icon] {
+                const auto c = ShellColors::from(qApp->palette());
+                icon->setIcon(Lucide::icon(QStringLiteral("search"), c.muted, c.muted, 16));
+            };
+            paintIcon();
+            connect(themeManager(), &ThemeManager::themeChanged, homeSearch, paintIcon);
+            homeSearch->addAction(icon, QLineEdit::LeadingPosition);
+            auto *close = new QAction(homeSearch);
+            const auto paintClose = [close] {
+                const auto c = ShellColors::from(qApp->palette());
+                close->setIcon(Lucide::icon(QStringLiteral("x"), c.muted, c.muted, 16));
+            };
+            paintClose();
+            connect(themeManager(), &ThemeManager::themeChanged, homeSearch, paintClose);
+            connect(close, &QAction::triggered, this, closeSearch);
+            homeSearch->addAction(close, QLineEdit::TrailingPosition);
+        }
+        homeSearchButton = new QToolButton(ui->pageHome);
+        homeSearchButton->setObjectName(QStringLiteral("plusButton"));
+        homeSearchButton->setCursor(Qt::PointingHandCursor);
+        homeSearchButton->setToolTip(tr("Search"));
+        homeSearchButton->setFixedSize(30, 30);
+        const auto paintSearchButton = [this] {
+            const auto c = ShellColors::from(qApp->palette());
+            homeSearchButton->setIcon(Lucide::icon(QStringLiteral("search"), c.text, c.accent, 18));
+            homeSearchButton->setIconSize(QSize(18, 18));
+        };
+        paintSearchButton();
+        connect(themeManager(), &ThemeManager::themeChanged, homeSearchButton, paintSearchButton);
+        connect(homeSearchButton, &QToolButton::clicked, this, [this, title] {
+            title->hide();
+            homeSearch->show();
+            homeSearch->setFocus();
+        });
+        bar->addWidget(homeSearchButton);
         bar->addWidget(plus);
         // The title bar belongs to the window chrome (it sits above every page), not to the Home page.
         auto *header = new QWidget(ui->contentPane);
@@ -382,6 +408,13 @@ void MainWindow::setupShell() {
         Configs::dataManager->settingsRepo->theme = theme;
         Configs::dataManager->settingsRepo->Save();
     });
+    settingsPage->setHomeLayoutTable(Configs::dataManager->settingsRepo->home_table_view);
+    connect(settingsPage, &SettingsPage::homeLayoutPicked, this, [this](bool table) {
+        auto &settings = *Configs::dataManager->settingsRepo;
+        settings.home_table_view = table;
+        settings.Save();
+        applyHomeView();
+    });
     ui->pages->addWidget(pageSettings);
     setupRoutingPage();
     setupSubscriptionsPage();
@@ -460,7 +493,7 @@ void MainWindow::setupShell() {
     for (const auto &e : entries) e.button->setText(e.text);
     paintIcons();
     connect(themeManager(), &ThemeManager::themeChanged, this, paintIcons);
-    // A little air between the sidebar and every page, as in Shadowrocket.
+    // A little air between the sidebar and every page, as in the rest of the app.
     for (int i = 0; i < ui->pages->count(); ++i) {
         if (auto *l = ui->pages->widget(i)->layout()) {
             const auto m = l->contentsMargins();

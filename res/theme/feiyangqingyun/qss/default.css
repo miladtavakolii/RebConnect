@@ -1,4 +1,4 @@
-/* Shadowrocket layout language with shadcn/ui (zinc, dark) proportions:
+/* The default theme: shadcn/ui (zinc, dark) proportions:
    small radii, 1px hairlines, 13px type, compact rows, a single blue accent. */
 QPalette{background:#0B0B0D;}
 *{outline:0px;color:#FAFAFA;}

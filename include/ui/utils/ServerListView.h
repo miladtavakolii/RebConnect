@@ -12,7 +12,7 @@ namespace Configs {
     class Profile;
 }
 
-// Two levels, Shadowrocket style: subscriptions (groups) on top, their configs underneath.
+// Two levels: subscriptions (groups) on top, their configs underneath.
 // Read-only view of the repos; the hidden profiles table stays the one the actions operate on.
 class ServerListModel : public QAbstractItemModel {
     Q_OBJECT

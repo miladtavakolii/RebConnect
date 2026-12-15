@@ -222,7 +222,7 @@ namespace Configs {
             bean.enable_amnezia = true;
         }
 
-        // Karing and Shadowrocket links carry the AmneziaWG settings in obfs=amneziawg&obfsParam=: a JSON object, or Shadowrocket's Jc,Jmin,Jmax,S1,S2,H1,H2,H3,H4.
+        // Karing and other links carry the AmneziaWG settings in obfs=amneziawg&obfsParam=: a JSON object, or the plain Jc,Jmin,Jmax,S1,S2,H1,H2,H3,H4.
         bool wireguardObfsParam(QUrlQuery& query) {
             QString obfs, paramKey;
             for (const auto& [key, value] : query.queryItems(QUrl::FullyDecoded)) {
@@ -412,7 +412,7 @@ namespace Configs {
 
         address = url.host(QUrl::FullyEncoded);
         port = url.port(51820);
-        // Hiddify writes peer_pk; its parser also reads peerpk, peerpublickey, pub and peerpub. Karing and Shadowrocket write publicKey.
+        // Hiddify writes peer_pk; its parser also reads peerpk, peerpublickey, pub and peerpub. Karing and other clients write publicKey.
         for (const auto key : {"public_key", "publickey", "publicKey", "peer_public_key", "peer_pk", "peerpk", "peerpublickey", "pub", "peerpub"}) {
             if (!query.hasQueryItem(key)) continue;
             public_key = QueryValue(query, key).trimmed();

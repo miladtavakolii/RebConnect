@@ -208,14 +208,36 @@ SettingsPage::SettingsPage(const QList<Section> &sections, QWidget *parent) : QW
             h->addWidget(new QLabel(tr("Theme"), row), 1);
             themeCombo = new QComboBox(row);
             themeCombo->setMinimumWidth(170);
+            themeCombo->addItem(QStringLiteral("Default"));
             themeCombo->addItem(QStringLiteral("System"));
             themeCombo->addItems(QStyleFactory::keys());
             themeCombo->addItems({QStringLiteral("QDarkStyle"), QStringLiteral("FlatGray"), QStringLiteral("LightBlue"),
-                                  QStringLiteral("SoftPink"), QStringLiteral("BlackSoft"), QStringLiteral("Shadowrocket")});
+                                  QStringLiteral("SoftPink"), QStringLiteral("BlackSoft")});
             connect(themeCombo, &QComboBox::activated, this, [this](int i) { emit themePicked(themeCombo->itemText(i)); });
             h->addWidget(themeCombo);
             card->addWidget(row);
             first = false;
+
+            // How Home lists the configs: cards, or the table with sorting, filters and columns.
+            addSeparator();
+            auto *layoutRow = new QWidget(frame);
+            layoutRow->setMinimumHeight(42);
+            auto *lh = new QHBoxLayout(layoutRow);
+            lh->setContentsMargins(14, 4, 12, 4);
+            lh->setSpacing(10);
+            auto *layoutIcon = new QLabel(layoutRow);
+            layoutIcon->setPixmap(Lucide::pixmap(QStringLiteral("layout-dashboard"), palette().color(QPalette::Link), 16, devicePixelRatioF()));
+            layoutIcon->setFixedWidth(22);
+            lh->addWidget(layoutIcon);
+            lh->addWidget(new QLabel(tr("Home layout"), layoutRow), 1);
+            homeLayoutCombo = new QComboBox(layoutRow);
+            homeLayoutCombo->setMinimumWidth(170);
+            homeLayoutCombo->addItem(tr("Cards"));
+            homeLayoutCombo->addItem(tr("Table"));
+            homeLayoutCombo->setToolTip(tr("Table adds sorting, filters and choosable columns"));
+            connect(homeLayoutCombo, &QComboBox::activated, this, [this](int i) { emit homeLayoutPicked(i == 1); });
+            lh->addWidget(homeLayoutCombo);
+            card->addWidget(layoutRow);
         }
         for (QAction *action : section.actions) {
             if (action == nullptr) continue;
@@ -225,6 +247,10 @@ SettingsPage::SettingsPage(const QList<Section> &sections, QWidget *parent) : QW
         }
     }
     lay->addStretch(1);
+}
+
+void SettingsPage::setHomeLayoutTable(bool table) {
+    if (homeLayoutCombo != nullptr) homeLayoutCombo->setCurrentIndex(table ? 1 : 0);
 }
 
 void SettingsPage::setCurrentTheme(const QString &theme) {

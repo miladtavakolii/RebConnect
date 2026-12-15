@@ -11245,14 +11245,6 @@ Error: %2</source>
         <translation>يُعاد ضبط حركة البيانات في %1</translation>
     </message>
     <message>
-        <source>Card list</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Table with sorting, filters and columns</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Remove insecure</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11322,6 +11314,10 @@ Error: %2</source>
     </message>
     <message>
         <source>Enter manually</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -16003,6 +15999,22 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Theme</source>
         <translation type="unfinished">السمة</translation>
+    </message>
+    <message>
+        <source>Home layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cards</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Table adds sorting, filters and choosable columns</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

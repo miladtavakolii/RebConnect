@@ -107,7 +107,7 @@ static bool themeUsesDarkLog(const QString &theme) {
     if (lower.contains("vista") || lower.contains("flatgray") || lower.contains("lightblue") || lower.contains("softpink")) {
         return false;
     }
-    if (lower.contains("qdarkstyle") || lower.contains("blacksoft") || lower.contains("shadowrocket")) {
+    if (lower.contains("qdarkstyle") || lower.contains("blacksoft") || lower.contains("default")) {
         return true;
     }
     return isDarkMode();
@@ -346,7 +346,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     bool isNum;
     Configs::dataManager->settingsRepo->theme.toInt(&isNum);
     if (isNum) {
-        Configs::dataManager->settingsRepo->theme = "Shadowrocket";
+        Configs::dataManager->settingsRepo->theme = "Default";
     }
     themeManager()->ApplyTheme(Configs::dataManager->settingsRepo->theme);
     ui->setupUi(this);

@@ -29,7 +29,7 @@ private:
     QVariantAnimation *m_anim = nullptr;
 };
 
-// The card on top of Home: connection, system proxy and Tun mode, like Shadowrocket's.
+// The card on top of Home: connection, system proxy and Tun mode, as one card.
 class ConnectCard : public QFrame {
     Q_OBJECT
 public:

@@ -201,7 +201,7 @@ static const QMap<QString, ThemeColors> &customThemes() {
             .runningRow = "#4B647C",
         };
 
-        m["shadowrocket"] = {
+        m["default"] = {
             .window = "#0B0B0D", .windowText = "#FAFAFA",
             .base = "#18181B", .alternateBase = "#18181B",
             .text = "#FAFAFA",
@@ -443,7 +443,7 @@ static QString shellStyleSheet(const QPalette &pal) {
         "QTabBar#logCategoryBar::tab{background:transparent;border:none;border-bottom:2px solid transparent;border-radius:0;padding:6px 12px;color:%4;margin-right:2px;}"
         "QTabBar#logCategoryBar::tab:selected{background:transparent;border-bottom:2px solid %7;color:%5;}"
         "QTabBar#logCategoryBar::tab:hover:!selected{color:%5;}"
-        "QLineEdit#homeSearch{background:%1;border:1px solid %3;border-radius:12px;padding:10px 12px;color:%5;selection-background-color:%7;}"
+        "QLineEdit#homeSearch{background:%1;border:1px solid %3;border-radius:9px;padding:4px 8px;color:%5;selection-background-color:%7;}"
         "QLineEdit#homeSearch:hover{border-color:%4;}"
         "QLineEdit#homeSearch:focus{border:1px solid %7;background:%1;}"
         "QTabWidget#tabWidget > QTabBar::tab{background:transparent;border:none;border-radius:14px;padding:6px 16px;color:%4;font-weight:500;margin:0 3px 8px 0;}"
@@ -540,6 +540,15 @@ static void requestColorScheme(Qt::ColorScheme scheme) {
 #endif
 
 void ThemeManager::ApplyTheme(const QString &theme, bool force) {
+    // A stored name that is neither a bundled theme nor a Qt style (a theme that was renamed) becomes the default one.
+    {
+        bool known = customThemes().contains(theme.toLower()) || theme.compare(QStringLiteral("system"), Qt::CaseInsensitive) == 0;
+        for (const QString &key : QStyleFactory::keys()) known = known || key.compare(theme, Qt::CaseInsensitive) == 0;
+        if (!known) {
+            ApplyTheme(QStringLiteral("Default"), force);
+            return;
+        }
+    }
     // A scheme request re-enters through MainWindow's colorSchemeChanged handler; the outer call finishes the job.
     if (applying) return;
     const QScopedValueRollback guard(applying, true);

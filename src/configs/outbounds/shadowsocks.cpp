@@ -183,7 +183,7 @@ namespace Configs {
         if (SubStrBefore(withoutFragment, "?").contains("@")) {
             url = QUrl(link);
         } else {
-            // v2rayN format: base64 encoded full URL; Shadowrocket appends ?query to it, others /?query.
+            // v2rayN format: base64 encoded full URL; some clients append ?query to it, others /?query.
             QString body = SubStrAfter(withoutFragment, "://");
             QString linkQuery;
             if (const auto mark = body.indexOf(u'?'); mark >= 0) {
@@ -211,7 +211,7 @@ namespace Configs {
         }
         if (!url.isValid()) return false;
         auto query = QUrlQuery(url.query());
-        // Shadowrocket's ShadowTLS parameters for this server.
+        // Other clients' ShadowTLS parameters for this server.
         if (query.hasQueryItem("shadow-tls")) {
             ParseDiag::Error("shadow-tls", shadowsocksShadowTlsSteps());
             return false;

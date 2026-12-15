@@ -11060,14 +11060,6 @@ Error: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Card list</source>
-        <translation>لیست کارتی</translation>
-    </message>
-    <message>
-        <source>Table with sorting, filters and columns</source>
-        <translation>جدول با مرتب‌سازی، فیلتر و ستون‌ها</translation>
-    </message>
-    <message>
         <source>Remove insecure</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11138,6 +11130,10 @@ Error: %2</source>
     <message>
         <source>Enter manually</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>جستجو</translation>
     </message>
     <message>
         <source>No routing profiles</source>
@@ -15639,6 +15635,22 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Theme</source>
         <translation type="unfinished">پوسته</translation>
     </message>
+    <message>
+        <source>Home layout</source>
+        <translation>چیدمان صفحه اصلی</translation>
+    </message>
+    <message>
+        <source>Cards</source>
+        <translation>کارت‌ها</translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation>جدول</translation>
+    </message>
+    <message>
+        <source>Table adds sorting, filters and choosable columns</source>
+        <translation>جدول مرتب‌سازی، فیلتر و ستون‌های قابل انتخاب دارد</translation>
+    </message>
 </context>
 <context>
     <name>StartStopButton</name>
@@ -16055,7 +16067,7 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation>جستجو</translation>
     </message>
     <message>
         <source>Close</source>

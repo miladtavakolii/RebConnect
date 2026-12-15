@@ -163,7 +163,7 @@ public:
     void fillMoveToGroupMenu();
     // Home shows either the card list or the profile table with its sorting, filters and columns; the user picks.
     void applyHomeView();
-    class QToolButton *homeViewButton = nullptr;
+    class QToolButton *homeSearchButton = nullptr;
     class QLineEdit *homeSearch = nullptr;
     void scheduleServerListSync(bool structural);
     void syncServerSelectionToTable();

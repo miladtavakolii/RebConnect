@@ -94,7 +94,11 @@ void MainWindow::applyHomeView() {
     ui->profilesTableView->setShowGrid(false);
     ui->profilesTableView->setAlternatingRowColors(false);
     serverList->setVisible(!table);
-    homeSearch->setVisible(!table);
+    if (table) {
+        homeSearch->clear();
+        homeSearch->hide();
+    }
+    homeSearchButton->setVisible(!table);
     ui->splitter->setVisible(table);
     if (auto *scroll = ui->pageHome->findChild<QScrollArea *>(QStringLiteral("homeScroll"))) {
         // In table mode the connect card stays on top and the table takes the rest.
@@ -104,10 +108,6 @@ void MainWindow::applyHomeView() {
         ui->pageHomeLayout->setStretchFactor(scroll, table ? 0 : 1);
         ui->pageHomeLayout->setStretchFactor(ui->splitter, table ? 1 : 0);
     }
-    const auto c = ShellColors::from(qApp->palette());
-    homeViewButton->setIcon(Lucide::icon(table ? QStringLiteral("list") : QStringLiteral("table"), c.text, c.accent, 18));
-    homeViewButton->setIconSize(QSize(18, 18));
-    homeViewButton->setToolTip(table ? tr("Card list") : tr("Table with sorting, filters and columns"));
 }
 
 void MainWindow::scheduleServerListSync(bool structural) {
