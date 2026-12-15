@@ -115,6 +115,7 @@ public:
     // Subscription/config tree shown on the Home page; the hidden profiles table stays the one actions operate on.
     class ServerListModel *serverModel = nullptr;
     class ServerListView *serverList = nullptr;
+    bool m_initialFocusDone = false;
     QSet<int> m_serverExpanded;
     QTimer *m_serverSyncTimer = nullptr;
     bool m_serverStructural = false;

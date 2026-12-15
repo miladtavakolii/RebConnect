@@ -7,6 +7,7 @@
 #include <QMimeData>
 #include <QResizeEvent>
 #include <QTimer>
+#include "include/ui/utils/ServerListView.h"
 
 #include "include/engine/connection/ConnectionManager.h"
 #include "include/ui/utils/ProcessIcon.h"
@@ -111,6 +112,21 @@ void MainWindow::showEvent(QShowEvent *event) {
     syncConnectionViewState();
     scheduleProxyListRefresh();
     if (m_columnRefitPending) refresh_proxy_list_column_size();
+    // The old table that used to take focus is hidden now, so a fresh window had no focus widget and (on Linux) was often
+    // not the active window: shortcuts only started to work after the user clicked something. Hand focus to the visible list.
+    if (!m_initialFocusDone) {
+        m_initialFocusDone = true;
+        QTimer::singleShot(0, this, [this] {
+            if (!isVisible() || isMinimized()) { m_initialFocusDone = false; return; }
+            if (!isActiveWindow()) activateWindow();
+            if (serverList != nullptr && serverList->isVisible() && QApplication::focusWidget() == nullptr) {
+                serverList->setFocusPolicy(Qt::StrongFocus);
+                serverList->setFocus(Qt::ActiveWindowFocusReason);
+            } else if (QApplication::focusWidget() == nullptr) {
+                setFocus(Qt::ActiveWindowFocusReason);
+            }
+        });
+    }
 }
 
 void MainWindow::hideEvent(QHideEvent *event) {
