@@ -325,6 +325,19 @@ void DialogEditProfile::updateXrayRows() {
     updateXrayXDriveControls();
 
     ui->xray_widget->setVisible(securityBox || networkBox);
+
+    // The card sits in a scroll area that would otherwise squeeze it to a couple of rows: give it the height its rows need,
+    // and let the page scroll instead.
+    if (auto *contents = ui->xray_network_scroll_contents; contents->layout() != nullptr) {
+        contents->layout()->activate();
+        ui->xray_network_scroll->setMinimumHeight(contents->layout()->sizeHint().height());
+    }
+    // The same for the whole column, so the TLS card above is not squeezed to make room: the page scrolls.
+    ui->xray_widget->setMinimumHeight(0);
+    if (ui->xray_widget->layout() != nullptr) {
+        ui->xray_widget->layout()->activate();
+        ui->xray_widget->setMinimumHeight(ui->xray_widget->layout()->sizeHint().height());
+    }
 }
 
 void DialogEditProfile::on_xray_finalmask_edit_clicked() {
