@@ -7,8 +7,8 @@
 # Tun needs a setuid-root core: the desktop app sets it up when it first asks for privileges, and
 # Throne --check prints the commands.
 [Unit]
-Description=Throne (headless, user)
-Documentation=https://throneproj.github.io/headless/
+Description=RebConnect (headless, user)
+Documentation=https://github.com/rebeccapanel/RebConnect
 After=network-online.target
 
 [Service]

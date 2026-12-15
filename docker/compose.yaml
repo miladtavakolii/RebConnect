@@ -1,10 +1,10 @@
-# Headless Throne; https://throneproj.github.io/headless/ has the full guide. Manage it with thronectl inside the container, where the
+# Headless RebConnect; https://github.com/rebeccapanel/RebConnect has the full guide. Manage it with thronectl inside the container, where the
 # management API listens (loopback only by default):
 #   docker compose exec throne sh -c 'eval "$(/opt/Throne/Throne --print-connection)" && thronectl status'
 #   docker compose exec -T throne sh -c 'eval "$(/opt/Throne/Throne --print-connection)" && thronectl import -' < links.txt
 services:
   throne:
-    image: ghcr.io/throneproj/throne:latest   # or a release tag
+    image: ghcr.io/rebeccapanel/rebconnect:latest   # or a release tag
     restart: unless-stopped
     # Throne stops the core and then the kill switch; Docker's default 10 s would cut that short.
     stop_grace_period: 45s
@@ -28,7 +28,7 @@ services:
     #   THRONE_API_ALLOW: "192.168.1.0/24"
     #   THRONE_API_ADMIN_LAN: "1"
     # ports: ["2080:2080", "9095:9095"]
-    # Web UI (thronectl web, https://throneproj.github.io/headless/web/), run in this container beside Throne with full
+    # Web UI (thronectl web, https://github.com/rebeccapanel/RebConnect), run in this container beside RebConnect with full
     # management rights. As above, map only the LAN address ("192.168.1.2:9096:9096") on a host the internet reaches.
     # It serves HTTPS with a self-signed certificate: docker compose logs throne shows its fingerprint and the password
     # created on the first start, and docker compose exec throne thronectl web passwd changes the password.

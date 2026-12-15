@@ -5,10 +5,10 @@ cask "throne" do
   sha256 arm:   "@SHA256_ARM64@",
          intel: "@SHA256_AMD64@"
 
-  url "https://github.com/throneproj/Throne/releases/download/#{version}/Throne-#{version}-macos-#{arch}.zip"
+  url "https://github.com/rebeccapanel/RebConnect/releases/download/#{version}/Throne-#{version}-macos-#{arch}.zip"
   name "Throne"
   desc "Cross-platform GUI proxy utility powered by sing-box"
-  homepage "https://github.com/throneproj/Throne"
+  homepage "https://github.com/rebeccapanel/RebConnect"
 
   # The app needs macOS 14.4 (Qt 6.12); Homebrew has no minor-version floor, and LSMinimumSystemVersion refuses 14.0-14.3.
   depends_on macos: :sonoma

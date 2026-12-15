@@ -1,6 +1,6 @@
 [Unit]
-Description=Throne proxy manager (headless)
-Documentation=https://throneproj.github.io/headless/
+Description=RebConnect proxy manager (headless)
+Documentation=https://github.com/rebeccapanel/RebConnect
 Wants=network-online.target
 After=network-online.target time-sync.target
 StartLimitIntervalSec=0

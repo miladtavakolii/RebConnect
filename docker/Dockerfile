@@ -1,4 +1,4 @@
-# Headless Throne: ghcr.io/throneproj/throne. https://throneproj.github.io/headless/ covers running it; compose.yaml is an example.
+# Headless RebConnect: ghcr.io/rebeccapanel/rebconnect. https://github.com/rebeccapanel/RebConnect covers running it; compose.yaml is an example.
 #
 # The build context holds the bundled Linux builds as linux-amd64/ and linux-arm64/ (one is enough for a single platform):
 #   - CI: each Throne-<tag>-linux-<arch>.zip unzipped, its Throne/ dir renamed to linux-<arch>/;
@@ -28,7 +28,7 @@ ARG TARGETARCH
 ARG DEBIAN_FRONTEND=noninteractive
 LABEL org.opencontainers.image.title="Throne" \
       org.opencontainers.image.description="Throne proxy manager, headless; managed with thronectl" \
-      org.opencontainers.image.source="https://github.com/throneproj/Throne" \
+      org.opencontainers.image.source="https://github.com/rebeccapanel/RebConnect" \
       org.opencontainers.image.licenses="GPL-3.0-or-later"
 # --headless runs the desktop binary, so the libraries Qt's GUI modules link must load even though no window ever opens.
 # No libssl: the bundled Qt's TLS plugin links OpenSSL statically, and ThroneCore and thronectl bring their own TLS.
@@ -45,7 +45,7 @@ COPY --from=thronectl /out/thronectl /usr/local/bin/thronectl
 # A missing library fails the build here rather than in the first container's dynamic loader.
 RUN missing=$(ldd /opt/Throne/Throne /opt/Throne/ThroneCore 2>&1 | grep -F 'not found'); \
     if [ -n "$missing" ]; then echo "$missing" >&2; exit 1; fi
-# With THRONE_WEB_LISTEN set, thronectl web runs beside Throne in this container, so it shares Throne's network and
+# With THRONE_WEB_LISTEN set, thronectl web runs beside RebConnect in this container, so it shares Throne's network and
 # restarts with it; it starts once --print-connection finds the API, and again whenever it exits.
 RUN printf '%s\n' '#!/bin/sh' \
         'if [ -n "${THRONE_WEB_LISTEN:-}" ]; then' \

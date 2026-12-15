@@ -1,6 +1,6 @@
 [Unit]
-Description=Throne web UI (thronectl web)
-Documentation=https://throneproj.github.io/headless/web/
+Description=RebConnect web UI (thronectl web)
+Documentation=https://github.com/rebeccapanel/RebConnect
 Wants=network-online.target
 After=throne.service network-online.target
 StartLimitIntervalSec=0

@@ -11,7 +11,7 @@ from urllib.request import urlopen, urlretrieve
 from pathlib import Path
 from typing import Union
 
-REPO = "throneproj/Throne"
+REPO = "rebeccapanel/RebConnect"
 
 APPDIR = Path("/opt/Throne")
 DESKTOPDIR = Path("/usr/share/applications")
