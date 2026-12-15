@@ -27,6 +27,7 @@
 #include "include/global/Utils.hpp"
 #include "include/ui/utils/LucideIcon.h"
 #include "include/ui/utils/ShellColors.h"
+#include "include/ui/widget/SubscriptionInfoCard.hpp"
 #include <QFile>
 #include <QImage>
 #include <QSvgRenderer>
@@ -190,6 +191,7 @@ QVariant ServerListModel::data(const QModelIndex &index, int role) const {
         case Qt::DisplayRole: return group->name;
         case ExpiredRole: return group->sub_info.isExpired();
         case IsSubscriptionRole: return !group->url.isEmpty();
+        case AnnouncementUnseenRole: return !group->url.isEmpty() && SubscriptionInfoCard::announcementUnseen(*group);
         case SubtitleRole: {
             const auto &info = group->sub_info;
             if (!group->url.isEmpty() && (info.valid || info.has_quota)) {
@@ -363,7 +365,16 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
         } else {
             drawLucide(p, QStringLiteral("refresh-cw"), refreshButtonRect(r), muted, 15);
         }
-        drawLucide(p, QStringLiteral("info"), infoButtonRect(r), muted, 15);
+        const bool announcement = index.data(ServerListModel::AnnouncementUnseenRole).toBool();
+        const QRect infoBox = infoButtonRect(r);
+        drawLucide(p, QStringLiteral("info"), infoBox, announcement ? QColor(0x0A, 0x84, 0xFF) : muted, 15);
+        if (announcement) {
+            // A new announcement from the provider: a dot on the info button until the details are opened.
+            p->setRenderHint(QPainter::Antialiasing, true);
+            p->setPen(Qt::NoPen);
+            p->setBrush(QColor(0xFF, 0x45, 0x3A));
+            p->drawEllipse(QPointF(infoBox.center().x() + 7, infoBox.center().y() - 7), 3.5, 3.5);
+        }
         p->restore();
         return;
     }

@@ -2,6 +2,7 @@
 
 #include <QFrame>
 #include <QUrl>
+#include <functional>
 #include <memory>
 
 namespace Configs {
@@ -25,6 +26,12 @@ public:
     [[nodiscard]] bool hasSubscription() const;
 
     static QString expiryText(qint64 expire);
+
+    // The details dialog (traffic, expiry, links and the provider's announcement), shared with the group list.
+    // `onEdit`, when set, adds an "Edit group" button.
+    static void showGroupDetails(const std::shared_ptr<Configs::Group> &group, QWidget *parent, const std::function<void()> &onEdit = {});
+    // True while the group's announcement has not been opened since it last changed.
+    [[nodiscard]] static bool announcementUnseen(const Configs::Group &group);
 
 signals:
     void cardVisibilityChanged();

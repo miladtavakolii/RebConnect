@@ -12,6 +12,7 @@
 #include "include/ui/utils/ProfilesTableModel.h"
 #include "include/ui/utils/LucideIcon.h"
 #include "include/ui/utils/ServerListView.h"
+#include "include/ui/widget/SubscriptionInfoCard.hpp"
 
 // The Home page shows every subscription with its configs underneath. It only mirrors the repos: picking a row
 // selects the same profile in the (now hidden) profiles table, so every existing action keeps working unchanged.
@@ -60,6 +61,13 @@ void MainWindow::setupServerList() {
     });
     connect(serverList, &ServerListView::groupInfoClicked, this, [this](int gid) {
         selectGroupInList(gid);
+        const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
+        // A subscription that sent details or an announcement opens them; "Edit group" is one click away from there.
+        if (group && !group->url.isEmpty() && (group->sub_info.valid || !group->sub_info.announce.trimmed().isEmpty())) {
+            SubscriptionInfoCard::showGroupDetails(group, this, [this] { ui->actionEdit_Group->trigger(); });
+            scheduleServerListSync(false);
+            return;
+        }
         ui->actionEdit_Group->trigger();
     });
     connect(serverList, &ServerListView::profileInfoClicked, this, [this](int, int) { ui->menu_edit->trigger(); });

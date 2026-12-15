@@ -16134,6 +16134,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>الموقع</translation>
     </message>
     <message>
+        <source>Edit group</source>
+        <translation type="unfinished">تعديل المجموعة</translation>
+    </message>
+    <message>
         <source>Hide card</source>
         <translation>إخفاء البطاقة</translation>
     </message>

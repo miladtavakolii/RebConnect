@@ -15795,6 +15795,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>网站</translation>
     </message>
     <message>
+        <source>Edit group</source>
+        <translation type="unfinished">编辑分组</translation>
+    </message>
+    <message>
         <source>Hide card</source>
         <translation>隐藏卡片</translation>
     </message>

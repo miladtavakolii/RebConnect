@@ -607,17 +607,27 @@ void SubscriptionInfoCard::updateInfoButton() {
 void SubscriptionInfoCard::showDetails() {
     if (!hasSubscription())
         return;
-    const std::shared_ptr<Configs::Group> group = m_group;
+    showGroupDetails(m_group, window());
+    m_announceUnseen = false;
+    updateInfoButton();
+}
+
+bool SubscriptionInfoCard::announcementUnseen(const Configs::Group &group) {
+    const QString hash = announcementHash(announcementText(group.sub_info));
+    return !hash.isEmpty() && hash != seenAnnouncementHash(group.id);
+}
+
+void SubscriptionInfoCard::showGroupDetails(const std::shared_ptr<Configs::Group> &group, QWidget *parent, const std::function<void()> &onEdit) {
+    if (group == nullptr || group->url.isEmpty())
+        return;
     const auto &sub = group->sub_info;
     const auto &tk = themeManager()->tokens;
 
-    if (m_announceUnseen) {
-        storeSeenAnnouncementHash(group->id, m_announceHash);
-        m_announceUnseen = false;
-        updateInfoButton();
-    }
+    // Opening the details is reading the announcement: the "new" dot goes away until the text changes.
+    if (const QString hash = announcementHash(announcementText(sub)); !hash.isEmpty() && hash != seenAnnouncementHash(group->id))
+        storeSeenAnnouncementHash(group->id, hash);
 
-    auto *dialog = new QDialog(window());
+    auto *dialog = new QDialog(parent);
     dialog->setAttribute(Qt::WA_DeleteOnClose);
     dialog->setWindowTitle(group->name);
     const QFontMetrics fm = dialog->fontMetrics();
@@ -686,8 +696,16 @@ void SubscriptionInfoCard::showDetails() {
         button->setToolTip(raw);
         connect(button, &QPushButton::clicked, dialog, [url] { QDesktopServices::openUrl(url); });
     };
-    addLink(tr("Website"), m_webUrl, sub.web_url.trimmed());
-    addLink(tr("Support"), m_supportUrl, sub.support_url.trimmed());
+    addLink(tr("Website"), linkUrl(sub.web_url, false), sub.web_url.trimmed());
+    addLink(tr("Support"), linkUrl(sub.support_url, true), sub.support_url.trimmed());
+    if (onEdit) {
+        auto *edit = buttons->addButton(tr("Edit group"), QDialogButtonBox::ActionRole);
+        edit->setAutoDefault(false);
+        connect(edit, &QPushButton::clicked, dialog, [dialog, onEdit] {
+            dialog->close();
+            onEdit();
+        });
+    }
     layout->addWidget(buttons);
 
     dialog->setMinimumWidth(fm.averageCharWidth() * 48);

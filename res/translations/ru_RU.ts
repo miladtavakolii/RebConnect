@@ -15929,6 +15929,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Веб-сайт</translation>
     </message>
     <message>
+        <source>Edit group</source>
+        <translation type="unfinished">Изменить группу</translation>
+    </message>
+    <message>
         <source>Hide card</source>
         <translation>Скрыть карточку</translation>
     </message>

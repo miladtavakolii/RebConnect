@@ -26,6 +26,7 @@ public:
         RunningRole,
         ExpiredRole,
         IsSubscriptionRole,
+        AnnouncementUnseenRole, // the provider sent an announcement that has not been opened yet
     };
 
     explicit ServerListModel(QObject *parent = nullptr);

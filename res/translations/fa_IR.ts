@@ -3208,7 +3208,7 @@ RebConnect will restart to complete the restore.</source>
     </message>
     <message>
         <source>RebConnect API</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">RebConnect API</translation>
     </message>
     <message>
         <source>Enable the RebConnect API</source>
@@ -15762,6 +15762,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Website</source>
         <translation>وب‌سایت</translation>
+    </message>
+    <message>
+        <source>Edit group</source>
+        <translation type="unfinished">ویرایش گروه</translation>
     </message>
     <message>
         <source>Hide card</source>
