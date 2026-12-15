@@ -238,7 +238,7 @@ void MainWindow::pushLogLine(QString &&text) {
     // A source's tab only appears once it has produced a line, so sources that never log leave no empty tabs.
     if (logCategoryBar != nullptr && category < logCategoryBar->count() && !logCategoryBar->isTabVisible(category))
         logCategoryBar->setTabVisible(category, true);
-        LogLine line{std::move(text), info.level, info.gutter, true, category};
+    LogLine line{std::move(text), info.level, info.gutter, true, category};
     line.visible = logLineVisible(line);
     m_logLines.push_back(std::move(line));
 }
