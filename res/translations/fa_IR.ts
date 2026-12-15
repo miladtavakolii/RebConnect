@@ -11265,6 +11265,10 @@ Error: %2</source>
         <source>Options</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Exit through</source>
+        <translation type="unfinished">خروج از طریق</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>

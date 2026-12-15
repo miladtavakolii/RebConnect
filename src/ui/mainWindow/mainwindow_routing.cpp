@@ -28,6 +28,15 @@
 // advanced pieces (DNS, WARP, rule editor) without a maze of tabs. Rule editing itself still uses the
 // full rule editor, embedded in the window.
 
+void MainWindow::syncRoutingActionStates() {
+    const auto &settings = *Configs::dataManager->settingsRepo;
+    const auto exit = Configs::ExitOf(settings.exit_through);
+    ui->actionAdblock->setChecked(settings.adblock_enable);
+    ui->menu_exit_server->setChecked(exit == Configs::ExitThrough::Server);
+    ui->menu_exit_warp->setChecked(exit == Configs::ExitThrough::Warp);
+    ui->actionWarp->setChecked(exit == Configs::ExitThrough::Warp);
+}
+
 void MainWindow::setupRoutingPage() {
     pageRouting = SettingsPage::newScrollPage(ui->pages, routingBody);
     // Rebuilt every time the page is shown: profiles change from the editor, the API and the connect card.
@@ -169,6 +178,15 @@ void MainWindow::rebuildRoutingPage() {
     connect(advanced, &QAction::triggered, this, [this] { on_menu_routing_settings_triggered(); });
     routingBody->addSpacing(8);
     routingBody->addWidget(SettingsPage::heading(tr("Options"), body));
-    routingBody->addWidget(SettingsPage::cardOf({ui->actionAdblock, ui->actionRule_Tester, ui->actionUpdate_Rule_Sets, advanced}, body));
+    routingBody->addWidget(SettingsPage::cardOf({ui->actionAdblock, ui->actionWarp, ui->actionRule_Tester, ui->actionUpdate_Rule_Sets, advanced}, body));
+
+    // Where the traffic leaves: through the selected profile, or through Cloudflare WARP.
+    routingBody->addSpacing(8);
+    routingBody->addWidget(SettingsPage::heading(tr("Exit through"), body));
+    routingBody->addWidget(SettingsPage::cardOf({ui->menu_exit_server, ui->menu_exit_warp}, body));
+    for (QAction *action : {ui->menu_exit_server, ui->menu_exit_warp, ui->actionWarp, ui->actionAdblock})
+        connect(action, &QAction::triggered, this, [this] { syncRoutingActionStates(); }, Qt::QueuedConnection);
+    connect(ui->pages, &QStackedWidget::currentChanged, this, [this](int) { syncRoutingActionStates(); });
+    syncRoutingActionStates();
     routingBody->addStretch(1);
 }

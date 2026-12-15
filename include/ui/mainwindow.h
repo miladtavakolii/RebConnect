@@ -161,6 +161,8 @@ public:
     bool dialogStayPending = false;
     void setupServerList();
     void fillMoveToGroupMenu();
+    // The switches of the Routing page that mirror settings changed elsewhere (a shortcut, the tray, the API).
+    void syncRoutingActionStates();
     // Home shows either the card list or the profile table with its sorting, filters and columns; the user picks.
     void applyHomeView();
     class QToolButton *homeSearchButton = nullptr;
