@@ -11173,6 +11173,10 @@ Error: %2</source>
         <translation type="unfinished">快捷键</translation>
     </message>
     <message>
+        <source>Block all traffic outside RebConnect while it runs, even with no profile on.</source>
+        <translation type="unfinished">在 RebConnect 运行时阻止所有外部流量，即使没有配置档开启也如此。</translation>
+    </message>
+    <message>
         <source>Appearance</source>
         <translation type="unfinished">外观</translation>
     </message>

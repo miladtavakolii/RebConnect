@@ -21,6 +21,9 @@
 #include <QToolButton>
 #include <QLineEdit>
 #include <QShortcut>
+#include "include/engine/EditLocks.h"
+#include "include/engine/services/SettingsService.h"
+#include "include/global/Utils.hpp"
 #include <QTabWidget>
 #include <QAction>
 #include <QVBoxLayout>
@@ -391,12 +394,28 @@ void MainWindow::setupShell() {
         }
     });
 
+    // Kill switch: the same setting as Basic settings > Protection, one tap away.
+    m_killSwitchAction = new QAction(tr("Kill switch"), this);
+    m_killSwitchAction->setObjectName(QStringLiteral("actionKill_switch"));
+    m_killSwitchAction->setCheckable(true);
+    m_killSwitchAction->setChecked(Configs::dataManager->settingsRepo->kill_switch);
+    m_killSwitchAction->setToolTip(tr("Block all traffic outside RebConnect while it runs, even with no profile on."));
+    auto *killSwitchAction = m_killSwitchAction;
+    connect(killSwitchAction, &QAction::triggered, this, [this, killSwitchAction](bool checked) {
+        if (Engine::IsBeingEdited(Engine::EditTarget::Settings)) {
+            killSwitchAction->setChecked(!checked);
+            MessageBoxWarning(killSwitchAction->text(), tr("A settings window is open; close it and try again."));
+            return;
+        }
+        Engine::SettingsService::Update([checked](Configs::SettingsValues &values) { values.kill_switch = checked; }, {.interactive = true});
+    });
+
     // Settings: every entry of the old toolbar menus, as rows.
     auto *settingsPage = new SettingsPage(
         {
             {tr("Appearance"), {}, true},
             {tr("General"), {ui->menu_basic_settings, ui->menu_vpn_settings, ui->menu_preset_settings, ui->menu_integration_settings, shortcutsAction, ui->menu_otp_manager}},
-            {tr("Network"), {ui->actionAllow_LAN, ui->actionRemember_last_proxy, ui->actionStart_with_system, ui->actionRestart_Proxy}},
+            {tr("Network"), {ui->actionAllow_LAN, killSwitchAction, ui->actionRemember_last_proxy, ui->actionStart_with_system, ui->actionRestart_Proxy}},
             {tr("Tools"), {ui->actionAuto_Selector, ui->menu_open_dashboard, ui->actionTraffic_Stats, ui->actionRule_Tester, ui->actionUpdate_Rule_Sets, ui->menu_open_config_folder}},
             {tr("About"), {ui->actionCheck_For_Update, ui->actionAbout, ui->actionHide_window, ui->actionRestart_Program, ui->menu_exit}},
         },

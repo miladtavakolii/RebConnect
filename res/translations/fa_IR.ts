@@ -11148,6 +11148,10 @@ Error: %2</source>
         <translation>میانبرها</translation>
     </message>
     <message>
+        <source>Block all traffic outside RebConnect while it runs, even with no profile on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Appearance</source>
         <translation type="unfinished">ظاهر</translation>
     </message>

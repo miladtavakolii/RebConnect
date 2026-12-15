@@ -304,8 +304,10 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
         const auto &settings = Configs::dataManager->settingsRepo;
         const QSignalBlocker rememberBlocker(ui->actionRemember_last_proxy);
         const QSignalBlocker lanBlocker(ui->actionAllow_LAN);
+        const QSignalBlocker killBlocker(m_killSwitchAction);
         ui->actionRemember_last_proxy->setChecked(settings->remember_enable);
         ui->actionAllow_LAN->setChecked(QStringList{"::", "0.0.0.0"}.contains(settings->inbound_address));
+        if (m_killSwitchAction) m_killSwitchAction->setChecked(settings->kill_switch);
     };
 
     // AutoConnection, like the old runOnUiThread hop: direct for emits on the main thread, queued from workers.

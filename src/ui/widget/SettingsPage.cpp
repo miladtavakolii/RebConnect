@@ -36,7 +36,7 @@ namespace {
             {"actionAdd_profile_from_File", "file-up"}, {"actionAuto_Selector", "wand-sparkles"}, {"menu_open_dashboard", "layout-dashboard"},
             {"actionRule_Tester", "flask-conical"},     {"actionUpdate_Rule_Sets", "cloud-download"}, {"actionRestart_Proxy", "rotate-cw"},
             {"menu_open_config_folder", "folder-open"}, {"actionAllow_LAN", "wifi"},            {"actionStart_with_system", "power"},
-            {"actionRemember_last_proxy", "history"},   {"actionCheck_For_Update", "download"}, {"actionAbout", "info"},
+            {"actionRemember_last_proxy", "history"},   {"actionKill_switch", "shield-alert"},   {"actionCheck_For_Update", "download"}, {"actionAbout", "info"},
             {"actionHide_window", "eye-off"},           {"actionRestart_Program", "rotate-cw"}, {"menu_add_from_input", "keyboard"},
         };
         return map.value(name, QStringLiteral("sliders-horizontal"));

@@ -116,6 +116,7 @@ public:
     class ServerListModel *serverModel = nullptr;
     class ServerListView *serverList = nullptr;
     bool m_initialFocusDone = false;
+    QAction *m_killSwitchAction = nullptr;
     QSet<int> m_serverExpanded;
     QTimer *m_serverSyncTimer = nullptr;
     bool m_serverStructural = false;

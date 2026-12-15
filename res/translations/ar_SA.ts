@@ -11333,6 +11333,10 @@ Error: %2</source>
         <translation type="unfinished">الاختصارات</translation>
     </message>
     <message>
+        <source>Block all traffic outside RebConnect while it runs, even with no profile on.</source>
+        <translation type="unfinished">حظر كل حركة البيانات خارج RebConnect أثناء تشغيله، حتى إن لم يكن أي ملف تعريف مفعّلًا.</translation>
+    </message>
+    <message>
         <source>Appearance</source>
         <translation type="unfinished">المظهر</translation>
     </message>

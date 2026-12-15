@@ -11237,6 +11237,10 @@ Error: %2</source>
         <translation type="unfinished">Сочетания клавиш</translation>
     </message>
     <message>
+        <source>Block all traffic outside RebConnect while it runs, even with no profile on.</source>
+        <translation type="unfinished">Пока RebConnect запущен, блокировать весь трафик в обход него, даже если ни один профиль не запущен.</translation>
+    </message>
+    <message>
         <source>Appearance</source>
         <translation type="unfinished">Внешний вид</translation>
     </message>
