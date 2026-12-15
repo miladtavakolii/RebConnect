@@ -185,7 +185,7 @@ namespace Sys {
         if (failureCode_ == kPrivilege) {
 #ifdef Q_OS_WIN
             text = CoreElevation::CurrentStatus() == CoreElevation::Status::Stale
-                       ? tr("Throne was updated: grant the core administrator rights again to turn the kill switch back on.")
+                       ? tr("RebConnect was updated: grant the core administrator rights again to turn the kill switch back on.")
                        : tr("The kill switch needs the core to run as administrator.");
 #else
             text = tr("The kill switch needs the core to have root privileges.");
@@ -458,7 +458,7 @@ namespace Sys {
         pending_ = nullptr;
         closeGuard(previous);
         LOG_INFO("kill switch: armed with " + QString::fromUtf8(guard->config));
-        MW_show_log(previous == nullptr ? tr("[Kill switch] On: only traffic through Throne can leave this device.")
+        MW_show_log(previous == nullptr ? tr("[Kill switch] On: only traffic through RebConnect can leave this device.")
                                         : tr("[Kill switch] New settings applied."));
         if (identityUnsupported_) {
             failIdentity();

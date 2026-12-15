@@ -212,8 +212,12 @@ Outbound: %4</source>
         <translation>日志包含访问过的域名和服务器地址。</translation>
     </message>
     <message>
-        <source>Include Throne logs</source>
-        <translation>包含 Throne 日志</translation>
+        <source>Include RebConnect logs</source>
+        <translation>包含 RebConnect 日志</translation>
+    </message>
+    <message>
+        <source>Saves the RebConnect log of this session as one file, including the core output shown in the Logs tab.</source>
+        <translation>保存本次会话的 RebConnect 日志为一个文件，包括在“日志”选项卡中显示的核心输出。</translation>
     </message>
     <message>
         <source>Start</source>
@@ -234,10 +238,6 @@ Outbound: %4</source>
     <message>
         <source>Logs</source>
         <translation>日志</translation>
-    </message>
-    <message>
-        <source>Saves the Throne log of this session as one file, including the core output shown in the Logs tab.</source>
-        <translation>保存本次会话的 Throne 日志为一个文件，包括在“日志”选项卡中显示的核心输出。</translation>
     </message>
     <message>
         <source>Saved %1 (%2)</source>
@@ -289,10 +289,6 @@ Outbound: %4</source>
     <message>
         <source>Community</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Support Throne</source>
-        <translation>支持 Throne</translation>
     </message>
     <message>
         <source>Copy version info</source>
@@ -599,20 +595,8 @@ Outbound: %4</source>
         <translation>链接和文件</translation>
     </message>
     <message>
-        <source>Make Throne the throne:// link handler at every start.</source>
-        <translation>每次启动时使 Throne 作为 throne:// 链接处理程序。</translation>
-    </message>
-    <message>
-        <source>Remove the throne:// handler Throne registered.</source>
-        <translation>移除 Throne 已注册的 throne:// 处理器。</translation>
-    </message>
-    <message>
         <source>Uninstall</source>
         <translation>卸载</translation>
-    </message>
-    <message>
-        <source>Add Throne to Open with for JSON and YAML config files at every start.</source>
-        <translation>每次启动时，添加 Throne 到 JSON 和 YAML 配置文件的“打开方式”。</translation>
     </message>
     <message>
         <source>Register config files at startup</source>
@@ -621,10 +605,6 @@ Outbound: %4</source>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registers the associations now, without waiting for the next start.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;立即注册该关联而无需等待下次启动。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Remove the config file associations Throne added.</source>
-        <translation>删除 Throne 添加的配置文件关联。</translation>
     </message>
     <message>
         <source>Max log lines</source>
@@ -872,6 +852,30 @@ Outbound: %4</source>
         <translation>通过代理发送订阅更新和下载。</translation>
     </message>
     <message>
+        <source>Send RebConnect&apos;s own requests through the proxy</source>
+        <translation>通过代理发送 RebConnect 自己的请求</translation>
+    </message>
+    <message>
+        <source>Ignore TLS errors in RebConnect&apos;s own requests</source>
+        <translation>在 RebConnect 自身的请求中忽略 TLS 错误</translation>
+    </message>
+    <message>
+        <source>Make RebConnect the throne:// link handler at every start.</source>
+        <translation>每次启动时使 RebConnect 作为 throne:// 链接处理程序。</translation>
+    </message>
+    <message>
+        <source>Remove the throne:// handler RebConnect registered.</source>
+        <translation>移除 RebConnect 已注册的 throne:// 处理器。</translation>
+    </message>
+    <message>
+        <source>Add RebConnect to Open with for JSON and YAML config files at every start.</source>
+        <translation>每次启动时，添加 RebConnect 到 JSON 和 YAML 配置文件的“打开方式”。</translation>
+    </message>
+    <message>
+        <source>Remove the config file associations RebConnect added.</source>
+        <translation>删除 RebConnect 添加的配置文件关联。</translation>
+    </message>
+    <message>
         <source>Port of the local DNS server.</source>
         <translation>本地 DNS 服务器的端口。</translation>
     </message>
@@ -944,6 +948,10 @@ Outbound: %4</source>
         <translation>立即从左边的 URL 下载 geosite.dat</translation>
     </message>
     <message>
+        <source>Block all traffic outside RebConnect while it runs, even with no profile on.</source>
+        <translation>在 RebConnect 运行时阻止所有外部流量，即使没有配置档开启也如此。</translation>
+    </message>
+    <message>
         <source>Create Backup</source>
         <translation>创建备份</translation>
     </message>
@@ -1008,10 +1016,6 @@ Outbound: %4</source>
         <translation>安全</translation>
     </message>
     <message>
-        <source>Block all traffic outside Throne while it runs, even with no profile on.</source>
-        <translation>在 Throne 运行时阻止所有外部流量，即使没有配置档开启也如此。</translation>
-    </message>
-    <message>
         <source>Kill switch</source>
         <translation>急停开关</translation>
     </message>
@@ -1064,6 +1068,10 @@ Outbound: %4</source>
         <translation>诊断</translation>
     </message>
     <message>
+        <source>RebConnect API</source>
+        <translation>RebConnect API</translation>
+    </message>
+    <message>
         <source>Not available for this installation</source>
         <translation>不可用于这个安装</translation>
     </message>
@@ -1090,10 +1098,6 @@ Outbound: %4</source>
     <message>
         <source>Select at least one part to include in the backup.</source>
         <translation>至少选择一个部分以包含在备份中。</translation>
-    </message>
-    <message>
-        <source>Throne Backup (*.thrbackup)</source>
-        <translation>Throne 备份 (*.thrbackup)</translation>
     </message>
     <message>
         <source>Backup failed</source>
@@ -1142,10 +1146,6 @@ Outbound: %4</source>
     <message>
         <source>Unknown or malformed parameter &quot;%1&quot;. Use hwid=…, os=…, osVersion=…, model=… separated by commas.</source>
         <translation>未知或格式错误的参数 &quot;%1&quot;。 使用以逗号间隔的 hwid=…, os=…, osVersion=…, model=… 。</translation>
-    </message>
-    <message>
-        <source>Not a valid Throne backup file.</source>
-        <translation>不是有效的 Throne 备份文件。</translation>
     </message>
     <message>
         <source>Unsupported backup format version: %1.
@@ -1238,6 +1238,10 @@ This backup may have been created with a newer version of the application.</sour
         <translation>端口 %1 已被 %2 使用。选择不同的端口。</translation>
     </message>
     <message>
+        <source>Not a valid RebConnect backup file.</source>
+        <translation>不是有效的 RebConnect 备份文件。</translation>
+    </message>
+    <message>
         <source>NTP server</source>
         <translation>NTP 服务器</translation>
     </message>
@@ -1248,6 +1252,10 @@ This backup may have been created with a newer version of the application.</sour
     <message>
         <source>A geo asset download is already running.</source>
         <translation>地理资源下载已在进行中。</translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.thrbackup)</source>
+        <translation>RebConnect 备份 (*.thrbackup)</translation>
     </message>
     <message>
         <source>Created by: %1</source>
@@ -1264,17 +1272,22 @@ Select which parts to restore:</source>
         <translation>未知日期</translation>
     </message>
     <message>
-        <source>Each selected part replaces the current data. This cannot be undone.
-Throne will restart to complete the restore.</source>
-        <translation>每个选中部分会替换当前的数据。 这个操作无法撤销。 Throne 将会重启以完成恢复。</translation>
-    </message>
-    <message>
         <source>Restore</source>
         <translation>恢复</translation>
     </message>
     <message>
         <source>Select at least one part to restore.</source>
         <translation>至少选择一个要恢复的部分。</translation>
+    </message>
+    <message>
+        <source>Backup restored successfully. RebConnect will now restart for the changes to take effect.</source>
+        <translation>备份成功恢复。 RebConnect 现在将要重启以使得更改生效。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Skipped %n routing rule(s) that use conditions this version of RebConnect does not support.</source>
+        <translation>
+            <numerusform>跳过了 %n 条路由规则，这些规则使用了这一版本的 RebConnect 不支持的条件。</numerusform>
+        </translation>
     </message>
     <message>
         <source>Enter your WebDAV server in WebDAV Settings first.</source>
@@ -1448,19 +1461,9 @@ Throne will restart to complete the restore.</source>
         <source>Failed to restore database: %1</source>
         <translation>恢复数据库失败: %1</translation>
     </message>
-    <message numerus="yes">
-        <source>Skipped %n routing rule(s) that use conditions this version of Throne does not support.</source>
-        <translation>
-            <numerusform>跳过了 %n 条路由规则，这些规则使用了这一版本的 Throne 不支持的条件。</numerusform>
-        </translation>
-    </message>
     <message>
         <source>Restore complete</source>
         <translation>恢复完成</translation>
-    </message>
-    <message>
-        <source>Backup restored successfully. Throne will now restart for the changes to take effect.</source>
-        <translation>备份成功恢复。 Throne 现在将要重启以使得更改生效。</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -1497,10 +1500,6 @@ Throne will restart to complete the restore.</source>
     <message>
         <source>General</source>
         <translation>常规</translation>
-    </message>
-    <message>
-        <source>Ignore TLS errors in Throne&apos;s own requests</source>
-        <translation>在 Throne 自身的请求中忽略 TLS 错误</translation>
     </message>
     <message>
         <source>Latency</source>
@@ -1547,10 +1546,6 @@ Throne will restart to complete the restore.</source>
         <translation>当系统代理被关闭时重启代理</translation>
     </message>
     <message>
-        <source>Send Throne&apos;s own requests through the proxy</source>
-        <translation>通过代理发送 Throne 自己的请求</translation>
-    </message>
-    <message>
         <source>Speed Test</source>
         <translation>速度测试</translation>
     </message>
@@ -1561,10 +1556,6 @@ Throne will restart to complete the restore.</source>
     <message>
         <source>Subscriptions</source>
         <translation>订阅</translation>
-    </message>
-    <message>
-        <source>Throne API</source>
-        <translation>Throne API</translation>
     </message>
     <message>
         <source>Updates and Downloads</source>
@@ -1587,6 +1578,11 @@ Included: %2</source>
 %1
 
 包括: %2</translation>
+    </message>
+    <message>
+        <source>Each selected part replaces the current data. This cannot be undone.
+RebConnect will restart to complete the restore.</source>
+        <translation>每个选中部分会替换当前的数据。 这个操作无法撤销。 RebConnect 将会重启以完成恢复。</translation>
     </message>
     <message>
         <source>Delete this backup from the WebDAV server? This cannot be undone.
@@ -1759,10 +1755,6 @@ Included: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Refresh this subscription every time Throne is opened, in addition to any update interval.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>No profile named &quot;%1&quot;. Pick one from the list.</source>
         <translation>没有名为 &quot;%1&quot; 的配置档。从列表中选取一个。</translation>
     </message>
@@ -1773,6 +1765,10 @@ Included: %2</source>
     <message>
         <source>None</source>
         <translation>无</translation>
+    </message>
+    <message>
+        <source>Refresh this subscription every time RebConnect is opened, in addition to any update interval.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>INVALID</source>
@@ -3191,12 +3187,12 @@ Included: %2</source>
         <translation>快捷键</translation>
     </message>
     <message>
-        <source>Throne API</source>
-        <translation>Throne API</translation>
+        <source>RebConnect API</source>
+        <translation>RebConnect API</translation>
     </message>
     <message>
-        <source>Enable the Throne API</source>
-        <translation>启用 Throne API</translation>
+        <source>Enable the RebConnect API</source>
+        <translation>启用 RebConnect API</translation>
     </message>
     <message>
         <source>Listen on</source>
@@ -3255,8 +3251,8 @@ Included: %2</source>
         <translation>状态</translation>
     </message>
     <message>
-        <source>Devices on your network can control Throne with this key. Your firewall may ask to allow Throne.</source>
-        <translation>你的网络上的设备可以用这个钥匙控制 Throne。 你的防火墙可能要求允许 Throne。</translation>
+        <source>Devices on your network can control RebConnect with this key. Your firewall may ask to allow RebConnect.</source>
+        <translation>你的网络上的设备可以用这个钥匙控制 RebConnect。 你的防火墙可能要求允许 RebConnect。</translation>
     </message>
     <message>
         <source>Global hotkeys can only be a single key combination.</source>
@@ -3275,8 +3271,8 @@ Included: %2</source>
         <translation>&quot;%1&quot; 也被分配给 &quot;%2&quot;。</translation>
     </message>
     <message>
-        <source>Scripts connect with thronectl or the Throne API library.</source>
-        <translation>脚本用 thronectl 或 Throne API 库进行连接。</translation>
+        <source>Scripts connect with thronectl or the RebConnect API library.</source>
+        <translation>脚本用 thronectl 或 RebConnect API 库进行连接。</translation>
     </message>
     <message>
         <source>Hide</source>
@@ -4020,12 +4016,12 @@ Included: %2</source>
         <translation>从剪贴板导入</translation>
     </message>
     <message>
-        <source>Import routing profile</source>
-        <translation>导入路由配置档</translation>
+        <source>Paste a RebConnect route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
+        <translation>粘贴一个 RebConnect 路由链接，一个 remoteRoute 链接，一个 base64 blob 或者一个 JSON 规则数组</translation>
     </message>
     <message>
-        <source>Paste a Throne route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
-        <translation>粘贴一个 Throne 路由链接，一个 remoteRoute 链接，一个 base64 blob 或者一个 JSON 规则数组</translation>
+        <source>Import routing profile</source>
+        <translation>导入路由配置档</translation>
     </message>
     <message>
         <source>Could not import this routing profile:
@@ -4591,10 +4587,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>阻止</translation>
     </message>
     <message>
-        <source>Block the rest (Throne)</source>
-        <translation>拦截其余流量 (Throne)</translation>
-    </message>
-    <message>
         <source>Built with %1</source>
         <translation>用 %1 构建</translation>
     </message>
@@ -4613,14 +4605,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Could not build the configuration: %1</source>
         <translation>无法构建配置: %1</translation>
-    </message>
-    <message>
-        <source>DNS hijack (Throne)</source>
-        <translation>DNS 劫持 (Throne)</translation>
-    </message>
-    <message>
-        <source>DNS inbound guard (Throne)</source>
-        <translation>DNS 入站防护 (Throne)</translation>
     </message>
     <message>
         <source>Destination: %1</source>
@@ -4643,10 +4627,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>域名</translation>
     </message>
     <message>
-        <source>Domain resolve (Throne)</source>
-        <translation>域名解析 (Throne)</translation>
-    </message>
-    <message>
         <source>Domain: %1</source>
         <translation>域名: %1</translation>
     </message>
@@ -4661,10 +4641,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Error: %1</source>
         <translation>错误: %1</translation>
-    </message>
-    <message>
-        <source>Extra Core goes direct (Throne)</source>
-        <translation>额外核心走直连 (Throne)</translation>
     </message>
     <message>
         <source>Found %1, domain %2</source>
@@ -4701,10 +4677,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>L3 bridge copy of %1</source>
         <translation>%1 的 L3 网络层桥接副本</translation>
-    </message>
-    <message>
-        <source>L3 bridge direct (Throne)</source>
-        <translation>L3 网络层桥接直连 (Throne)</translation>
     </message>
     <message>
         <source>Matched %1</source>
@@ -4755,6 +4727,46 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>被 %1 拒绝</translation>
     </message>
     <message>
+        <source>Xray bridge (RebConnect)</source>
+        <translation>Xray 桥接 (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Extra Core goes direct (RebConnect)</source>
+        <translation>额外核心走直连 (RebConnect)</translation>
+    </message>
+    <message>
+        <source>System DNS (RebConnect)</source>
+        <translation>系统 DNS (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Sniff (RebConnect)</source>
+        <translation>嗅探 (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Domain resolve (RebConnect)</source>
+        <translation>域名解析 (RebConnect)</translation>
+    </message>
+    <message>
+        <source>DNS hijack (RebConnect)</source>
+        <translation>DNS 劫持 (RebConnect)</translation>
+    </message>
+    <message>
+        <source>DNS inbound guard (RebConnect)</source>
+        <translation>DNS 入站防护 (RebConnect)</translation>
+    </message>
+    <message>
+        <source>L3 bridge direct (RebConnect)</source>
+        <translation>L3 网络层桥接直连 (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Tunnel gate (RebConnect)</source>
+        <translation>隧道网关 (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Block the rest (RebConnect)</source>
+        <translation>拦截其余流量 (RebConnect)</translation>
+    </message>
+    <message>
         <source>Resolve</source>
         <translation>解析</translation>
     </message>
@@ -4795,16 +4807,8 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>嗅探</translation>
     </message>
     <message>
-        <source>Sniff (Throne)</source>
-        <translation>嗅探 (Throne)</translation>
-    </message>
-    <message>
         <source>Sniffed protocol</source>
         <translation>嗅探协议</translation>
-    </message>
-    <message>
-        <source>System DNS (Throne)</source>
-        <translation>系统 DNS (Throne)</translation>
     </message>
     <message>
         <source>Test</source>
@@ -4835,20 +4839,12 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>该测试失败: %1</translation>
     </message>
     <message>
-        <source>Tunnel gate (Throne)</source>
-        <translation>隧道网关 (Throne)</translation>
-    </message>
-    <message>
         <source>Unknown outbound</source>
         <translation>未知出站</translation>
     </message>
     <message>
         <source>What a sniff rule finds in the connection&apos;s first packets.</source>
         <translation>嗅探规则在连接的第一个数据包中查找的内容。</translation>
-    </message>
-    <message>
-        <source>Xray bridge (Throne)</source>
-        <translation>Xray 桥接 (Throne)</translation>
     </message>
     <message>
         <source>a protocol</source>
@@ -5214,8 +5210,8 @@ Close without saving?</source>
         <translation>更新</translation>
     </message>
     <message>
-        <source>Throne %1 is available, you are using %2.</source>
-        <translation>Throne %1 可供使用，你正在使用 %2。</translation>
+        <source>RebConnect %1 is available, you are using %2.</source>
+        <translation>RebConnect %1 可供使用，你正在使用 %2。</translation>
     </message>
     <message>
         <source>Release notes are unavailable.</source>
@@ -5349,8 +5345,8 @@ Close without saving?</source>
         <translation>浏览器中打开</translation>
     </message>
     <message>
-        <source>This server requires single sign-on in a browser, which Throne does not support yet. Cancel here and use a profile with direct credentials, or supply an authentication cookie in the profile&apos;s advanced settings.</source>
-        <translation>这个服务器想要在浏览器中进行单点登录，而 Throne 还未支持。可以在这里取消，然后使用带直接凭证的配置档，或者在配置档的高级设置中提高认证的 cookie。</translation>
+        <source>This server requires single sign-on in a browser, which RebConnect does not support yet. Cancel here and use a profile with direct credentials, or supply an authentication cookie in the profile&apos;s advanced settings.</source>
+        <translation>这个服务器想要在浏览器中进行单点登录，而 RebConnect 还未支持。可以在这里取消，然后使用带直接凭证的配置档，或者在配置档的高级设置中提高认证的 cookie。</translation>
     </message>
     <message>
         <source>Unsupported authentication request: %1</source>
@@ -6382,8 +6378,8 @@ Close without saving?</source>
         <translation>Xray Outbound JSON，详情请阅读 Xray 文档。</translation>
     </message>
     <message>
-        <source>Xray full config (Throne adds a socks inbound and uses sing-box for tun/routing).</source>
-        <translation>Xray 完整配置 (Throne 添加一个 socks inbound (套接字入站)并把 sing-box 用于 tun / 路由)。</translation>
+        <source>Xray full config (RebConnect adds a socks inbound and uses sing-box for tun/routing).</source>
+        <translation>Xray 完整配置 (RebConnect 添加一个 socks inbound (套接字入站)并把 sing-box 用于 tun / 路由)。</translation>
     </message>
     <message>
         <source>Please fill the complete config.</source>
@@ -7536,8 +7532,8 @@ Close without saving?</source>
         <translation>本地主机名</translation>
     </message>
     <message>
-        <source>Token the core generates itself; bind Throne OTP entries in the main editor.</source>
-        <translation>由核心自身生成的令牌；在主编辑器中绑定 Throne OTP 条目。</translation>
+        <source>Token the core generates itself; bind RebConnect OTP entries in the main editor.</source>
+        <translation>由核心自身生成的令牌；在主编辑器中绑定 RebConnect OTP 条目。</translation>
     </message>
     <message>
         <source>Software Token</source>
@@ -8867,12 +8863,16 @@ Close without saving?</source>
 <context>
     <name>Engine::ConnectionManager</name>
     <message>
-        <source>A background Throne (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
-        <translation>这台电脑上后台 Throne (PID %1) 拥有 Tun；停止它或使用 thronectl。</translation>
+        <source>A background RebConnect (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
+        <translation>这台电脑上后台 RebConnect (PID %1) 拥有 Tun；停止它或使用 thronectl。</translation>
     </message>
 </context>
 <context>
     <name>Engine::CoreSupervisor</name>
+    <message>
+        <source>RebConnect could not open the local channel the core connects to (%1), so no profile can start.</source>
+        <translation>RebConnect 无法打开核心连接到的本地通道 (%1)，所以无法启动任何配置档。</translation>
+    </message>
     <message>
         <source>Core unavailable</source>
         <translation>核心不可用</translation>
@@ -8880,10 +8880,6 @@ Close without saving?</source>
     <message>
         <source>The core did not connect within %1 s, restarting it.</source>
         <translation>核心在 %1 内未连接，正在重启。</translation>
-    </message>
-    <message>
-        <source>Throne could not open the local channel the core connects to (%1), so no profile can start.</source>
-        <translation>Throne 无法打开核心连接到的本地通道 (%1)，所以无法启动任何配置档。</translation>
     </message>
     <message>
         <source>The core keeps exiting, so it is no longer restarted. Use Restart core to try again.</source>
@@ -8963,12 +8959,12 @@ Close without saving?</source>
 <context>
     <name>GuiStartup</name>
     <message>
-        <source>A background Throne (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
-        <translation>这台电脑上正在运行后台 Throne (PID %1) (数据目录: %2)。它运行期间此处无法使用 Tun 模式；请停止它或使用 thronectl。</translation>
+        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
+        <translation>这台电脑上正在运行后台 RebConnect (PID %1) (数据目录: %2)。它运行期间此处无法使用 Tun 模式；请停止它或使用 thronectl。</translation>
     </message>
     <message>
-        <source>Throne is running in the background</source>
-        <translation>Throne 正在后台运行</translation>
+        <source>RebConnect is running in the background</source>
+        <translation>RebConnect 正在后台运行</translation>
     </message>
 </context>
 <context>
@@ -10041,6 +10037,30 @@ Close without saving?</source>
         <translation>再次启动</translation>
     </message>
     <message>
+        <source>The core did not get administrator rights, although they were granted. The log shows why.
+
+Restart RebConnect as administrator to use Tun mode and the kill switch.</source>
+        <translation>核心没有获得管理员权限，尽管它们被授予了。日志显示了原因。
+
+以管理员身份重启 RebConnect 以使用 Tun 模式和急停开关。</translation>
+    </message>
+    <message>
+        <source>Tun mode and the kill switch need the core to run with administrator rights.
+
+Grant them once with a Windows confirmation; RebConnect itself keeps running as a standard user.</source>
+        <translation>Tun 模式和急停开关需要核心以管理员权限运行。
+
+只需用一次 Windows 确认授予它们权限一次；RebConnect 本身仍以标准用户身份运行。</translation>
+    </message>
+    <message>
+        <source>RebConnect can restart as administrator instead.</source>
+        <translation>可以改为以管理员身份重启 RebConnect。</translation>
+    </message>
+    <message>
+        <source>Please run RebConnect as admin</source>
+        <translation>请以管理员身份运行 RebConnect</translation>
+    </message>
+    <message>
         <source>[Auto selector] Running the best %1 of %2 ranked profiles.</source>
         <translation>[自动选择器] 正在运行排名最优的 %1 / %2 个配置档。</translation>
     </message>
@@ -10291,10 +10311,6 @@ Close without saving?</source>
         <translation>请赋予核心 root 权限</translation>
     </message>
     <message>
-        <source>Please run Throne as admin</source>
-        <translation>请以管理员身份运行 Throne</translation>
-    </message>
-    <message>
         <source>Requesting permission</source>
         <translation>正在请求权限</translation>
     </message>
@@ -10303,16 +10319,20 @@ Close without saving?</source>
         <translation>请在打开的终端中输入您的密码，然后重试</translation>
     </message>
     <message>
-        <source>Restart as administrator was cancelled, Throne keeps running</source>
-        <translation>取消了以管理员身份重启，Throne 仍在运行中</translation>
-    </message>
-    <message>
         <source>Disable kill switch</source>
         <translation>禁用急停开关</translation>
     </message>
     <message>
-        <source>Turn off the kill switch? Traffic that does not go through Throne will no longer be blocked.</source>
-        <translation>关闭该急停开关吗？不经过 Throne 的流量将不再被阻止。</translation>
+        <source>Restart as administrator was cancelled, RebConnect keeps running</source>
+        <translation>取消了以管理员身份重启，RebConnect 仍在运行中</translation>
+    </message>
+    <message>
+        <source>The update was cancelled, RebConnect keeps running</source>
+        <translation>更新已被取消，RebConnect 继续运行</translation>
+    </message>
+    <message>
+        <source>Turn off the kill switch? Traffic that does not go through RebConnect will no longer be blocked.</source>
+        <translation>关闭该急停开关吗？不经过 RebConnect 的流量将不再被阻止。</translation>
     </message>
     <message>
         <source>The sing-box API is disabled. Set a listen port in Settings &gt; Integration Settings &gt; Core APIs.</source>
@@ -10347,8 +10367,8 @@ Close without saving?</source>
         <translation>安装仪表盘失败</translation>
     </message>
     <message>
-        <source>Update is unavailable while a background Throne (PID %1) runs from this installation; stop it first.</source>
-        <translation>从这个安装中运行的后台 Throne (PID %1) 会导致更新不可用；请先停止它。</translation>
+        <source>Update is unavailable while a background RebConnect (PID %1) runs from this installation; stop it first.</source>
+        <translation>从这个安装中运行的后台 RebConnect (PID %1) 会导致更新不可用；请先停止它。</translation>
     </message>
     <message>
         <source>Last download request has not finished yet</source>
@@ -10551,18 +10571,6 @@ Close without saving?</source>
         <translation>核心没有应答该测试</translation>
     </message>
     <message>
-        <source>Tun mode and the kill switch need the core to run with administrator rights.
-
-Grant them once with a Windows confirmation; Throne itself keeps running as a standard user.</source>
-        <translation>Tun 模式和急停开关需要核心以管理员权限运行。
-
-只需用一次 Windows 确认授予它们权限一次；Throne 本身仍以标准用户身份运行。</translation>
-    </message>
-    <message>
-        <source>The update was cancelled, Throne keeps running</source>
-        <translation>更新已被取消，Throne 继续运行</translation>
-    </message>
-    <message>
         <source>Service check</source>
         <translation>服务检查</translation>
     </message>
@@ -10585,18 +10593,6 @@ Grant them once with a Windows confirmation; Throne itself keeps running as a st
     <message>
         <source>Service check failed: %1</source>
         <translation>服务检查失败: %1</translation>
-    </message>
-    <message>
-        <source>The core did not get administrator rights, although they were granted. The log shows why.
-
-Restart Throne as administrator to use Tun mode and the kill switch.</source>
-        <translation>核心没有获得管理员权限，尽管它们被授予了。日志显示了原因。
-
-以管理员身份重启 Throne 以使用 Tun 模式和急停开关。</translation>
-    </message>
-    <message>
-        <source>Throne can restart as administrator instead.</source>
-        <translation>可以改为以管理员身份重启 Throne。</translation>
     </message>
     <message>
         <source>Pin to top</source>
@@ -12349,8 +12345,8 @@ Deleted %5 Profiles:
         <translation>预期 --form-entry=FORM:OPTION=VALUE，已忽略： %1</translation>
     </message>
     <message>
-        <source>Configure a proxy through Throne&apos;s chain instead, ignored: %1</source>
-        <translation>改为通过 Throne 的链来配置代理，已忽略： %1</translation>
+        <source>Configure a proxy through RebConnect&apos;s chain instead, ignored: %1</source>
+        <translation>改为通过 RebConnect 的链来配置代理，已忽略： %1</translation>
     </message>
     <message>
         <source>Unknown OpenConnect option, ignored: %1</source>
@@ -12513,20 +12509,20 @@ Deleted %5 Profiles:
         <translation>自动更新： 正在运行 %1</translation>
     </message>
     <message>
-        <source>Throne is running in the background (PID %1). Stop the service or use thronectl.</source>
-        <translation>Throne 正在后台运行 (PID %1)。请停止该服务或使用 thronectl。</translation>
+        <source>RebConnect is running in the background (PID %1). Stop the service or use thronectl.</source>
+        <translation>RebConnect 正在后台运行 (PID %1)。请停止该服务或使用 thronectl。</translation>
     </message>
     <message>
-        <source>Throne is running in the background. Stop the service or use thronectl.</source>
-        <translation>Throne 正在后台运行。请停止该服务或使用 thronectl。</translation>
+        <source>RebConnect is running in the background. Stop the service or use thronectl.</source>
+        <translation>RebConnect 正在后台运行。请停止该服务或使用 thronectl。</translation>
     </message>
     <message>
-        <source>Another Throne instance (PID %1)</source>
-        <translation>另一个 Throne 实例 (PID %1)</translation>
+        <source>Another RebConnect instance (PID %1)</source>
+        <translation>另一个 RebConnect 实例 (PID %1)</translation>
     </message>
     <message>
-        <source>Another Throne instance</source>
-        <translation>另一个 Throne 实例</translation>
+        <source>Another RebConnect instance</source>
+        <translation>另一个 RebConnect 实例</translation>
     </message>
     <message>
         <source>%1 is using this data directory:
@@ -12535,8 +12531,8 @@ Deleted %5 Profiles:
 %2</translation>
     </message>
     <message>
-        <source>[Warn] Throne did not shut down cleanly last time. Diagnostics were saved to: %1</source>
-        <translation>[警告] 上次 Throne 没有正常干净的关闭。诊断信息已被保存到： %1</translation>
+        <source>[Warn] RebConnect did not shut down cleanly last time. Diagnostics were saved to: %1</source>
+        <translation>[警告] 上次 RebConnect 没有正常干净的关闭。诊断信息已被保存到： %1</translation>
     </message>
     <message>
         <source>never</source>
@@ -12639,6 +12635,26 @@ Direct: %2</source>
     <message>
         <source>IPv4 forwarding breaks Tun mode</source>
         <translation>IPv4 转发导致 Tun 模式失效</translation>
+    </message>
+    <message>
+        <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
+
+Windows then ignores the adapter binding that keeps RebConnect&apos;s own connections out of the Tun, so they loop back into it and fail.
+
+To fix this, share the hotspot from the throne-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
+        <translation>IPv4 转发在网络适配器 &quot;%1&quot; 上开启，这通常是因为“移动热点”或“Internet 连接共享”功能共享它。
+
+然后，导致 Windows 忽略旨在阻止 RebConnect 自身的连接进入 Tun 模式的适配器绑定，从而使流量回环到其本身而导致连接失败。
+
+要修复这个问题，从 throne-tun 适配器而不是 &quot;%1&quot; 中共享热点 (设置&gt; 移动热点 &gt; 共享我的互联网连接来自)，或者在运行 Tun 模式时关闭热点。</translation>
+    </message>
+    <message>
+        <source>After Tun stopped, RebConnect could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
+
+RebConnect keeps retrying in the background, and restarting RebConnect retries as well.</source>
+        <translation>TUN 停止后，RebConnect 无法恢复以下这些网络服务的 DNS 服务器设置: %1。在它们恢复前，网站可能无法加载。
+
+RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</translation>
     </message>
     <message>
         <source>Core exited, cleaning up...</source>
@@ -12967,12 +12983,12 @@ Direct: %2</source>
         <translation>流量统计已暂停</translation>
     </message>
     <message>
-        <source>The statistics database is unusable (%1). Statistics are paused for this session and the file will be rebuilt when Throne restarts.</source>
-        <translation>统计数据库不可用 (%1)。 本次会话将暂停统计功能，将在 Throne 重启时重建该文件。</translation>
+        <source>The statistics database is unusable (%1). Statistics are paused for this session and the file will be rebuilt when RebConnect restarts.</source>
+        <translation>统计数据库不可用 (%1)。 本次会话将暂停统计功能，将在 RebConnect 重启时重建该文件。</translation>
     </message>
     <message>
-        <source>Writing statistics keeps failing (%1). Statistics are paused until Throne restarts.</source>
-        <translation>写入统计信息持续失败（%1）。统计功能将暂停，直至 Throne 重启。</translation>
+        <source>Writing statistics keeps failing (%1). Statistics are paused until RebConnect restarts.</source>
+        <translation>写入统计信息持续失败（%1）。统计功能将暂停，直至 RebConnect 重启。</translation>
     </message>
     <message>
         <source>Local</source>
@@ -13067,12 +13083,12 @@ Direct: %2</source>
         <translation>已更改: %1</translation>
     </message>
     <message>
-        <source>Throne needs at least one group.</source>
-        <translation>Throne 至少需要一个分组。</translation>
-    </message>
-    <message>
         <source>This group&apos;s subscription is being updated. Try again when it finishes.</source>
         <translation>这个分组的订阅正在被更新。当它完成时再试。</translation>
+    </message>
+    <message>
+        <source>RebConnect needs at least one group.</source>
+        <translation>RebConnect 至少需要一个分组。</translation>
     </message>
     <message>
         <source>Close the editor of this group or of one of its profiles first.</source>
@@ -13327,20 +13343,16 @@ Direct: %2</source>
         <translation>列为 %1</translation>
     </message>
     <message>
-        <source>The custom Xray config uses the tag &quot;%1&quot;, which Throne also generates for another Xray profile; rename it in the custom config</source>
-        <translation>自定义 Xray 配置使用了标记 &quot;%1&quot;，Throne 也为另一个 Xray 配置档生成了该标记；在自定义配置中重命名它</translation>
-    </message>
-    <message>
-        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which Throne generates for another Xray profile; make the selector more specific in the custom config</source>
-        <translation>自定义 Xray 配置的选择器 &quot;%1&quot; 也匹配 &quot;%2&quot;，后者是 Throne 为另一个 Xray 配置档生成的；在自定义配置中使选择器更具体</translation>
-    </message>
-    <message>
         <source>These groups use a profile being deleted as their front or landing proxy. It will be removed from them, so they will connect without it:</source>
         <translation>以下分组把要删除的配置档用作前置代理或落地代理。该配置档将从这些分组中移除，之后它们连接时不再经过它：</translation>
     </message>
     <message>
         <source>These groups used a deleted profile as their front or landing proxy. It was removed from them, so they connect without it:</source>
         <translation>这些分组曾用一个已删除的配置档作为它们的前置或落地代理。已从这些组中移除它，因此它们会在没有它的情况下连接:</translation>
+    </message>
+    <message>
+        <source>RebConnect is shutting down, so the settings were not saved.</source>
+        <translation>RebConnect 正在关闭，因此设置未被保存。</translation>
     </message>
     <message>
         <source>%1 (front proxy)</source>
@@ -13359,10 +13371,6 @@ Direct: %2</source>
         <translation>这两个设置将使用相同的端口。选择一个不同的端口，然后再次尝试。</translation>
     </message>
     <message>
-        <source>Throne is shutting down, so the settings were not saved.</source>
-        <translation>Throne 正在关闭，因此设置未被保存。</translation>
-    </message>
-    <message>
         <source>the routing profiles are open for editing</source>
         <translation>路由配置档被打开进行编辑</translation>
     </message>
@@ -13379,28 +13387,8 @@ Direct: %2</source>
         <translation>分组“%1”拥有使用了额外核心，或本身是完整配置的前置代理或落地代理，因此该组的配置档不能用作路由规则的出站代理</translation>
     </message>
     <message>
-        <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
-
-Windows then ignores the adapter binding that keeps Throne&apos;s own connections out of the Tun, so they loop back into it and fail.
-
-To fix this, share the hotspot from the throne-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
-        <translation>IPv4 转发在网络适配器 &quot;%1&quot; 上开启，这通常是因为“移动热点”或“Internet 连接共享”功能共享它。
-
-然后，导致 Windows 忽略旨在阻止 Throne 自身的连接进入 Tun 模式的适配器绑定，从而使流量回环到其本身而导致连接失败。
-
-要修复这个问题，从 throne-tun 适配器而不是 &quot;%1&quot; 中共享热点 (设置&gt; 移动热点 &gt; 共享我的互联网连接来自)，或者在运行 Tun 模式时关闭热点。</translation>
-    </message>
-    <message>
         <source>System DNS not restored</source>
         <translation>系统 DNS 未恢复</translation>
-    </message>
-    <message>
-        <source>After Tun stopped, Throne could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
-
-Throne keeps retrying in the background, and restarting Throne retries as well.</source>
-        <translation>TUN 停止后，Throne 无法恢复以下这些网络服务的 DNS 服务器设置: %1。在它们恢复前，网站可能无法加载。
-
-Throne 会在后台持续重试；重启 Throne 也会触发重试。</translation>
     </message>
     <message>
         <source>No profile can be used to build the routing configuration: add a proxy profile first.</source>
@@ -13531,6 +13519,14 @@ Throne 会在后台持续重试；重启 Throne 也会触发重试。</translati
     <message>
         <source>Auto-update off</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The custom Xray config uses the tag &quot;%1&quot;, which RebConnect also generates for another Xray profile; rename it in the custom config</source>
+        <translation>自定义 Xray 配置使用了标记 &quot;%1&quot;，RebConnect 也为另一个 Xray 配置档生成了该标记；在自定义配置中重命名它</translation>
+    </message>
+    <message>
+        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which RebConnect generates for another Xray profile; make the selector more specific in the custom config</source>
+        <translation>自定义 Xray 配置的选择器 &quot;%1&quot; 也匹配 &quot;%2&quot;，后者是 RebConnect 为另一个 Xray 配置档生成的；在自定义配置中使选择器更具体</translation>
     </message>
 </context>
 <context>
@@ -13858,16 +13854,16 @@ Throne 会在后台持续重试；重启 Throne 也会触发重试。</translati
         <translation>防止修改</translation>
     </message>
     <message>
-        <source>Use the route object as written, without Throne&apos;s DNS and Xray additions.</source>
-        <translation>按原样使用路由对象，不带 Throne 的 DNS 和 Xray 附加项。</translation>
-    </message>
-    <message>
         <source>Format JSON</source>
         <translation>格式化 JSON</translation>
     </message>
     <message>
         <source>Raw Routing Profile</source>
         <translation>原始路由配置档</translation>
+    </message>
+    <message>
+        <source>Use the route object as written, without RebConnect&apos;s DNS and Xray additions.</source>
+        <translation>按原样使用路由对象，不带 RebConnect 的 DNS 和 Xray 附加项。</translation>
     </message>
     <message>
         <source>The route must be a valid JSON object</source>
@@ -13979,6 +13975,10 @@ Throne 会在后台持续重试；重启 Throne 也会触发重试。</translati
         <translation>已拒绝 %1: 太多连接</translation>
     </message>
     <message>
+        <source>RebConnect is shutting down</source>
+        <translation>RebConnect 正在关机</translation>
+    </message>
+    <message>
         <source>Refused %1: too many failed attempts</source>
         <translation>已拒绝 %1: 失败尝试次数太多</translation>
     </message>
@@ -13993,10 +13993,6 @@ Throne 会在后台持续重试；重启 Throne 也会触发重试。</translati
     <message>
         <source>The response is too large</source>
         <translation>响应太大</translation>
-    </message>
-    <message>
-        <source>Throne is shutting down</source>
-        <translation>Throne 正在关机</translation>
     </message>
     <message>
         <source>a frame failed authentication, most likely the key is wrong</source>
@@ -15912,10 +15908,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>急停开关需要核心以管理员身份运行。</translation>
     </message>
     <message>
-        <source>Throne was updated: grant the core administrator rights again to turn the kill switch back on.</source>
-        <translation>Throne 已更新：请重新授予核心管理员权限，以重新启用急停开关。</translation>
-    </message>
-    <message>
         <source>The kill switch needs the core to have root privileges.</source>
         <translation>急停开关需要核心拥有 root 权限。</translation>
     </message>
@@ -15952,8 +15944,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>[急停开关] 警告: %1</translation>
     </message>
     <message>
-        <source>[Kill switch] On: only traffic through Throne can leave this device.</source>
-        <translation>[急停开关] 开启: 只有通过 Throne 的流量才能离开这个设备。</translation>
+        <source>RebConnect was updated: grant the core administrator rights again to turn the kill switch back on.</source>
+        <translation>RebConnect 已更新：请重新授予核心管理员权限，以重新启用急停开关。</translation>
+    </message>
+    <message>
+        <source>[Kill switch] On: only traffic through RebConnect can leave this device.</source>
+        <translation>[急停开关] 开启: 只有通过 RebConnect 的流量才能离开这个设备。</translation>
     </message>
     <message>
         <source>[Kill switch] New settings applied.</source>
@@ -16391,6 +16387,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>该解析器 IP 列表属于另一个安装，因此它未被导入。</translation>
     </message>
     <message>
+        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Xray does not support the security &quot;%1&quot;. Use none, tls or reality.</source>
         <translation>Xray 不支持安全性 &quot;%1&quot;。请使用 none、tls 或 reality。</translation>
     </message>
@@ -16488,10 +16488,6 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>This transport has no share-link format. Import the JSON configuration instead.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Throne does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -16647,6 +16643,22 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>已从导入的配置中移除：它会在这台计算机上打开一个端口，其他设备可以访问该端口。</translation>
     </message>
     <message>
+        <source>Removed the V2Ray API from the imported configuration: RebConnect&apos;s core is built without it and would not start, and it would open a statistics port on this computer.</source>
+        <translation>已从导入的配置中移除 V2Ray API：RebConnect 的核心在没有它的情况下构建，无法启动，并且它会在这台计算机上打开一个统计端口。</translation>
+    </message>
+    <message>
+        <source>Removed the inbounds from the imported configuration: RebConnect adds its own local inbound, and these could let other devices connect through this computer.</source>
+        <translation>已从导入的配置中删除入站：RebConnect 会添加它自己的本地入站，而这些入站可能会让其他设备通过这台计算机进行连接。</translation>
+    </message>
+    <message>
+        <source>Removed the environment variables from the imported configuration: they would apply to RebConnect&apos;s core and to the programs it starts.</source>
+        <translation>已从导入的配置中移除环境变量：它们会应用到 RebConnect 的核心以及它启动的程序。</translation>
+    </message>
+    <message>
+        <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in RebConnect&apos;s folder.</source>
+        <translation>已从导入的配置中移除地理数据更新器：它会从发送者选择的地址下载文件并替换 RebConnect 的文件夹中的文件。</translation>
+    </message>
+    <message>
         <source>Removed from the imported configuration: it would write a file on this computer at a path the sender chose.</source>
         <translation>已从导入的配置中移除：它会在这台计算机上写入文件于发送方选择的路径。</translation>
     </message>
@@ -16661,22 +16673,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Removed the Clash API from the imported configuration: web pages and programs on this computer could use it to control the core, and its external_ui setting downloads files.</source>
         <translation>已从导入的配置中移除 Clash API：这台计算机上的网页和程序可能会使用它来控制核心，以及其 external_ui 设置下载文件。</translation>
-    </message>
-    <message>
-        <source>Removed the V2Ray API from the imported configuration: Throne&apos;s core is built without it and would not start, and it would open a statistics port on this computer.</source>
-        <translation>已从导入的配置中移除 V2Ray API：Throne 的核心在没有它的情况下构建，无法启动，并且它会在这台计算机上打开一个统计端口。</translation>
-    </message>
-    <message>
-        <source>Removed the inbounds from the imported configuration: Throne adds its own local inbound, and these could let other devices connect through this computer.</source>
-        <translation>已从导入的配置中删除入站：Throne 会添加它自己的本地入站，而这些入站可能会让其他设备通过这台计算机进行连接。</translation>
-    </message>
-    <message>
-        <source>Removed the environment variables from the imported configuration: they would apply to Throne&apos;s core and to the programs it starts.</source>
-        <translation>已从导入的配置中移除环境变量：它们会应用到 Throne 的核心以及它启动的程序。</translation>
-    </message>
-    <message>
-        <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in Throne&apos;s folder.</source>
-        <translation>已从导入的配置中移除地理数据更新器：它会从发送者选择的地址下载文件并替换 Throne 的文件夹中的文件。</translation>
     </message>
     <message>
         <source>Removed the webhook from this routing rule: it would send the details of every matching connection to an address the sender chose.</source>
@@ -16791,6 +16787,22 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>必须是来自 WARP 注册的 base64 钥匙（带 = 填充的标准 base64）。</translation>
     </message>
     <message>
+        <source>This link is for a MASQUE server that signs in with a password, such as a 3x-ui panel. That needs a generic MASQUE client, which RebConnect does not have yet; RebConnect connects only to Cloudflare WARP.</source>
+        <translation>这个链接用于以密码登录的 MASQUE 服务器，例如 3x-ui 面板。这需要通用的 MASQUE 客户端，而 RebConnect 目前还没有；RebConnect 只能连接 Cloudflare WARP。</translation>
+    </message>
+    <message>
+        <source>Ignored; RebConnect opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
+        <translation>已忽略；RebConnect 使用 Cloudflare 自己的请求打开 WARP 隧道，不带自定义标头、主机或路径。</translation>
+    </message>
+    <message>
+        <source>RebConnect has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
+        <translation>RebConnect 没有仅 TCP 的代理模式，因此它会作为完整的 MASQUE 隧道运行，包括 UDP。</translation>
+    </message>
+    <message>
+        <source>RebConnect always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
+        <translation>RebConnect 总是在 https://cloudflareaccess.com 打开隧道，因此需要这个地址的服务器会拒绝连接。</translation>
+    </message>
+    <message>
         <source>At least one local address is required, for example 10.0.0.2/32.</source>
         <translation>至少需要一个本地地址，例如 10.0.0.2/32。</translation>
     </message>
@@ -16801,6 +16813,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>The range starts after it ends; write it as %1-%2.</source>
         <translation>范围在它结束后开始；写为 %1-%2。</translation>
+    </message>
+    <message>
+        <source>The configuration holds only a hashed password; RebConnect needs the password itself.</source>
+        <translation>该配置只包含哈希后的密码；RebConnect 需要原始密码。</translation>
     </message>
     <message>
         <source>The = padding at the end is missing; copy the whole pattern.</source>
@@ -17221,6 +17237,14 @@ Remove that endpoint from this routing profile as well?</source>
         </translation>
     </message>
     <message>
+        <source>RebConnect has no OpenSSL fingerprint, so the default one is used.</source>
+        <translation>RebConnect 没有 OpenSSL 指纹，因此使用默认指纹。</translation>
+    </message>
+    <message>
+        <source>RebConnect&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
+        <translation>RebConnect 的 TrustTunnel 没有 cwnd 或 bbr-profile 选项，因此使用核心的默认值。</translation>
+    </message>
+    <message>
         <source>Missing UUID. TUIC v4 (token authentication) is not supported; only TUIC v5 servers work.</source>
         <translation>缺少 UUID。TUIC v4（令牌认证）不被支持；只有 TUIC v5 服务器有效。</translation>
     </message>
@@ -17239,6 +17263,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Unknown security, so auto was used. Use auto, none, zero, aes-128-gcm, chacha20-poly1305 or aes-128-cfb.</source>
         <translation>未知的安全性，所以使用了 auto (自动)。可使用 auto、 none、 zero、 aes-128-gcm、 chacha20-poly1305 或 aes-128-cfb。</translation>
+    </message>
+    <message>
+        <source>sing-box cannot send the raw TCP HTTP header over TLS, and RebConnect runs %1 only on sing-box.</source>
+        <translation>sing-box 无法通过 TLS 发送原始 TCP HTTP 头部，而 RebConnect 只在 sing-box 上运行 %1。</translation>
+    </message>
+    <message>
+        <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. RebConnect runs %1 only on sing-box.</source>
+        <translation>sing-box 无法验证 REALITY ML-DSA-65 钥匙，而且忽略它会削弱服务器检查。RebConnect 只在 sing-box 上运行 %1。</translation>
     </message>
     <message>
         <source>Unsupported TLS mode; a VMess link can use only tls, reality or none.</source>
@@ -17281,16 +17313,28 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>未知标记 &lt;%1&gt;。使用 &lt;b 0x...&gt;、&lt;r N&gt;、&lt;rc N&gt;、&lt;rd N&gt;、&lt;dz N&gt;、&lt;t&gt;、&lt;d&gt; 或 &lt;ds&gt;。</translation>
     </message>
     <message>
+        <source>RebConnect cannot build this masquerade packet, so none is sent; the server does not need it.</source>
+        <translation>RebConnect 无法构建这个伪装数据包，因此不会发送；服务器并不需要它。</translation>
+    </message>
+    <message>
         <source>Unknown setting, ignored.</source>
         <translation>未知设置，已忽略。</translation>
     </message>
     <message>
-        <source>Only one of the %1 [Peer] sections is used.</source>
-        <translation>在 %1 个 [Peer] 节中只使用一个。</translation>
+        <source>Ignored; RebConnect sends all traffic of this profile through the tunnel.</source>
+        <translation>已忽略；RebConnect 通过隧道发送这个配置档的所有流量。</translation>
     </message>
     <message>
-        <source>Ignored; Throne sends all traffic of this profile through the tunnel.</source>
-        <translation>已忽略；Throne 通过隧道发送这个配置档的所有流量。</translation>
+        <source>RebConnect sends at most five special packets, as I1 to I5; the rest were ignored.</source>
+        <translation>RebConnect 最多发送五个特殊数据包，即 I1 到 I5；其余的已被忽略。</translation>
+    </message>
+    <message>
+        <source>The link lets the app pick a WARP endpoint; RebConnect uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
+        <translation>该链接让应用自行选择 WARP 端点；RebConnect 使用 %1:%2。如果无法连接，请在编辑器中使用“查找 WARP 端点”。</translation>
+    </message>
+    <message>
+        <source>Only one of the %1 [Peer] sections is used.</source>
+        <translation>在 %1 个 [Peer] 节中只使用一个。</translation>
     </message>
     <message>
         <source>The [Peer] section has no Endpoint such as vpn.example.com:51820.</source>
@@ -17365,6 +17409,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>预期为整数；已忽略。</translation>
     </message>
     <message>
+        <source>RebConnect runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
+        <translation>RebConnect 以代理链的方式运行基于 ShadowTLS 的 %1：请为这个服务器添加一个 ShadowTLS 配置档，再添加一条代理链，第一个是该配置档，第二个是关闭 TLS 的 %1 配置档。</translation>
+    </message>
+    <message>
         <source>Expected true or false; ignored.</source>
         <translation>预期为 true 或 false；已忽略。</translation>
     </message>
@@ -17383,6 +17431,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Update of %1</source>
         <translation>「%1」的更新</translation>
+    </message>
+    <message>
+        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. RebConnect sends it only for the subscriptions you allow.</source>
+        <translation>%1 只向发送本设备 ID (HWID) 的应用提供配置档，因此该分组保持不变。RebConnect 只会为你允许的订阅发送它。</translation>
     </message>
     <message>
         <source>Import</source>
@@ -17497,20 +17549,24 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>VLESS 配置档无法存储这个设置，因此已被忽略。只有当其中没有其他需修复的内容时，这样的 outbound (出站连接)才会按书写原样保留。</translation>
     </message>
     <message>
-        <source>Rename this key to &quot;%1&quot;: Throne reads only that spelling, and dropping its value would weaken the connection&apos;s security.</source>
-        <translation>重命名这个键为 &quot;%1&quot;: Throne 只读取该拼写，而丢弃其值会削弱连接的安全性。</translation>
-    </message>
-    <message>
-        <source>Rename this key to &quot;%1&quot;: Throne reads only that spelling, so its value was ignored.</source>
-        <translation>重命名这个键为 &quot;%1&quot;: Throne 只读取该拼写，因此其值已被忽略。</translation>
-    </message>
-    <message>
         <source>Could not be parsed.</source>
         <translation>无法解析。</translation>
     </message>
     <message>
         <source>Not valid JSON: %1 at line %2, column %3.</source>
         <translation>不是有效的 JSON: %1 位于第 %2 行，第 %3 列。</translation>
+    </message>
+    <message>
+        <source>RebConnect cannot store these settings, so they were ignored: %1.</source>
+        <translation>RebConnect 无法存储这些设置，因此它们已被忽略：%1。</translation>
+    </message>
+    <message>
+        <source>Rename this key to &quot;%1&quot;: RebConnect reads only that spelling, and dropping its value would weaken the connection&apos;s security.</source>
+        <translation>重命名这个键为 &quot;%1&quot;: RebConnect 只读取该拼写，而丢弃其值会削弱连接的安全性。</translation>
+    </message>
+    <message>
+        <source>Rename this key to &quot;%1&quot;: RebConnect reads only that spelling, so its value was ignored.</source>
+        <translation>重命名这个键为 &quot;%1&quot;: RebConnect 只读取该拼写，因此其值已被忽略。</translation>
     </message>
     <message>
         <source>Empty object.</source>
@@ -17595,6 +17651,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>The link is damaged: it is not a valid URL.</source>
         <translation>链接损坏: 它不是有效的 URL。</translation>
+    </message>
+    <message>
+        <source>This %1:// link is encrypted for that app, so RebConnect cannot read it. Ask your provider for the plain subscription URL.</source>
+        <translation>这个 %1:// 链接是为该应用加密的，因此 RebConnect 无法读取它。请向你的提供商索取未加密的订阅 URL。</translation>
     </message>
     <message>
         <source>The link is too long.</source>
@@ -18433,10 +18493,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Xray 在 extra 旁只读取 host、path 和 mode，因此这些键已被忽略。</translation>
     </message>
     <message>
-        <source>sing-box cannot send the raw TCP HTTP header over TLS, and Throne runs %1 only on sing-box.</source>
-        <translation>sing-box 无法通过 TLS 发送原始 TCP HTTP 头部，而 Throne 只在 sing-box 上运行 %1。</translation>
-    </message>
-    <message>
         <source>sing-box&apos;s SOCKS outbound cannot run over TLS.</source>
         <translation>sing-box 的 SOCKS 出站无法通过 TLS 运行。</translation>
     </message>
@@ -18451,10 +18507,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>%1 refused this device because the subscription&apos;s device limit is reached, so the group was left unchanged. Remove a device in your provider&apos;s panel or bot, then update the group.</source>
         <translation>%1 拒绝了本设备，因为该订阅的设备数已达上限，因此该分组保持不变。请在提供商的面板或机器人中移除一台设备，然后更新该分组。</translation>
-    </message>
-    <message>
-        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. Throne sends it only for the subscriptions you allow.</source>
-        <translation>%1 只向发送本设备 ID (HWID) 的应用提供配置档，因此该分组保持不变。Throne 只会为你允许的订阅发送它。</translation>
     </message>
     <message>
         <source>A realm link carries the Hysteria password in its auth parameter, and it is missing.</source>
@@ -18481,10 +18533,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Each query would carry %1 bytes, fewer than the %2 the tunnel needs: use a shorter domain.</source>
         <translation>每个查询将携带 %1 字节，少于隧道所需的 %2 字节：请使用更短的域名。</translation>
-    </message>
-    <message>
-        <source>Ignored; Throne opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
-        <translation>已忽略；Throne 使用 Cloudflare 自己的请求打开 WARP 隧道，不带自定义标头、主机或路径。</translation>
     </message>
     <message>
         <source>Its packetSize turns the link&apos;s salamander obfuscation into gecko, as Xray runs it.</source>
@@ -18553,16 +18601,8 @@ Remove that endpoint from this routing profile as well?</source>
         </translation>
     </message>
     <message>
-        <source>The configuration holds only a hashed password; Throne needs the password itself.</source>
-        <translation>该配置只包含哈希后的密码；Throne 需要原始密码。</translation>
-    </message>
-    <message>
         <source>The link has no WARP device key. Create a MASQUE profile and use Generate WARP identity instead.</source>
         <translation>该链接没有 WARP 设备密钥。请改为创建一个 MASQUE 配置档，并使用“生成 WARP 身份标识”。</translation>
-    </message>
-    <message>
-        <source>The link lets the app pick a WARP endpoint; Throne uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
-        <translation>该链接让应用自行选择 WARP 端点；Throne 使用 %1:%2。如果无法连接，请在编辑器中使用“查找 WARP 端点”。</translation>
     </message>
     <message>
         <source>The mode is used only by Snell v6; set the version to 6 or remove the mode.</source>
@@ -18619,10 +18659,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>这个 %1:// 链接不包含 http 或 https 订阅 URL。</translation>
     </message>
     <message>
-        <source>This %1:// link is encrypted for that app, so Throne cannot read it. Ask your provider for the plain subscription URL.</source>
-        <translation>这个 %1:// 链接是为该应用加密的，因此 Throne 无法读取它。请向你的提供商索取未加密的订阅 URL。</translation>
-    </message>
-    <message>
         <source>This finalmask entry has no mask type, so it was ignored.</source>
         <translation>这个 finalmask 条目没有掩码类型，因此被忽略。</translation>
     </message>
@@ -18643,48 +18679,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>这个链接只包含订阅地址；请将该地址添加为订阅，或向你的提供商索取完整链接。</translation>
     </message>
     <message>
-        <source>This link is for a MASQUE server that signs in with a password, such as a 3x-ui panel. That needs a generic MASQUE client, which Throne does not have yet; Throne connects only to Cloudflare WARP.</source>
-        <translation>这个链接用于以密码登录的 MASQUE 服务器，例如 3x-ui 面板。这需要通用的 MASQUE 客户端，而 Throne 目前还没有；Throne 只能连接 Cloudflare WARP。</translation>
-    </message>
-    <message>
         <source>This noise mode is not available, so it was ignored.</source>
         <translation>这个噪声模式不可用，因此被忽略。</translation>
     </message>
     <message>
         <source>This profile connects to the server directly, not through &quot;%1&quot;. To keep that, build a chain profile with &quot;%1&quot; first and this profile last.</source>
         <translation>这个配置档会直接连接服务器，而不是通过“%1”。要保留这一点，请建立一个链式配置档，“%1”在最前，这个配置档在最后。</translation>
-    </message>
-    <message>
-        <source>Throne always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
-        <translation>Throne 总是在 https://cloudflareaccess.com 打开隧道，因此需要这个地址的服务器会拒绝连接。</translation>
-    </message>
-    <message>
-        <source>Throne cannot build this masquerade packet, so none is sent; the server does not need it.</source>
-        <translation>Throne 无法构建这个伪装数据包，因此不会发送；服务器并不需要它。</translation>
-    </message>
-    <message>
-        <source>Throne cannot store these settings, so they were ignored: %1.</source>
-        <translation>Throne 无法存储这些设置，因此它们已被忽略：%1。</translation>
-    </message>
-    <message>
-        <source>Throne has no OpenSSL fingerprint, so the default one is used.</source>
-        <translation>Throne 没有 OpenSSL 指纹，因此使用默认指纹。</translation>
-    </message>
-    <message>
-        <source>Throne has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
-        <translation>Throne 没有仅 TCP 的代理模式，因此它会作为完整的 MASQUE 隧道运行，包括 UDP。</translation>
-    </message>
-    <message>
-        <source>Throne runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
-        <translation>Throne 以代理链的方式运行基于 ShadowTLS 的 Shadowsocks：请为这个服务器添加一个 ShadowTLS 配置档，再添加一条代理链，第一个是该配置档，第二个是使用此加密方法和密码的 Shadowsocks 配置档。</translation>
-    </message>
-    <message>
-        <source>Throne sends at most five special packets, as I1 to I5; the rest were ignored.</source>
-        <translation>Throne 最多发送五个特殊数据包，即 I1 到 I5；其余的已被忽略。</translation>
-    </message>
-    <message>
-        <source>Throne&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
-        <translation>Throne 的 TrustTunnel 没有 cwnd 或 bbr-profile 选项，因此使用核心的默认值。</translation>
     </message>
     <message>
         <source>TrustTunnel subscription</source>
@@ -18755,10 +18755,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>sing-box 无法运行这个 Xray 掩码，而服务器需要它。请改为导入服务器的 Xray 配置。</translation>
     </message>
     <message>
-        <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. Throne runs %1 only on sing-box.</source>
-        <translation>sing-box 无法验证 REALITY ML-DSA-65 钥匙，而且忽略它会削弱服务器检查。Throne 只在 sing-box 上运行 %1。</translation>
-    </message>
-    <message>
         <source>sing-box does not read Xray&apos;s QUIC settings, so they were dropped.</source>
         <translation>sing-box 不读取 Xray 的 QUIC 设置，因此它们已被丢弃。</translation>
     </message>
@@ -18803,6 +18799,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>sing-box 的 v2ray-plugin 无法固定证书，因此改为根据系统的 CA 检查；自签名证书会失败。</translation>
     </message>
     <message>
+        <source>RebConnect runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
+        <translation>RebConnect 以代理链的方式运行基于 ShadowTLS 的 Shadowsocks：请为这个服务器添加一个 ShadowTLS 配置档，再添加一条代理链，第一个是该配置档，第二个是使用此加密方法和密码的 Shadowsocks 配置档。</translation>
+    </message>
+    <message>
         <source>sing-box&apos;s v2ray-plugin cannot run HTTPUpgrade, which this server uses.</source>
         <translation>sing-box 的 v2ray-plugin 无法运行 HTTPUpgrade，而这个服务器使用了它。</translation>
     </message>
@@ -18821,10 +18821,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>unsafe-raw does not encrypt traffic; anyone on the path can read or change it.</source>
         <translation>unsafe-raw 不加密流量；路径上的任何人都能读取或篡改它。</translation>
-    </message>
-    <message>
-        <source>Throne runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
-        <translation>Throne 以代理链的方式运行基于 ShadowTLS 的 %1：请为这个服务器添加一个 ShadowTLS 配置档，再添加一条代理链，第一个是该配置档，第二个是关闭 TLS 的 %1 配置档。</translation>
     </message>
     <message>
         <source>%1 inside %2 is not supported.</source>

@@ -59,7 +59,7 @@ DialogEditGroup::DialogEditGroup(const std::shared_ptr<Configs::Group> &ent, QWi
     {
         // Sits under "Skip automatic update"; the grid is the one that checkbox lives in.
         updateOnStart = new QCheckBox(tr("Update when the app starts"), this);
-        updateOnStart->setToolTip(tr("Refresh this subscription every time Throne is opened, in addition to any update interval."));
+        updateOnStart->setToolTip(tr("Refresh this subscription every time RebConnect is opened, in addition to any update interval."));
         updateOnStart->setChecked(subOptions.update_on_start);
         if (auto *grid = qobject_cast<QGridLayout *>(ui->skip_auto_update->parentWidget()->layout())) grid->addWidget(updateOnStart, grid->rowCount(), 1);
     }

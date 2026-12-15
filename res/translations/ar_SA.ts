@@ -212,8 +212,12 @@ Outbound: %4</source>
         <translation>تحتوي السجلات على النطاقات التي تمت زيارتها وعناوين الخوادم.</translation>
     </message>
     <message>
-        <source>Include Throne logs</source>
-        <translation>تضمين سجلات Throne</translation>
+        <source>Include RebConnect logs</source>
+        <translation>تضمين سجلات RebConnect</translation>
+    </message>
+    <message>
+        <source>Saves the RebConnect log of this session as one file, including the core output shown in the Logs tab.</source>
+        <translation>يحفظ سجل RebConnect لهذه الجلسة في ملف واحد، بما في ذلك مخرجات النواة الظاهرة في علامة تبويب السجلات.</translation>
     </message>
     <message>
         <source>Start</source>
@@ -234,10 +238,6 @@ Outbound: %4</source>
     <message>
         <source>Logs</source>
         <translation>السجلات</translation>
-    </message>
-    <message>
-        <source>Saves the Throne log of this session as one file, including the core output shown in the Logs tab.</source>
-        <translation>يحفظ سجل Throne لهذه الجلسة في ملف واحد، بما في ذلك مخرجات النواة الظاهرة في علامة تبويب السجلات.</translation>
     </message>
     <message>
         <source>Saved %1 (%2)</source>
@@ -289,10 +289,6 @@ Outbound: %4</source>
     <message>
         <source>Community</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Support Throne</source>
-        <translation>دعم Throne</translation>
     </message>
     <message>
         <source>Copy version info</source>
@@ -604,20 +600,8 @@ Outbound: %4</source>
         <translation>الروابط والملفات</translation>
     </message>
     <message>
-        <source>Make Throne the throne:// link handler at every start.</source>
-        <translation>اجعل Throne معالج روابط throne:// عند كل بدء تشغيل.</translation>
-    </message>
-    <message>
-        <source>Remove the throne:// handler Throne registered.</source>
-        <translation>إزالة معالج throne:// الذي سجّله Throne.</translation>
-    </message>
-    <message>
         <source>Uninstall</source>
         <translation>إلغاء التثبيت</translation>
-    </message>
-    <message>
-        <source>Add Throne to Open with for JSON and YAML config files at every start.</source>
-        <translation>إضافة Throne إلى «فتح باستخدام» لملفات التكوين بصيغة JSON و YAML عند كل بدء تشغيل.</translation>
     </message>
     <message>
         <source>Register config files at startup</source>
@@ -626,10 +610,6 @@ Outbound: %4</source>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registers the associations now, without waiting for the next start.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;يسجّل ارتباطات الملفات الآن دون انتظار التشغيل التالي.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Remove the config file associations Throne added.</source>
-        <translation>إزالة ارتباطات ملفات التكوين التي أضافها Throne.</translation>
     </message>
     <message>
         <source>Max log lines</source>
@@ -876,6 +856,30 @@ Outbound: %4</source>
         <translation>إرسال تحديثات الاشتراكات والتنزيلات عبر الوكيل.</translation>
     </message>
     <message>
+        <source>Send RebConnect&apos;s own requests through the proxy</source>
+        <translation>إرسال طلبات RebConnect الخاصة عبر الوكيل</translation>
+    </message>
+    <message>
+        <source>Ignore TLS errors in RebConnect&apos;s own requests</source>
+        <translation>تجاهل أخطاء TLS في طلبات RebConnect الخاصة</translation>
+    </message>
+    <message>
+        <source>Make RebConnect the throne:// link handler at every start.</source>
+        <translation>اجعل RebConnect معالج روابط throne:// عند كل بدء تشغيل.</translation>
+    </message>
+    <message>
+        <source>Remove the throne:// handler RebConnect registered.</source>
+        <translation>إزالة معالج throne:// الذي سجّله RebConnect.</translation>
+    </message>
+    <message>
+        <source>Add RebConnect to Open with for JSON and YAML config files at every start.</source>
+        <translation>إضافة RebConnect إلى «فتح باستخدام» لملفات التكوين بصيغة JSON و YAML عند كل بدء تشغيل.</translation>
+    </message>
+    <message>
+        <source>Remove the config file associations RebConnect added.</source>
+        <translation>إزالة ارتباطات ملفات التكوين التي أضافها RebConnect.</translation>
+    </message>
+    <message>
         <source>Port of the local DNS server.</source>
         <translation>منفذ خادم DNS المحلي.</translation>
     </message>
@@ -948,6 +952,10 @@ Outbound: %4</source>
         <translation>تنزيل geosite.dat الآن من الرابط في الحقل المجاور</translation>
     </message>
     <message>
+        <source>Block all traffic outside RebConnect while it runs, even with no profile on.</source>
+        <translation>حظر كل حركة البيانات خارج RebConnect أثناء تشغيله، حتى إن لم يكن أي ملف تعريف مفعّلًا.</translation>
+    </message>
+    <message>
         <source>Create Backup</source>
         <translation>إنشاء نسخة احتياطية</translation>
     </message>
@@ -1012,10 +1020,6 @@ Outbound: %4</source>
         <translation>الأمان</translation>
     </message>
     <message>
-        <source>Block all traffic outside Throne while it runs, even with no profile on.</source>
-        <translation>حظر كل حركة البيانات خارج Throne أثناء تشغيله، حتى إن لم يكن أي ملف تعريف مفعّلًا.</translation>
-    </message>
-    <message>
         <source>Kill switch</source>
         <translation>مفتاح الإيقاف الطارئ</translation>
     </message>
@@ -1068,6 +1072,10 @@ Outbound: %4</source>
         <translation>التشخيص</translation>
     </message>
     <message>
+        <source>RebConnect API</source>
+        <translation>RebConnect API</translation>
+    </message>
+    <message>
         <source>Not available for this installation</source>
         <translation>غير متاح لهذا التثبيت</translation>
     </message>
@@ -1094,10 +1102,6 @@ Outbound: %4</source>
     <message>
         <source>Select at least one part to include in the backup.</source>
         <translation>حدّد جزءًا واحدًا على الأقل لتضمينه في النسخة الاحتياطية.</translation>
-    </message>
-    <message>
-        <source>Throne Backup (*.thrbackup)</source>
-        <translation>نسخة Throne الاحتياطية (*.thrbackup)</translation>
     </message>
     <message>
         <source>Backup failed</source>
@@ -1146,10 +1150,6 @@ Outbound: %4</source>
     <message>
         <source>Unknown or malformed parameter &quot;%1&quot;. Use hwid=…, os=…, osVersion=…, model=… separated by commas.</source>
         <translation>معامل غير معروف أو غير صحيح &quot;%1&quot;. استخدم hwid=…, os=…, osVersion=…, model=… مفصولةً بفواصل.</translation>
-    </message>
-    <message>
-        <source>Not a valid Throne backup file.</source>
-        <translation>ملف نسخة Throne الاحتياطية غير صالح.</translation>
     </message>
     <message>
         <source>Unsupported backup format version: %1.
@@ -1242,6 +1242,10 @@ This backup may have been created with a newer version of the application.</sour
         <translation>المنفذ %1 مستخدم بالفعل من قِبل: %2. اختر منفذًا آخر.</translation>
     </message>
     <message>
+        <source>Not a valid RebConnect backup file.</source>
+        <translation>ملف نسخة RebConnect الاحتياطية غير صالح.</translation>
+    </message>
+    <message>
         <source>NTP server</source>
         <translation>خادم NTP</translation>
     </message>
@@ -1252,6 +1256,10 @@ This backup may have been created with a newer version of the application.</sour
     <message>
         <source>A geo asset download is already running.</source>
         <translation>عملية تنزيل ملف geo قيد التشغيل بالفعل.</translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.thrbackup)</source>
+        <translation>نسخة RebConnect الاحتياطية (*.thrbackup)</translation>
     </message>
     <message>
         <source>Created by: %1</source>
@@ -1268,18 +1276,27 @@ Select which parts to restore:</source>
         <translation>تاريخ غير معروف</translation>
     </message>
     <message>
-        <source>Each selected part replaces the current data. This cannot be undone.
-Throne will restart to complete the restore.</source>
-        <translation>كل جزء محدد يستبدل البيانات الحالية. لا يمكن التراجع عن هذا الإجراء.
-سيعيد Throne تشغيل نفسه لإكمال الاستعادة.</translation>
-    </message>
-    <message>
         <source>Restore</source>
         <translation>استعادة</translation>
     </message>
     <message>
         <source>Select at least one part to restore.</source>
         <translation>حدّد جزءًا واحدًا على الأقل للاستعادة.</translation>
+    </message>
+    <message>
+        <source>Backup restored successfully. RebConnect will now restart for the changes to take effect.</source>
+        <translation>تمت استعادة النسخة الاحتياطية بنجاح. سيعيد RebConnect تشغيل نفسه الآن لتطبيق التغييرات.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Skipped %n routing rule(s) that use conditions this version of RebConnect does not support.</source>
+        <translation>
+            <numerusform>لم يتم تخطّي أي قاعدة توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect (%n).</numerusform>
+            <numerusform>تم تخطّي قاعدة توجيهية واحدة تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
+            <numerusform>تم تخطّي قاعدتين توجيهيتين تستخدمان شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
+            <numerusform>تم تخطّي %n قواعد توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
+            <numerusform>تم تخطّي %n قاعدةً توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
+            <numerusform>تم تخطّي %n قاعدة توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
+        </translation>
     </message>
     <message>
         <source>Enter your WebDAV server in WebDAV Settings first.</source>
@@ -1453,24 +1470,9 @@ Throne will restart to complete the restore.</source>
         <source>Failed to restore database: %1</source>
         <translation>تعذّر استعادة قاعدة البيانات: %1</translation>
     </message>
-    <message numerus="yes">
-        <source>Skipped %n routing rule(s) that use conditions this version of Throne does not support.</source>
-        <translation>
-            <numerusform>لم يتم تخطّي أي قاعدة توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من Throne (%n).</numerusform>
-            <numerusform>تم تخطّي قاعدة توجيهية واحدة تستخدم شروطًا لا يدعمها هذا الإصدار من Throne.</numerusform>
-            <numerusform>تم تخطّي قاعدتين توجيهيتين تستخدمان شروطًا لا يدعمها هذا الإصدار من Throne.</numerusform>
-            <numerusform>تم تخطّي %n قواعد توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من Throne.</numerusform>
-            <numerusform>تم تخطّي %n قاعدةً توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من Throne.</numerusform>
-            <numerusform>تم تخطّي %n قاعدة توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من Throne.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>Restore complete</source>
         <translation>تمت الاستعادة</translation>
-    </message>
-    <message>
-        <source>Backup restored successfully. Throne will now restart for the changes to take effect.</source>
-        <translation>تمت استعادة النسخة الاحتياطية بنجاح. سيعيد Throne تشغيل نفسه الآن لتطبيق التغييرات.</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -1507,10 +1509,6 @@ Throne will restart to complete the restore.</source>
     <message>
         <source>General</source>
         <translation>عام</translation>
-    </message>
-    <message>
-        <source>Ignore TLS errors in Throne&apos;s own requests</source>
-        <translation>تجاهل أخطاء TLS في طلبات Throne الخاصة</translation>
     </message>
     <message>
         <source>Latency</source>
@@ -1557,10 +1555,6 @@ Throne will restart to complete the restore.</source>
         <translation>إعادة تشغيل الوكيل عند إيقاف وكيل النظام</translation>
     </message>
     <message>
-        <source>Send Throne&apos;s own requests through the proxy</source>
-        <translation>إرسال طلبات Throne الخاصة عبر الوكيل</translation>
-    </message>
-    <message>
         <source>Speed Test</source>
         <translation>اختبار السرعة</translation>
     </message>
@@ -1571,10 +1565,6 @@ Throne will restart to complete the restore.</source>
     <message>
         <source>Subscriptions</source>
         <translation>الاشتراكات</translation>
-    </message>
-    <message>
-        <source>Throne API</source>
-        <translation>Throne API</translation>
     </message>
     <message>
         <source>Updates and Downloads</source>
@@ -1597,6 +1587,12 @@ Included: %2</source>
 %1
 
 تشمل: %2</translation>
+    </message>
+    <message>
+        <source>Each selected part replaces the current data. This cannot be undone.
+RebConnect will restart to complete the restore.</source>
+        <translation>كل جزء محدد يستبدل البيانات الحالية. لا يمكن التراجع عن هذا الإجراء.
+سيعيد RebConnect تشغيل نفسه لإكمال الاستعادة.</translation>
     </message>
     <message>
         <source>Delete this backup from the WebDAV server? This cannot be undone.
@@ -1769,10 +1765,6 @@ Included: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Refresh this subscription every time Throne is opened, in addition to any update interval.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>No profile named &quot;%1&quot;. Pick one from the list.</source>
         <translation>لا يوجد ملف تعريف باسم &quot;%1&quot;. اختر واحدًا من القائمة.</translation>
     </message>
@@ -1783,6 +1775,10 @@ Included: %2</source>
     <message>
         <source>None</source>
         <translation>لا شيء</translation>
+    </message>
+    <message>
+        <source>Refresh this subscription every time RebConnect is opened, in addition to any update interval.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>INVALID</source>
@@ -3241,12 +3237,12 @@ Included: %2</source>
         <translation>الاختصارات</translation>
     </message>
     <message>
-        <source>Throne API</source>
-        <translation>Throne API</translation>
+        <source>RebConnect API</source>
+        <translation>RebConnect API</translation>
     </message>
     <message>
-        <source>Enable the Throne API</source>
-        <translation>تفعيل Throne API</translation>
+        <source>Enable the RebConnect API</source>
+        <translation>تفعيل RebConnect API</translation>
     </message>
     <message>
         <source>Listen on</source>
@@ -3305,8 +3301,8 @@ Included: %2</source>
         <translation>الحالة</translation>
     </message>
     <message>
-        <source>Devices on your network can control Throne with this key. Your firewall may ask to allow Throne.</source>
-        <translation>يمكن للأجهزة على شبكتك التحكم في Throne باستخدام هذا المفتاح. وقد يطلب جدار الحماية منك السماح لـ Throne.</translation>
+        <source>Devices on your network can control RebConnect with this key. Your firewall may ask to allow RebConnect.</source>
+        <translation>يمكن للأجهزة على شبكتك التحكم في RebConnect باستخدام هذا المفتاح. وقد يطلب جدار الحماية منك السماح لـ RebConnect.</translation>
     </message>
     <message>
         <source>Global hotkeys can only be a single key combination.</source>
@@ -3325,8 +3321,8 @@ Included: %2</source>
         <translation>&quot;%1&quot; مخصّص أيضًا لـ &quot;%2&quot;.</translation>
     </message>
     <message>
-        <source>Scripts connect with thronectl or the Throne API library.</source>
-        <translation>تتصل النصوص البرمجية عبر thronectl أو مكتبة Throne API.</translation>
+        <source>Scripts connect with thronectl or the RebConnect API library.</source>
+        <translation>تتصل النصوص البرمجية عبر thronectl أو مكتبة RebConnect API.</translation>
     </message>
     <message>
         <source>Hide</source>
@@ -4100,12 +4096,12 @@ Included: %2</source>
         <translation>استيراد من الحافظة</translation>
     </message>
     <message>
-        <source>Import routing profile</source>
-        <translation>استيراد ملف تعريف التوجيه</translation>
+        <source>Paste a RebConnect route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
+        <translation>الصق رابط مسار RebConnect، أو رابط remoteRoute، أو كتلة base64، أو مصفوفة قواعد JSON</translation>
     </message>
     <message>
-        <source>Paste a Throne route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
-        <translation>الصق رابط مسار Throne، أو رابط remoteRoute، أو كتلة base64، أو مصفوفة قواعد JSON</translation>
+        <source>Import routing profile</source>
+        <translation>استيراد ملف تعريف التوجيه</translation>
     </message>
     <message>
         <source>Could not import this routing profile:
@@ -4691,10 +4687,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>حظر</translation>
     </message>
     <message>
-        <source>Block the rest (Throne)</source>
-        <translation>حظر ما تبقّى (Throne)</translation>
-    </message>
-    <message>
         <source>Built with %1</source>
         <translation>مبني باستخدام %1</translation>
     </message>
@@ -4713,14 +4705,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Could not build the configuration: %1</source>
         <translation>تعذّر بناء التكوين: %1</translation>
-    </message>
-    <message>
-        <source>DNS hijack (Throne)</source>
-        <translation>اعتراض DNS (Throne)</translation>
-    </message>
-    <message>
-        <source>DNS inbound guard (Throne)</source>
-        <translation>حماية DNS الوارد (Throne)</translation>
     </message>
     <message>
         <source>Destination: %1</source>
@@ -4743,10 +4727,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>النطاق</translation>
     </message>
     <message>
-        <source>Domain resolve (Throne)</source>
-        <translation>تحليل النطاق (Throne)</translation>
-    </message>
-    <message>
         <source>Domain: %1</source>
         <translation>النطاق: %1</translation>
     </message>
@@ -4761,10 +4741,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Error: %1</source>
         <translation>خطأ: %1</translation>
-    </message>
-    <message>
-        <source>Extra Core goes direct (Throne)</source>
-        <translation>النواة الإضافية تذهب مباشرة (Throne)</translation>
     </message>
     <message>
         <source>Found %1, domain %2</source>
@@ -4801,10 +4777,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>L3 bridge copy of %1</source>
         <translation>نسخة جسر L3 من %1</translation>
-    </message>
-    <message>
-        <source>L3 bridge direct (Throne)</source>
-        <translation>جسر L3 مباشر (Throne)</translation>
     </message>
     <message>
         <source>Matched %1</source>
@@ -4855,6 +4827,46 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>مرفوض بواسطة %1</translation>
     </message>
     <message>
+        <source>Xray bridge (RebConnect)</source>
+        <translation>جسر Xray (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Extra Core goes direct (RebConnect)</source>
+        <translation>النواة الإضافية تذهب مباشرة (RebConnect)</translation>
+    </message>
+    <message>
+        <source>System DNS (RebConnect)</source>
+        <translation>DNS النظام (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Sniff (RebConnect)</source>
+        <translation>كشف البروتوكول (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Domain resolve (RebConnect)</source>
+        <translation>تحليل النطاق (RebConnect)</translation>
+    </message>
+    <message>
+        <source>DNS hijack (RebConnect)</source>
+        <translation>اعتراض DNS (RebConnect)</translation>
+    </message>
+    <message>
+        <source>DNS inbound guard (RebConnect)</source>
+        <translation>حماية DNS الوارد (RebConnect)</translation>
+    </message>
+    <message>
+        <source>L3 bridge direct (RebConnect)</source>
+        <translation>جسر L3 مباشر (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Tunnel gate (RebConnect)</source>
+        <translation>بوابة النفق (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Block the rest (RebConnect)</source>
+        <translation>حظر ما تبقّى (RebConnect)</translation>
+    </message>
+    <message>
         <source>Resolve</source>
         <translation>تحليل</translation>
     </message>
@@ -4895,16 +4907,8 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>كشف البروتوكول</translation>
     </message>
     <message>
-        <source>Sniff (Throne)</source>
-        <translation>كشف البروتوكول (Throne)</translation>
-    </message>
-    <message>
         <source>Sniffed protocol</source>
         <translation>البروتوكول المكتشف</translation>
-    </message>
-    <message>
-        <source>System DNS (Throne)</source>
-        <translation>DNS النظام (Throne)</translation>
     </message>
     <message>
         <source>Test</source>
@@ -4935,20 +4939,12 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>تعذّر إجراء الاختبار: %1</translation>
     </message>
     <message>
-        <source>Tunnel gate (Throne)</source>
-        <translation>بوابة النفق (Throne)</translation>
-    </message>
-    <message>
         <source>Unknown outbound</source>
         <translation>صادر غير معروف</translation>
     </message>
     <message>
         <source>What a sniff rule finds in the connection&apos;s first packets.</source>
         <translation>ما تعثر عليه قاعدة كشف البروتوكول في أولى حزم الاتصال.</translation>
-    </message>
-    <message>
-        <source>Xray bridge (Throne)</source>
-        <translation>جسر Xray (Throne)</translation>
     </message>
     <message>
         <source>a protocol</source>
@@ -5334,8 +5330,8 @@ Close without saving?</source>
         <translation>تحديث</translation>
     </message>
     <message>
-        <source>Throne %1 is available, you are using %2.</source>
-        <translation>الإصدار %1 من Throne متاح، وأنت تستخدم %2.</translation>
+        <source>RebConnect %1 is available, you are using %2.</source>
+        <translation>الإصدار %1 من RebConnect متاح، وأنت تستخدم %2.</translation>
     </message>
     <message>
         <source>Release notes are unavailable.</source>
@@ -5469,8 +5465,8 @@ Close without saving?</source>
         <translation>فتح في المتصفح</translation>
     </message>
     <message>
-        <source>This server requires single sign-on in a browser, which Throne does not support yet. Cancel here and use a profile with direct credentials, or supply an authentication cookie in the profile&apos;s advanced settings.</source>
-        <translation>يتطلب هذا الخادم تسجيل الدخول الموحّد (SSO) عبر المتصفح، ولا يدعم Throne ذلك بعد. ألغِ هنا، واستخدم ملف تعريف يحتوي على بيانات اعتماد مباشرة، أو زوّد ملف تعريف ارتباط للمصادقة في الإعدادات المتقدمة لملف التعريف.</translation>
+        <source>This server requires single sign-on in a browser, which RebConnect does not support yet. Cancel here and use a profile with direct credentials, or supply an authentication cookie in the profile&apos;s advanced settings.</source>
+        <translation>يتطلب هذا الخادم تسجيل الدخول الموحّد (SSO) عبر المتصفح، ولا يدعم RebConnect ذلك بعد. ألغِ هنا، واستخدم ملف تعريف يحتوي على بيانات اعتماد مباشرة، أو زوّد ملف تعريف ارتباط للمصادقة في الإعدادات المتقدمة لملف التعريف.</translation>
     </message>
     <message>
         <source>Unsupported authentication request: %1</source>
@@ -6522,8 +6518,8 @@ Close without saving?</source>
         <translation>JSON الصادر لـ Xray، يُرجى قراءة توثيق Xray.</translation>
     </message>
     <message>
-        <source>Xray full config (Throne adds a socks inbound and uses sing-box for tun/routing).</source>
-        <translation>التكوين الكامل لـ Xray (يضيف Throne واردًا من نوع socks، ويستخدم sing-box لوضع tun والتوجيه).</translation>
+        <source>Xray full config (RebConnect adds a socks inbound and uses sing-box for tun/routing).</source>
+        <translation>التكوين الكامل لـ Xray (يضيف RebConnect واردًا من نوع socks، ويستخدم sing-box لوضع tun والتوجيه).</translation>
     </message>
     <message>
         <source>Please fill the complete config.</source>
@@ -7676,7 +7672,7 @@ Close without saving?</source>
         <translation>اسم المضيف المحلي</translation>
     </message>
     <message>
-        <source>Token the core generates itself; bind Throne OTP entries in the main editor.</source>
+        <source>Token the core generates itself; bind RebConnect OTP entries in the main editor.</source>
         <translation>الرمز الذي تولّده النواة بنفسها؛ اربط إدخالات OTP في المحرر الرئيسي.</translation>
     </message>
     <message>
@@ -9007,12 +9003,16 @@ Close without saving?</source>
 <context>
     <name>Engine::ConnectionManager</name>
     <message>
-        <source>A background Throne (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
-        <translation>يتحكم Throne آخر يعمل في الخلفية (PID %1) في Tun على هذا الحاسوب؛ أوقفه أو استخدم thronectl.</translation>
+        <source>A background RebConnect (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
+        <translation>يتحكم RebConnect آخر يعمل في الخلفية (PID %1) في Tun على هذا الحاسوب؛ أوقفه أو استخدم thronectl.</translation>
     </message>
 </context>
 <context>
     <name>Engine::CoreSupervisor</name>
+    <message>
+        <source>RebConnect could not open the local channel the core connects to (%1), so no profile can start.</source>
+        <translation>تعذّر على RebConnect فتح القناة المحلية التي تتصل بها النواة (%1)، لذلك لا يمكن بدء أي ملف تعريف.</translation>
+    </message>
     <message>
         <source>Core unavailable</source>
         <translation>النواة غير متاحة</translation>
@@ -9020,10 +9020,6 @@ Close without saving?</source>
     <message>
         <source>The core did not connect within %1 s, restarting it.</source>
         <translation>لم تتصل النواة خلال %1 ث، جارٍ إعادة تشغيلها.</translation>
-    </message>
-    <message>
-        <source>Throne could not open the local channel the core connects to (%1), so no profile can start.</source>
-        <translation>تعذّر على Throne فتح القناة المحلية التي تتصل بها النواة (%1)، لذلك لا يمكن بدء أي ملف تعريف.</translation>
     </message>
     <message>
         <source>The core keeps exiting, so it is no longer restarted. Use Restart core to try again.</source>
@@ -9103,12 +9099,12 @@ Close without saving?</source>
 <context>
     <name>GuiStartup</name>
     <message>
-        <source>A background Throne (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
-        <translation>يعمل Throne في الخلفية على هذا الحاسوب (PID %1، ومجلد البيانات: %2). وضع Tun غير متاح أثناء تشغيله؛ أوقفه أو استخدم thronectl.</translation>
+        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
+        <translation>يعمل RebConnect في الخلفية على هذا الحاسوب (PID %1، ومجلد البيانات: %2). وضع Tun غير متاح أثناء تشغيله؛ أوقفه أو استخدم thronectl.</translation>
     </message>
     <message>
-        <source>Throne is running in the background</source>
-        <translation>Throne يعمل في الخلفية</translation>
+        <source>RebConnect is running in the background</source>
+        <translation>RebConnect يعمل في الخلفية</translation>
     </message>
 </context>
 <context>
@@ -10214,6 +10210,30 @@ Close without saving?</source>
         <translation>إعادة البدء</translation>
     </message>
     <message>
+        <source>The core did not get administrator rights, although they were granted. The log shows why.
+
+Restart RebConnect as administrator to use Tun mode and the kill switch.</source>
+        <translation>لم تحصل النواة على صلاحيات المسؤول، رغم منحها. يوضّح السجل السبب.
+
+أعد تشغيل RebConnect بصلاحيات المسؤول لاستخدام وضع Tun ومفتاح الإيقاف الطارئ.</translation>
+    </message>
+    <message>
+        <source>Tun mode and the kill switch need the core to run with administrator rights.
+
+Grant them once with a Windows confirmation; RebConnect itself keeps running as a standard user.</source>
+        <translation>يحتاج وضع Tun ومفتاح الإيقاف الطارئ إلى تشغيل النواة بصلاحيات المسؤول.
+
+امنحها مرة واحدة عبر تأكيد Windows؛ يبقى RebConnect نفسه قيد التشغيل بصلاحيات المستخدم العادي.</translation>
+    </message>
+    <message>
+        <source>RebConnect can restart as administrator instead.</source>
+        <translation>يمكن لـ RebConnect إعادة التشغيل بصلاحيات المسؤول بدلًا من ذلك.</translation>
+    </message>
+    <message>
+        <source>Please run RebConnect as admin</source>
+        <translation>يرجى تشغيل RebConnect بصفة المسؤول.</translation>
+    </message>
+    <message>
         <source>[Auto selector] Running the best %1 of %2 ranked profiles.</source>
         <translation>[المحدِّد التلقائي] تشغيل الأفضل: %1 من %2 (ملفات التعريف المصنّفة).</translation>
     </message>
@@ -10469,10 +10489,6 @@ Close without saving?</source>
         <translation>يرجى منح النواة صلاحيات الجذر (root).</translation>
     </message>
     <message>
-        <source>Please run Throne as admin</source>
-        <translation>يرجى تشغيل Throne بصفة المسؤول.</translation>
-    </message>
-    <message>
         <source>Requesting permission</source>
         <translation>جارٍ طلب الصلاحية</translation>
     </message>
@@ -10481,16 +10497,20 @@ Close without saving?</source>
         <translation>يرجى إدخال كلمة المرور في الطرفية المفتوحة، ثم المحاولة مرة أخرى.</translation>
     </message>
     <message>
-        <source>Restart as administrator was cancelled, Throne keeps running</source>
-        <translation>تم إلغاء إعادة التشغيل بصفة المسؤول، وما زال Throne يعمل.</translation>
-    </message>
-    <message>
         <source>Disable kill switch</source>
         <translation>تعطيل مفتاح الإيقاف الطارئ</translation>
     </message>
     <message>
-        <source>Turn off the kill switch? Traffic that does not go through Throne will no longer be blocked.</source>
-        <translation>هل تريد إيقاف مفتاح الإيقاف الطارئ؟ لن تُحجب بعد الآن حركة البيانات التي لا تمر عبر Throne.</translation>
+        <source>Restart as administrator was cancelled, RebConnect keeps running</source>
+        <translation>تم إلغاء إعادة التشغيل بصفة المسؤول، وما زال RebConnect يعمل.</translation>
+    </message>
+    <message>
+        <source>The update was cancelled, RebConnect keeps running</source>
+        <translation>تم إلغاء التحديث، ويبقى RebConnect قيد التشغيل.</translation>
+    </message>
+    <message>
+        <source>Turn off the kill switch? Traffic that does not go through RebConnect will no longer be blocked.</source>
+        <translation>هل تريد إيقاف مفتاح الإيقاف الطارئ؟ لن تُحجب بعد الآن حركة البيانات التي لا تمر عبر RebConnect.</translation>
     </message>
     <message>
         <source>The sing-box API is disabled. Set a listen port in Settings &gt; Integration Settings &gt; Core APIs.</source>
@@ -10525,8 +10545,8 @@ Close without saving?</source>
         <translation>تعذّر تثبيت لوحة التحكم</translation>
     </message>
     <message>
-        <source>Update is unavailable while a background Throne (PID %1) runs from this installation; stop it first.</source>
-        <translation>التحديث غير متاح ما دام Throne في الخلفية (PID %1) يعمل من هذا التثبيت؛ أوقفه أولًا.</translation>
+        <source>Update is unavailable while a background RebConnect (PID %1) runs from this installation; stop it first.</source>
+        <translation>التحديث غير متاح ما دام RebConnect في الخلفية (PID %1) يعمل من هذا التثبيت؛ أوقفه أولًا.</translation>
     </message>
     <message>
         <source>Last download request has not finished yet</source>
@@ -10753,18 +10773,6 @@ Close without saving?</source>
         <translation>لم تستجب النواة للاختبار.</translation>
     </message>
     <message>
-        <source>Tun mode and the kill switch need the core to run with administrator rights.
-
-Grant them once with a Windows confirmation; Throne itself keeps running as a standard user.</source>
-        <translation>يحتاج وضع Tun ومفتاح الإيقاف الطارئ إلى تشغيل النواة بصلاحيات المسؤول.
-
-امنحها مرة واحدة عبر تأكيد Windows؛ يبقى Throne نفسه قيد التشغيل بصلاحيات المستخدم العادي.</translation>
-    </message>
-    <message>
-        <source>The update was cancelled, Throne keeps running</source>
-        <translation>تم إلغاء التحديث، ويبقى Throne قيد التشغيل.</translation>
-    </message>
-    <message>
         <source>Service check</source>
         <translation>فحص الخدمات</translation>
     </message>
@@ -10787,18 +10795,6 @@ Grant them once with a Windows confirmation; Throne itself keeps running as a st
     <message>
         <source>Service check failed: %1</source>
         <translation>تعذّر فحص الخدمات: %1</translation>
-    </message>
-    <message>
-        <source>The core did not get administrator rights, although they were granted. The log shows why.
-
-Restart Throne as administrator to use Tun mode and the kill switch.</source>
-        <translation>لم تحصل النواة على صلاحيات المسؤول، رغم منحها. يوضّح السجل السبب.
-
-أعد تشغيل Throne بصلاحيات المسؤول لاستخدام وضع Tun ومفتاح الإيقاف الطارئ.</translation>
-    </message>
-    <message>
-        <source>Throne can restart as administrator instead.</source>
-        <translation>يمكن لـ Throne إعادة التشغيل بصلاحيات المسؤول بدلًا من ذلك.</translation>
     </message>
     <message>
         <source>Pin to top</source>
@@ -12534,8 +12530,8 @@ Deleted %5 Profiles:
         <translation>كان المتوقع --form-entry=FORM:OPTION=VALUE، تم تجاهله: %1</translation>
     </message>
     <message>
-        <source>Configure a proxy through Throne&apos;s chain instead, ignored: %1</source>
-        <translation>اضبط وكيلًا عبر سلسلة Throne بدلًا من ذلك، تم تجاهله: %1</translation>
+        <source>Configure a proxy through RebConnect&apos;s chain instead, ignored: %1</source>
+        <translation>اضبط وكيلًا عبر سلسلة RebConnect بدلًا من ذلك، تم تجاهله: %1</translation>
     </message>
     <message>
         <source>Unknown OpenConnect option, ignored: %1</source>
@@ -12698,20 +12694,20 @@ Deleted %5 Profiles:
         <translation>التحديث التلقائي: جارٍ تشغيل %1</translation>
     </message>
     <message>
-        <source>Throne is running in the background (PID %1). Stop the service or use thronectl.</source>
-        <translation>يعمل Throne في الخلفية (PID %1). أوقف الخدمة أو استخدم thronectl.</translation>
+        <source>RebConnect is running in the background (PID %1). Stop the service or use thronectl.</source>
+        <translation>يعمل RebConnect في الخلفية (PID %1). أوقف الخدمة أو استخدم thronectl.</translation>
     </message>
     <message>
-        <source>Throne is running in the background. Stop the service or use thronectl.</source>
-        <translation>يعمل Throne في الخلفية. أوقف الخدمة أو استخدم thronectl.</translation>
+        <source>RebConnect is running in the background. Stop the service or use thronectl.</source>
+        <translation>يعمل RebConnect في الخلفية. أوقف الخدمة أو استخدم thronectl.</translation>
     </message>
     <message>
-        <source>Another Throne instance (PID %1)</source>
-        <translation>مثيل آخر من Throne (PID %1)</translation>
+        <source>Another RebConnect instance (PID %1)</source>
+        <translation>مثيل آخر من RebConnect (PID %1)</translation>
     </message>
     <message>
-        <source>Another Throne instance</source>
-        <translation>مثيل آخر من Throne</translation>
+        <source>Another RebConnect instance</source>
+        <translation>مثيل آخر من RebConnect</translation>
     </message>
     <message>
         <source>%1 is using this data directory:
@@ -12720,8 +12716,8 @@ Deleted %5 Profiles:
 %2</translation>
     </message>
     <message>
-        <source>[Warn] Throne did not shut down cleanly last time. Diagnostics were saved to: %1</source>
-        <translation>[تحذير] لم يُغلق Throne بشكل سليم في المرة السابقة. حُفظت معلومات التشخيص في: %1</translation>
+        <source>[Warn] RebConnect did not shut down cleanly last time. Diagnostics were saved to: %1</source>
+        <translation>[تحذير] لم يُغلق RebConnect بشكل سليم في المرة السابقة. حُفظت معلومات التشخيص في: %1</translation>
     </message>
     <message>
         <source>never</source>
@@ -12824,6 +12820,26 @@ Direct: %2</source>
     <message>
         <source>IPv4 forwarding breaks Tun mode</source>
         <translation>إعادة توجيه IPv4 تعطّل وضع Tun</translation>
+    </message>
+    <message>
+        <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
+
+Windows then ignores the adapter binding that keeps RebConnect&apos;s own connections out of the Tun, so they loop back into it and fail.
+
+To fix this, share the hotspot from the throne-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
+        <translation>إعادة توجيه IPv4 مفعّلة لمحوِّل الشبكة &quot;%1&quot;، ويحدث ذلك عادةً بسبب مشاركة نقطة الاتصال المحمولة أو مشاركة الاتصال بالإنترنت لهذا المحوِّل.
+
+عندها يتجاهل Windows ربط المحوِّل الذي يُبقي اتصالات RebConnect نفسها خارج Tun، فتعود هذه الاتصالات إلى Tun وتفشل.
+
+لإصلاح ذلك، شارِك نقطة الاتصال من محوِّل throne-tun بدلًا من &quot;%1&quot; (الإعدادات &gt; نقطة الاتصال المحمولة &gt; مشاركة اتصالي بالإنترنت من)، أو أوقف نقطة الاتصال أثناء استخدام وضع Tun.</translation>
+    </message>
+    <message>
+        <source>After Tun stopped, RebConnect could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
+
+RebConnect keeps retrying in the background, and restarting RebConnect retries as well.</source>
+        <translation>بعد إيقاف Tun، تعذّر على RebConnect إعادة خوادم DNS الخاصة بخدمات الشبكة هذه: %1. قد لا تُحمَّل مواقع الويب حتى تتم استعادتها.
+
+يواصل RebConnect المحاولة في الخلفية، وتؤدي إعادة تشغيل RebConnect إلى محاولة الاستعادة أيضًا.</translation>
     </message>
     <message>
         <source>Core exited, cleaning up...</source>
@@ -13152,12 +13168,12 @@ Direct: %2</source>
         <translation>إحصاءات حركة البيانات متوقفة مؤقتًا</translation>
     </message>
     <message>
-        <source>The statistics database is unusable (%1). Statistics are paused for this session and the file will be rebuilt when Throne restarts.</source>
-        <translation>قاعدة بيانات الإحصاءات غير قابلة للاستخدام (%1). الإحصاءات متوقفة مؤقتًا لهذه الجلسة، وسيُعاد إنشاء الملف عند إعادة تشغيل Throne.</translation>
+        <source>The statistics database is unusable (%1). Statistics are paused for this session and the file will be rebuilt when RebConnect restarts.</source>
+        <translation>قاعدة بيانات الإحصاءات غير قابلة للاستخدام (%1). الإحصاءات متوقفة مؤقتًا لهذه الجلسة، وسيُعاد إنشاء الملف عند إعادة تشغيل RebConnect.</translation>
     </message>
     <message>
-        <source>Writing statistics keeps failing (%1). Statistics are paused until Throne restarts.</source>
-        <translation>تتكرر أخطاء كتابة الإحصاءات (%1). الإحصاءات متوقفة مؤقتًا حتى إعادة تشغيل Throne.</translation>
+        <source>Writing statistics keeps failing (%1). Statistics are paused until RebConnect restarts.</source>
+        <translation>تتكرر أخطاء كتابة الإحصاءات (%1). الإحصاءات متوقفة مؤقتًا حتى إعادة تشغيل RebConnect.</translation>
     </message>
     <message>
         <source>Local</source>
@@ -13262,12 +13278,12 @@ Direct: %2</source>
         <translation>تم التغيير: %1</translation>
     </message>
     <message>
-        <source>Throne needs at least one group.</source>
-        <translation>يحتاج Throne إلى مجموعة واحدة على الأقل.</translation>
-    </message>
-    <message>
         <source>This group&apos;s subscription is being updated. Try again when it finishes.</source>
         <translation>يتم تحديث اشتراك هذه المجموعة حاليًا. يرجى المحاولة مرة أخرى بعد انتهائه.</translation>
+    </message>
+    <message>
+        <source>RebConnect needs at least one group.</source>
+        <translation>يحتاج RebConnect إلى مجموعة واحدة على الأقل.</translation>
     </message>
     <message>
         <source>Close the editor of this group or of one of its profiles first.</source>
@@ -13532,20 +13548,16 @@ Direct: %2</source>
         <translation>مُدرَج كـ %1</translation>
     </message>
     <message>
-        <source>The custom Xray config uses the tag &quot;%1&quot;, which Throne also generates for another Xray profile; rename it in the custom config</source>
-        <translation>يستخدم تكوين Xray المخصّص الوسم &quot;%1&quot;، الذي يُنشئه Throne أيضًا لملف تعريف Xray آخر؛ أعِد تسميته في التكوين المخصّص.</translation>
-    </message>
-    <message>
-        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which Throne generates for another Xray profile; make the selector more specific in the custom config</source>
-        <translation>المحدِّد &quot;%1&quot; في تكوين Xray المخصّص يطابق أيضًا &quot;%2&quot;، الذي يُنشئه Throne لملف تعريف Xray آخر؛ اجعل المحدِّد أكثر تحديدًا في التكوين المخصّص.</translation>
-    </message>
-    <message>
         <source>These groups use a profile being deleted as their front or landing proxy. It will be removed from them, so they will connect without it:</source>
         <translation>تستخدم هذه المجموعات ملف التعريف الذي يجري حذفه كوكيل أمامي أو ختامي. سيُزال منها، وستتصل من دونه:</translation>
     </message>
     <message>
         <source>These groups used a deleted profile as their front or landing proxy. It was removed from them, so they connect without it:</source>
         <translation>استخدمت هذه المجموعات ملف تعريف محذوفًا كوكيل أمامي أو ختامي. تمت إزالته منها، لذا تتصل من دونه:</translation>
+    </message>
+    <message>
+        <source>RebConnect is shutting down, so the settings were not saved.</source>
+        <translation>RebConnect يُغلق الآن، لذلك لم يتم حفظ الإعدادات.</translation>
     </message>
     <message>
         <source>%1 (front proxy)</source>
@@ -13564,10 +13576,6 @@ Direct: %2</source>
         <translation>اثنان من هذه الإعدادات سيستخدمان المنفذ نفسه. اختر منفذًا مختلفًا، ثم أعِد المحاولة.</translation>
     </message>
     <message>
-        <source>Throne is shutting down, so the settings were not saved.</source>
-        <translation>Throne يُغلق الآن، لذلك لم يتم حفظ الإعدادات.</translation>
-    </message>
-    <message>
         <source>the routing profiles are open for editing</source>
         <translation>ملفات تعريف التوجيه مفتوحة للتعديل.</translation>
     </message>
@@ -13584,28 +13592,8 @@ Direct: %2</source>
         <translation>تحتوي المجموعة &quot;%1&quot; على وكيل أمامي أو ختامي يستخدم نواة إضافية أو هو تكوين كامل، لذلك لا يمكن استخدام ملفات تعريفها كاتصالات صادرة لقواعد التوجيه.</translation>
     </message>
     <message>
-        <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
-
-Windows then ignores the adapter binding that keeps Throne&apos;s own connections out of the Tun, so they loop back into it and fail.
-
-To fix this, share the hotspot from the throne-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
-        <translation>إعادة توجيه IPv4 مفعّلة لمحوِّل الشبكة &quot;%1&quot;، ويحدث ذلك عادةً بسبب مشاركة نقطة الاتصال المحمولة أو مشاركة الاتصال بالإنترنت لهذا المحوِّل.
-
-عندها يتجاهل Windows ربط المحوِّل الذي يُبقي اتصالات Throne نفسها خارج Tun، فتعود هذه الاتصالات إلى Tun وتفشل.
-
-لإصلاح ذلك، شارِك نقطة الاتصال من محوِّل throne-tun بدلًا من &quot;%1&quot; (الإعدادات &gt; نقطة الاتصال المحمولة &gt; مشاركة اتصالي بالإنترنت من)، أو أوقف نقطة الاتصال أثناء استخدام وضع Tun.</translation>
-    </message>
-    <message>
         <source>System DNS not restored</source>
         <translation>لم تتم استعادة DNS النظام</translation>
-    </message>
-    <message>
-        <source>After Tun stopped, Throne could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
-
-Throne keeps retrying in the background, and restarting Throne retries as well.</source>
-        <translation>بعد إيقاف Tun، تعذّر على Throne إعادة خوادم DNS الخاصة بخدمات الشبكة هذه: %1. قد لا تُحمَّل مواقع الويب حتى تتم استعادتها.
-
-يواصل Throne المحاولة في الخلفية، وتؤدي إعادة تشغيل Throne إلى محاولة الاستعادة أيضًا.</translation>
     </message>
     <message>
         <source>No profile can be used to build the routing configuration: add a proxy profile first.</source>
@@ -13741,6 +13729,14 @@ Throne keeps retrying in the background, and restarting Throne retries as well.<
     <message>
         <source>Auto-update off</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The custom Xray config uses the tag &quot;%1&quot;, which RebConnect also generates for another Xray profile; rename it in the custom config</source>
+        <translation>يستخدم تكوين Xray المخصّص الوسم &quot;%1&quot;، الذي يُنشئه RebConnect أيضًا لملف تعريف Xray آخر؛ أعِد تسميته في التكوين المخصّص.</translation>
+    </message>
+    <message>
+        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which RebConnect generates for another Xray profile; make the selector more specific in the custom config</source>
+        <translation>المحدِّد &quot;%1&quot; في تكوين Xray المخصّص يطابق أيضًا &quot;%2&quot;، الذي يُنشئه RebConnect لملف تعريف Xray آخر؛ اجعل المحدِّد أكثر تحديدًا في التكوين المخصّص.</translation>
     </message>
 </context>
 <context>
@@ -14068,16 +14064,16 @@ Throne keeps retrying in the background, and restarting Throne retries as well.<
         <translation>منع التعديلات</translation>
     </message>
     <message>
-        <source>Use the route object as written, without Throne&apos;s DNS and Xray additions.</source>
-        <translation>استخدم كائن المسار كما هو مكتوب، دون إضافات DNS و Xray الخاصة بـ Throne.</translation>
-    </message>
-    <message>
         <source>Format JSON</source>
         <translation>تنسيق JSON</translation>
     </message>
     <message>
         <source>Raw Routing Profile</source>
         <translation>ملف تعريف التوجيه الخام</translation>
+    </message>
+    <message>
+        <source>Use the route object as written, without RebConnect&apos;s DNS and Xray additions.</source>
+        <translation>استخدم كائن المسار كما هو مكتوب، دون إضافات DNS و Xray الخاصة بـ RebConnect.</translation>
     </message>
     <message>
         <source>The route must be a valid JSON object</source>
@@ -14199,6 +14195,10 @@ Throne keeps retrying in the background, and restarting Throne retries as well.<
         <translation>رُفض %1: تجاوز عدد الاتصالات الحد</translation>
     </message>
     <message>
+        <source>RebConnect is shutting down</source>
+        <translation>جارٍ إيقاف RebConnect</translation>
+    </message>
+    <message>
         <source>Refused %1: too many failed attempts</source>
         <translation>رُفض %1: تجاوز عدد المحاولات الفاشلة الحد</translation>
     </message>
@@ -14213,10 +14213,6 @@ Throne keeps retrying in the background, and restarting Throne retries as well.<
     <message>
         <source>The response is too large</source>
         <translation>الاستجابة كبيرة جدًا</translation>
-    </message>
-    <message>
-        <source>Throne is shutting down</source>
-        <translation>جارٍ إيقاف Throne</translation>
     </message>
     <message>
         <source>a frame failed authentication, most likely the key is wrong</source>
@@ -16247,10 +16243,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>يحتاج مفتاح الإيقاف الطارئ إلى أن تعمل النواة بصلاحيات المسؤول.</translation>
     </message>
     <message>
-        <source>Throne was updated: grant the core administrator rights again to turn the kill switch back on.</source>
-        <translation>تم تحديث Throne: امنح النواة صلاحيات المسؤول مجددًا لإعادة تفعيل مفتاح الإيقاف الطارئ.</translation>
-    </message>
-    <message>
         <source>The kill switch needs the core to have root privileges.</source>
         <translation>يحتاج مفتاح الإيقاف الطارئ إلى أن تملك النواة صلاحيات root.</translation>
     </message>
@@ -16287,8 +16279,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>[مفتاح الإيقاف الطارئ] تحذير: %1</translation>
     </message>
     <message>
-        <source>[Kill switch] On: only traffic through Throne can leave this device.</source>
-        <translation>[مفتاح الإيقاف الطارئ] مفعّل: لا يمكن أن تغادر هذا الجهاز إلا حركة البيانات عبر Throne.</translation>
+        <source>RebConnect was updated: grant the core administrator rights again to turn the kill switch back on.</source>
+        <translation>تم تحديث RebConnect: امنح النواة صلاحيات المسؤول مجددًا لإعادة تفعيل مفتاح الإيقاف الطارئ.</translation>
+    </message>
+    <message>
+        <source>[Kill switch] On: only traffic through RebConnect can leave this device.</source>
+        <translation>[مفتاح الإيقاف الطارئ] مفعّل: لا يمكن أن تغادر هذا الجهاز إلا حركة البيانات عبر RebConnect.</translation>
     </message>
     <message>
         <source>[Kill switch] New settings applied.</source>
@@ -16730,6 +16726,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>تنتمي قائمة عناوين IP للمحلِّلات إلى تثبيت آخر، لذلك لم تُستورد.</translation>
     </message>
     <message>
+        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Xray does not support the security &quot;%1&quot;. Use none, tls or reality.</source>
         <translation>لا يدعم Xray الأمان &quot;%1&quot;. استخدم none، tls أو reality.</translation>
     </message>
@@ -16831,10 +16831,6 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>This transport has no share-link format. Import the JSON configuration instead.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Throne does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -16990,6 +16986,22 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>تمت إزالة هذا من التكوين المستورد: فهو سيفتح منفذًا على هذا الحاسوب يمكن للأجهزة الأخرى الوصول إليه.</translation>
     </message>
     <message>
+        <source>Removed the V2Ray API from the imported configuration: RebConnect&apos;s core is built without it and would not start, and it would open a statistics port on this computer.</source>
+        <translation>تمت إزالة V2Ray API من التكوين المستورد: نواة RebConnect مبنية بدونه ولن تبدأ التشغيل، وسيفتح منفذًا للإحصاءات على هذا الحاسوب.</translation>
+    </message>
+    <message>
+        <source>Removed the inbounds from the imported configuration: RebConnect adds its own local inbound, and these could let other devices connect through this computer.</source>
+        <translation>تمت إزالة الواردات من التكوين المستورد: يضيف RebConnect واردًا محليًا خاصًا به، وقد تتيح هذه الواردات للأجهزة الأخرى الاتصال عبر هذا الحاسوب.</translation>
+    </message>
+    <message>
+        <source>Removed the environment variables from the imported configuration: they would apply to RebConnect&apos;s core and to the programs it starts.</source>
+        <translation>تمت إزالة متغيرات البيئة من التكوين المستورد: ستنطبق على نواة RebConnect والبرامج التي تشغّلها.</translation>
+    </message>
+    <message>
+        <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in RebConnect&apos;s folder.</source>
+        <translation>تمت إزالة أداة تحديث geodata من التكوين المستورد: فستنزّل ملفات من عناوين اختارها المرسل، وتستبدل ملفات في مجلد RebConnect.</translation>
+    </message>
+    <message>
         <source>Removed from the imported configuration: it would write a file on this computer at a path the sender chose.</source>
         <translation>تمت إزالة هذا من التكوين المستورد: فهو سيكتب ملفًا على هذا الحاسوب في مسار اختاره المرسل.</translation>
     </message>
@@ -17004,22 +17016,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Removed the Clash API from the imported configuration: web pages and programs on this computer could use it to control the core, and its external_ui setting downloads files.</source>
         <translation>تمت إزالة Clash API من التكوين المستورد: فقد تستخدمه صفحات الويب والبرامج على هذا الحاسوب للتحكم في النواة، كما يقوم إعداد external_ui فيه بتنزيل ملفات.</translation>
-    </message>
-    <message>
-        <source>Removed the V2Ray API from the imported configuration: Throne&apos;s core is built without it and would not start, and it would open a statistics port on this computer.</source>
-        <translation>تمت إزالة V2Ray API من التكوين المستورد: نواة Throne مبنية بدونه ولن تبدأ التشغيل، وسيفتح منفذًا للإحصاءات على هذا الحاسوب.</translation>
-    </message>
-    <message>
-        <source>Removed the inbounds from the imported configuration: Throne adds its own local inbound, and these could let other devices connect through this computer.</source>
-        <translation>تمت إزالة الواردات من التكوين المستورد: يضيف Throne واردًا محليًا خاصًا به، وقد تتيح هذه الواردات للأجهزة الأخرى الاتصال عبر هذا الحاسوب.</translation>
-    </message>
-    <message>
-        <source>Removed the environment variables from the imported configuration: they would apply to Throne&apos;s core and to the programs it starts.</source>
-        <translation>تمت إزالة متغيرات البيئة من التكوين المستورد: ستنطبق على نواة Throne والبرامج التي تشغّلها.</translation>
-    </message>
-    <message>
-        <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in Throne&apos;s folder.</source>
-        <translation>تمت إزالة أداة تحديث geodata من التكوين المستورد: فستنزّل ملفات من عناوين اختارها المرسل، وتستبدل ملفات في مجلد Throne.</translation>
     </message>
     <message>
         <source>Removed the webhook from this routing rule: it would send the details of every matching connection to an address the sender chose.</source>
@@ -17134,6 +17130,22 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>يجب أن يكون المفتاح بترميز base64 الناتج عن تسجيل WARP (base64 قياسي مع الحشو =).</translation>
     </message>
     <message>
+        <source>This link is for a MASQUE server that signs in with a password, such as a 3x-ui panel. That needs a generic MASQUE client, which RebConnect does not have yet; RebConnect connects only to Cloudflare WARP.</source>
+        <translation>هذا الرابط لخادم MASQUE يسجّل الدخول بكلمة مرور، مثل لوحة 3x-ui. ويتطلب ذلك عميل MASQUE عامًّا لا يملكه RebConnect بعد؛ إذ لا يتصل RebConnect إلا بـ Cloudflare WARP.</translation>
+    </message>
+    <message>
+        <source>Ignored; RebConnect opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
+        <translation>تم تجاهله؛ يفتح RebConnect نفق WARP بطلب Cloudflare نفسه، من دون ترويسات أو مضيف أو مسار مخصص.</translation>
+    </message>
+    <message>
+        <source>RebConnect has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
+        <translation>لا يملك RebConnect وضع وكيل لـ TCP فقط، لذلك يعمل هذا كنفق MASQUE كامل، بما في ذلك UDP.</translation>
+    </message>
+    <message>
+        <source>RebConnect always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
+        <translation>يفتح RebConnect النفق دائمًا على https://cloudflareaccess.com، لذلك سيرفض الخادم الذي يحتاج إلى هذا العنوان الاتصال.</translation>
+    </message>
+    <message>
         <source>At least one local address is required, for example 10.0.0.2/32.</source>
         <translation>مطلوب عنوان محلي واحد على الأقل، مثل 10.0.0.2/32.</translation>
     </message>
@@ -17144,6 +17156,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>The range starts after it ends; write it as %1-%2.</source>
         <translation>يبدأ المدى بعد نهايته؛ اكتبه بالصيغة %1-%2.</translation>
+    </message>
+    <message>
+        <source>The configuration holds only a hashed password; RebConnect needs the password itself.</source>
+        <translation>لا يحتوي التكوين إلا على قيمة hash لكلمة المرور؛ ويحتاج RebConnect إلى كلمة المرور نفسها.</translation>
     </message>
     <message>
         <source>The = padding at the end is missing; copy the whole pattern.</source>
@@ -17573,6 +17589,14 @@ Remove that endpoint from this routing profile as well?</source>
         </translation>
     </message>
     <message>
+        <source>RebConnect has no OpenSSL fingerprint, so the default one is used.</source>
+        <translation>لا يملك RebConnect بصمة OpenSSL، لذلك تُستخدم البصمة الافتراضية.</translation>
+    </message>
+    <message>
+        <source>RebConnect&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
+        <translation>لا يملك TrustTunnel في RebConnect خيار cwnd أو bbr-profile، لذلك تُستخدم القيم الافتراضية للنواة.</translation>
+    </message>
+    <message>
         <source>Missing UUID. TUIC v4 (token authentication) is not supported; only TUIC v5 servers work.</source>
         <translation>UUID مفقود. TUIC v4 (المصادقة بالرمز) غير مدعوم؛ تعمل خوادم TUIC v5 فقط.</translation>
     </message>
@@ -17591,6 +17615,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Unknown security, so auto was used. Use auto, none, zero, aes-128-gcm, chacha20-poly1305 or aes-128-cfb.</source>
         <translation>قيمة الأمان غير معروفة، لذلك تم استخدام auto. استخدم auto أو none أو zero أو aes-128-gcm أو chacha20-poly1305 أو aes-128-cfb.</translation>
+    </message>
+    <message>
+        <source>sing-box cannot send the raw TCP HTTP header over TLS, and RebConnect runs %1 only on sing-box.</source>
+        <translation>لا يستطيع sing-box إرسال ترويسة HTTP الخام لـ TCP عبر TLS، ولا يشغّل RebConnect بروتوكول %1 إلا على sing-box.</translation>
+    </message>
+    <message>
+        <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. RebConnect runs %1 only on sing-box.</source>
+        <translation>لا يستطيع sing-box التحقق من مفتاح REALITY ML-DSA-65، وتجاهله سيُضعف فحص الخادم. ولا يشغّل RebConnect بروتوكول %1 إلا على sing-box.</translation>
     </message>
     <message>
         <source>Unsupported TLS mode; a VMess link can use only tls, reality or none.</source>
@@ -17637,16 +17669,28 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>وسم غير معروف &lt;%1&gt;. استخدم &lt;b 0x...&gt; أو &lt;r N&gt; أو &lt;rc N&gt; أو &lt;rd N&gt; أو &lt;dz N&gt; أو &lt;t&gt; أو &lt;d&gt; أو &lt;ds&gt;.</translation>
     </message>
     <message>
+        <source>RebConnect cannot build this masquerade packet, so none is sent; the server does not need it.</source>
+        <translation>لا يستطيع RebConnect بناء حزمة التنكّر هذه، لذلك لا يُرسَل شيء؛ والخادم لا يحتاج إليها.</translation>
+    </message>
+    <message>
         <source>Unknown setting, ignored.</source>
         <translation>إعداد غير معروف، تم تجاهله.</translation>
     </message>
     <message>
-        <source>Only one of the %1 [Peer] sections is used.</source>
-        <translation>يُستخدم قسم [Peer] واحد فقط، من أصل عدد الأقسام: %1.</translation>
+        <source>Ignored; RebConnect sends all traffic of this profile through the tunnel.</source>
+        <translation>يُتجاهل، إذ يرسل RebConnect كل حركة البيانات الخاصة بملف التعريف هذا عبر النفق.</translation>
     </message>
     <message>
-        <source>Ignored; Throne sends all traffic of this profile through the tunnel.</source>
-        <translation>يُتجاهل، إذ يرسل Throne كل حركة البيانات الخاصة بملف التعريف هذا عبر النفق.</translation>
+        <source>RebConnect sends at most five special packets, as I1 to I5; the rest were ignored.</source>
+        <translation>يرسل RebConnect خمس حزم خاصة على الأكثر، هي I1 إلى I5؛ وتم تجاهل البقية.</translation>
+    </message>
+    <message>
+        <source>The link lets the app pick a WARP endpoint; RebConnect uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
+        <translation>يترك الرابط للتطبيق اختيار نقطة نهاية WARP؛ ويستخدم RebConnect العنوان %1:%2. إذا لم يتصل، فاستخدم «البحث عن نقطة نهاية WARP» في المحرر.</translation>
+    </message>
+    <message>
+        <source>Only one of the %1 [Peer] sections is used.</source>
+        <translation>يُستخدم قسم [Peer] واحد فقط، من أصل عدد الأقسام: %1.</translation>
     </message>
     <message>
         <source>The [Peer] section has no Endpoint such as vpn.example.com:51820.</source>
@@ -17721,6 +17765,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>كان متوقعًا عددًا صحيحًا؛ تم تجاهل القيمة.</translation>
     </message>
     <message>
+        <source>RebConnect runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
+        <translation>يشغّل RebConnect بروتوكول %1 فوق ShadowTLS كسلسلة: أضف ملف تعريف ShadowTLS لهذا الخادم، ثم سلسلة يكون فيها ذلك الملف أولًا وملف تعريف %1 مع إيقاف TLS ثانيًا.</translation>
+    </message>
+    <message>
         <source>Expected true or false; ignored.</source>
         <translation>كان متوقعًا true أو false؛ تم تجاهل القيمة.</translation>
     </message>
@@ -17739,6 +17787,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Update of %1</source>
         <translation>تحديث %1</translation>
+    </message>
+    <message>
+        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. RebConnect sends it only for the subscriptions you allow.</source>
+        <translation>لا يقدّم %1 ملفات تعريفه إلا للتطبيقات التي ترسل معرّف هذا الجهاز (HWID)، لذلك تُركت المجموعة دون تغيير. لا يرسله RebConnect إلا للاشتراكات التي تسمح بها.</translation>
     </message>
     <message>
         <source>Import</source>
@@ -17873,20 +17925,24 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>ملف تعريف VLESS لا يمكنه تخزين هذا الإعداد، لذلك تم تجاهله. ويُبقى على مثل هذا الاتصال الصادر كما هو مكتوب فقط عندما لا يحتاج أي جزء آخر فيه إلى إصلاح.</translation>
     </message>
     <message>
-        <source>Rename this key to &quot;%1&quot;: Throne reads only that spelling, and dropping its value would weaken the connection&apos;s security.</source>
-        <translation>أعد تسمية هذا المفتاح إلى &quot;%1&quot;: يقرأ Throne هذه الصيغة فقط، وتجاهل قيمته سيُضعف أمان الاتصال.</translation>
-    </message>
-    <message>
-        <source>Rename this key to &quot;%1&quot;: Throne reads only that spelling, so its value was ignored.</source>
-        <translation>أعد تسمية هذا المفتاح إلى &quot;%1&quot;: يقرأ Throne هذه الصيغة فقط، لذلك تم تجاهل قيمته.</translation>
-    </message>
-    <message>
         <source>Could not be parsed.</source>
         <translation>تعذّر تحليله.</translation>
     </message>
     <message>
         <source>Not valid JSON: %1 at line %2, column %3.</source>
         <translation>ليس JSON صالحًا: %1 في السطر %2، العمود %3.</translation>
+    </message>
+    <message>
+        <source>RebConnect cannot store these settings, so they were ignored: %1.</source>
+        <translation>لا يستطيع RebConnect تخزين هذه الإعدادات، لذلك تم تجاهلها: %1.</translation>
+    </message>
+    <message>
+        <source>Rename this key to &quot;%1&quot;: RebConnect reads only that spelling, and dropping its value would weaken the connection&apos;s security.</source>
+        <translation>أعد تسمية هذا المفتاح إلى &quot;%1&quot;: يقرأ RebConnect هذه الصيغة فقط، وتجاهل قيمته سيُضعف أمان الاتصال.</translation>
+    </message>
+    <message>
+        <source>Rename this key to &quot;%1&quot;: RebConnect reads only that spelling, so its value was ignored.</source>
+        <translation>أعد تسمية هذا المفتاح إلى &quot;%1&quot;: يقرأ RebConnect هذه الصيغة فقط، لذلك تم تجاهل قيمته.</translation>
     </message>
     <message>
         <source>Not a sing-box, Xray, SIP008 or Clash config.</source>
@@ -17975,6 +18031,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>The link is damaged: it is not a valid URL.</source>
         <translation>الرابط تالف: ليس عنوان URL صالحًا.</translation>
+    </message>
+    <message>
+        <source>This %1:// link is encrypted for that app, so RebConnect cannot read it. Ask your provider for the plain subscription URL.</source>
+        <translation>رابط %1:// هذا مشفّر لذلك التطبيق، لذا لا يستطيع RebConnect قراءته. اطلب من مزوّدك عنوان URL الاشتراك غير المشفّر.</translation>
     </message>
     <message>
         <source>The link is too long.</source>
@@ -18825,10 +18885,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>رفض %1 هذا الجهاز لأن الاشتراك بلغ حدّه الأقصى من الأجهزة، لذلك تُركت المجموعة دون تغيير. أزل جهازًا من لوحة مزوّدك أو من البوت الخاص به، ثم حدّث المجموعة.</translation>
     </message>
     <message>
-        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. Throne sends it only for the subscriptions you allow.</source>
-        <translation>لا يقدّم %1 ملفات تعريفه إلا للتطبيقات التي ترسل معرّف هذا الجهاز (HWID)، لذلك تُركت المجموعة دون تغيير. لا يرسله Throne إلا للاشتراكات التي تسمح بها.</translation>
-    </message>
-    <message>
         <source>A realm link carries the Hysteria password in its auth parameter, and it is missing.</source>
         <translation>يحمل رابط realm كلمة مرور Hysteria في معامل auth، وهذا المعامل مفقود.</translation>
     </message>
@@ -18858,10 +18914,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Each query would carry %1 bytes, fewer than the %2 the tunnel needs: use a shorter domain.</source>
         <translation>يحمل كل استعلام %1 B، أي أقل من الحد الذي يحتاجه النفق (%2 B): استخدم نطاقًا أقصر.</translation>
-    </message>
-    <message>
-        <source>Ignored; Throne opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
-        <translation>تم تجاهله؛ يفتح Throne نفق WARP بطلب Cloudflare نفسه، من دون ترويسات أو مضيف أو مسار مخصص.</translation>
     </message>
     <message>
         <source>Its packetSize turns the link&apos;s salamander obfuscation into gecko, as Xray runs it.</source>
@@ -18935,16 +18987,8 @@ Remove that endpoint from this routing profile as well?</source>
         </translation>
     </message>
     <message>
-        <source>The configuration holds only a hashed password; Throne needs the password itself.</source>
-        <translation>لا يحتوي التكوين إلا على قيمة hash لكلمة المرور؛ ويحتاج Throne إلى كلمة المرور نفسها.</translation>
-    </message>
-    <message>
         <source>The link has no WARP device key. Create a MASQUE profile and use Generate WARP identity instead.</source>
         <translation>لا يحتوي الرابط على مفتاح جهاز WARP. بدلًا من ذلك، أنشئ ملف تعريف MASQUE واستخدم «إنشاء هوية WARP».</translation>
-    </message>
-    <message>
-        <source>The link lets the app pick a WARP endpoint; Throne uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
-        <translation>يترك الرابط للتطبيق اختيار نقطة نهاية WARP؛ ويستخدم Throne العنوان %1:%2. إذا لم يتصل، فاستخدم «البحث عن نقطة نهاية WARP» في المحرر.</translation>
     </message>
     <message>
         <source>The mode is used only by Snell v6; set the version to 6 or remove the mode.</source>
@@ -19006,10 +19050,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>لا يحمل رابط %1:// هذا عنوان URL لاشتراك http أو https.</translation>
     </message>
     <message>
-        <source>This %1:// link is encrypted for that app, so Throne cannot read it. Ask your provider for the plain subscription URL.</source>
-        <translation>رابط %1:// هذا مشفّر لذلك التطبيق، لذا لا يستطيع Throne قراءته. اطلب من مزوّدك عنوان URL الاشتراك غير المشفّر.</translation>
-    </message>
-    <message>
         <source>This finalmask entry has no mask type, so it was ignored.</source>
         <translation>لا يحتوي إدخال finalmask هذا على نوع قناع، لذلك تم تجاهله.</translation>
     </message>
@@ -19030,48 +19070,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>لا يحتوي هذا الرابط إلا على عنوان اشتراك؛ أضف ذلك العنوان كاشتراك، أو اطلب من مزوّدك رابطًا كاملًا.</translation>
     </message>
     <message>
-        <source>This link is for a MASQUE server that signs in with a password, such as a 3x-ui panel. That needs a generic MASQUE client, which Throne does not have yet; Throne connects only to Cloudflare WARP.</source>
-        <translation>هذا الرابط لخادم MASQUE يسجّل الدخول بكلمة مرور، مثل لوحة 3x-ui. ويتطلب ذلك عميل MASQUE عامًّا لا يملكه Throne بعد؛ إذ لا يتصل Throne إلا بـ Cloudflare WARP.</translation>
-    </message>
-    <message>
         <source>This noise mode is not available, so it was ignored.</source>
         <translation>وضع الضجيج هذا غير متاح، لذلك تم تجاهله.</translation>
     </message>
     <message>
         <source>This profile connects to the server directly, not through &quot;%1&quot;. To keep that, build a chain profile with &quot;%1&quot; first and this profile last.</source>
         <translation>يتصل ملف التعريف هذا بالخادم مباشرةً، لا عبر &quot;%1&quot;. للإبقاء على ذلك، أنشئ ملف تعريف سلسلة يكون فيه &quot;%1&quot; أولًا وملف التعريف هذا أخيرًا.</translation>
-    </message>
-    <message>
-        <source>Throne always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
-        <translation>يفتح Throne النفق دائمًا على https://cloudflareaccess.com، لذلك سيرفض الخادم الذي يحتاج إلى هذا العنوان الاتصال.</translation>
-    </message>
-    <message>
-        <source>Throne cannot build this masquerade packet, so none is sent; the server does not need it.</source>
-        <translation>لا يستطيع Throne بناء حزمة التنكّر هذه، لذلك لا يُرسَل شيء؛ والخادم لا يحتاج إليها.</translation>
-    </message>
-    <message>
-        <source>Throne cannot store these settings, so they were ignored: %1.</source>
-        <translation>لا يستطيع Throne تخزين هذه الإعدادات، لذلك تم تجاهلها: %1.</translation>
-    </message>
-    <message>
-        <source>Throne has no OpenSSL fingerprint, so the default one is used.</source>
-        <translation>لا يملك Throne بصمة OpenSSL، لذلك تُستخدم البصمة الافتراضية.</translation>
-    </message>
-    <message>
-        <source>Throne has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
-        <translation>لا يملك Throne وضع وكيل لـ TCP فقط، لذلك يعمل هذا كنفق MASQUE كامل، بما في ذلك UDP.</translation>
-    </message>
-    <message>
-        <source>Throne runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
-        <translation>يشغّل Throne بروتوكول Shadowsocks فوق ShadowTLS كسلسلة: أضف ملف تعريف ShadowTLS لهذا الخادم، ثم سلسلة يكون فيها ذلك الملف أولًا وملف تعريف Shadowsocks بطريقة التشفير وكلمة المرور هذه ثانيًا.</translation>
-    </message>
-    <message>
-        <source>Throne sends at most five special packets, as I1 to I5; the rest were ignored.</source>
-        <translation>يرسل Throne خمس حزم خاصة على الأكثر، هي I1 إلى I5؛ وتم تجاهل البقية.</translation>
-    </message>
-    <message>
-        <source>Throne&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
-        <translation>لا يملك TrustTunnel في Throne خيار cwnd أو bbr-profile، لذلك تُستخدم القيم الافتراضية للنواة.</translation>
     </message>
     <message>
         <source>TrustTunnel subscription</source>
@@ -19142,14 +19146,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>لا يستطيع sing-box تشغيل قناع Xray هذا، والخادم يحتاج إليه. بدلًا من ذلك، استورد تكوين Xray الخاص بالخادم.</translation>
     </message>
     <message>
-        <source>sing-box cannot send the raw TCP HTTP header over TLS, and Throne runs %1 only on sing-box.</source>
-        <translation>لا يستطيع sing-box إرسال ترويسة HTTP الخام لـ TCP عبر TLS، ولا يشغّل Throne بروتوكول %1 إلا على sing-box.</translation>
-    </message>
-    <message>
-        <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. Throne runs %1 only on sing-box.</source>
-        <translation>لا يستطيع sing-box التحقق من مفتاح REALITY ML-DSA-65، وتجاهله سيُضعف فحص الخادم. ولا يشغّل Throne بروتوكول %1 إلا على sing-box.</translation>
-    </message>
-    <message>
         <source>sing-box does not read Xray&apos;s QUIC settings, so they were dropped.</source>
         <translation>لا يقرأ sing-box إعدادات QUIC الخاصة بـ Xray، لذلك تم إسقاطها.</translation>
     </message>
@@ -19194,6 +19190,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>لا يستطيع v2ray-plugin في sing-box تثبيت الشهادة، لذلك يفحصها مقابل جهات CA في النظام بدلًا من ذلك؛ وتفشل الشهادة الموقّعة ذاتيًا.</translation>
     </message>
     <message>
+        <source>RebConnect runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
+        <translation>يشغّل RebConnect بروتوكول Shadowsocks فوق ShadowTLS كسلسلة: أضف ملف تعريف ShadowTLS لهذا الخادم، ثم سلسلة يكون فيها ذلك الملف أولًا وملف تعريف Shadowsocks بطريقة التشفير وكلمة المرور هذه ثانيًا.</translation>
+    </message>
+    <message>
         <source>sing-box&apos;s v2ray-plugin cannot run HTTPUpgrade, which this server uses.</source>
         <translation>لا يستطيع v2ray-plugin في sing-box تشغيل HTTPUpgrade، الذي يستخدمه هذا الخادم.</translation>
     </message>
@@ -19216,10 +19216,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Expected text; ignored.</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Throne runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
-        <translation>يشغّل Throne بروتوكول %1 فوق ShadowTLS كسلسلة: أضف ملف تعريف ShadowTLS لهذا الخادم، ثم سلسلة يكون فيها ذلك الملف أولًا وملف تعريف %1 مع إيقاف TLS ثانيًا.</translation>
     </message>
     <message>
         <source>%1 inside %2 is not supported.</source>

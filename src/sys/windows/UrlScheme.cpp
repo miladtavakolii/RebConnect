@@ -55,14 +55,14 @@ bool UrlScheme_IsCurrent(Association a) {
 
 static void applyLinks(const QString &command) {
     QSettings scheme(kClasses + "\\throne", QSettings::NativeFormat);
-    scheme.setValue("Default", "URL:Throne Protocol");
+    scheme.setValue("Default", "URL:RebConnect Protocol");
     scheme.setValue("URL Protocol", "");
     scheme.setValue("shell/open/command/Default", command);
 }
 
 static void applyConfigFiles(const QString &command) {
     QSettings progId(kClasses + "\\" + kProgId, QSettings::NativeFormat);
-    progId.setValue("Default", "Throne profile");
+    progId.setValue("Default", "RebConnect profile");
     progId.setValue("DefaultIcon/Default", QDir::toNativeSeparators(QApplication::applicationFilePath()) + ",0");
     progId.setValue("shell/open/command/Default", command);
 

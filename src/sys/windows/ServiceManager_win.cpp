@@ -628,9 +628,9 @@ namespace Sys::ServiceManager {
             return;
         }
         // Top level and never shown: an HWND_MESSAGE window gets no WM_QUERYENDSESSION, WM_ENDSESSION or taskkill WM_CLOSE (T20).
-        if (CreateWindowExW(0, kServiceManagerWinWindowClass, L"Throne headless", WS_OVERLAPPED, 0, 0, 0, 0, nullptr, nullptr, instance,
+        if (CreateWindowExW(0, kServiceManagerWinWindowClass, L"RebConnect headless", WS_OVERLAPPED, 0, 0, 0, 0, nullptr, nullptr, instance,
                             nullptr) == nullptr) {
-            state.notes << QStringLiteral("Could not create the shutdown window (taskkill and session end will not stop Throne cleanly): %1")
+            state.notes << QStringLiteral("Could not create the shutdown window (taskkill and session end will not stop RebConnect cleanly): %1")
                                .arg(serviceManagerWinError(GetLastError()));
         }
     }
@@ -863,7 +863,7 @@ namespace Sys::ServiceManager {
         const auto denied = [&refuse, closedToOthers, pid] {
             if (RunningAsLocalSystem() || serviceManagerWinSelfElevated()) {
                 return refuse(
-                    QStringLiteral("PID %1 serving the pipe cannot be inspected even by an elevated caller, unlike a Throne service")
+                    QStringLiteral("PID %1 serving the pipe cannot be inspected even by an elevated caller, unlike a RebConnect service")
                         .arg(QString::number(pid)));
             }
             if (!closedToOthers) {

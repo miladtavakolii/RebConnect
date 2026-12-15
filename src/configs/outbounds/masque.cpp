@@ -126,7 +126,7 @@ namespace Configs {
         if (key.isEmpty() && at > 0) key = PercentDecodeLenient(authority.left(at)).trimmed();
         if (key.isEmpty()) {
             if (masqueSignIn(query)) {
-                ParseDiag::Error("headers", QCoreApplication::translate("Validation", "This link is for a MASQUE server that signs in with a password, such as a 3x-ui panel. That needs a generic MASQUE client, which Throne does not have yet; Throne connects only to Cloudflare WARP."));
+                ParseDiag::Error("headers", QCoreApplication::translate("Validation", "This link is for a MASQUE server that signs in with a password, such as a 3x-ui panel. That needs a generic MASQUE client, which RebConnect does not have yet; RebConnect connects only to Cloudflare WARP."));
             } else {
                 ParseDiag::Error("private_key", QCoreApplication::translate("Validation", "The link has no WARP device key. Create a MASQUE profile and use Generate WARP identity instead."));
             }
@@ -199,7 +199,7 @@ namespace Configs {
         if (const auto path = params.value("path"); !path.isEmpty() && path != "/") generic << "path";
         if (const auto host = params.value("host"); !host.isEmpty() && host.compare(QLatin1String("cloudflareaccess.com"), Qt::CaseInsensitive) != 0) generic << "host";
         if (!generic.isEmpty()) {
-            ParseDiag::Warn(generic.join(", "), QCoreApplication::translate("Validation", "Ignored; Throne opens a WARP tunnel with Cloudflare's own request, without custom headers, host or path."));
+            ParseDiag::Warn(generic.join(", "), QCoreApplication::translate("Validation", "Ignored; RebConnect opens a WARP tunnel with Cloudflare's own request, without custom headers, host or path."));
         }
 
         const bool masksOk = ReportXrayOnlyLinkKeys(query, http_version == 2 ? XrayOnlyLinkLayer::Tcp : XrayOnlyLinkLayer::Quic);
@@ -265,7 +265,7 @@ namespace Configs {
 
         // h3-l4proxy sends one TCP CONNECT per connection to a proxy-only edge; the same WARP device also runs the full tunnel.
         if (object.network == "h3-l4proxy") {
-            ParseDiag::Warn("network", QCoreApplication::translate("Validation", "Throne has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included."),
+            ParseDiag::Warn("network", QCoreApplication::translate("Validation", "RebConnect has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included."),
                             QString::fromStdString(object.network));
             // The proxy mode needs no tunnel address, so the entry may have none.
             if (address.isEmpty()) address << QString::fromLatin1(kMasqueWarpAddress);
@@ -277,7 +277,7 @@ namespace Configs {
             const bool standard = target.host().compare(QLatin1String("cloudflareaccess.com"), Qt::CaseInsensitive) == 0 && target.port(443) == 443 &&
                                   (target.path().isEmpty() || target.path() == "/") && !target.hasQuery();
             if (!standard) {
-                ParseDiag::Warn("uri", QCoreApplication::translate("Validation", "Throne always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it."), uri);
+                ParseDiag::Warn("uri", QCoreApplication::translate("Validation", "RebConnect always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it."), uri);
             }
         }
         return !private_key.isEmpty();

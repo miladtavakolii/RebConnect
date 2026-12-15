@@ -87,7 +87,7 @@ static void writeEntry(const QStringList &types) {
             QTextStream ts(&f);
             ts << "[Desktop Entry]\n"
                << "Type=Application\n"
-               << "Name=Throne\n"
+               << "Name=RebConnect\n"
                << "Icon=" << iconTarget() << "\n"
                << execLine() << "\n"
                << "MimeType=" << types.join(';') << ";\n"

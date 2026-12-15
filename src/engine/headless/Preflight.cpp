@@ -255,7 +255,7 @@ namespace Engine::Preflight {
         // ---- 1. build
 
         void preflightBuild(PreflightReport &report) {
-            QStringList fields{QStringLiteral("Throne " NKR_VERSION), QStringLiteral("Qt ") + QString::fromLatin1(qVersion()),
+            QStringList fields{QStringLiteral("RebConnect " NKR_VERSION), QStringLiteral("Qt ") + QString::fromLatin1(qVersion()),
                                QSysInfo::prettyProductName() + QLatin1Char(' ') + QSysInfo::currentCpuArchitecture()};
 #ifdef Q_OS_UNIX
             fields << QStringLiteral("kernel ") + QSysInfo::kernelVersion();
@@ -308,7 +308,7 @@ namespace Engine::Preflight {
                     if (!preflightWritable(path)) {
                         fails << shownPath + QStringLiteral(" is not writable by this user");
 #ifdef Q_OS_UNIX
-                        fixes << QStringLiteral("run Throne (and this check) as the owner of the data dir, or: sudo chown -R %1 %2")
+                        fixes << QStringLiteral("run RebConnect (and this check) as the owner of the data dir, or: sudo chown -R %1 %2")
                                      .arg(user, preflightQuote(wd));
 #else
                         fixes << QStringLiteral("give this user write access to it, or pass another --data-dir");
@@ -322,12 +322,12 @@ namespace Engine::Preflight {
                                          QStringLiteral(" (Throne refuses to run as root with it)");
                         } else {
                             warns << shownPath + QStringLiteral(": ") + open.join(QStringLiteral("; ")) +
-                                         QStringLiteral(", so other users can change the settings that name the programs Throne starts");
+                                         QStringLiteral(", so other users can change the settings that name the programs RebConnect starts");
                         }
                         fixes << QStringLiteral("chmod go-w %1").arg(preflightQuote(path));
                     }
                     if (owner != ::geteuid()) {
-                        warns << QStringLiteral("%1 is owned by uid %2, who controls Throne's settings").arg(shownPath).arg(owner);
+                        warns << QStringLiteral("%1 is owned by uid %2, who controls RebConnect's settings").arg(shownPath).arg(owner);
                     }
 #endif
                 };
@@ -406,7 +406,7 @@ namespace Engine::Preflight {
             const qint64 hello = HeadlessInstance::Hello(dataDir.wd, QStringLiteral("--check"), preflightHelloMs);
             if (hello > 0) {
                 instance.pid = hello;
-                instance.who = QStringLiteral("the headless Throne of this data dir");
+                instance.who = QStringLiteral("the headless RebConnect of this data dir");
                 preflightAskHealth(dataDir, &instance);
                 QString status;
                 if (instance.health) {
@@ -418,7 +418,7 @@ namespace Engine::Preflight {
                             status);
                 return instance;
             }
-            const QString answered = hello == 0 ? QStringLiteral("; something that is not a headless Throne answered on its instance socket")
+            const QString answered = hello == 0 ? QStringLiteral("; something that is not a headless RebConnect answered on its instance socket")
                                                 : QString();
             if (ownerPid <= 0) {
                 report.ok(QStringLiteral("instance: none") + answered);
@@ -430,11 +430,11 @@ namespace Engine::Preflight {
             }
             instance.pid = ownerPid;
             const bool gui = ownerMode == QLatin1String("gui");
-            instance.who = gui ? QStringLiteral("the Throne window that uses this data dir") : QStringLiteral("the owner of this data dir");
+            instance.who = gui ? QStringLiteral("the RebConnect window that uses this data dir") : QStringLiteral("the owner of this data dir");
             if (gui) {
                 report.warn(QStringLiteral("instance: the Throne window holds this data dir: %1; Throne --headless exits 3 while it runs")
                                 .arg(described),
-                            {QStringLiteral("quit the Throne window, or pass another --data-dir")});
+                            {QStringLiteral("quit the RebConnect window, or pass another --data-dir")});
             } else if (ownerMode == QLatin1String("headless")) {
                 report.info(QStringLiteral("instance: %1 holds the data dir but did not answer (still starting, or busy)").arg(described) +
                             answered);
@@ -528,7 +528,7 @@ namespace Engine::Preflight {
             Configs::SettingsValues settings;
             const QString dbFile = QDir(dataDir.configDir).absoluteFilePath(QStringLiteral("throne.db"));
             const QString shown = preflightNative(dbFile);
-            const QString advice = QStringLiteral("make %1 and its -wal and -shm files readable and writable by the user Throne runs as").arg(shown);
+            const QString advice = QStringLiteral("make %1 and its -wal and -shm files readable and writable by the user RebConnect runs as").arg(shown);
             const QFileInfo info(dbFile);
             if (!info.exists()) {
                 report.info(QStringLiteral("settings: no database yet (%1); the checks below use the defaults").arg(shown));
@@ -544,7 +544,7 @@ namespace Engine::Preflight {
                     const QString what = read.read ? QStringLiteral("read from %1").arg(shown)
                                                    : QStringLiteral("none saved yet in %1; the checks below use the defaults").arg(shown);
                     if (denied) {
-                        report.fail(QStringLiteral("settings: %1, but this user cannot write it (or its -wal and -shm files); Throne "
+                        report.fail(QStringLiteral("settings: %1, but this user cannot write it (or its -wal and -shm files); RebConnect "
                                                    "--headless exits 78")
                                         .arg(what),
                                     {advice});
@@ -569,7 +569,7 @@ namespace Engine::Preflight {
             const QString statsFile = QDir(dataDir.configDir).absoluteFilePath(QStringLiteral("throne_stats.db"));
             if (Configs::DbFilesDenied(statsFile)) {
                 report.warn(QStringLiteral("settings: this user cannot read and write %1 (traffic statistics)").arg(preflightNative(statsFile)),
-                            {QStringLiteral("make %1 and its -wal and -shm files readable and writable by the user Throne runs as")
+                            {QStringLiteral("make %1 and its -wal and -shm files readable and writable by the user RebConnect runs as")
                                  .arg(preflightNative(statsFile))});
             }
             return settings;
@@ -587,11 +587,11 @@ namespace Engine::Preflight {
             QStringList fixes;
 #ifdef Q_OS_LINUX
             fixes << QStringLiteral("install OpenSSL 3 (Debian and Ubuntu: libssl3; Fedora: openssl-libs; Alpine: libssl3), and keep the "
-                                    "release's usr/plugins/tls directory next to Throne");
+                                    "release's usr/plugins/tls directory next to RebConnect");
 #else
-            fixes << QStringLiteral("reinstall Throne: its TLS plugin is missing");
+            fixes << QStringLiteral("reinstall RebConnect: its TLS plugin is missing");
 #endif
-            report.fail(QStringLiteral("TLS: no usable TLS backend (%1); subscription updates and the other downloads Throne makes fail")
+            report.fail(QStringLiteral("TLS: no usable TLS backend (%1); subscription updates and the other downloads RebConnect makes fail")
                             .arg(backends.isEmpty() ? QStringLiteral("none found")
                                                     : QStringLiteral("found: ") + backends.join(QStringLiteral(", "))),
                         fixes);
@@ -639,7 +639,7 @@ namespace Engine::Preflight {
             const QFileInfo info(core.path);
             if (!info.exists()) {
                 report.fail(QStringLiteral("core: %1 is missing").arg(shown),
-                            {QStringLiteral("reinstall Throne: ThroneCore must sit next to the Throne binary")});
+                            {QStringLiteral("reinstall RebConnect: ThroneCore must sit next to the RebConnect binary")});
                 return core;
             }
             if (!info.isFile() || !info.isExecutable()) {
@@ -648,7 +648,7 @@ namespace Engine::Preflight {
                             {QStringLiteral("chmod +x %1").arg(preflightQuote(core.path))});
 #else
                 report.fail(QStringLiteral("core: %1 is not an executable file").arg(shown),
-                            {QStringLiteral("reinstall Throne")});
+                            {QStringLiteral("reinstall RebConnect")});
 #endif
                 return core;
             }
@@ -694,11 +694,11 @@ namespace Engine::Preflight {
             if (!core.reported) {
                 const int code = process.exitCode();
                 if (error.contains(QLatin1String("parent check"))) {
-                    report.fail(QStringLiteral("core: %1 refuses to run under this Throne").arg(shown) + errorSuffix,
-                                {QStringLiteral("Throne and ThroneCore must come from the same release and sit in the same directory")});
+                    report.fail(QStringLiteral("core: %1 refuses to run under this RebConnect").arg(shown) + errorSuffix,
+                                {QStringLiteral("RebConnect and ThroneCore must come from the same release and sit in the same directory")});
                 } else if (code == 0 || error.contains(QLatin1String("THRONE_CORE_SOCKET"))) {
                     report.warn(QStringLiteral("core: %1 does not support --check (an older ThroneCore?)").arg(shown) + skipped,
-                                {QStringLiteral("install Throne and ThroneCore from the same release")});
+                                {QStringLiteral("install RebConnect and ThroneCore from the same release")});
                 } else {
                     report.fail(QStringLiteral("core: %1 exited with code %2").arg(shown).arg(code) + errorSuffix, buildFix);
                 }
@@ -773,12 +773,12 @@ namespace Engine::Preflight {
             Q_UNUSED(core)
             Q_UNUSED(corePath)
             if (Configs::KnownAdmin().value_or(false)) {
-                report.ok(QStringLiteral("Tun: available (Throne runs elevated)"));
+                report.ok(QStringLiteral("Tun: available (RebConnect runs elevated)"));
             } else if (preflightCoreGranted()) {
                 report.ok(QStringLiteral("Tun: available (the core runs elevated through its scheduled task)"));
             } else {
-                report.warn(QStringLiteral("Tun: unavailable: neither Throne nor its core runs elevated") + preflightGrantState() + remembered,
-                            {QStringLiteral("grant the core administrator rights once from the Throne window (Tun mode asks for it), run "
+                report.warn(QStringLiteral("Tun: unavailable: neither RebConnect nor its core runs elevated") + preflightGrantState() + remembered,
+                            {QStringLiteral("grant the core administrator rights once from the RebConnect window (Tun mode asks for it), run "
                                             "Throne from an elevated prompt, or as a Windows service (Throne --headless --service)")});
             }
 #else
@@ -819,7 +819,7 @@ namespace Engine::Preflight {
                 if (euid != 0) {
                     problems << QStringLiteral("the core does not run as root");
                     fixes << preflightElevationFixes(
-                        {QStringLiteral("run Throne as root (a root systemd unit), or make the core setuid root: sudo chown root:root %1 && "
+                        {QStringLiteral("run RebConnect as root (a root systemd unit), or make the core setuid root: sudo chown root:root %1 && "
                                         "sudo chmod u+s %1")
                              .arg(corePath)});
                     if (netAdmin == true) fixes << QStringLiteral("a unit that grants capabilities instead of root cannot use it");
@@ -865,13 +865,13 @@ namespace Engine::Preflight {
             Q_UNUSED(core)
             Q_UNUSED(corePath)
             if (Configs::KnownAdmin().value_or(false)) {
-                report.ok(QStringLiteral("kill switch: available (Throne runs elevated); ") + setting);
+                report.ok(QStringLiteral("kill switch: available (RebConnect runs elevated); ") + setting);
             } else if (preflightCoreGranted()) {
                 report.ok(QStringLiteral("kill switch: available (the core runs elevated through its scheduled task); ") + setting);
             } else {
-                report.warn(QStringLiteral("kill switch: unavailable: neither Throne nor its core runs elevated") + preflightGrantState() +
+                report.warn(QStringLiteral("kill switch: unavailable: neither RebConnect nor its core runs elevated") + preflightGrantState() +
                                 QStringLiteral("; ") + setting,
-                            {QStringLiteral("grant the core administrator rights once from the Throne window, run Throne elevated, or "
+                            {QStringLiteral("grant the core administrator rights once from the RebConnect window, run RebConnect elevated, or "
                                             "as a Windows service (Throne --headless --service)")});
             }
 #else
@@ -945,7 +945,7 @@ namespace Engine::Preflight {
             switch (api.key) {
                 case PreflightApi::Key::Settings:
                     if (RemoteApi::KeyFromText(settings.remote_api_key).isEmpty()) {
-                        report.warn(QStringLiteral("API key: remote_api_key in the settings is missing or invalid, so the Throne API will not "
+                        report.warn(QStringLiteral("API key: remote_api_key in the settings is missing or invalid, so the RebConnect API will not "
                                                    "listen (key_invalid)"),
                                     {QStringLiteral("pass --api-key-file FILE (create one with: thronectl keygen -o FILE)")});
                     } else {
@@ -978,7 +978,7 @@ namespace Engine::Preflight {
                     if (file.error.isEmpty()) {
                         report.ok(QStringLiteral("API key: %1").arg(shown));
                     } else {
-                        report.warn(QStringLiteral("API key: %1 is not usable (%2), so the Throne API may not listen").arg(shown, file.error),
+                        report.warn(QStringLiteral("API key: %1 is not usable (%2), so the RebConnect API may not listen").arg(shown, file.error),
                                     {QStringLiteral("delete it to have a new key created at the next start, or write one with: thronectl "
                                                     "keygen -o %1")
                                          .arg(preflightQuote(api.keyFile))});
@@ -1085,7 +1085,7 @@ namespace Engine::Preflight {
 
         // Why a running headless owner is not the holder, for the FAIL line.
         QString preflightNotHeldNote(const PreflightInstance &instance, const PreflightListener &listener) {
-            const QString owner = QStringLiteral("; the headless Throne of this data dir (PID %1)").arg(instance.pid);
+            const QString owner = QStringLiteral("; the headless RebConnect of this data dir (PID %1)").arg(instance.pid);
             if (!listener.api) return owner + QStringLiteral(" runs no profile now");
             QString note;
             if (instance.apiState == QLatin1String("listening") || instance.apiState == QLatin1String("address_missing")) {
@@ -1123,7 +1123,7 @@ namespace Engine::Preflight {
             QList<PreflightListener> listeners;
             if (api.enabled) {
                 PreflightListener listener;
-                listener.label = QStringLiteral("the Throne API, ") + api.source;
+                listener.label = QStringLiteral("the RebConnect API, ") + api.source;
                 listener.address = api.bind;
                 listener.port = api.port;
                 listener.change = QStringLiteral("pick another: --api-listen 127.0.0.1:PORT");
@@ -1132,7 +1132,7 @@ namespace Engine::Preflight {
                 listener.api = true;
                 listeners << listener;
             } else {
-                report.info(QStringLiteral("port: the Throne API is off (%1)").arg(api.source));
+                report.info(QStringLiteral("port: the RebConnect API is off (%1)").arg(api.source));
             }
 
             if (settings.disable_mixed_inbound) {
@@ -1288,14 +1288,14 @@ namespace Engine::Preflight {
 #endif
             if (const auto other = Sys::HostPresence::OtherHeadless(); other.has_value()) {
                 if (QDir::cleanPath(other->dataDir).compare(QDir::cleanPath(dataDir.wd.absolutePath()), pathCase) == 0) {
-                    report.info(QStringLiteral("host: the headless Throne of this data dir runs (PID %1)").arg(other->pid));
+                    report.info(QStringLiteral("host: the headless RebConnect of this data dir runs (PID %1)").arg(other->pid));
                 } else {
-                    report.info(QStringLiteral("host: another headless Throne runs on this computer (PID %1, data dir %2, version %3); only "
-                                               "one Throne can run Tun at a time")
+                    report.info(QStringLiteral("host: another headless RebConnect runs on this computer (PID %1, data dir %2, version %3); only "
+                                               "one RebConnect can run Tun at a time")
                                     .arg(QString::number(other->pid), preflightNative(other->dataDir), other->version));
                 }
             } else {
-                report.info(QStringLiteral("host: no other headless Throne on this computer"));
+                report.info(QStringLiteral("host: no other headless RebConnect on this computer"));
             }
             const QString conflict = Sys::HostTun::Conflict(settings.vpn_tun_ipv4_cidr, 0);
             if (conflict.isEmpty()) {
@@ -1315,7 +1315,7 @@ namespace Engine::Preflight {
                                  .arg(lanOwner)});
             } else {
                 report.warn(QStringLiteral("Tun owner: %1").arg(conflict),
-                            {QStringLiteral("stop the other Throne or VPN before turning Tun on; when it only holds the Tun address, "
+                            {QStringLiteral("stop the other RebConnect or VPN before turning Tun on; when it only holds the Tun address, "
                                             "thronectl settings set tun_ipv4_cidr=CIDR also works")});
             }
         }
@@ -1352,19 +1352,19 @@ namespace Engine::Preflight {
             if (options.service) {
                 parts << QStringLiteral("the Windows SCM (--service: start progress, RUNNING and the exit code are reported)");
                 mode = HeadlessCli::RestartMode::Exit;
-                why = QStringLiteral("--service: the service's recovery actions start Throne again (sc failure, sc failureflag 1)");
+                why = QStringLiteral("--service: the service's recovery actions start RebConnect again (sc failure, sc failureflag 1)");
             } else if (parts.isEmpty()) {
                 parts << QStringLiteral("none (Throne --headless --service runs under the Windows SCM, where a restart request exits with 75 "
                                         "for the service's recovery actions)");
             }
-            const QString execText = QStringLiteral("starts Throne again as a new process, which waits for this one to exit");
+            const QString execText = QStringLiteral("starts RebConnect again as a new process, which waits for this one to exit");
 #else
             if (parts.isEmpty()) parts << QStringLiteral("no service manager detected");
-            const QString execText = QStringLiteral("re-executes Throne in place");
+            const QString execText = QStringLiteral("re-executes RebConnect in place");
 #endif
             const QString restart = mode == HeadlessCli::RestartMode::Exec
                                         ? execText
-                                        : QStringLiteral("exits with 75 for the service manager to start Throne again");
+                                        : QStringLiteral("exits with 75 for the service manager to start RebConnect again");
             report.info(QStringLiteral("supervisor: %1; a restart request %2 (restart mode %3: %4)")
                             .arg(parts.join(QStringLiteral(", ")), restart, HeadlessCli::RestartModeName(mode), why));
         }

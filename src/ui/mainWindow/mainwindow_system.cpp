@@ -218,7 +218,7 @@ void MainWindow::on_menu_exit_triggered() {
         if (!launched) {
             exitController()->setExitInProgress(false);
             exit_reason = ExitReason::None;
-            MW_show_log(tr("Restart as administrator was cancelled, Throne keeps running"));
+            MW_show_log(tr("Restart as administrator was cancelled, RebConnect keeps running"));
             return;
         }
         relaunched = true;
@@ -230,7 +230,7 @@ void MainWindow::on_menu_exit_triggered() {
             exitController()->setExitInProgress(false);
             exit_reason = ExitReason::None;
             if (code == -1) {
-                MW_show_log(tr("The update was cancelled, Throne keeps running"));
+                MW_show_log(tr("The update was cancelled, RebConnect keeps running"));
             } else {
                 MessageBoxWarning(QObject::tr("Update"), Sys::CoreElevation::ResultText(code));
             }
@@ -300,7 +300,7 @@ void MainWindow::show_startstop_menu() {
 
 void MainWindow::confirm_disable_kill_switch() {
     auto *box = new QMessageBox(QMessageBox::Warning, tr("Disable kill switch"),
-                                tr("Turn off the kill switch? Traffic that does not go through Throne will no longer be blocked."),
+                                tr("Turn off the kill switch? Traffic that does not go through RebConnect will no longer be blocked."),
                                 QMessageBox::NoButton, this);
     box->setAttribute(Qt::WA_DeleteOnClose);
     auto *disable = box->addButton(tr("Disable kill switch"), QMessageBox::DestructiveRole);
@@ -481,7 +481,7 @@ void MainWindow::CheckUpdate() {
     // Releases carry no checksum or signature, so TLS is all that vouches for the download URL and the archive.
     HttpGetOptions options;
     options.strictTls = true;
-    auto resp = NetworkRequestHelper::HttpGet("https://api.github.com/repos/throneproj/Throne/releases", options);
+    auto resp = NetworkRequestHelper::HttpGet("https://api.github.com/repos/rebeccapanel/RebConnect/releases", options);
     if (!resp.error.isEmpty()) {
         runOnUiThread([=,this] {
             MessageBoxWarning(QObject::tr("Update"), QObject::tr("Requesting update error: %1").arg(resp.error + "\n" + resp.data));
@@ -516,7 +516,7 @@ void MainWindow::CheckUpdate() {
 
     options.headers = {{"Accept", "application/vnd.github.raw+json"}};
     const auto changelog = NetworkRequestHelper::HttpGet(
-        QStringLiteral("https://api.github.com/repos/throneproj/Throne/contents/CHANGELOG.md?ref=") +
+        QStringLiteral("https://api.github.com/repos/rebeccapanel/RebConnect/contents/CHANGELOG.md?ref=") +
             QString::fromLatin1(QUrl::toPercentEncoding(release_tag)), options);
     const auto notes = changelog.error.isEmpty() ? releaseNotes(QString::fromUtf8(changelog.data), release_tag) : QString();
 
@@ -530,7 +530,7 @@ void MainWindow::CheckUpdate() {
 #endif
         allow_updater = allow_updater && !headlessSameInstall;
         const auto notice = headlessSameInstall
-            ? tr("Update is unavailable while a background Throne (PID %1) runs from this installation; stop it first.").arg(headless->pid)
+            ? tr("Update is unavailable while a background RebConnect (PID %1) runs from this installation; stop it first.").arg(headless->pid)
             : QString();
         auto *dialog = new DialogUpdate(release_tag, pre_release, notes, QUrl(release_url), allow_updater, notice, this);
         dialog->setAttribute(Qt::WA_DeleteOnClose);

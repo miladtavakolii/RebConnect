@@ -110,7 +110,7 @@ namespace Sys::CoreElevation {
             // The autorun task's naming scheme, so one install of one user maps to one task and one folder.
             const QString seed = QDir::cleanPath(throneExe).toLower() + "|" + sid;
             const QString key = QString::fromLatin1(QCryptographicHash::hash(seed.toUtf8(), QCryptographicHash::Md5).toHex().left(8));
-            install.taskName = "Throne Core " + key;
+            install.taskName = "RebConnect Core " + key;
             const QString base = coreElevationBaseDir();
             if (!base.isEmpty() && !sid.isEmpty()) {
                 install.grantDir = base + "\\" + key;

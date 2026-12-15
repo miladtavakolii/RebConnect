@@ -2622,7 +2622,7 @@ namespace Configs {
         {
             const auto t = network.trimmed();
             if (t.isEmpty() || XrayNetworks.contains(NormalizeXrayNetwork(t))) return {};
-            return QCoreApplication::translate("Validation", "Throne does not support the Xray transport \"%1\". Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.").arg(t);
+            return QCoreApplication::translate("Validation", "RebConnect does not support the Xray transport \"%1\". Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.").arg(t);
         }
 
         QString XraySecurity(const QString& security)

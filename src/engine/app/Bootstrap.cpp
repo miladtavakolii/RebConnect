@@ -128,7 +128,7 @@ namespace Engine::Bootstrap {
             struct stat st{};
             if (::lstat(QFile::encodeName(path).constData(), &st) != 0) return false;
             if (S_ISSOCK(st.st_mode) && st.st_uid == ::geteuid()) return true;
-            LOG_WARN(QString("%1 is not a socket of this user, so it is not taken for an older Throne").arg(path));
+            LOG_WARN(QString("%1 is not a socket of this user, so it is not taken for an older RebConnect").arg(path));
             return false;
 #else
             Q_UNUSED(serverName)

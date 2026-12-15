@@ -352,7 +352,7 @@ namespace Engine {
         }
         // A Throne older than the lock, or a failed lock, leaves the instance socket as the only sign of a live owner.
         if (InstanceServer::HandOff(Bootstrap::InstanceServerName(dataDir.wd), {})) {
-            PrintError(QString("-dump-configs: a running Throne owns %1").arg(dataDir.wd.absolutePath()));
+            PrintError(QString("-dump-configs: a running RebConnect owns %1").arg(dataDir.wd.absolutePath()));
             return ExitCode::DataDirOwned;
         }
 

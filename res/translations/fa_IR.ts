@@ -200,7 +200,11 @@ Outbound: %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Include Throne logs</source>
+        <source>Include RebConnect logs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Saves the RebConnect log of this session as one file, including the core output shown in the Logs tab.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -222,10 +226,6 @@ Outbound: %4</source>
     <message>
         <source>Logs</source>
         <translation>گزارش‌ها</translation>
-    </message>
-    <message>
-        <source>Saves the Throne log of this session as one file, including the core output shown in the Logs tab.</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Save logs</source>
@@ -277,10 +277,6 @@ Outbound: %4</source>
     <message>
         <source>Community</source>
         <translation>جامعه</translation>
-    </message>
-    <message>
-        <source>Support Throne</source>
-        <translation>حمایت از Throne</translation>
     </message>
     <message>
         <source>Copy version info</source>
@@ -528,10 +524,6 @@ Outbound: %4</source>
         <translation>پیوندها و فایل‌ها</translation>
     </message>
     <message>
-        <source>Make Throne the throne:// link handler at every start.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Register throne:// links at startup</source>
         <translation type="unfinished"></translation>
     </message>
@@ -544,16 +536,8 @@ Outbound: %4</source>
         <translation>نصب</translation>
     </message>
     <message>
-        <source>Remove the throne:// handler Throne registered.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Uninstall</source>
         <translation>حذف نصب</translation>
-    </message>
-    <message>
-        <source>Add Throne to Open with for JSON and YAML config files at every start.</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Register config files at startup</source>
@@ -561,10 +545,6 @@ Outbound: %4</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registers the associations now, without waiting for the next start.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Remove the config file associations Throne added.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -740,6 +720,10 @@ Outbound: %4</source>
         <translation>فاصله همگام‌سازی</translation>
     </message>
     <message>
+        <source>Block all traffic outside RebConnect while it runs, even with no profile on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Create Backup</source>
         <translation type="unfinished"></translation>
     </message>
@@ -828,6 +812,30 @@ Outbound: %4</source>
         <translation>زبان</translation>
     </message>
     <message>
+        <source>Send RebConnect&apos;s own requests through the proxy</source>
+        <translation>ارسال درخواست‌های خود RebConnect از طریق پروکسی</translation>
+    </message>
+    <message>
+        <source>Ignore TLS errors in RebConnect&apos;s own requests</source>
+        <translation>نادیده گرفتن خطاهای TLS در درخواست‌های خود RebConnect</translation>
+    </message>
+    <message>
+        <source>Make RebConnect the throne:// link handler at every start.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove the throne:// handler RebConnect registered.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add RebConnect to Open with for JSON and YAML config files at every start.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove the config file associations RebConnect added.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Speed test mode</source>
         <translation>حالت تست سرعت</translation>
     </message>
@@ -914,10 +922,6 @@ Outbound: %4</source>
     <message>
         <source>Log Filtering</source>
         <translation>فیلتر گزارش‌ها</translation>
-    </message>
-    <message>
-        <source>Block all traffic outside Throne while it runs, even with no profile on.</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Kill switch</source>
@@ -1080,10 +1084,6 @@ Outbound: %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Not a valid Throne backup file.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Unsupported backup format version: %1.
 This backup may have been created with a newer version of the application.</source>
         <translation type="unfinished"></translation>
@@ -1114,7 +1114,7 @@ This backup may have been created with a newer version of the application.</sour
     </message>
     <message>
         <source>Search settings</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">جستجو در تنظیمات</translation>
     </message>
     <message>
         <source>Local proxy</source>
@@ -1170,10 +1170,6 @@ This backup may have been created with a newer version of the application.</sour
     </message>
     <message>
         <source>Select at least one part to include in the backup.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Throne Backup (*.thrbackup)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1245,10 +1241,6 @@ This backup may have been created with a newer version of the application.</sour
         <translation>عمومی</translation>
     </message>
     <message>
-        <source>Ignore TLS errors in Throne&apos;s own requests</source>
-        <translation>نادیده گرفتن خطاهای TLS در درخواست‌های خود Throne</translation>
-    </message>
-    <message>
         <source>Latency</source>
         <translation>تأخیر</translation>
     </message>
@@ -1293,10 +1285,6 @@ This backup may have been created with a newer version of the application.</sour
         <translation>راه‌اندازی مجدد پروکسی هنگام خاموش شدن پروکسی سیستم</translation>
     </message>
     <message>
-        <source>Send Throne&apos;s own requests through the proxy</source>
-        <translation>ارسال درخواست‌های خود Throne از طریق پروکسی</translation>
-    </message>
-    <message>
         <source>Speed Test</source>
         <translation>تست سرعت</translation>
     </message>
@@ -1307,10 +1295,6 @@ This backup may have been created with a newer version of the application.</sour
     <message>
         <source>Subscriptions</source>
         <translation>اشتراک‌ها</translation>
-    </message>
-    <message>
-        <source>Throne API</source>
-        <translation>Throne API</translation>
     </message>
     <message>
         <source>Updates and Downloads</source>
@@ -1360,11 +1344,6 @@ Select which parts to restore:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Each selected part replaces the current data. This cannot be undone.
-Throne will restart to complete the restore.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Restore</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1373,11 +1352,28 @@ Throne will restart to complete the restore.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Backup restored successfully. Throne will now restart for the changes to take effect.</source>
+        <source>Not a valid RebConnect backup file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RebConnect API</source>
+        <translation>RebConnect API</translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.thrbackup)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Each selected part replaces the current data. This cannot be undone.
+RebConnect will restart to complete the restore.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Backup restored successfully. RebConnect will now restart for the changes to take effect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <source>Skipped %n routing rule(s) that use conditions this version of Throne does not support.</source>
+        <source>Skipped %n routing rule(s) that use conditions this version of RebConnect does not support.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
         </translation>
@@ -1723,7 +1719,7 @@ Throne will restart to complete the restore.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Refresh this subscription every time Throne is opened, in addition to any update interval.</source>
+        <source>Refresh this subscription every time RebConnect is opened, in addition to any update interval.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3175,11 +3171,7 @@ Throne will restart to complete the restore.</source>
         <translation>میانبرها</translation>
     </message>
     <message>
-        <source>Throne API</source>
-        <translation type="unfinished">Throne API</translation>
-    </message>
-    <message>
-        <source>Enable the Throne API</source>
+        <source>Devices on your network can control RebConnect with this key. Your firewall may ask to allow RebConnect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3215,6 +3207,14 @@ Throne will restart to complete the restore.</source>
         <translation>به دستگاه‌های شبکهٔ محلی اجازه می‌دهد وارد کنند، حذف کنند، تنظیمات را تغییر دهند، پشتیبان بگیرند و بازیابی کنند.</translation>
     </message>
     <message>
+        <source>RebConnect API</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enable the RebConnect API</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Key</source>
         <translation type="unfinished">کلید</translation>
     </message>
@@ -3236,10 +3236,6 @@ Throne will restart to complete the restore.</source>
     </message>
     <message>
         <source>Status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Devices on your network can control Throne with this key. Your firewall may ask to allow Throne.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3287,7 +3283,7 @@ Throne will restart to complete the restore.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Scripts connect with thronectl or the Throne API library.</source>
+        <source>Scripts connect with thronectl or the RebConnect API library.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3780,10 +3776,6 @@ Throne will restart to complete the restore.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Paste a Throne route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Could not import this routing profile:
 </source>
         <translation type="unfinished"></translation>
@@ -4019,6 +4011,10 @@ Throne will restart to complete the restore.</source>
     <message>
         <source>Fallback delay</source>
         <translation>تأخیر جایگزین</translation>
+    </message>
+    <message>
+        <source>Paste a RebConnect route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Cancelling...</source>
@@ -4568,10 +4564,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>مسدود کردن</translation>
     </message>
     <message>
-        <source>Block the rest (Throne)</source>
-        <translation>مسدود کردن بقیه (Throne)</translation>
-    </message>
-    <message>
         <source>Built with %1</source>
         <translation>ساخته‌شده با %1</translation>
     </message>
@@ -4590,14 +4582,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Could not build the configuration: %1</source>
         <translation>پیکربندی ساخته نشد: %1</translation>
-    </message>
-    <message>
-        <source>DNS hijack (Throne)</source>
-        <translation>ربایش DNS (Throne)</translation>
-    </message>
-    <message>
-        <source>DNS inbound guard (Throne)</source>
-        <translation>محافظ ورودی DNS (Throne)</translation>
     </message>
     <message>
         <source>Destination: %1</source>
@@ -4620,10 +4604,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>دامنه</translation>
     </message>
     <message>
-        <source>Domain resolve (Throne)</source>
-        <translation>حل دامنه (Throne)</translation>
-    </message>
-    <message>
         <source>Domain: %1</source>
         <translation>دامنه: %1</translation>
     </message>
@@ -4638,10 +4618,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Error: %1</source>
         <translation>خطا: %1</translation>
-    </message>
-    <message>
-        <source>Extra Core goes direct (Throne)</source>
-        <translation>اتصال مستقیم هستهٔ اضافی (Throne)</translation>
     </message>
     <message>
         <source>Found %1, domain %2</source>
@@ -4678,10 +4654,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>L3 bridge copy of %1</source>
         <translation>کپی پل L3 از %1</translation>
-    </message>
-    <message>
-        <source>L3 bridge direct (Throne)</source>
-        <translation>اتصال مستقیم پل L3 (Throne)</translation>
     </message>
     <message>
         <source>Matched %1</source>
@@ -4732,6 +4704,46 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>توسط %1 رد شد</translation>
     </message>
     <message>
+        <source>Xray bridge (RebConnect)</source>
+        <translation>پل Xray (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Extra Core goes direct (RebConnect)</source>
+        <translation>اتصال مستقیم هستهٔ اضافی (RebConnect)</translation>
+    </message>
+    <message>
+        <source>System DNS (RebConnect)</source>
+        <translation>DNS سیستم (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Sniff (RebConnect)</source>
+        <translation>پویش (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Domain resolve (RebConnect)</source>
+        <translation>حل دامنه (RebConnect)</translation>
+    </message>
+    <message>
+        <source>DNS hijack (RebConnect)</source>
+        <translation>ربایش DNS (RebConnect)</translation>
+    </message>
+    <message>
+        <source>DNS inbound guard (RebConnect)</source>
+        <translation>محافظ ورودی DNS (RebConnect)</translation>
+    </message>
+    <message>
+        <source>L3 bridge direct (RebConnect)</source>
+        <translation>اتصال مستقیم پل L3 (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Tunnel gate (RebConnect)</source>
+        <translation>دروازهٔ تونل (RebConnect)</translation>
+    </message>
+    <message>
+        <source>Block the rest (RebConnect)</source>
+        <translation>مسدود کردن بقیه (RebConnect)</translation>
+    </message>
+    <message>
         <source>Resolve</source>
         <translation>حل دامنه</translation>
     </message>
@@ -4772,16 +4784,8 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>پویش</translation>
     </message>
     <message>
-        <source>Sniff (Throne)</source>
-        <translation>پویش (Throne)</translation>
-    </message>
-    <message>
         <source>Sniffed protocol</source>
         <translation>پروتکل پویش‌شده</translation>
-    </message>
-    <message>
-        <source>System DNS (Throne)</source>
-        <translation>DNS سیستم (Throne)</translation>
     </message>
     <message>
         <source>Test</source>
@@ -4812,20 +4816,12 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>تست ناموفق بود: %1</translation>
     </message>
     <message>
-        <source>Tunnel gate (Throne)</source>
-        <translation>دروازهٔ تونل (Throne)</translation>
-    </message>
-    <message>
         <source>Unknown outbound</source>
         <translation>خروجی ناشناخته</translation>
     </message>
     <message>
         <source>What a sniff rule finds in the connection&apos;s first packets.</source>
         <translation>آنچه قانون پویش در نخستین بسته‌های اتصال پیدا می‌کند.</translation>
-    </message>
-    <message>
-        <source>Xray bridge (Throne)</source>
-        <translation>پل Xray (Throne)</translation>
     </message>
     <message>
         <source>a protocol</source>
@@ -5191,8 +5187,8 @@ Close without saving?</source>
         <translation>به‌روزرسانی</translation>
     </message>
     <message>
-        <source>Throne %1 is available, you are using %2.</source>
-        <translation>نسخه %1 از Throne در دسترس است، نسخه فعلی شما %2 است.</translation>
+        <source>RebConnect %1 is available, you are using %2.</source>
+        <translation>نسخه %1 از RebConnect در دسترس است، نسخه فعلی شما %2 است.</translation>
     </message>
     <message>
         <source>Release notes are unavailable.</source>
@@ -5322,7 +5318,7 @@ Close without saving?</source>
         <translation>باز کردن در مرورگر</translation>
     </message>
     <message>
-        <source>This server requires single sign-on in a browser, which Throne does not support yet. Cancel here and use a profile with direct credentials, or supply an authentication cookie in the profile&apos;s advanced settings.</source>
+        <source>This server requires single sign-on in a browser, which RebConnect does not support yet. Cancel here and use a profile with direct credentials, or supply an authentication cookie in the profile&apos;s advanced settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6359,7 +6355,7 @@ Close without saving?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Xray full config (Throne adds a socks inbound and uses sing-box for tun/routing).</source>
+        <source>Xray full config (RebConnect adds a socks inbound and uses sing-box for tun/routing).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -7513,7 +7509,7 @@ Close without saving?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Token the core generates itself; bind Throne OTP entries in the main editor.</source>
+        <source>Token the core generates itself; bind RebConnect OTP entries in the main editor.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8844,15 +8840,15 @@ Close without saving?</source>
 <context>
     <name>Engine::ConnectionManager</name>
     <message>
-        <source>A background Throne (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
-        <translation>حالت Tun روی این رایانه در اختیار یک Throne پس‌زمینه (PID %1) است؛ آن را متوقف کنید یا از thronectl استفاده کنید.</translation>
+        <source>A background RebConnect (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
+        <translation>حالت Tun روی این رایانه در اختیار یک RebConnect پس‌زمینه (PID %1) است؛ آن را متوقف کنید یا از thronectl استفاده کنید.</translation>
     </message>
 </context>
 <context>
     <name>Engine::CoreSupervisor</name>
     <message>
-        <source>Throne could not open the local channel the core connects to (%1), so no profile can start.</source>
-        <translation>Throne نتوانست کانال محلی‌ای را که هسته به آن وصل می‌شود باز کند (%1)، بنابراین هیچ نمایه‌ای نمی‌تواند شروع شود.</translation>
+        <source>RebConnect could not open the local channel the core connects to (%1), so no profile can start.</source>
+        <translation>RebConnect نتوانست کانال محلی‌ای را که هسته به آن وصل می‌شود باز کند (%1)، بنابراین هیچ نمایه‌ای نمی‌تواند شروع شود.</translation>
     </message>
     <message>
         <source>Core unavailable</source>
@@ -8940,12 +8936,12 @@ Close without saving?</source>
 <context>
     <name>GuiStartup</name>
     <message>
-        <source>Throne is running in the background</source>
-        <translation>Throne در پس‌زمینه در حال اجراست</translation>
+        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
+        <translation>یک RebConnect پس‌زمینه (PID %1) روی این رایانه در حال اجراست (پوشه داده: %2). تا زمانی که اجرا می‌شود، حالت Tun در اینجا در دسترس نیست؛ آن را متوقف کنید یا از thronectl استفاده کنید.</translation>
     </message>
     <message>
-        <source>A background Throne (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
-        <translation>یک Throne پس‌زمینه (PID %1) روی این رایانه در حال اجراست (پوشه داده: %2). تا زمانی که اجرا می‌شود، حالت Tun در اینجا در دسترس نیست؛ آن را متوقف کنید یا از thronectl استفاده کنید.</translation>
+        <source>RebConnect is running in the background</source>
+        <translation>RebConnect در پس‌زمینه در حال اجراست</translation>
     </message>
 </context>
 <context>
@@ -9744,6 +9740,30 @@ Error: %1</source>
         <translation>لطفاً به هسته دسترسی ریشه بدهید</translation>
     </message>
     <message>
+        <source>The core did not get administrator rights, although they were granted. The log shows why.
+
+Restart RebConnect as administrator to use Tun mode and the kill switch.</source>
+        <translation>هسته با وجود اعطای دسترسی، با دسترسی مدیر اجرا نشد. علت در گزارش آمده است.
+
+برای استفاده از حالت Tun و کیل سوییچ، RebConnect را با دسترسی مدیر دوباره اجرا کنید.</translation>
+    </message>
+    <message>
+        <source>Tun mode and the kill switch need the core to run with administrator rights.
+
+Grant them once with a Windows confirmation; RebConnect itself keeps running as a standard user.</source>
+        <translation>حالت Tun و کیل سوییچ نیاز دارند که هسته با دسترسی مدیر اجرا شود.
+
+یک بار با تأیید ویندوز این دسترسی را بدهید؛ خود RebConnect همچنان به‌عنوان کاربر عادی اجرا می‌شود.</translation>
+    </message>
+    <message>
+        <source>RebConnect can restart as administrator instead.</source>
+        <translation>به‌جای آن می‌توانید RebConnect را با دسترسی مدیر دوباره اجرا کنید.</translation>
+    </message>
+    <message>
+        <source>Please run RebConnect as admin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Requesting permission</source>
         <translation>درخواست دسترسی</translation>
     </message>
@@ -9868,11 +9888,15 @@ Error: %1</source>
         <translation>کپی شد</translation>
     </message>
     <message>
-        <source>Restart as administrator was cancelled, Throne keeps running</source>
+        <source>Restart as administrator was cancelled, RebConnect keeps running</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Turn off the kill switch? Traffic that does not go through Throne will no longer be blocked.</source>
+        <source>The update was cancelled, RebConnect keeps running</source>
+        <translation>به‌روزرسانی لغو شد، RebConnect به کار خود ادامه می‌دهد</translation>
+    </message>
+    <message>
+        <source>Turn off the kill switch? Traffic that does not go through RebConnect will no longer be blocked.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9902,6 +9926,10 @@ Error: %1</source>
     <message>
         <source>Failed to install the dashboard</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update is unavailable while a background RebConnect (PID %1) runs from this installation; stop it first.</source>
+        <translation>تا زمانی که یک RebConnect پس‌زمینه (PID %1) از همین نصب اجرا می‌شود، به‌روزرسانی در دسترس نیست؛ ابتدا آن را متوقف کنید.</translation>
     </message>
     <message>
         <source>Last download request has not finished yet</source>
@@ -9950,10 +9978,6 @@ Error: %1</source>
     <message>
         <source>Unable to capture screen</source>
         <translation>ناتوانی در ضبط صفحه</translation>
-    </message>
-    <message>
-        <source>Please run Throne as admin</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Hide window</source>
@@ -10010,10 +10034,6 @@ Error: %1</source>
     <message>
         <source>Geo asset files are already being downloaded.</source>
         <translation>فایل‌های داده‌های جغرافیایی در حال دانلود هستند.</translation>
-    </message>
-    <message>
-        <source>Update is unavailable while a background Throne (PID %1) runs from this installation; stop it first.</source>
-        <translation>تا زمانی که یک Throne پس‌زمینه (PID %1) از همین نصب اجرا می‌شود، به‌روزرسانی در دسترس نیست؛ ابتدا آن را متوقف کنید.</translation>
     </message>
     <message>
         <source>Kill switch is blocking traffic</source>
@@ -10265,18 +10285,6 @@ Error: %1</source>
         <translation>هسته به آزمایش پاسخ نداد</translation>
     </message>
     <message>
-        <source>Tun mode and the kill switch need the core to run with administrator rights.
-
-Grant them once with a Windows confirmation; Throne itself keeps running as a standard user.</source>
-        <translation>حالت Tun و کیل سوییچ نیاز دارند که هسته با دسترسی مدیر اجرا شود.
-
-یک بار با تأیید ویندوز این دسترسی را بدهید؛ خود Throne همچنان به‌عنوان کاربر عادی اجرا می‌شود.</translation>
-    </message>
-    <message>
-        <source>The update was cancelled, Throne keeps running</source>
-        <translation>به‌روزرسانی لغو شد، Throne به کار خود ادامه می‌دهد</translation>
-    </message>
-    <message>
         <source>Service check</source>
         <translation>بررسی سرویس‌ها</translation>
     </message>
@@ -10299,18 +10307,6 @@ Grant them once with a Windows confirmation; Throne itself keeps running as a st
     <message>
         <source>Service check failed: %1</source>
         <translation>بررسی سرویس‌ها ناموفق بود: %1</translation>
-    </message>
-    <message>
-        <source>The core did not get administrator rights, although they were granted. The log shows why.
-
-Restart Throne as administrator to use Tun mode and the kill switch.</source>
-        <translation>هسته با وجود اعطای دسترسی، با دسترسی مدیر اجرا نشد. علت در گزارش آمده است.
-
-برای استفاده از حالت Tun و کیل سوییچ، Throne را با دسترسی مدیر دوباره اجرا کنید.</translation>
-    </message>
-    <message>
-        <source>Throne can restart as administrator instead.</source>
-        <translation>به‌جای آن می‌توانید Throne را با دسترسی مدیر دوباره اجرا کنید.</translation>
     </message>
     <message>
         <source>Restart as administrator</source>
@@ -11795,6 +11791,26 @@ Direct: %2</source>
         <translation type="unfinished">تغییر %1:</translation>
     </message>
     <message>
+        <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
+
+Windows then ignores the adapter binding that keeps RebConnect&apos;s own connections out of the Tun, so they loop back into it and fail.
+
+To fix this, share the hotspot from the throne-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
+        <translation>فورواردینگ IPv4 برای آداپتور شبکهٔ «%1» روشن است، معمولاً چون هات‌اسپات موبایل یا اشتراک‌گذاری اتصال اینترنت (ICS) آن را به اشتراک گذاشته است.
+
+در این حالت ویندوز بایند شدن به آداپتور را که اتصال‌های خود RebConnect را بیرون از Tun نگه می‌دارد نادیده می‌گیرد، پس این اتصال‌ها دوباره وارد Tun می‌شوند و شکست می‌خورند.
+
+برای رفع این مشکل، هات‌اسپات را به‌جای «%1» از آداپتور throne-tun به اشتراک بگذارید (Settings &gt; Mobile hotspot &gt; Share my internet connection from)، یا هنگام استفاده از حالت Tun هات‌اسپات را خاموش کنید.</translation>
+    </message>
+    <message>
+        <source>After Tun stopped, RebConnect could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
+
+RebConnect keeps retrying in the background, and restarting RebConnect retries as well.</source>
+        <translation>پس از توقف Tun، RebConnect نتوانست سرورهای DNS این سرویس‌های شبکه را بازگرداند: %1. تا زمان بازگردانی، ممکن است وب‌سایت‌ها باز نشوند.
+
+RebConnect در پس‌زمینه دوباره تلاش می‌کند و راه‌اندازی دوباره RebConnect هم دوباره تلاش می‌کند.</translation>
+    </message>
+    <message>
         <source>Core exited, cleaning up...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11851,12 +11867,12 @@ Direct: %2</source>
         <translation>دانلود متوقف شد: به مدت %1 ثانیه داده‌ای دریافت نشد.</translation>
     </message>
     <message>
-        <source>Throne needs at least one group.</source>
-        <translation>Throne دست‌کم به یک گروه نیاز دارد.</translation>
-    </message>
-    <message>
         <source>This group&apos;s subscription is being updated. Try again when it finishes.</source>
         <translation>اشتراک این گروه در حال به‌روزرسانی است. پس از پایان آن دوباره تلاش کنید.</translation>
+    </message>
+    <message>
+        <source>RebConnect needs at least one group.</source>
+        <translation>RebConnect دست‌کم به یک گروه نیاز دارد.</translation>
     </message>
     <message>
         <source>Close the editor of this group or of one of its profiles first.</source>
@@ -12035,20 +12051,16 @@ Direct: %2</source>
         <translation>شناخته‌شده به‌عنوان %1</translation>
     </message>
     <message>
-        <source>The custom Xray config uses the tag &quot;%1&quot;, which Throne also generates for another Xray profile; rename it in the custom config</source>
-        <translation>پیکربندی سفارشی Xray از برچسب «%1» استفاده می‌کند که Throne آن را برای یک نمایهٔ Xray دیگر هم می‌سازد؛ نام آن را در پیکربندی سفارشی تغییر دهید</translation>
-    </message>
-    <message>
-        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which Throne generates for another Xray profile; make the selector more specific in the custom config</source>
-        <translation>انتخابگر «%1» در پیکربندی سفارشی Xray با «%2» هم تطبیق دارد که Throne آن را برای یک نمایهٔ Xray دیگر می‌سازد؛ انتخابگر را در پیکربندی سفارشی دقیق‌تر کنید</translation>
-    </message>
-    <message>
         <source>These groups use a profile being deleted as their front or landing proxy. It will be removed from them, so they will connect without it:</source>
         <translation>این گروه‌ها از نمایه‌ای که حذف می‌شود به‌عنوان پروکسی front یا پروکسی مقصد استفاده می‌کنند. این نمایه از آن‌ها برداشته می‌شود و بدون آن وصل خواهند شد:</translation>
     </message>
     <message>
         <source>These groups used a deleted profile as their front or landing proxy. It was removed from them, so they connect without it:</source>
         <translation>این گروه‌ها از یک نمایهٔ حذف‌شده به‌عنوان پروکسی front یا پروکسی مقصد استفاده می‌کردند. این نمایه از آن‌ها برداشته شد و اکنون بدون آن وصل می‌شوند:</translation>
+    </message>
+    <message>
+        <source>RebConnect is shutting down, so the settings were not saved.</source>
+        <translation>RebConnect در حال بسته شدن است، بنابراین تنظیمات ذخیره نشد.</translation>
     </message>
     <message>
         <source>%1 (front proxy)</source>
@@ -12065,10 +12077,6 @@ Direct: %2</source>
     <message>
         <source>Two of these settings would use the same port. Choose a different port, then try again.</source>
         <translation>دو مورد از این تنظیمات از یک پورت استفاده می‌کنند. پورت دیگری انتخاب کنید و دوباره تلاش کنید.</translation>
-    </message>
-    <message>
-        <source>Throne is shutting down, so the settings were not saved.</source>
-        <translation>Throne در حال بسته شدن است، بنابراین تنظیمات ذخیره نشد.</translation>
     </message>
     <message>
         <source>the routing profiles are open for editing</source>
@@ -12219,28 +12227,8 @@ Direct: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
-
-Windows then ignores the adapter binding that keeps Throne&apos;s own connections out of the Tun, so they loop back into it and fail.
-
-To fix this, share the hotspot from the throne-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
-        <translation>فورواردینگ IPv4 برای آداپتور شبکهٔ «%1» روشن است، معمولاً چون هات‌اسپات موبایل یا اشتراک‌گذاری اتصال اینترنت (ICS) آن را به اشتراک گذاشته است.
-
-در این حالت ویندوز بایند شدن به آداپتور را که اتصال‌های خود Throne را بیرون از Tun نگه می‌دارد نادیده می‌گیرد، پس این اتصال‌ها دوباره وارد Tun می‌شوند و شکست می‌خورند.
-
-برای رفع این مشکل، هات‌اسپات را به‌جای «%1» از آداپتور throne-tun به اشتراک بگذارید (Settings &gt; Mobile hotspot &gt; Share my internet connection from)، یا هنگام استفاده از حالت Tun هات‌اسپات را خاموش کنید.</translation>
-    </message>
-    <message>
         <source>System DNS not restored</source>
         <translation>DNS سیستم بازگردانده نشد</translation>
-    </message>
-    <message>
-        <source>After Tun stopped, Throne could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
-
-Throne keeps retrying in the background, and restarting Throne retries as well.</source>
-        <translation>پس از توقف Tun، Throne نتوانست سرورهای DNS این سرویس‌های شبکه را بازگرداند: %1. تا زمان بازگردانی، ممکن است وب‌سایت‌ها باز نشوند.
-
-Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌اندازی دوباره Throne هم دوباره تلاش می‌کند.</translation>
     </message>
     <message>
         <source>No profile can be used to build the routing configuration: add a proxy profile first.</source>
@@ -12555,7 +12543,7 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Configure a proxy through Throne&apos;s chain instead, ignored: %1</source>
+        <source>Configure a proxy through RebConnect&apos;s chain instead, ignored: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13046,11 +13034,11 @@ Deleted %5 Profiles:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The statistics database is unusable (%1). Statistics are paused for this session and the file will be rebuilt when Throne restarts.</source>
+        <source>The statistics database is unusable (%1). Statistics are paused for this session and the file will be rebuilt when RebConnect restarts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Writing statistics keeps failing (%1). Statistics are paused until Throne restarts.</source>
+        <source>Writing statistics keeps failing (%1). Statistics are paused until RebConnect restarts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13465,19 +13453,19 @@ Deleted %5 Profiles:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Throne is running in the background (PID %1). Stop the service or use thronectl.</source>
+        <source>RebConnect is running in the background (PID %1). Stop the service or use thronectl.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Throne is running in the background. Stop the service or use thronectl.</source>
+        <source>RebConnect is running in the background. Stop the service or use thronectl.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Another Throne instance (PID %1)</source>
+        <source>Another RebConnect instance (PID %1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Another Throne instance</source>
+        <source>Another RebConnect instance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13486,7 +13474,7 @@ Deleted %5 Profiles:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>[Warn] Throne did not shut down cleanly last time. Diagnostics were saved to: %1</source>
+        <source>[Warn] RebConnect did not shut down cleanly last time. Diagnostics were saved to: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13496,6 +13484,14 @@ Deleted %5 Profiles:
     <message>
         <source>Endpoint</source>
         <translation type="unfinished">نقطهٔ پایانی</translation>
+    </message>
+    <message>
+        <source>The custom Xray config uses the tag &quot;%1&quot;, which RebConnect also generates for another Xray profile; rename it in the custom config</source>
+        <translation>پیکربندی سفارشی Xray از برچسب «%1» استفاده می‌کند که RebConnect آن را برای یک نمایهٔ Xray دیگر هم می‌سازد؛ نام آن را در پیکربندی سفارشی تغییر دهید</translation>
+    </message>
+    <message>
+        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which RebConnect generates for another Xray profile; make the selector more specific in the custom config</source>
+        <translation>انتخابگر «%1» در پیکربندی سفارشی Xray با «%2» هم تطبیق دارد که RebConnect آن را برای یک نمایهٔ Xray دیگر می‌سازد؛ انتخابگر را در پیکربندی سفارشی دقیق‌تر کنید</translation>
     </message>
 </context>
 <context>
@@ -13823,7 +13819,7 @@ Deleted %5 Profiles:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Use the route object as written, without Throne&apos;s DNS and Xray additions.</source>
+        <source>Use the route object as written, without RebConnect&apos;s DNS and Xray additions.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13972,7 +13968,7 @@ Deleted %5 Profiles:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Throne is shutting down</source>
+        <source>RebConnect is shutting down</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -15913,7 +15909,11 @@ Remove that endpoint from this routing profile as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>[Kill switch] On: only traffic through Throne can leave this device.</source>
+        <source>RebConnect was updated: grant the core administrator rights again to turn the kill switch back on.</source>
+        <translation>RebConnect به‌روزرسانی شد: برای روشن شدن دوباره‌ی کیل سوییچ، دسترسی مدیر را دوباره به هسته بدهید.</translation>
+    </message>
+    <message>
+        <source>[Kill switch] On: only traffic through RebConnect can leave this device.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -15959,10 +15959,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>[Kill switch] Not active: %1</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Throne was updated: grant the core administrator rights again to turn the kill switch back on.</source>
-        <translation>Throne به‌روزرسانی شد: برای روشن شدن دوباره‌ی کیل سوییچ، دسترسی مدیر را دوباره به هسته بدهید.</translation>
     </message>
 </context>
 <context>
@@ -16038,7 +16034,7 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Routing profiles</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">پروفایل‌های مسیریابی</translation>
     </message>
     <message>
         <source>Servers and groups</source>
@@ -16268,7 +16264,7 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>فهرست IP ریزالورها به نصب دیگری تعلق دارد، بنابراین وارد نشد.</translation>
     </message>
     <message>
-        <source>Throne does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.</source>
+        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -16725,6 +16721,14 @@ Remove that endpoint from this routing profile as well?</source>
             <numerusform></numerusform>
         </translation>
     </message>
+    <message>
+        <source>RebConnect has no OpenSSL fingerprint, so the default one is used.</source>
+        <translation>RebConnect اثر انگشت OpenSSL ندارد، بنابراین از اثر انگشت پیش‌فرض استفاده می‌شود.</translation>
+    </message>
+    <message>
+        <source>RebConnect&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
+        <translation>TrustTunnel در RebConnect گزینهٔ cwnd یا bbr-profile ندارد، بنابراین از مقادیر پیش‌فرض هسته استفاده می‌شود.</translation>
+    </message>
     <message numerus="yes">
         <source>…and %n more</source>
         <translation>
@@ -16805,6 +16809,10 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Clash proxy &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>RebConnect cannot store these settings, so they were ignored: %1.</source>
+        <translation>RebConnect نمی‌تواند این تنظیمات را ذخیره کند، بنابراین نادیده گرفته شدند: %1.</translation>
+    </message>
     <message numerus="yes">
         <source>Only the first server of %n was imported.</source>
         <translation>
@@ -16822,11 +16830,11 @@ Remove that endpoint from this routing profile as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Rename this key to &quot;%1&quot;: Throne reads only that spelling, and dropping its value would weaken the connection&apos;s security.</source>
+        <source>Rename this key to &quot;%1&quot;: RebConnect reads only that spelling, and dropping its value would weaken the connection&apos;s security.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Rename this key to &quot;%1&quot;: Throne reads only that spelling, so its value was ignored.</source>
+        <source>Rename this key to &quot;%1&quot;: RebConnect reads only that spelling, so its value was ignored.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -16920,6 +16928,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>No importable profile was found in the vpn:// link.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This %1:// link is encrypted for that app, so RebConnect cannot read it. Ask your provider for the plain subscription URL.</source>
+        <translation>این پیوند %1:// برای همان برنامه رمزگذاری شده است، بنابراین RebConnect نمی‌تواند آن را بخواند. نشانی سادهٔ اشتراک را از ارائه‌دهنده‌تان بخواهید.</translation>
     </message>
     <message>
         <source>Pick a group or enter a name pattern for this tier.</source>
@@ -17166,12 +17178,20 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>متن انتظار می‌رفت؛ نادیده گرفته شد.</translation>
     </message>
     <message>
-        <source>Ignored; Throne sends all traffic of this profile through the tunnel.</source>
+        <source>Ignored; RebConnect sends all traffic of this profile through the tunnel.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RebConnect sends at most five special packets, as I1 to I5; the rest were ignored.</source>
+        <translation>RebConnect حداکثر پنج بستهٔ ویژه، یعنی I1 تا I5، می‌فرستد؛ بقیه نادیده گرفته شدند.</translation>
     </message>
     <message>
         <source>Unknown setting, ignored.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The link lets the app pick a WARP endpoint; RebConnect uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
+        <translation>پیوند انتخاب نقطهٔ پایانی WARP را به برنامه می‌سپارد؛ RebConnect از %1:%2 استفاده می‌کند. اگر وصل نشد، در ویرایشگر از «یافتن نقطهٔ پایانی WARP» استفاده کنید.</translation>
     </message>
     <message>
         <source>Use three numbers from 0 to 255, for example 12,34,56.</source>
@@ -17222,6 +17242,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>RebConnect cannot build this masquerade packet, so none is sent; the server does not need it.</source>
+        <translation>RebConnect نمی‌تواند این بستهٔ استتار را بسازد، بنابراین هیچ بسته‌ای فرستاده نمی‌شود؛ سرور به آن نیازی ندارد.</translation>
+    </message>
+    <message>
         <source>The server address is missing.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17262,8 +17286,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>sing-box cannot send the raw TCP HTTP header over TLS, and Throne runs %1 only on sing-box.</source>
-        <translation>sing-box نمی‌تواند سرآیند خام HTTP روی TCP را از طریق TLS بفرستد، و Throne پروتکل %1 را فقط روی sing-box اجرا می‌کند.</translation>
+        <source>sing-box cannot send the raw TCP HTTP header over TLS, and RebConnect runs %1 only on sing-box.</source>
+        <translation>sing-box نمی‌تواند سرآیند خام HTTP روی TCP را از طریق TLS بفرستد، و RebConnect پروتکل %1 را فقط روی sing-box اجرا می‌کند.</translation>
+    </message>
+    <message>
+        <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. RebConnect runs %1 only on sing-box.</source>
+        <translation>sing-box نمی‌تواند کلید REALITY ML-DSA-65 را تأیید کند و نادیده گرفتن آن بررسی سرور را ضعیف می‌کند. RebConnect پروتکل %1 را فقط روی sing-box اجرا می‌کند.</translation>
     </message>
     <message>
         <source>Unknown SOCKS version, so SOCKS5 was used. Use 4, 4a or 5.</source>
@@ -17312,10 +17340,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Update of %1</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. Throne sends it only for the subscriptions you allow.</source>
-        <translation>%1 نمایه‌هایش را فقط به برنامه‌هایی می‌دهد که شناسهٔ این دستگاه (HWID) را بفرستند، بنابراین گروه بدون تغییر ماند. Throne آن را فقط برای اشتراک‌هایی می‌فرستد که شما اجازه داده‌اید.</translation>
     </message>
     <message>
         <source>Import</source>
@@ -17454,8 +17478,20 @@ Remove that endpoint from this routing profile as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Ignored; Throne opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
-        <translation>نادیده گرفته شد؛ Throne تونل WARP را با درخواست خود Cloudflare و بدون سرآیند، میزبان یا مسیر سفارشی باز می‌کند.</translation>
+        <source>This link is for a MASQUE server that signs in with a password, such as a 3x-ui panel. That needs a generic MASQUE client, which RebConnect does not have yet; RebConnect connects only to Cloudflare WARP.</source>
+        <translation>این پیوند برای سروری از نوع MASQUE است که با کلمه عبور وارد می‌شود، مانند پنل 3x-ui. این کار به یک کلاینت عمومی MASQUE نیاز دارد که RebConnect هنوز ندارد؛ RebConnect فقط به Cloudflare WARP وصل می‌شود.</translation>
+    </message>
+    <message>
+        <source>Ignored; RebConnect opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
+        <translation>نادیده گرفته شد؛ RebConnect تونل WARP را با درخواست خود Cloudflare و بدون سرآیند، میزبان یا مسیر سفارشی باز می‌کند.</translation>
+    </message>
+    <message>
+        <source>RebConnect has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
+        <translation>RebConnect حالت پروکسی فقط برای TCP ندارد، بنابراین این نمایه به‌صورت یک تونل کامل MASQUE، همراه با UDP، اجرا می‌شود.</translation>
+    </message>
+    <message>
+        <source>RebConnect always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
+        <translation>RebConnect همیشه تونل را در https://cloudflareaccess.com باز می‌کند، بنابراین سروری که به این نشانی نیاز دارد اتصال را رد می‌کند.</translation>
     </message>
     <message>
         <source>Its packetSize turns the link&apos;s salamander obfuscation into gecko, as Xray runs it.</source>
@@ -17582,19 +17618,19 @@ Remove that endpoint from this routing profile as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Removed the V2Ray API from the imported configuration: Throne&apos;s core is built without it and would not start, and it would open a statistics port on this computer.</source>
+        <source>Removed the V2Ray API from the imported configuration: RebConnect&apos;s core is built without it and would not start, and it would open a statistics port on this computer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Removed the inbounds from the imported configuration: Throne adds its own local inbound, and these could let other devices connect through this computer.</source>
+        <source>Removed the inbounds from the imported configuration: RebConnect adds its own local inbound, and these could let other devices connect through this computer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Removed the environment variables from the imported configuration: they would apply to Throne&apos;s core and to the programs it starts.</source>
+        <source>Removed the environment variables from the imported configuration: they would apply to RebConnect&apos;s core and to the programs it starts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in Throne&apos;s folder.</source>
+        <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in RebConnect&apos;s folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -17656,8 +17692,8 @@ Remove that endpoint from this routing profile as well?</source>
         </translation>
     </message>
     <message>
-        <source>The configuration holds only a hashed password; Throne needs the password itself.</source>
-        <translation>پیکربندی فقط هش کلمه عبور را دارد؛ Throne به خود کلمه عبور نیاز دارد.</translation>
+        <source>The configuration holds only a hashed password; RebConnect needs the password itself.</source>
+        <translation>پیکربندی فقط هش کلمه عبور را دارد؛ RebConnect به خود کلمه عبور نیاز دارد.</translation>
     </message>
     <message>
         <source>The = padding at the end is missing; copy the whole pattern.</source>
@@ -17666,10 +17702,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>The link has no WARP device key. Create a MASQUE profile and use Generate WARP identity instead.</source>
         <translation>پیوند کلید دستگاه WARP ندارد. به‌جای آن، یک نمایهٔ MASQUE بسازید و از «Generate WARP identity» استفاده کنید.</translation>
-    </message>
-    <message>
-        <source>The link lets the app pick a WARP endpoint; Throne uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
-        <translation>پیوند انتخاب نقطهٔ پایانی WARP را به برنامه می‌سپارد؛ Throne از %1:%2 استفاده می‌کند. اگر وصل نشد، در ویرایشگر از «یافتن نقطهٔ پایانی WARP» استفاده کنید.</translation>
     </message>
     <message>
         <source>The mode is used only by Snell v6; set the version to 6 or remove the mode.</source>
@@ -17750,16 +17782,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>سرور این دستگاه را رد کرد، چون سقف تعداد دستگاه‌های اشتراک پر شده است.</translation>
     </message>
     <message>
+        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. RebConnect sends it only for the subscriptions you allow.</source>
+        <translation>%1 نمایه‌هایش را فقط به برنامه‌هایی می‌دهد که شناسهٔ این دستگاه (HWID) را بفرستند، بنابراین گروه بدون تغییر ماند. RebConnect آن را فقط برای اشتراک‌هایی می‌فرستد که شما اجازه داده‌اید.</translation>
+    </message>
+    <message>
         <source>The server serves its profiles only to apps that send this device&apos;s ID (HWID). Add the URL as a subscription, then allow Send HWID for it.</source>
         <translation>سرور نمایه‌هایش را فقط به برنامه‌هایی می‌دهد که شناسهٔ این دستگاه (HWID) را بفرستند. نشانی را به‌عنوان اشتراک اضافه کنید، سپس «Send HWID» را برای آن روشن کنید.</translation>
     </message>
     <message>
         <source>This %1:// link carries no http or https subscription URL.</source>
         <translation>این پیوند %1:// هیچ نشانی اشتراک http یا https ندارد.</translation>
-    </message>
-    <message>
-        <source>This %1:// link is encrypted for that app, so Throne cannot read it. Ask your provider for the plain subscription URL.</source>
-        <translation>این پیوند %1:// برای همان برنامه رمزگذاری شده است، بنابراین Throne نمی‌تواند آن را بخواند. نشانی سادهٔ اشتراک را از ارائه‌دهنده‌تان بخواهید.</translation>
     </message>
     <message>
         <source>%1 The value was ignored.</source>
@@ -17802,48 +17834,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>این پیوند فقط نشانی اشتراک را دارد؛ آن نشانی را به‌عنوان اشتراک اضافه کنید یا پیوند کامل را از ارائه‌دهنده‌تان بخواهید.</translation>
     </message>
     <message>
-        <source>This link is for a MASQUE server that signs in with a password, such as a 3x-ui panel. That needs a generic MASQUE client, which Throne does not have yet; Throne connects only to Cloudflare WARP.</source>
-        <translation>این پیوند برای سروری از نوع MASQUE است که با کلمه عبور وارد می‌شود، مانند پنل 3x-ui. این کار به یک کلاینت عمومی MASQUE نیاز دارد که Throne هنوز ندارد؛ Throne فقط به Cloudflare WARP وصل می‌شود.</translation>
-    </message>
-    <message>
         <source>This noise mode is not available, so it was ignored.</source>
         <translation>این حالت نویز در دسترس نیست، بنابراین نادیده گرفته شد.</translation>
     </message>
     <message>
         <source>This profile connects to the server directly, not through &quot;%1&quot;. To keep that, build a chain profile with &quot;%1&quot; first and this profile last.</source>
         <translation>این نمایه مستقیماً به سرور وصل می‌شود، نه از طریق «%1». برای حفظ آن، یک نمایهٔ زنجیره بسازید که «%1» اول و این نمایه آخر باشد.</translation>
-    </message>
-    <message>
-        <source>Throne always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
-        <translation>Throne همیشه تونل را در https://cloudflareaccess.com باز می‌کند، بنابراین سروری که به این نشانی نیاز دارد اتصال را رد می‌کند.</translation>
-    </message>
-    <message>
-        <source>Throne cannot build this masquerade packet, so none is sent; the server does not need it.</source>
-        <translation>Throne نمی‌تواند این بستهٔ استتار را بسازد، بنابراین هیچ بسته‌ای فرستاده نمی‌شود؛ سرور به آن نیازی ندارد.</translation>
-    </message>
-    <message>
-        <source>Throne cannot store these settings, so they were ignored: %1.</source>
-        <translation>Throne نمی‌تواند این تنظیمات را ذخیره کند، بنابراین نادیده گرفته شدند: %1.</translation>
-    </message>
-    <message>
-        <source>Throne has no OpenSSL fingerprint, so the default one is used.</source>
-        <translation>Throne اثر انگشت OpenSSL ندارد، بنابراین از اثر انگشت پیش‌فرض استفاده می‌شود.</translation>
-    </message>
-    <message>
-        <source>Throne has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
-        <translation>Throne حالت پروکسی فقط برای TCP ندارد، بنابراین این نمایه به‌صورت یک تونل کامل MASQUE، همراه با UDP، اجرا می‌شود.</translation>
-    </message>
-    <message>
-        <source>Throne runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
-        <translation>Throne اجرای Shadowsocks روی ShadowTLS را به‌صورت زنجیره انجام می‌دهد: یک نمایهٔ ShadowTLS برای این سرور اضافه کنید، سپس یک زنجیره بسازید که نخست آن نمایه و دوم یک نمایهٔ Shadowsocks با همین روش رمزگذاری و کلمه عبور باشد.</translation>
-    </message>
-    <message>
-        <source>Throne sends at most five special packets, as I1 to I5; the rest were ignored.</source>
-        <translation>Throne حداکثر پنج بستهٔ ویژه، یعنی I1 تا I5، می‌فرستد؛ بقیه نادیده گرفته شدند.</translation>
-    </message>
-    <message>
-        <source>Throne&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
-        <translation>TrustTunnel در Throne گزینهٔ cwnd یا bbr-profile ندارد، بنابراین از مقادیر پیش‌فرض هسته استفاده می‌شود.</translation>
     </message>
     <message>
         <source>TrustTunnel subscription</source>
@@ -18002,10 +17998,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>sing-box نمی‌تواند این ماسک Xray را اجرا کند و سرور به آن نیاز دارد. به‌جای آن، پیکربندی Xray سرور را وارد کنید.</translation>
     </message>
     <message>
-        <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. Throne runs %1 only on sing-box.</source>
-        <translation>sing-box نمی‌تواند کلید REALITY ML-DSA-65 را تأیید کند و نادیده گرفتن آن بررسی سرور را ضعیف می‌کند. Throne پروتکل %1 را فقط روی sing-box اجرا می‌کند.</translation>
-    </message>
-    <message>
         <source>sing-box does not read Xray&apos;s QUIC settings, so they were dropped.</source>
         <translation>sing-box تنظیمات QUIC مربوط به Xray را نمی‌خواند، بنابراین کنار گذاشته شدند.</translation>
     </message>
@@ -18048,6 +18040,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>sing-box&apos;s v2ray-plugin cannot pin the certificate, so it checks it against the system&apos;s CAs instead; a self-signed one fails.</source>
         <translation>v2ray-plugin در sing-box نمی‌تواند گواهی را پین کند، بنابراین به‌جای آن، گواهی را با CAهای سیستم بررسی می‌کند؛ گواهی خودامضا رد می‌شود.</translation>
+    </message>
+    <message>
+        <source>RebConnect runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
+        <translation>RebConnect اجرای Shadowsocks روی ShadowTLS را به‌صورت زنجیره انجام می‌دهد: یک نمایهٔ ShadowTLS برای این سرور اضافه کنید، سپس یک زنجیره بسازید که نخست آن نمایه و دوم یک نمایهٔ Shadowsocks با همین روش رمزگذاری و کلمه عبور باشد.</translation>
     </message>
     <message>
         <source>A backslash at the end has nothing to escape.</source>
@@ -18122,8 +18118,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Throne runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
-        <translation>Throne اجرای %1 روی ShadowTLS را به‌صورت زنجیره انجام می‌دهد: یک نمایهٔ ShadowTLS برای این سرور اضافه کنید، سپس یک زنجیره بسازید که نخست آن نمایه و دوم یک نمایهٔ %1 با TLS خاموش باشد.</translation>
+        <source>RebConnect runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
+        <translation>RebConnect اجرای %1 روی ShadowTLS را به‌صورت زنجیره انجام می‌دهد: یک نمایهٔ ShadowTLS برای این سرور اضافه کنید، سپس یک زنجیره بسازید که نخست آن نمایه و دوم یک نمایهٔ %1 با TLS خاموش باشد.</translation>
     </message>
     <message>
         <source>%1 inside %2 is not supported.</source>

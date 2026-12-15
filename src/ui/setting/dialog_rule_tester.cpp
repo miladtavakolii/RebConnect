@@ -509,19 +509,19 @@ QString DialogRuleTester::originLabel(const Configs::RouteRuleOrigin &origin, co
         case Kind::RawRule:
             return tr("Raw rule %1").arg(origin.profileRule + 1);
         case Kind::XrayBridge:
-            return tr("Xray bridge (Throne)");
+            return tr("Xray bridge (RebConnect)");
         case Kind::ExtraCore:
-            return tr("Extra Core goes direct (Throne)");
+            return tr("Extra Core goes direct (RebConnect)");
         case Kind::SystemDns:
-            return tr("System DNS (Throne)");
+            return tr("System DNS (RebConnect)");
         case Kind::Sniff:
-            return tr("Sniff (Throne)");
+            return tr("Sniff (RebConnect)");
         case Kind::Resolve:
-            return tr("Domain resolve (Throne)");
+            return tr("Domain resolve (RebConnect)");
         case Kind::DnsHijack:
-            return tr("DNS hijack (Throne)");
+            return tr("DNS hijack (RebConnect)");
         case Kind::DnsInboundReject:
-            return tr("DNS inbound guard (Throne)");
+            return tr("DNS inbound guard (RebConnect)");
         case Kind::AdBlock:
             return tr("AdBlock");
         case Kind::EndpointGate: {
@@ -530,16 +530,16 @@ QString DialogRuleTester::originLabel(const Configs::RouteRuleOrigin &origin, co
             return tr("Endpoint: %1").arg(name);
         }
         case Kind::L3Bridge: {
-            if (origin.profileRule < 0) return tr("L3 bridge direct (Throne)");
+            if (origin.profileRule < 0) return tr("L3 bridge direct (RebConnect)");
             const auto source = names.rawProfile        ? tr("raw rule %1").arg(origin.profileRule + 1)
                                 : origin.name.isEmpty() ? tr("rule %1").arg(origin.profileRule + 1)
                                                         : tr("“%1”").arg(origin.name);
             return tr("L3 bridge copy of %1").arg(source);
         }
         case Kind::TunnelGate:
-            return tr("Tunnel gate (Throne)");
+            return tr("Tunnel gate (RebConnect)");
         case Kind::BlockFinal:
-            return tr("Block the rest (Throne)");
+            return tr("Block the rest (RebConnect)");
     }
     return {};
 }
