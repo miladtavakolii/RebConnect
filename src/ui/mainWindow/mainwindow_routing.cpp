@@ -3,6 +3,12 @@
 #include <QAction>
 #include <QApplication>
 #include <QClipboard>
+#include <QComboBox>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QFormLayout>
+#include <QLineEdit>
+#include <QSet>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMenu>
@@ -14,6 +20,8 @@
 #include <QVBoxLayout>
 #include <functional>
 
+#include "include/database/GroupsRepo.h"
+#include "include/database/ProfilesRepo.h"
 #include "include/database/RoutesRepo.h"
 #include "include/engine/connection/ConnectionManager.h"
 #include "include/engine/services/RouteService.h"
@@ -170,6 +178,89 @@ void MainWindow::rebuildRoutingPage() {
         routingBody->addSpacing(8);
         routingBody->addWidget(SettingsPage::heading(tr("Download a ready-made profile"), body));
         routingBody->addWidget(SettingsPage::cardOf(presets, body));
+    }
+
+    // Traffic that leaves through another config than the selected one, all inside the same running core.
+    routingBody->addSpacing(8);
+    routingBody->addWidget(SettingsPage::heading(tr("Through other configs"), body));
+    {
+        auto *viaCard = SettingsPage::newCard(body);
+        auto *vl = static_cast<QVBoxLayout *>(viaCard->layout());
+        const auto active = repo->GetRouteProfile(activeId);
+        QHash<int, QString> names;
+        for (const auto &[pid, pname] : Configs::dataManager->profilesRepo->GetAllProfileIDNameMapped()) names.insert(pid, pname);
+        int shown = 0;
+        if (active != nullptr) {
+            for (qsizetype i = 0; i < active->Rules.size(); ++i) {
+                const auto &rule = active->Rules[i];
+                if (rule->outboundID < 0 || rule->disabled || rule->remote || rule->action != QLatin1String("route")) continue;
+                QStringList what;
+                for (const auto &list : {rule->domain, rule->domain_suffix, rule->domain_keyword, rule->ip_cidr, rule->rule_set, rule->process_name}) what << list;
+                if (what.isEmpty()) continue;
+                if (shown++ > 0) SettingsPage::addCardSeparator(vl, 50);
+                const QString target = names.value(rule->outboundID, tr("(missing config)"));
+                auto *row = new ListRow(Lucide::pixmap(QStringLiteral("route"), sc.accent, 20), what.join(QStringLiteral(", ")),
+                                        tr("goes through %1").arg(target), 54, false, QString(), viaCard);
+                auto *del = row->addButton(QStringLiteral("trash-2"), tr("Remove"));
+                connect(del, &QToolButton::clicked, this, [this, i] {
+                    if (const auto blocker = routeRuleAppendBlocker(); !blocker.isEmpty()) { MW_show_log(blocker); return; }
+                    const auto stored = Configs::dataManager->routesRepo->GetRouteProfile(Configs::ActiveRouteId());
+                    if (!stored || i >= stored->Rules.size()) return;
+                    const auto copy = std::make_shared<Configs::RouteProfile>(*stored);
+                    copy->Rules.removeAt(i);
+                    if (Engine::RouteService::Save(copy)) MW_show_log(tr("Failed to save routing rule"));
+                    rebuildRoutingPage();
+                });
+                vl->addWidget(row);
+            }
+        }
+        if (shown > 0) SettingsPage::addCardSeparator(vl, 50);
+        auto *addRow = new ListRow(Lucide::pixmap(QStringLiteral("plus"), sc.accent, 20), tr("Send traffic through another config"),
+                                   tr("Pick a site, address or app and the config it should use; the rest keeps using the selected one"), 54, true, QString(), viaCard);
+        addRow->onClick = [this] {
+            if (const auto blocker = routeRuleAppendBlocker(); !blocker.isEmpty()) { QMessageBox::warning(this, tr("Routing"), blocker); return; }
+            const auto profileNames = Configs::dataManager->profilesRepo->GetAllProfileIDNameMapped();
+            const auto selectors = Configs::dataManager->profilesRepo->GetProfileIdsByType(QStringLiteral("autoselector"));
+            QDialog dialog(this);
+            dialog.setWindowTitle(tr("Send traffic through another config"));
+            dialog.setMinimumWidth(440);
+            auto *form = new QFormLayout(&dialog);
+            auto *kind = new QComboBox(&dialog);
+            kind->addItem(tr("Domain and its sub-domains"), QStringLiteral("suffix:"));
+            kind->addItem(tr("Exact domain"), QStringLiteral("domain:"));
+            kind->addItem(tr("Domain contains"), QStringLiteral("keyword:"));
+            kind->addItem(tr("IP address or range"), QStringLiteral("ip:"));
+            kind->addItem(tr("App name"), QStringLiteral("processName:"));
+            auto *value = new QLineEdit(&dialog);
+            value->setPlaceholderText(tr("example.com"));
+            auto *config = new QComboBox(&dialog);
+            for (const auto &[pid, pname] : profileNames) {
+                if (selectors.contains(pid)) continue;
+                config->addItem(pname, pid);
+            }
+            form->addRow(tr("Match"), kind);
+            form->addRow(tr("Value"), value);
+            form->addRow(tr("Config"), config);
+            auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
+            connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+            connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+            form->addRow(buttons);
+            if (dialog.exec() != QDialog::Accepted || config->currentIndex() < 0) return;
+            const QString raw = kind->currentData().toString() + value->text().trimmed();
+            if (value->text().trimmed().isEmpty()) return;
+            const auto stored = Configs::dataManager->routesRepo->GetRouteProfile(Configs::ActiveRouteId());
+            if (!stored) return;
+            const auto copy = std::make_shared<Configs::RouteProfile>(*stored);
+            QString why;
+            if (!copy->AppendSimpleRule(raw, Configs::SimpleTarget{Configs::proxy, config->currentData().toInt()}, &why)) {
+                QMessageBox::warning(this, tr("Routing"), why.isEmpty() ? tr("Failed to add routing rule: %1").arg(raw) : why);
+                return;
+            }
+            if (Engine::RouteService::Save(copy)) QMessageBox::warning(this, tr("Routing"), tr("Failed to save routing rule: %1").arg(raw));
+            rebuildRoutingPage();
+        };
+        vl->addWidget(addRow);
+        routingBody->addWidget(viaCard);
     }
 
     // Options and the advanced window.

@@ -11262,6 +11262,66 @@ Error: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Through other configs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(missing config)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>goes through %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Failed to save routing rule</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Send traffic through another config</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pick a site, address or app and the config it should use; the rest keeps using the selected one</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Domain and its sub-domains</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exact domain</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Domain contains</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IP address or range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>App name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>example.com</source>
+        <translation type="unfinished">example.com</translation>
+    </message>
+    <message>
+        <source>Match</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>DNS, WARP and IP lists</source>
         <translation type="unfinished"></translation>
     </message>
