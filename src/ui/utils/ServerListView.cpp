@@ -122,7 +122,7 @@ const QList<int> &ServerListModel::idsOf(int gid) const {
     auto it = m_ids.find(gid);
     if (it == m_ids.end()) {
         const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
-        it = m_ids.insert(gid, group ? group->DisplayedProfiles() : QList<int>());
+        it = m_ids.insert(gid, displayedOf(gid));
     }
     return it.value();
 }
@@ -234,7 +234,8 @@ QVariant ServerListModel::data(const QModelIndex &index, int role) const {
         QString text = profile->outbound->DisplayType();
         const QString sec = profile->outbound->DisplaySecurity();
         if (!sec.isEmpty()) text += QStringLiteral(" / ") + sec;
-        return text.replace(QLatin1Char('+'), QStringLiteral(" / ")).toUpper();
+        text = text.replace(QLatin1Char('+'), QStringLiteral(" / ")).toUpper();
+        return text;
     }
     case LatencyTextRole: {
         const int ms = profile->latency;
@@ -253,6 +254,31 @@ QVariant ServerListModel::data(const QModelIndex &index, int role) const {
     }
     default: return {};
     }
+}
+
+QList<int> ServerListModel::displayedOf(int gid) const {
+    const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
+    if (!group) return {};
+    QList<int> ids = group->DisplayedProfiles();
+    if (m_filter.isEmpty()) return ids;
+    QList<int> kept;
+    for (const int id : std::as_const(ids)) {
+        const auto profile = Configs::dataManager->profilesRepo->GetProfile(id);
+        if (!profile || !profile->outbound) continue;
+        const auto &o = profile->outbound;
+        if (o->name.toLower().contains(m_filter) || o->DisplayAddress().toLower().contains(m_filter) ||
+            o->DisplayType().toLower().contains(m_filter) || profile->DisplayExitIP().toLower().contains(m_filter) ||
+            profile->test_country.toLower() == m_filter)
+            kept << id;
+    }
+    return kept;
+}
+
+void ServerListModel::setFilter(const QString &text) {
+    const QString lowered = text.trimmed().toLower();
+    if (lowered == m_filter) return;
+    m_filter = lowered;
+    reloadGroups();
 }
 
 void ServerListModel::reloadGroups() {
@@ -274,7 +300,7 @@ void ServerListModel::syncAll() {
         const auto parentIdx = createIndex(row, 0, quintptr(0));
         if (m_ids.contains(gid)) {
             const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
-            const QList<int> fresh = group ? group->DisplayedProfiles() : QList<int>();
+            const QList<int> fresh = displayedOf(gid);
             if (fresh != m_ids[gid]) {
                 const int old = m_ids[gid].size();
                 if (old > 0) {

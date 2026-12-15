@@ -160,6 +160,11 @@ public:
     bool dialogStayAfterAccept = false;
     bool dialogStayPending = false;
     void setupServerList();
+    void fillMoveToGroupMenu();
+    // Home shows either the card list or the profile table with its sorting, filters and columns; the user picks.
+    void applyHomeView();
+    class QToolButton *homeViewButton = nullptr;
+    class QLineEdit *homeSearch = nullptr;
     void scheduleServerListSync(bool structural);
     void syncServerSelectionToTable();
     void showServerListMenu(const QPoint &pos);

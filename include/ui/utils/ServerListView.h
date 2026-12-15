@@ -42,6 +42,8 @@ public:
     void reloadGroups();
     // Re-reads every group's member list and repaints. Cheap when nothing moved.
     void syncAll();
+    // Shows only the configs whose name, address or type contains the text; empty shows all.
+    void setFilter(const QString &text);
 
     QModelIndex indexOfGroup(int gid) const;
     QModelIndex indexOfProfile(int gid, int profileId) const;
@@ -51,9 +53,11 @@ public:
 
 private:
     const QList<int> &idsOf(int gid) const;
+    QList<int> displayedOf(int gid) const;
     std::shared_ptr<Configs::Profile> profileOf(int id) const;
 
     QList<int> m_groups;
+    QString m_filter;
     mutable QHash<int, QList<int>> m_ids;
     mutable QHash<int, std::shared_ptr<Configs::Profile>> m_cache;
 };

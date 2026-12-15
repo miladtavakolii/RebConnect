@@ -62,5 +62,9 @@
         <file>icon/lucide-svg/circle-check.svg</file>
         <file>icon/lucide-svg/ellipsis.svg</file>
         <file>icon/lucide-svg/file-code.svg</file>
+        <file>icon/lucide-svg/pin.svg</file>
+        <file>icon/lucide-svg/arrow-up-down.svg</file>
+        <file>icon/lucide-svg/table.svg</file>
+        <file>icon/lucide-svg/list.svg</file>
     </qresource>
 </RCC>

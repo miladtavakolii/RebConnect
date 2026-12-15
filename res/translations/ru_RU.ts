@@ -11149,6 +11149,14 @@ Error: %2</source>
         <translation>Поиск по логам</translation>
     </message>
     <message>
+        <source>Card list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Table with sorting, filters and columns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Remove insecure</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11159,6 +11167,30 @@ Error: %2</source>
     <message>
         <source>Copy URL</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sort by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation type="unfinished">Название</translation>
+    </message>
+    <message>
+        <source>Latency</source>
+        <translation type="unfinished">Задержка</translation>
+    </message>
+    <message>
+        <source>Test result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation type="unfinished">Адрес</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation type="unfinished">Трафик</translation>
     </message>
     <message>
         <source>Paste</source>
@@ -11183,6 +11215,14 @@ Error: %2</source>
     <message>
         <source>Close</source>
         <translation type="unfinished">Закрыть</translation>
+    </message>
+    <message>
+        <source>Search configs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Find configs by name, address or type</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Enter manually</source>

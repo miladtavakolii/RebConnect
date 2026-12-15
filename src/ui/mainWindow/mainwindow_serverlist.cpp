@@ -11,8 +11,11 @@
 #include "include/ui/utils/ProfilesFilterProxyModel.h"
 #include "include/ui/utils/ProfilesTableModel.h"
 #include "include/ui/utils/LucideIcon.h"
+#include "include/ui/utils/ShellColors.h"
+#include <QScrollArea>
 #include "include/ui/utils/ServerListView.h"
 #include "include/ui/widget/SubscriptionInfoCard.hpp"
+#include "include/ui/widget/ConnectCard.h"
 
 // The Home page shows every subscription with its configs underneath. It only mirrors the repos: picking a row
 // selects the same profile in the (now hidden) profiles table, so every existing action keeps working unchanged.
@@ -81,6 +84,30 @@ void MainWindow::setupServerList() {
 
     m_serverExpanded.insert(Configs::dataManager->settingsRepo->current_group);
     for (const int gid : std::as_const(m_serverExpanded)) serverList->expandGroup(gid);
+}
+
+void MainWindow::applyHomeView() {
+    const bool table = Configs::dataManager->settingsRepo->home_table_view;
+    auto *header = ui->profilesTableView->verticalHeader();
+    header->setVisible(false);
+    header->setDefaultSectionSize(44);
+    ui->profilesTableView->setShowGrid(false);
+    ui->profilesTableView->setAlternatingRowColors(false);
+    serverList->setVisible(!table);
+    homeSearch->setVisible(!table);
+    ui->splitter->setVisible(table);
+    if (auto *scroll = ui->pageHome->findChild<QScrollArea *>(QStringLiteral("homeScroll"))) {
+        // In table mode the connect card stays on top and the table takes the rest.
+        ui->pageHomeLayout->removeWidget(scroll);
+        ui->pageHomeLayout->insertWidget(0, scroll);
+        scroll->setMaximumHeight(table ? connectCard->sizeHint().height() + 24 : QWIDGETSIZE_MAX);
+        ui->pageHomeLayout->setStretchFactor(scroll, table ? 0 : 1);
+        ui->pageHomeLayout->setStretchFactor(ui->splitter, table ? 1 : 0);
+    }
+    const auto c = ShellColors::from(qApp->palette());
+    homeViewButton->setIcon(Lucide::icon(table ? QStringLiteral("list") : QStringLiteral("table"), c.text, c.accent, 18));
+    homeViewButton->setIconSize(QSize(18, 18));
+    homeViewButton->setToolTip(table ? tr("Card list") : tr("Table with sorting, filters and columns"));
 }
 
 void MainWindow::scheduleServerListSync(bool structural) {
@@ -169,6 +196,7 @@ void MainWindow::showServerListMenu(const QPoint &pos) {
             addTo(test, QStringLiteral("list-checks"), tr("Service check"), ui->actionService_Check_Group);
             addTo(test, QStringLiteral("globe"), tr("Exit IP"), ui->actionResolve_Out_IP);
             addTo(test, QStringLiteral("layers"), tr("Compound test"), ui->actionCompound_Test_Group);
+            addTo(test, QStringLiteral("network"), tr("Resolve domains"), ui->menu_resolve_domain);
             test->addSeparator();
             addTo(test, QStringLiteral("square"), tr("Stop testing"), ui->menu_stop_testing);
             addTo(test, QStringLiteral("eraser"), tr("Clear results"), ui->menu_clear_test_result);
@@ -183,8 +211,41 @@ void MainWindow::showServerListMenu(const QPoint &pos) {
             connect(menu.addAction(Lucide::icon(QStringLiteral("link"), fg, fg, 16), tr("Copy URL")), &QAction::triggered, this,
                     [url = group->url] { QApplication::clipboard()->setText(url); });
         }
+        {
+            // The sort the table's column headers gave: a click on the same key again flips the direction.
+            auto *sort = submenu(QStringLiteral("arrow-up-down"), tr("Sort by"));
+            const auto sortBy = [&](const QString &text, GroupSortMethod::GroupSortMethod method) {
+                auto *entry = sort->addAction(text);
+                entry->setCheckable(true);
+                entry->setChecked(group && group->sort.method == method);
+                connect(entry, &QAction::triggered, this, [this, gid, method] {
+                    selectGroupInList(gid);
+                    const auto g = Configs::dataManager->groupsRepo->GetGroup(gid);
+                    if (!g) return;
+                    GroupSortAction action{method, false};
+                    if (g->sort.method == method) action.descending = !g->sort.descending;
+                    sortCurrentGroup(action);
+                });
+            };
+            sortBy(tr("Name"), GroupSortMethod::ByName);
+            sortBy(tr("Latency"), GroupSortMethod::ByLatency);
+            sortBy(tr("Test result"), GroupSortMethod::ByTestResult);
+            sortBy(tr("Type"), GroupSortMethod::ByType);
+            sortBy(tr("Address"), GroupSortMethod::ByAddress);
+            sortBy(tr("Traffic"), GroupSortMethod::ByTraffic);
+            sort->addSeparator();
+            auto *original = sort->addAction(tr("Restore original order"));
+            connect(original, &QAction::triggered, this, [this, gid] {
+                selectGroupInList(gid);
+                restoreOriginalOrder();
+            });
+        }
         menu.addSeparator();
+        if (group && !group->url.isEmpty()) add(QStringLiteral("refresh-cw"), tr("Update all subscriptions"), ui->actionUpdate_All_Subscriptions);
         add(QStringLiteral("pencil"), tr("Edit"), ui->actionEdit_Group);
+        add(QStringLiteral("folders"), tr("New group"), ui->actionAdd_New_Group);
+        add(QStringLiteral("folders"), tr("Manage groups"), ui->menu_manage_groups);
+        add(QStringLiteral("play"), tr("Go to running profile"), ui->actionGo_to_Running_Profile);
         menu.addSeparator();
         add(QStringLiteral("clipboard-paste"), tr("Paste"), ui->menu_add_from_clipboard);
         menu.addSeparator();
@@ -204,6 +265,7 @@ void MainWindow::showServerListMenu(const QPoint &pos) {
         addTo(test, QStringLiteral("list-checks"), tr("Service check"), ui->actionService_Check_Selected);
         addTo(test, QStringLiteral("globe"), tr("Exit IP"), ui->actionResolve_Selected_Out_IP);
         addTo(test, QStringLiteral("layers"), tr("Compound test"), ui->actionCompound_Test_Selected);
+        addTo(test, QStringLiteral("network"), tr("Resolve domain"), ui->menu_resolve_selected);
         test->addSeparator();
         addTo(test, QStringLiteral("square"), tr("Stop testing"), ui->menu_stop_testing);
         addTo(test, QStringLiteral("eraser"), tr("Clear results"), ui->actionClear_Test_Result);
@@ -211,11 +273,28 @@ void MainWindow::showServerListMenu(const QPoint &pos) {
     menu.addSeparator();
     add(QStringLiteral("pencil"), tr("Edit"), ui->menu_edit);
     add(QStringLiteral("copy"), tr("Duplicate"), ui->menu_clone);
+    add(QStringLiteral("pin"), tr("Pin to top"), ui->menu_pin);
+    fillMoveToGroupMenu();
+    {
+        auto *moveAction = menu.addMenu(ui->menu_move_to_group);
+        moveAction->setText(tr("Move to group"));
+        moveAction->setIcon(Lucide::icon(QStringLiteral("folders"), fg, fg, 16));
+    }
+    if (warpFinderTarget() != nullptr) add(QStringLiteral("globe"), tr("Find WARP endpoint"), ui->menu_find_warp_endpoint);
     menu.addSeparator();
-    add(QStringLiteral("qr-code"), tr("QR Code"), ui->menu_qr);
-    add(QStringLiteral("link"), tr("Copy URL"), ui->menu_copy_links);
+    {
+        auto *share = submenu(QStringLiteral("qr-code"), tr("Share"));
+        addTo(share, QStringLiteral("qr-code"), tr("QR Code"), ui->menu_qr);
+        addTo(share, QStringLiteral("link"), tr("Copy URL"), ui->menu_copy_links);
+        addTo(share, QStringLiteral("link"), tr("Copy deep link"), ui->menu_copy_links_nkr);
+        addTo(share, QStringLiteral("copy"), tr("Copy test result"), ui->actionCopy_Test_Result);
+        share->addSeparator();
+        addTo(share, QStringLiteral("file-code"), tr("Export config"), ui->menu_export_config);
+    }
     add(QStringLiteral("clipboard-paste"), tr("Paste"), ui->menu_add_from_clipboard);
+    add(QStringLiteral("check"), tr("Select all"), ui->menu_select_all);
     menu.addSeparator();
+    add(QStringLiteral("eraser"), tr("Reset traffic"), ui->menu_reset_traffic);
     add(QStringLiteral("trash-2"), tr("Delete"), ui->menu_delete);
     menu.exec(globalPos);
 }

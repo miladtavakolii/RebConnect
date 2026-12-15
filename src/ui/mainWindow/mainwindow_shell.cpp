@@ -19,6 +19,7 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QToolButton>
+#include <QLineEdit>
 #include <QTabWidget>
 #include <QAction>
 #include <QVBoxLayout>
@@ -172,6 +173,26 @@ void MainWindow::setupShell() {
         bl->setContentsMargins(0, 4, 6, 10);
         bl->setSpacing(14);
         bl->addWidget(connectCard);
+        homeSearch = new QLineEdit(body);
+        homeSearch->setObjectName(QStringLiteral("homeSearch"));
+        homeSearch->setPlaceholderText(tr("Search configs"));
+        homeSearch->setClearButtonEnabled(true);
+        {
+            auto *icon = new QAction(homeSearch);
+            const auto paintSearch = [this, icon] {
+                const auto c = ShellColors::from(qApp->palette());
+                icon->setIcon(Lucide::icon(QStringLiteral("search"), c.muted, c.muted, 16));
+            };
+            paintSearch();
+            connect(themeManager(), &ThemeManager::themeChanged, homeSearch, paintSearch);
+            homeSearch->addAction(icon, QLineEdit::LeadingPosition);
+        }
+        homeSearch->setToolTip(tr("Find configs by name, address or type"));
+        connect(homeSearch, &QLineEdit::textChanged, this, [this](const QString &text) {
+            serverModel->setFilter(text);
+            for (const int gid : std::as_const(m_serverExpanded)) serverList->expandGroup(gid);
+        });
+        bl->addWidget(homeSearch);
         bl->addWidget(serverList);
         bl->addStretch(1);
         scroll->setWidget(body);
@@ -232,6 +253,18 @@ void MainWindow::setupShell() {
             add(QStringLiteral("folders"), tr("New group"), ui->actionAdd_New_Group);
             menu.exec(plus->mapToGlobal(QPoint(plus->width() - menu.sizeHint().width(), plus->height() + 4)));
         });
+        homeViewButton = new QToolButton(ui->pageHome);
+        homeViewButton->setObjectName(QStringLiteral("plusButton"));
+        homeViewButton->setCursor(Qt::PointingHandCursor);
+        homeViewButton->setFixedSize(30, 30);
+        connect(homeViewButton, &QToolButton::clicked, this, [this] {
+            auto &settings = *Configs::dataManager->settingsRepo;
+            settings.home_table_view = !settings.home_table_view;
+            settings.Save();
+            applyHomeView();
+        });
+        connect(themeManager(), &ThemeManager::themeChanged, homeViewButton, [this] { applyHomeView(); });
+        bar->addWidget(homeViewButton);
         bar->addWidget(plus);
         // The title bar belongs to the window chrome (it sits above every page), not to the Home page.
         auto *header = new QWidget(ui->contentPane);
@@ -241,6 +274,7 @@ void MainWindow::setupShell() {
         setupFramelessChrome(bar);
         if (m_frameless) header->installEventFilter(new DragFilter(this));
         ui->verticalLayout_3->insertWidget(1, header);
+        applyHomeView();
         ui->verticalLayout_3->setContentsMargins(0, 0, 0, 0);
         ui->verticalLayout_3->setSpacing(0);
     }

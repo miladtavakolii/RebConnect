@@ -11085,6 +11085,14 @@ Error: %2</source>
         <translation>搜索日志</translation>
     </message>
     <message>
+        <source>Card list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Table with sorting, filters and columns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Remove insecure</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11095,6 +11103,30 @@ Error: %2</source>
     <message>
         <source>Copy URL</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sort by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation type="unfinished">名称</translation>
+    </message>
+    <message>
+        <source>Latency</source>
+        <translation type="unfinished">延迟</translation>
+    </message>
+    <message>
+        <source>Test result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation type="unfinished">地址</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation type="unfinished">流量</translation>
     </message>
     <message>
         <source>Paste</source>
@@ -11119,6 +11151,14 @@ Error: %2</source>
     <message>
         <source>Close</source>
         <translation type="unfinished">关闭</translation>
+    </message>
+    <message>
+        <source>Search configs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Find configs by name, address or type</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Enter manually</source>

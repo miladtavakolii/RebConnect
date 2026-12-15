@@ -83,7 +83,11 @@ void MainWindow::showProfilesContextMenu(const QPoint &pos) {
     ui->menu_start->setVisible(!runningSelected);
     ui->menu_stop->setVisible(runningSelected);
     ui->menu_find_warp_endpoint->setVisible(warpFinderTarget() != nullptr);
+    fillMoveToGroupMenu();
+    ui->menu_server->popup(globalPos);
+}
 
+void MainWindow::fillMoveToGroupMenu() {
     const auto moveTo = [this](const QList<int> &ids, int gid) {
         if (const auto refusal = Engine::ProfileService::MoveToGroup(ids, gid)) MessageBoxWarning(tr("Move to group"), moveRefusalText(*refusal));
     };
@@ -113,8 +117,6 @@ void MainWindow::showProfilesContextMenu(const QPoint &pos) {
             moveTo(ids, ent->id);
         }
     });
-
-    ui->menu_server->popup(globalPos);
 }
 
 void MainWindow::on_menu_server_aboutToHide() {

@@ -343,7 +343,7 @@ Outbound: %4</source>
     </message>
     <message>
         <source>Latency</source>
-        <translation type="unfinished">تأخیر</translation>
+        <translation>تأخیر</translation>
     </message>
     <message>
         <source>Checks</source>
@@ -2291,7 +2291,7 @@ RebConnect will restart to complete the restore.</source>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>نام</translation>
     </message>
     <message>
         <source>How you will refer to this OTP</source>
@@ -2319,7 +2319,7 @@ RebConnect will restart to complete the restore.</source>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">نوع</translation>
+        <translation>نوع</translation>
     </message>
     <message>
         <source>TOTP (time based)</source>
@@ -7798,7 +7798,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>نام</translation>
     </message>
     <message>
         <source>Value</source>
@@ -8073,7 +8073,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">نوع</translation>
+        <translation>نوع</translation>
     </message>
     <message>
         <source>Key</source>
@@ -9193,7 +9193,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">نوع</translation>
+        <translation>نوع</translation>
     </message>
     <message>
         <source>Security</source>
@@ -10727,7 +10727,7 @@ Error: %1</source>
     </message>
     <message>
         <source>Update all subscriptions</source>
-        <translation type="unfinished">به روز رسانی تمام اشتراک ها</translation>
+        <translation>به‌روزرسانی همه اشتراک‌ها</translation>
     </message>
     <message>
         <source>Auto Selector Stats</source>
@@ -11060,6 +11060,14 @@ Error: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Card list</source>
+        <translation>لیست کارتی</translation>
+    </message>
+    <message>
+        <source>Table with sorting, filters and columns</source>
+        <translation>جدول با مرتب‌سازی، فیلتر و ستون‌ها</translation>
+    </message>
+    <message>
         <source>Remove insecure</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11070,6 +11078,30 @@ Error: %2</source>
     <message>
         <source>Copy URL</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sort by</source>
+        <translation>مرتب‌سازی بر اساس</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>نام</translation>
+    </message>
+    <message>
+        <source>Latency</source>
+        <translation>تأخیر</translation>
+    </message>
+    <message>
+        <source>Test result</source>
+        <translation>نتیجه تست</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>آدرس</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>ترافیک</translation>
     </message>
     <message>
         <source>Paste</source>
@@ -11094,6 +11126,14 @@ Error: %2</source>
     <message>
         <source>Close</source>
         <translation type="unfinished">بستن</translation>
+    </message>
+    <message>
+        <source>Search configs</source>
+        <translation>جستجوی کانفیگ‌ها</translation>
+    </message>
+    <message>
+        <source>Find configs by name, address or type</source>
+        <translation>جستجو بر اساس نام، آدرس یا نوع</translation>
     </message>
     <message>
         <source>Enter manually</source>
@@ -11566,15 +11606,15 @@ Error: %2</source>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">نوع</translation>
+        <translation>نوع</translation>
     </message>
     <message>
         <source>Address</source>
-        <translation type="unfinished">آدرس</translation>
+        <translation>آدرس</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>نام</translation>
     </message>
     <message>
         <source>Latency</source>
@@ -11590,7 +11630,7 @@ Error: %2</source>
     </message>
     <message>
         <source>Traffic</source>
-        <translation type="unfinished">ترافیک</translation>
+        <translation>ترافیک</translation>
     </message>
     <message>
         <source>The network was down during the test, so it says nothing about this profile.</source>
@@ -13804,7 +13844,7 @@ Deleted %5 Profiles:
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>نام</translation>
     </message>
     <message>
         <source>Route</source>
@@ -19128,7 +19168,7 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Address</source>
-        <translation type="unfinished"></translation>
+        <translation>آدرس</translation>
     </message>
     <message>
         <source>Port</source>

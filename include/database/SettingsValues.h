@@ -186,6 +186,8 @@ namespace Configs {
         QString device_name = "";
         // "gid=md5" of each subscription announcement already opened in the details dialog; device-local UI state.
         QStringList sub_announce_seen = {};
+        // Home shows the redesigned profile table (sorting, filters, columns) instead of the card list.
+        bool home_table_view = false;
 
         // Remember
         bool remember_system_proxy = false;
