@@ -12,7 +12,7 @@
 
 </div>
 
-RebConnect is the desktop client of the [Rebecca](https://github.com/rebeccapanel/Rebecca) panel. It manages proxy profiles and subscriptions, routes traffic with rule-based routing profiles, and works either as a system proxy or in Tun mode.
+RebConnect is a cross-platform desktop proxy client. It manages proxy profiles and subscriptions, routes traffic with rule-based routing profiles, and works either as a system proxy or in Tun mode.
 
 ## Screenshots
 
