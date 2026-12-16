@@ -8,39 +8,39 @@ toc = true
 
 ## Start with the ladder {#ladder}
 
-Most problems locate themselves in six checks, in order. Each step has an expected result; the first one that fails is your problem area.
+Six checks, taken in sequence, will place most faults for you. Every rung has a result you should expect, and the first rung that disappoints marks the area where your problem lives.
 
-Work down the ladder and stop at the first step that surprises you. Each step rules out a whole family of causes, so skipping ahead usually wastes time.
+Descend one rung at a time and pause at the first surprise. Because each check eliminates an entire family of explanations, jumping ahead tends to cost more time than it saves.
 
 | Step | Where | Healthy looks like | If it fails, it tells you |
 | --- | --- | --- | --- |
-| 1. **Status area** | Bottom of the sidebar | `[group] profile` running, subtitle naming `Tun mode`, `System proxy` or `Local proxy only` as you intended | Nothing is started, or the mode is not the coverage you expected. Half of all "broken" reports end here. |
-| 2. **URL test** | Right-click a profile → Test | A millisecond number, ideally green | The profile cannot reach the internet at all: dead server, expired subscription, or your own network. Routing is not the problem yet. |
-| 3. **Exit IP and service check** | Same Test menu | Exit country and services match what the config name promises | The tunnel works but exits somewhere else, or the service rejects that exit. Pick another config; do not debug rules. |
-| 4. **Route lookup** | Routing page → `Route lookup` | The destination matches the rule and exit you intended | Your rules say something different from what you meant: an earlier rule wins, or a per-group profile overrides the global one. |
-| 5. **Connections** | Connections page, while the app misbehaves | The live connection shows the expected outbound and matched rule | Reality differs from lookup: the app uses another domain, ignores the system proxy, or bypasses by private range. Reroute from its right-click menu. |
-| 6. **Logs and Runtime Stats** | Logs page | No repeating errors; next subscription update time is sane | The core is complaining about something specific — read the exact message, then find it in [Troubleshooting](@/help/troubleshooting.md). |
+| 1. **Status area** | Along the bottom of the sidebar | `[group] profile` shown as running, with a subtitle reading `Tun mode`, `System proxy` or `Local proxy only` — whichever coverage you meant to have | Either nothing has been started, or the active mode covers less (or more) than you assumed. Half of all "it is broken" reports are resolved right here. |
+| 2. **URL test** | Right-click a profile → Test | A figure in milliseconds, green if all is well | That profile has no path to the internet whatsoever: a dead server, an expired subscription, or trouble on your own network. Routing is not yet part of the story. |
+| 3. **Exit IP and service check** | The same Test menu | The exit country and the reachable services agree with what the config name promises | Traffic does flow, but it emerges somewhere unexpected, or the service refuses that particular exit. Choose a different config rather than debugging rules. |
+| 4. **Route lookup** | Routing page → `Route lookup` | The destination resolves to the rule and exit you had in mind | Your rules express something other than your intention: an earlier rule takes precedence, or a per-group profile overrides the global one. |
+| 5. **Connections** | Connections page, observed while the misbehaviour happens | The live connection displays the outbound and matched rule you expected | Observed behaviour diverges from the lookup: the app contacts a different domain, disregards the system proxy, or slips past via a private range. Reroute it from its right-click menu. |
+| 6. **Logs and Runtime Stats** | Logs page | No error repeating itself, and the next subscription update scheduled at a sensible time | The core is objecting to something concrete. Read its exact wording, then look that wording up in [Troubleshooting](@/help/troubleshooting.md). |
 
-Two examples of reading the ladder. "Browser works, game does not" fails at step 1 or 5: System Proxy coverage, not a dead config. "Everything shows Unavailable" fails at step 2: check your own network and subscription expiry before touching routing.
+Reading the ladder is easier with examples. When the browser works but a game does not, expect failure at step 1 or 5 — a matter of System Proxy coverage rather than a dead config. When everything reports Unavailable, the failure sits at step 2, so examine your own network and the subscription's expiry before touching any routing.
 
 ## Pages {#pages}
 
-- [FAQ](@/help/faq.md) — common questions, short answers
-- [Troubleshooting](@/help/troubleshooting.md) — entries named by the exact message or symptom you see
+- [FAQ](@/help/faq.md) — questions people ask often, answered briefly
+- [Troubleshooting](@/help/troubleshooting.md) — entries titled with the precise message or symptom in front of you
 
 ## Before you report {#before-report}
 
-Five minutes of gathering saves days of guessing:
+Spending five minutes gathering evidence can spare days of speculation:
 
-1. Note the exact message or result word on screen — `Unavailable`, `Unknown`, `Local proxy only`. Troubleshooting entries are named by these words.
-2. Run the ladder above and note the first step that fails.
-3. Copy your version info from `Settings` → `About` → `Copy version info`.
-4. Save the session log from `Basic Settings` → `Diagnostics` → `Save logs`, and read it before attaching: remove server addresses and subscription links.
-5. Write what you expected, what happened, and the smallest steps that reproduce it. "Tun on, profile X running, site Y loads direct" beats "internet broken".
+1. Write down the exact message or result word shown on screen — `Unavailable`, `Unknown`, `Local proxy only`. Troubleshooting entries take their names from precisely these words.
+2. Climb down the ladder above and note which step is the first to fail.
+3. Take your version details from `Settings` → `About` → `Copy version info`.
+4. Save the session log via `Basic Settings` → `Diagnostics` → `Save logs`, and read through it before attaching anything: strip out server addresses and subscription links.
+5. Describe what you expected, what actually happened, and the smallest sequence of steps that reproduces it. "Tun on, profile X running, site Y loads direct" helps far more than "internet broken".
 
 ## Report a problem {#report}
 
-Report on [GitHub Issues](https://github.com/rebeccapanel/RebConnect/issues). A useful report has: your system and RebConnect version (`Settings` → `About` → `Copy version info`), what you expected, what happened, and the session log from `Basic Settings` → `Diagnostics` → `Save logs`.
+File reports on [GitHub Issues](https://github.com/rebeccapanel/RebConnect/issues). A report that can be acted on includes your system and RebConnect version (`Settings` → `About` → `Copy version info`), what you expected, what happened instead, and the session log saved from `Basic Settings` → `Diagnostics` → `Save logs`.
 
 > [!WARNING]
-> Logs and screenshots can contain server addresses and subscription links. Read before you attach, and never post a subscription link, share link or backup file publicly.
+> Server addresses and subscription links can hide inside logs and screenshots. Inspect anything before you attach it, and never publish a subscription link, a share link or a backup file.

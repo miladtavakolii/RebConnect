@@ -5,31 +5,37 @@ weight = 110
 toc = true
 +++
 
-The kill switch blocks all traffic that does not go through RebConnect while it runs, even when no profile is on. If the connection drops, nothing leaks out of your real network. Use it for sensitive sites and services.
+**Goal:** make a dropped tunnel fail closed. With the kill switch on, traffic that would leave your computer outside RebConnect is blocked for as long as RebConnect is running — including the moments when no profile is started at all. A reconnect, a crash of the tunnel, or a profile you stopped by hand can then cost you connectivity, but it cannot quietly expose your real network address to a site or service.
 
-In one sentence: with the kill switch on, your computer has two states — connected through the tunnel, or not connected at all. There is no quiet fallback to your real connection. That is exactly what you want for sensitive accounts, and exactly what confuses people the first time the internet "dies" because they stopped the profile.
+The switch is **off by default**, and that default is deliberate: most people would rather stay online than be cut off. Turn it on when the opposite is true for you — when "no connection" is an acceptable price and "direct connection, even briefly" is not.
 
 ## Turn it on {#turn-on}
 
-`Settings` → `Network` → `Kill switch`. The same switch is in `Basic Settings` → `Security` → `Protection`. It needs administrator or root rights for the core, like Tun mode.
+You will find the same switch in two places, and either one controls it:
 
-Set it up in a safe order the first time:
+- `Settings` → `Network` → `Kill switch`
+- `Basic Settings` → `Security` → `Protection` → `Kill switch`
 
-1. First connect normally: start a profile, turn on Tun Mode (recommended, see below), and confirm browsing works.
-2. Open `Settings` → `Network` and turn on `Kill switch`. Grant administrator or root rights when asked.
-3. Keep browsing for a minute. Nothing should change while the tunnel is up.
-4. Now run the safe test below, so you see the blocked state on purpose, with a harmless page, before it ever surprises you.
+Like Tun mode, it needs administrator or root rights for the core, because the block is enforced by the operating system rather than by asking individual programs to cooperate. Expect a privilege prompt the first time you enable it, and approve it; without those rights the block cannot be installed.
 
-Pair it with Tun mode for full coverage. With only the system proxy, programs that ignore proxy settings are blocked rather than proxied, which is safe but may surprise you: the browser works, a game or tool does not, and nothing is actually broken.
+For a first run, set things up in an order that cannot strand you:
+
+1. Start from a working connection. Run a profile, turn on Tun Mode (the recommended pairing, explained below), and confirm that ordinary browsing works.
+2. Open `Settings` → `Network` and turn on `Kill switch`, granting administrator or root rights when asked.
+3. Browse for another minute or so. While the tunnel is up, nothing should feel different.
+4. Finish with the safe test in [Check it worked](#check-it-worked) below, so your first encounter with the blocked state is deliberate, on a harmless page, and not a surprise in the middle of something sensitive.
+
+Pair the kill switch with Tun mode if you want full coverage. Tun mode brings all of the computer's traffic into RebConnect, so the tunnel carries it and the block only catches what tries to escape. With System Proxy alone, programs that ignore proxy settings are not proxied — they are blocked. That is still safe, but it can look like breakage: the browser works, a game or a command-line tool does not, and nothing is actually wrong.
 
 ## What it does {#behaviour}
 
-- While RebConnect runs, traffic that would bypass it is blocked at the OS level.
-- With no profile started, you have no internet through the blocked paths. That is the point, and also the most common confusion: if the internet is dead and nothing is running, check this switch first.
-- Starting a profile restores connectivity through the tunnel. Stopping the profile does not open the network while the switch stays on.
-- Turning the switch off, or quitting RebConnect, removes the block.
+The rule is simple, and every consequence follows from it: while RebConnect runs, traffic that would bypass RebConnect is blocked at the OS level.
 
-Every state, in one table:
+- **No profile running means no way out.** With the switch on and nothing started, the blocked paths simply have no internet. This is the feature working as designed, and also the single most common source of confusion — if the internet appears dead and no profile is running, check this switch before anything else.
+- **Starting a profile restores connectivity, through the tunnel.** Stopping that profile again does not reopen the network; as long as the switch stays on, the block stays with it.
+- **There are exactly two ways out of the blocked state:** turn the switch off, or quit RebConnect. Quitting removes the block along with the program, and direct internet returns.
+
+The same states, laid out as a table:
 
 | Kill switch | Profile | What happens |
 | --- | --- | --- |
@@ -39,48 +45,50 @@ Every state, in one table:
 | On | Off, or tunnel dropped | Blocked. No leak, and no internet either, until a profile runs again |
 | On | You quit RebConnect | The block is removed with the program; direct internet returns |
 
-Read the fourth row again, because it is the whole feature: the kill switch does not keep you online, it keeps you unexposed. If being offline is worse for you than a brief leak, this switch is not for you, and that is a legitimate choice.
+Spend a moment on the fourth row, because it is the entire point of the feature. The kill switch does not promise to keep you online; it promises to keep you unexposed. If losing connectivity outright would be worse for you than a brief leak, leave the switch off — that is a legitimate choice, and it is why off is the default.
 
 ## When to use it {#when}
 
-- Services that must never see your real address, even for a second during a reconnect.
-- Untrusted networks where a dropped tunnel would expose traffic.
-- Any setup where "no connection" is better than "direct connection".
+Reach for the kill switch when any of these describe your situation:
 
-If you only browse and a leak costs nothing, leave it off; you will have fewer "why is the internet dead" moments. A middle path many people use: kill switch on only for the sessions that need it, off for everyday use. The switch is one click in `Settings` → `Network`, so toggling per session is realistic.
+- A service must never see your real address — not even for the second it takes a dropped tunnel to reconnect.
+- You are on an untrusted network, where a tunnel failure would expose your traffic to whoever runs or watches that network.
+- Your setup follows the rule that no connection at all beats a direct connection.
+
+If none of that applies — you mostly browse, and a momentary leak would cost you nothing — leave it off and save yourself the "why is the internet dead?" moments. There is also a middle path that many people settle on: switch it on only for the sessions that need it, and off again for everyday use. It is one click in `Settings` → `Network`, so toggling it per session is entirely practical.
 
 ## If you are blocked and want out {#recover}
 
-So the internet is dead and you suspect the kill switch. Recover in this order:
+Suppose the internet has gone dead and you suspect the kill switch. Work through these steps in order; one of them will either restore you or clear the switch of suspicion.
 
-1. Look at RebConnect: is a profile running? If not, and the kill switch is on, you have found it. Start a profile to get back online through the tunnel.
-2. If you want plain direct internet instead, turn off `Kill switch` in `Settings` → `Network`. The block lifts immediately.
-3. If the window is hidden, bring it back from the tray icon, then do step 1 or 2.
-4. Quitting RebConnect entirely also removes the block. This is the blunt option; use it when you cannot reach the switch for some reason.
-5. If the internet is still dead with the kill switch off and RebConnect quit, the kill switch was not the cause. Check your network, then see [Troubleshooting](@/help/troubleshooting.md).
+1. Look at RebConnect first: is a profile actually running? If none is, and the kill switch is on, you have found the cause. Start a profile and you are back online, through the tunnel.
+2. If what you want instead is plain direct internet, turn off `Kill switch` in `Settings` → `Network`. The block lifts immediately.
+3. If the main window is hidden, bring it back from the tray icon first, then do step 1 or 2.
+4. Quitting RebConnect entirely also removes the block. This is the blunt option — use it when you cannot reach the switch for some reason.
+5. If the internet is still dead with the kill switch off and RebConnect quit, the kill switch was not the cause. Check your network itself, then see [Troubleshooting](@/help/troubleshooting.md).
 
 <div class="mistakes">
 
 **Common mistakes:**
 
-- Turning the kill switch on, stopping the profile, and concluding RebConnect broke the internet. It did what it promises; start a profile or turn the switch off.
-- Testing it while logged into the sensitive account you are protecting. Test with a harmless page, as below.
-- Using it with only System Proxy and then debugging "broken" programs that ignore proxy settings. They are blocked, by design. Tun mode plus kill switch is the coherent combination.
-- Forgetting it is on after restoring settings from a backup on another machine. Check `Settings` → `Network` after a restore.
+- Turning the kill switch on, stopping the profile, and concluding that RebConnect broke the internet. It did exactly what it promises; start a profile, or turn the switch off.
+- Testing the switch while signed in to the very account you are protecting. Always test with a harmless page, as in the check below.
+- Running it with System Proxy alone, then debugging "broken" programs that ignore proxy settings. They are blocked by design; Tun mode plus the kill switch is the coherent combination.
+- Forgetting the switch is on after restoring settings from a backup on another machine. After any restore, glance at `Settings` → `Network` before you blame the network.
 
 </div>
 
 ## Check it worked {#check-it-worked}
 
-A safe test, in order:
+Prove the block works before you rely on it, using a page that does not matter:
 
 1. Turn on the kill switch and start a profile. Open a harmless page — anything that is not a sensitive account — and confirm it loads.
-2. Stop the profile. Reload the page. It should fail to load, not load directly.
-3. Start the profile again. The page loads, through the tunnel.
-4. Optionally, turn the kill switch off with the profile stopped: the page loads directly again, proving the switch was the blocker.
+2. Stop the profile and reload the page. It should fail to load rather than load directly.
+3. Start the profile again. The page loads once more, this time through the tunnel.
+4. Optionally, with the profile stopped, turn the kill switch off: the page now loads directly, which confirms the switch was the thing blocking it.
 
 <div class="verify">
 
-**Check it worked:** with the switch on and the profile stopped, a harmless page fails to load instead of loading directly; start the profile and it loads through the tunnel. Never make this check with a sensitive account.
+**Check it worked:** with the switch on and the profile stopped, a harmless page fails to load instead of loading directly; start the profile and it loads through the tunnel. Never run this check against a sensitive account.
 
 </div>

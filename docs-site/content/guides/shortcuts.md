@@ -5,11 +5,11 @@ weight = 80
 toc = true
 +++
 
-You do not need to memorise anything to use RebConnect well. One shortcut, **Ctrl+K**, finds every command and every setting by name. Everything else on this page is a speed-up for things you do often.
+You can use RebConnect well without memorising a single key. One shortcut, **Ctrl+K**, finds every command and every setting by name; learn that one and you can reach anything. The rest of this page is for speed: the handful of shortcuts worth learning first, hotkeys that work while RebConnect sits in the background, and a complete reference of the defaults.
 
 ## Command palette {#palette}
 
-Press **Ctrl+K** anywhere in the window. The palette searches every command and every labelled setting across Basic, Routing, Tun, Preset and Integration settings.
+Goal: run a command or open a setting without knowing where it lives. Press **Ctrl+K** anywhere in the window and start typing. The palette searches every command and every labelled setting across the Basic, Routing, Tun, Preset and Integration settings, narrowing the list as you type.
 
 <figure class="shot">
   <img src="../../images/screens/palette.webp" alt="The command palette" loading="lazy">
@@ -18,24 +18,24 @@ Press **Ctrl+K** anywhere in the window. The palette searches every command and 
 
 1. **Search settings**: type a command or setting name; `>` limits to commands, `@` to settings.
 2. **Results**: each command with its shortcut; arrow keys move, Enter runs, Esc closes.
-- Type words to filter; all words must match.
-- `>` searches commands only, `@` settings only. With `@` and no text you can browse all settings.
-- `Enter` runs the command, or opens the setting's dialog with the field highlighted.
-- Checkable commands show their on/off state, and rows show their shortcut.
+- Type words to filter the list; every word you type must match, so adding a word only ever narrows the results.
+- Begin with `>` to search commands only, or `@` to search settings only. Typing `@` with nothing after it lets you browse all settings, which is a good way to discover what exists.
+- Press `Enter` to run the highlighted command, or to open the highlighted setting's dialog with its field already highlighted, ready to change.
+- Commands that toggle something show their current on/off state in the list, and rows display their keyboard shortcut when they have one.
 
-If a dialog is already open, entries that need it closed say so instead of failing silently.
+If a dialog is already open and an entry needs it closed first, the palette says so instead of failing silently — close the dialog and try again.
 
 ### Palette walkthrough {#palette-walkthrough}
 
-Say you want to turn on the kill switch but cannot remember where it lives:
+Suppose you want the kill switch on, but you cannot remember which section holds it. You do not need to remember:
 
-1. Press **Ctrl+K**. The search box opens, ready for typing.
-2. Type `kill`. Matching commands and settings narrow down as you type.
-3. Use the arrow keys to highlight the entry you want.
-4. Press `Enter`. If it is a command, it runs. If it is a setting, its dialog opens with the field highlighted, so you can change it immediately.
-5. Press `Esc` instead if you only wanted to look.
+1. Press **Ctrl+K**. A search box opens, already focused and ready for typing.
+2. Type `kill`. The list narrows to matching commands and settings with each keystroke.
+3. Move through the results with the arrow keys until the entry you want is highlighted.
+4. Press `Enter`. A command runs immediately; a setting opens its dialog with the field highlighted, so you can change it on the spot.
+5. If you only wanted to look, press `Esc` instead and nothing changes.
 
-Things worth trying in the palette:
+A few searches worth trying, to get a feel for what the palette can do:
 
 | Type this | What happens |
 | --- | --- |
@@ -48,13 +48,13 @@ Things worth trying in the palette:
 
 <div class="example">
 
-**Example:** a friend says "turn on Remember last profile". Instead of asking where, press **Ctrl+K**, type `remember`, press `Enter`, flip the switch. The palette is also the fastest answer to "where is X" for anything in [Settings](@/guides/settings.md#finder).
+**Example:** a friend tells you to "turn on Remember last profile". Instead of asking where that lives, press **Ctrl+K**, type `remember`, press `Enter`, and flip the switch in the dialog that opens. The palette is also the fastest answer to "where is X?" for anything listed in [Settings](@/guides/settings.md#finder).
 
 </div>
 
 ## Learn these five first {#learn-first}
 
-If you learn only a handful, learn these. They cover the daily loop: add, test, connect, fix.
+If you learn only a handful of shortcuts, make it these five. Together they cover the daily loop: bring something in, check what is alive, connect, and stop a test that is dragging.
 
 | Shortcut | Why it earns its place |
 | --- | --- |
@@ -64,11 +64,11 @@ If you learn only a handful, learn these. They cover the daily loop: add, test, 
 | Ctrl+Shift+G | URL-test the whole group to see what is alive |
 | Ctrl+. | Stop a test that is taking too long |
 
-Everything below is reference. Come back when a specific action starts feeling repetitive.
+Everything below this section is reference material. Come back to it when a particular action starts feeling repetitive, rather than trying to absorb it all now.
 
 ## Global hotkeys {#global-hotkeys}
 
-Global hotkeys work while RebConnect is in the background — even when the window is hidden in the tray and another program has focus. All start unbound, so nothing is taken from your other programs until you choose it. Set them in `Settings` → `General` → `Integration Settings` → `Global Hotkeys`.
+Global hotkeys work while RebConnect is in the background — even with its window hidden in the tray and another program focused. That power is opt-in: every hotkey starts unbound, so nothing is taken away from your other programs until you assign a chord yourself. Assign them in `Settings` → `General` → `Integration Settings` → `Global Hotkeys`.
 
 <figure class="shot">
   <img src="../../images/screens/integration-settings.webp" alt="Global hotkeys settings" loading="lazy">
@@ -84,22 +84,22 @@ Global hotkeys work while RebConnect is in the background — even when the wind
 | Start/Stop Profile | Start or stop the selected profile |
 | Toggle Tun mode | Switch Tun Mode |
 
-A hotkey is a single chord and must include Ctrl, Alt or Meta, unless it is an F-key. Duplicates, against global or in-app shortcuts, are rejected. Support depends on the session: Windows, macOS, Linux X11 and KDE/Wayland work; other Wayland sessions may not, and the tab says so.
+Each hotkey is a single chord, and it must include Ctrl, Alt or Meta — unless it is an F-key, which may stand alone. A chord already used by another global or in-app shortcut is rejected rather than silently stolen. Whether global hotkeys work at all depends on your session: Windows, macOS, Linux X11 and KDE/Wayland support them, while other Wayland sessions may not, and the tab tells you when that is the case.
 
 ### Set a global hotkey, step by step {#set-hotkey}
 
-A good first hotkey is `Trigger main window`: one chord brings RebConnect forward from anywhere, the same chord hides it again.
+Goal: one chord that summons RebConnect from anywhere and hides it again. `Trigger main window` is the best first hotkey to set.
 
-1. Open `Settings` → `General` → `Integration Settings` and select the `Global Hotkeys` tab.
+1. Open `Settings` → `General` → `Integration Settings` and select the `Global Hotkeys` tab. You see the list of actions, each with an empty binding field.
 2. Find the `Trigger main window` row and click its binding field.
-3. Press the chord you want, for example **Ctrl+Alt+R**. It must include Ctrl, Alt or Meta, unless it is an F-key.
-4. If the chord is already used by another global or in-app shortcut, it is rejected — pick a different one rather than fighting over it.
-5. Confirm the dialog to apply.
-6. Switch to another program and press your chord. The RebConnect window should appear. Press it again to hide it.
+3. Press the chord you want, for example **Ctrl+Alt+R**. It must include Ctrl, Alt or Meta, unless you choose an F-key.
+4. If the chord is already taken by another global or in-app shortcut, RebConnect rejects it. Pick a different chord instead of fighting over the same keys.
+5. Confirm the dialog to apply the binding.
+6. Switch to another program and press your chord: the RebConnect window should come forward. Press the same chord again to hide it.
 
 <div class="verify">
 
-**Check it worked:** with another program focused, your chord shows and hides the RebConnect window. If nothing happens on Linux, check the note on the tab: some Wayland sessions do not allow global hotkeys at all, and no binding will fix that.
+**Check it worked:** with a different program focused, your chord shows the RebConnect window, and pressing it again hides it. If nothing happens on Linux, read the note on the `Global Hotkeys` tab: some Wayland sessions do not permit global hotkeys at all, and no binding can fix that.
 
 </div>
 
@@ -107,15 +107,15 @@ A good first hotkey is `Trigger main window`: one chord brings RebConnect forwar
 
 **Common mistakes:**
 
-- Picking a chord another program owns, like a screenshot or clipboard shortcut. The first program to grab it wins, and the loser looks broken.
-- Expecting a plain letter or **Ctrl+R**-style chord without enough modifiers to be accepted everywhere. Use Ctrl+Alt or an F-key for global hotkeys; they collide far less.
-- Setting `Toggle Tun mode` or `Start/Stop Profile` to something you might hit by accident. A tunnel toggling silently is confusing; choose chords you press on purpose.
+- Choosing a chord another program already owns, such as a screenshot or clipboard shortcut. Whichever program grabs it first wins, and the other looks broken.
+- Expecting a plain letter, or a light chord in the style of **Ctrl+R**, to be accepted everywhere. For global hotkeys, prefer Ctrl+Alt combinations or an F-key; they collide far less with everyday typing and application shortcuts.
+- Binding `Toggle Tun mode` or `Start/Stop Profile` to keys you might hit by accident. A tunnel toggling silently is genuinely confusing, so choose chords you only ever press on purpose.
 
 </div>
 
 ## In-app shortcuts {#in-app}
 
-These work while the RebConnect window has focus. Defaults below; almost all can be rebound or cleared in Integration Settings → `Shortcuts`. Clearing a binding unbinds it.
+These shortcuts work while the RebConnect window has focus. The tables below give the defaults; almost all of them can be rebound or cleared in Integration Settings → `Shortcuts`, and clearing a binding simply unbinds that action.
 
 <figure class="shot">
   <img src="../../images/screens/shortcuts-page.webp" alt="Keyboard shortcuts settings" loading="lazy">
@@ -125,6 +125,8 @@ These work while the RebConnect window has focus. Defaults below; almost all can
 1. **Tabs**: **Global Hotkeys**, **Shortcuts**, **RebConnect API** and **Core APIs** in Integration Settings.
 2. **Shortcut list**: every in-app action and its keys; click a row to rebind it.
 ### Everyday actions {#everyday}
+
+The keys for the actions you perform constantly: importing, starting, stopping and tidying the window.
 
 | Shortcut | Action |
 | --- | --- |
@@ -141,6 +143,8 @@ These work while the RebConnect window has focus. Defaults below; almost all can
 
 ### Working with profiles {#program-profiles}
 
+Once profiles exist, these act on the ones you have selected — cloning, copying links out, resetting counters, deleting.
+
 | Shortcut | Action |
 | --- | --- |
 | Ctrl+D | Clone profile |
@@ -152,6 +156,8 @@ These work while the RebConnect window has focus. Defaults below; almost all can
 | Ctrl+A | Select all |
 
 ### Groups and tests {#groups-tests}
+
+Updating subscriptions and measuring what works, from a single profile up to a whole group.
 
 | Shortcut | Action |
 | --- | --- |
@@ -167,6 +173,8 @@ These work while the RebConnect window has focus. Defaults below; almost all can
 
 ### Cleaning up {#cleanup}
 
+Housekeeping for lists that have grown stale: duplicates, dead entries, invalid profiles and unresolved domains.
+
 | Shortcut | Action |
 | --- | --- |
 | Ctrl+Shift+D | Remove duplicates |
@@ -174,13 +182,15 @@ These work while the RebConnect window has focus. Defaults below; almost all can
 | Ctrl+Alt+I | Remove invalid |
 | Ctrl+Shift+I | Resolve domains |
 
-Settings dialogs, group actions, OTP Manager, Traffic Statistics, the web dashboard, route lookup, restart core, update rule-sets, Block ads and Toggle WARP have no default binding and can be given one.
+Some actions ship with no default binding at all: the settings dialogs, group actions, OTP Manager, Traffic Statistics, the web dashboard, route lookup, restart core, update rule-sets, Block ads and Toggle WARP. Any of them can be given a shortcut if you use it often.
 
 ### Rebind a shortcut {#rebind}
 
-1. Open `Settings` → `General` → `Keyboard shortcuts`. This opens Integration Settings on the `Shortcuts` tab.
-2. Find the action in the list. There are many; think of the action's name, not the keys.
-3. Click its binding and press the new chord. To remove a binding entirely, clear it — the action stays available in menus and the palette.
-4. Confirm the dialog, then try the new chord in the main window.
+Goal: move an action to keys that suit your hands, or remove its binding entirely.
 
-If a chord is rejected, it conflicts with an existing global or in-app shortcut. Either free the other binding first or choose a different chord. When in doubt, leave defaults alone: documentation, screenshots and other people's advice all assume them.
+1. Open `Settings` → `General` → `Keyboard shortcuts`. Integration Settings opens on the `Shortcuts` tab, listing every in-app action with its current keys.
+2. Find the action by name. The list is long, so think of what the action is called rather than the keys it currently uses.
+3. Click its binding and press the new chord. To remove a binding entirely, clear it instead — the action itself stays available in the menus and in the command palette.
+4. Confirm the dialog, then return to the main window and try the new chord to make sure it does what you expect.
+
+If RebConnect rejects a chord, it conflicts with an existing global or in-app shortcut: either free the other binding first, or choose different keys. When in doubt, leave the defaults alone — this documentation, the screenshots and other people's advice all assume them, and **Ctrl+K** reaches everything anyway.

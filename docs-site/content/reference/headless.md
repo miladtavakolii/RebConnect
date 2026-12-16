@@ -5,10 +5,10 @@ weight = 20
 toc = true
 +++
 
-The same program runs without a window for servers, VMs and routers. It shares profiles, subscriptions and routing with the desktop app, but a data folder can be used by either the GUI or a headless instance, not both at once.
+On a server, a virtual machine or a router there is often no desktop to open, so the same program can run with no window at all. Profiles, subscriptions and routing are shared with the desktop app — with one firm limit: a single data folder belongs either to the GUI or to a headless instance at any moment, never to both simultaneously.
 
 > [!NOTE]
-> Operational names still say **RebConnect**: the binary is `RebConnect`, the core `RebCore`, the CLI `rebctl`, environment variables start with `REBCONNECT_`, and data folders are named `RebConnect`. Use them exactly as written here.
+> Every operational name uses the current branding: the binary is `RebConnect`, the core is `RebCore`, the command-line client is `rebctl`, environment variables begin with `REBCONNECT_`, and the data folders are called `RebConnect`. **Throne** survives only as the former name — an old data folder under that name is copied or renamed on first start. Copy the names exactly as they appear on this page.
 
 ## Start headless {#start}
 
@@ -16,118 +16,117 @@ The same program runs without a window for servers, VMs and routers. It shares p
 RebConnect --headless
 ```
 
-`REBCONNECT_HEADLESS` set to a truthy value does the same, and on Windows `--service` runs under the Service Control Manager. Useful flags; each also has an environment form where noted:
+Setting `REBCONNECT_HEADLESS` to any truthy value achieves the same result, while on Windows `--service` places the process under the Service Control Manager. The flags worth knowing are listed below; where an environment equivalent exists, it is named alongside.
 
 | Flag | Meaning |
 | --- | --- |
-| `--data-dir DIR` | Data folder (`REBCONNECT_DATA_DIR`); alias `--appdata` |
-| `--no-resume` | Do not restart the last profile |
-| `--no-kill-switch` | Start without the kill switch |
-| `--restart-mode auto\|exit\|exec` | How the process restarts itself (default `auto`) |
-| `--log-format auto\|journal\|plain` | Log line format |
-| `--api-listen …` | API listen: port, `IP:PORT`, `*:PORT`, or `off` |
-| `--api-key-file PATH` | Read the API key from a file |
-| `--api-admin-lan` | Allow management from the local network |
-| `--api-allow …` | Allowed client addresses |
-| `--health` | Print health as JSON and exit |
-| `--print-connection` | Print `REBCONNECT_ADDR` / `REBCONNECT_KEY_FILE` lines for scripts |
-| `--check` | Preflight checks, then exit |
-| `--help`, `--version` | Help text; version prints `RebConnect <version>` |
+| `--data-dir DIR` | Where data lives (`REBCONNECT_DATA_DIR`); `--appdata` works as an alias |
+| `--no-resume` | Leave the previously used profile stopped |
+| `--no-kill-switch` | Come up with the kill switch disabled |
+| `--restart-mode auto\|exit\|exec` | Strategy the process uses to restart itself (default `auto`) |
+| `--log-format auto\|journal\|plain` | Shape of each log line |
+| `--api-listen …` | API binding: a bare port, `IP:PORT`, `*:PORT`, or `off` |
+| `--api-key-file PATH` | Take the API key from this file |
+| `--api-admin-lan` | Permit management connections from the local network |
+| `--api-allow …` | Client addresses that are permitted to connect |
+| `--health` | Emit health as JSON, then exit |
+| `--print-connection` | Emit `REBCONNECT_ADDR` / `REBCONNECT_KEY_FILE` lines that scripts can consume |
+| `--check` | Run preflight checks, then exit |
+| `--help`, `--version` | Usage text; the version form prints `RebConnect <version>` |
 
-GUI flags include `-appdata [DIR]`, `-tray`, `-many` for multiple instances, and `-debug`.
-
+The GUI accepts its own set, among them `-appdata [DIR]`, `-tray`, `-many` when several instances should coexist, and `-debug`.
 
 ## First run on Linux, step by step {#first-run}
 
-You need the program installed so that `RebConnect` and `rebctl` are on your path (Linux packages and Docker provide both), and a subscription link or a backup from the desktop app. Then:
+Before starting, make sure the installation puts both `RebConnect` and `rebctl` on your path — the Linux packages, which install under `/opt/RebConnect`, and the Docker image do — and have either a subscription link or a backup taken from the desktop app ready. Then work through the following:
 
-1. **Stop the desktop app first.** One data folder serves either the GUI or a headless instance, never both. If you plan to run headless permanently, give it its own folder with `--data-dir`.
-2. **Check the binary answers:**
+1. **Close the desktop app before anything else.** Because one data folder can serve only one of the two modes, a running GUI will block a headless start against the same folder. For a permanent headless setup, point `--data-dir` at a folder of its own.
+2. **Confirm the binary responds:**
 
 ```bash
 RebConnect --version
 RebConnect --check
 ```
 
-`--version` prints `RebConnect <version>` even though the binary is called `RebConnect`. `--check` runs preflight checks and exits; fix anything it reports before going further.
+The `--version` form reports `RebConnect <version>`. The `--check` form performs its preflight checks and exits; clear anything it flags before continuing.
 
-3. **Start it in the foreground once**, so you see the log with your own eyes:
+3. **Run it once in the foreground**, so the log is in front of you rather than buried in a journal:
 
 ```bash
 RebConnect --headless --data-dir /var/lib/rebconnect
 ```
 
-On first start it creates the data folder, generates the API key at `config/api.key` inside it, and listens for API clients on `127.0.0.1:9095`. The local proxy inbound is `127.0.0.1:2080`, same as the desktop.
+That first launch creates the data folder if needed, generates an API key at `config/api.key` inside it, and begins accepting API clients on `127.0.0.1:9095`. The local proxy inbound sits on `127.0.0.1:2080`, exactly as on the desktop.
 
-4. **Add your subscription** through the web UI (next sections) or restore a desktop backup. A fresh headless install has no profiles until you do one of these; nothing connects by magic.
-5. **Verify from another terminal:**
+4. **Give it something to connect with**, either by adding a subscription through the web UI described below or by restoring a desktop backup. Until one of those happens a fresh installation holds no profiles, and nothing will connect on its own.
+5. **Check the result from a second terminal:**
 
 ```bash
 RebConnect --health
 curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_code}\n'
 ```
 
-`--health` prints JSON and exits. The `curl` line only succeeds when a profile is actually running and routing traffic; a connection refusal means no profile is up yet, not that headless is broken.
+The `--health` invocation prints JSON and exits. The `curl` request can only succeed while a profile is genuinely running and carrying traffic; if the connection is refused, that simply means no profile is up yet — it does not indicate a broken headless install.
 
-6. **Then make it permanent** with the systemd unit or Docker below, instead of leaving a terminal open. Keep `--no-resume` in mind for servers: without it, the last profile restarts on boot, which is usually what a server wants.
+6. **Make the setup permanent** using the systemd unit or Docker arrangement further down, rather than depending on an open terminal session. Think about `--no-resume` on servers in particular: without it the most recent profile comes back after a reboot, which is normally the behaviour a server should have.
 
 <div class="mistakes">
 
-**Common first-run mistakes:**
+**Mistakes that commonly spoil a first run:**
 
-- Starting headless while the GUI still holds the same data folder. One of them must stop, or use separate `--data-dir` values.
-- Expecting the API on the network. By default it is loopback-only; LAN access is an explicit opt-in (`--api-admin-lan`, `--api-allow`).
-- Looking for a `rebconnect` command. The binary, CLI, units and variables all say RebConnect: `RebConnect`, `rebctl`, `rebconnect.service`, `REBCONNECT_*`.
+- Launching headless while the GUI still owns the same data folder. Stop one side, or give each its own `--data-dir`.
+- Assuming the API is reachable across the network. It binds to loopback unless you explicitly opt into LAN access with `--api-admin-lan` and `--api-allow`.
+- Searching for a `Throne` or `thronectl` command out of old habit. Binary, CLI, service units and variables alike use the current naming: `RebConnect`, `rebctl`, `rebconnect.service`, `REBCONNECT_*`.
 
 </div>
 
 ## The API {#api}
 
-Remote control uses a custom encrypted protocol, not plain HTTP, on port **9095** by default. In the GUI it is off until enabled in Integration Settings; headless it listens on `127.0.0.1:9095` by default with a key generated at `<data dir>/config/api.key` with owner-only permissions. `--api-listen off` disables it.
+Remote control speaks a custom encrypted protocol rather than plain HTTP, listening on port **9095** unless configured otherwise. In the GUI it stays switched off until you enable it in Integration Settings; headless mode instead listens on `127.0.0.1:9095` by default, with its key generated at `<data dir>/config/api.key` under owner-only permissions. Passing `--api-listen off` turns it off entirely.
 
-Endpoints cover status, groups, profiles, routes, live and historical traffic stats, settings, logs, events, connections and WARP, plus actions: connect/disconnect, modes, tests, import, backup and restore, rule-set and geo-asset updates, restart and shutdown. Management actions from the LAN require `--api-admin-lan` or the matching GUI switch.
+Through the API you can reach status, groups, profiles, routes, both live and historical traffic statistics, settings, logs, events, connections and WARP. Actions are exposed as well: connecting and disconnecting, switching modes, running tests, importing, taking and restoring backups, updating rule-sets and geo assets, and restarting or shutting down. Management operations arriving from the LAN additionally require `--api-admin-lan`, or the equivalent switch in the GUI.
 
-Scripts connect with `rebctl` or the API library; `Copy for scripts` in Integration Settings and `--print-connection` hand you the address and key reference:
+Scripts talk to it through `rebctl` or the API library. Both `Copy for scripts` in Integration Settings and the `--print-connection` flag give you the address together with a reference to the key:
 
 ```bash
 RebConnect --headless --data-dir /var/lib/rebconnect --print-connection
 ```
 
-That prints `REBCONNECT_ADDR` and `REBCONNECT_KEY_FILE` lines you can paste into a script's environment. Prefer the key **file** over the raw key: the file stays owner-only on disk, while a key pasted into shell history, a unit file or a chat log is copied forever.
+The output is a pair of `REBCONNECT_ADDR` and `REBCONNECT_KEY_FILE` lines ready to paste into a script's environment. Referencing the key **file** is strongly preferable to embedding the raw key: the file remains owner-only on disk, whereas a key pasted into shell history, a unit file or a chat log tends to be copied around forever.
 
 ## rebctl and the web UI {#web-ui}
 
-On Linux packages and Docker, `rebctl` is the command-line client. `rebctl web` serves a password-protected web UI for profiles, groups and subscriptions, traffic and logs, settings, and backup/restore.
+With the Linux packages and Docker, `rebctl` is the command-line client. Its `rebctl web` form serves a password-protected web interface covering profiles, groups and subscriptions, traffic and logs, settings, and backup and restore.
 
 | Environment | Default | Meaning |
 | --- | --- | --- |
-| `REBCONNECT_WEB_LISTEN` | `127.0.0.1:9096` | Web UI listen address |
-| `REBCONNECT_WEB_TLS` | `auto` | `auto` self-signs HTTPS off-loopback; `on` / `off` force |
-| `REBCONNECT_WEB_TLS_CERT` / `REBCONNECT_WEB_TLS_KEY` | | Your own certificate |
-| `REBCONNECT_WEB_ALLOW_HOST` | | Allowed Host values |
-| `REBCONNECT_WEB_PASSWORD_FILE` | | Password from a file |
-| `REBCONNECT_ADDR`, `REBCONNECT_KEY`, `REBCONNECT_KEY_FILE` | | How rebctl reaches the API |
+| `REBCONNECT_WEB_LISTEN` | `127.0.0.1:9096` | Address the web UI binds to |
+| `REBCONNECT_WEB_TLS` | `auto` | Under `auto`, bindings beyond loopback get self-signed HTTPS; `on` and `off` force the behaviour |
+| `REBCONNECT_WEB_TLS_CERT` / `REBCONNECT_WEB_TLS_KEY` | | Certificate and key of your own |
+| `REBCONNECT_WEB_ALLOW_HOST` | | Host values that will be accepted |
+| `REBCONNECT_WEB_PASSWORD_FILE` | | Read the password from a file |
+| `REBCONNECT_ADDR`, `REBCONNECT_KEY`, `REBCONNECT_KEY_FILE` | | How rebctl locates and authenticates to the API |
 
-The web password is generated and logged once on first start; change it in the UI or with `rebctl web passwd`. Keep the UI on loopback or behind TLS and a strong password; it can reconfigure everything.
+A web password is generated on first start and written to the log that one time; afterwards you can change it inside the UI or with `rebctl web passwd`. Treat the interface as powerful — it can reconfigure everything — so keep it on loopback, or place it behind TLS with a strong password.
 
 ### Walking through the web UI {#web-ui-walkthrough}
 
-1. Start headless, then start the web UI with `rebctl web` (or let Docker/systemd start it). It needs to reach the API, so set `REBCONNECT_ADDR` and `REBCONNECT_KEY_FILE` if the defaults do not match your setup.
-2. Read the generated password from the first-start log line. It is shown once; if you missed it, reset it with `rebctl web passwd` instead of hunting through old logs.
-3. Open `http://127.0.0.1:9096` on the same machine, or tunnel to it over SSH. Log in and change the password immediately.
-4. Add a subscription or restore a backup, pick a profile, and connect — the same objects as the desktop app, in a browser.
-5. Check traffic and logs in the UI, then confirm from a shell with `RebConnect --health` and the `curl` proxy test above.
+1. Bring up the headless instance, then start the interface with `rebctl web`, unless Docker or systemd is already starting it for you. It must be able to reach the API, so set `REBCONNECT_ADDR` and `REBCONNECT_KEY_FILE` whenever the defaults do not match your arrangement.
+2. Take the generated password from the log line written at first start. It appears only once; if that moment has passed, reset it with `rebctl web passwd` rather than digging through old logs.
+3. Browse to `http://127.0.0.1:9096` on the same machine, or forward the port over SSH. Sign in and replace the password straight away.
+4. Add a subscription or restore a backup, choose a profile and connect. These are the same objects the desktop app manages, presented in a browser.
+5. Look over traffic and logs in the interface, then confirm independently from a shell using `RebConnect --health` and the `curl` proxy test shown earlier.
 
 ## Docker {#docker}
 
-The image runs headless, with data in the `/var/lib/rebconnect` volume, and starts the web UI when `REBCONNECT_WEB_LISTEN` is set. Tun mode inside a container needs `NET_ADMIN` and the `/dev/net/tun` device, as in the shipped compose file, which also publishes the local proxy port 2080. A healthcheck runs `RebConnect --health`.
+The image runs the program headless, keeps its data in the `/var/lib/rebconnect` volume, and starts the web UI whenever `REBCONNECT_WEB_LISTEN` is set. Tun mode within a container requires the `NET_ADMIN` capability together with the `/dev/net/tun` device, mirroring the shipped compose file, which also publishes the local proxy port 2080. Its healthcheck invokes `RebConnect --health`.
 
-A minimal compose file looks like this. Replace the image name with the image you built or were given; everything else is the shape that matters:
+A minimal compose file using the published image `ghcr.io/rebeccapanel/rebconnect:latest` has this shape:
 
 ```yaml
 services:
   rebconnect:
-    image: <your-rebconnect-image>
+    image: ghcr.io/rebeccapanel/rebconnect:latest
     container_name: rebconnect
     restart: unless-stopped
     cap_add:
@@ -146,36 +145,36 @@ volumes:
   rebconnect-data:
 ```
 
-Read it line by line: `NET_ADMIN` plus the TUN device are only needed for Tun mode — drop both if the container only serves the local proxy. The ports publish to `127.0.0.1` on the host, so the proxy and web UI are not exposed to your network until you deliberately change that. The named volume keeps profiles, subscriptions and the API key across container replacements; deleting the volume deletes the setup.
+Reading it through: `NET_ADMIN` and the TUN device exist solely for Tun mode, so both can be dropped when the container only needs to serve the local proxy. Both ports are published on the host's `127.0.0.1`, meaning neither the proxy nor the web UI is exposed to your network until you deliberately alter that. Profiles, subscriptions and the API key survive container replacement inside the named volume — and deleting that volume deletes the whole setup with it.
 
 ## Services {#services}
 
-Linux packages ship systemd units that are never enabled automatically: `rebconnect.service` for headless, `rebconnect-web.service` for the web UI, and a per-user unit. Ambient capabilities can replace running as root, at the cost of the kill switch. macOS has a launchd plist for headless, and Windows installs a service named `RebConnect`.
+The Linux packages include systemd units, none of which is ever enabled automatically: `rebconnect.service` runs the headless instance, `rebconnect-web.service` runs the web UI, and `rebconnect-user.service` is the per-user unit. Ambient capabilities offer an alternative to running as root, though the kill switch is the price of that choice. On macOS a launchd plist covers headless operation, and on Windows the installed service is named `RebConnect`.
 
 ## Data folders {#data-folders}
 
-Inside the data folder, `config/` holds `rebconnect.db`, `rebconnect_stats.db`, the headless `api.key`, icons, logs, temp files and Tailscale state; geo assets sit in the data root.
+Within the data folder, the `config/` directory holds `rebconnect.db`, `rebconnect_stats.db`, the headless `api.key`, icons, logs, temporary files and Tailscale state, while geo assets live in the data root itself.
 
 | Mode | Default location |
 | --- | --- |
-| GUI portable | `config/` next to the program |
+| GUI portable | A `config/` folder beside the program |
 | GUI installed | Linux `~/.config/RebConnect`, macOS `~/Library/Preferences/RebConnect`, Windows `%LOCALAPPDATA%\RebConnect` |
-| Headless | `--data-dir`, then `REBCONNECT_DATA_DIR`, then systemd state directory, then Linux `/var/lib/rebconnect`, macOS `/Library/Application Support/RebConnect`, Windows service `%ProgramData%\RebConnect` |
+| Headless | `--data-dir` first, then `REBCONNECT_DATA_DIR`, then the systemd state directory, then Linux `/var/lib/rebconnect`, macOS `/Library/Application Support/RebConnect`, or the Windows service location `%ProgramData%\RebConnect` |
 
-Backups move data between GUI and headless cleanly; see [OTP and backup](@/guides/otp_backup.md#backup). API restores refuse archives containing extra-core or local-file profiles.
+Backups are the clean way to move data between the GUI and a headless instance. They keep the `.thrbackup` extension from the former name, with `RebConnect-backup.thrbackup` as the default filename; see [OTP and backup](@/guides/otp_backup.md#backup). Note that restoring through the API rejects any archive containing extra-core or local-file profiles.
 
 ## Keeping the API key safe {#api-safety}
 
-The API key is full control: whoever holds it can read profiles, change routing, restore backups and shut the program down. Treat it like a root password for this one program.
+Possession of the API key amounts to full control: its holder can read profiles, alter routing, restore backups and shut the program down. Handle it with the same care as a root password, scoped to this one program.
 
-- Keep the API on loopback (`127.0.0.1:9095`) unless you truly need LAN control. If you enable LAN access, also set `--api-allow` to the specific addresses allowed, and remember management from the LAN needs `--api-admin-lan` on top.
-- Reference the key by file (`REBCONNECT_KEY_FILE`, `--api-key-file`) instead of pasting the value into scripts, unit files or environment dumps.
-- The generated key file is owner-only (`config/api.key` in the data folder). Do not widen its permissions to make a script work; run the script as the right user instead.
-- The web UI password is a second, separate secret. Changing one does not change the other.
-- If a key may have leaked, stop the instance, delete `config/api.key`, and start again so a fresh key is generated; then update your scripts to the new key file.
+- Leave the API bound to loopback (`127.0.0.1:9095`) unless LAN control is genuinely necessary. If you do open it up, restrict `--api-allow` to the specific addresses that should be admitted, and remember that management from the LAN needs `--api-admin-lan` in addition.
+- Point scripts at the key by file — `REBCONNECT_KEY_FILE` or `--api-key-file` — instead of pasting its value into scripts, unit files or environment dumps.
+- The generated key file (`config/api.key` inside the data folder) is owner-only by design. Rather than widening its permissions to make a script work, run that script as the correct user.
+- The web UI password is a separate secret of its own; rotating one leaves the other untouched.
+- Should a key possibly have leaked, stop the instance, remove `config/api.key`, and start again so a fresh key is generated, then point your scripts at the new key file.
 
 <div class="verify">
 
-**Check it worked:** `RebConnect --health` returns JSON, `curl` through `127.0.0.1:2080` succeeds with a profile running, and the web UI loads on `127.0.0.1:9096` after login. From another machine on the network, both ports should refuse connections unless you deliberately opened them.
+**Check it worked:** `RebConnect --health` answers with JSON, a `curl` request through `127.0.0.1:2080` succeeds while a profile is running, and the web UI loads at `127.0.0.1:9096` once you have signed in. From any other machine on the network both ports should refuse connections, unless you opened them on purpose.
 
 </div>

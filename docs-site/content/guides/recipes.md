@@ -5,7 +5,7 @@ weight = 25
 toc = true
 +++
 
-Each recipe is a goal, what you need before starting, the steps, and how to verify it worked — plus how to undo it. The feature pages linked inside explain every option in full. You do not need to read them first; follow the recipe, and dive deeper only if a step surprises you.
+Recipes start from the outcome you want, not from a settings page. Each one states the goal, what you need before starting, the exact steps, and a worked example with concrete values — then how to verify it worked, the mistakes people commonly make, and how to undo it. The feature pages linked inside explain every option in full. You do not need to read them first; follow the recipe, and dive deeper only if a step surprises you.
 
 ## Local sites direct, everything else proxied {#local-direct}
 
@@ -13,21 +13,29 @@ Each recipe is a goal, what you need before starting, the steps, and how to veri
 
 **You need:** one working config, and a country with a ready-made profile (Iran, China or Russia).
 
-1. `Routing` → `Download a ready-made profile` → your country. Confirm the import.
+1. Open `Routing` → `Download a ready-made profile` → your country. Confirm the import.
 2. Click the downloaded profile to make it active, or pick it in the Home connect card's `Routing` row.
 3. Start your config and connect with System Proxy or Tun Mode.
 
 <div class="example">
 
-**Example values:** with the Iran profile active, a local bank site opens directly (the bank sees your real address, as it expects), while a foreign site exits through your config. If the bank still complains, it may be seeing the proxy because a per-group routing profile overrides the global one — check the group's `Routing Profile` option in the [subscriptions guide](@/guides/subscriptions.md#group-options).
+**Example:** with the Iran profile active, a local bank site opens directly — the bank sees your real address, as it expects — while a foreign site exits through your config. Nothing else changes: the same config, the same connection, only the routing decision differs per destination.
 
 </div>
 
 <div class="verify">
 
-**Check it worked:** `Routing` → `Route lookup` for a local domain says Direct, for a foreign one Proxy. In `Connections`, local sites show the direct outbound. **Undo:** pick the `Default` routing profile again; nothing else changes.
+**Check it worked:** in `Routing` → `Route lookup`, a local domain says Direct and a foreign one says Proxy. In `Connections`, local sites show the direct outbound.
 
 </div>
+
+<div class="mistakes">
+
+**Common mistakes:** downloading the profile but never making it active — step 2 is what turns it on. And if the bank still complains, it may be seeing the proxy because a per-group routing profile overrides the global one; check the group's `Routing Profile` option in the [subscriptions guide](@/guides/subscriptions.md#group-options).
+
+</div>
+
+**Undo:** pick the `Default` routing profile again. Nothing else changes.
 
 ## One app or site through a second config {#second-config}
 
@@ -36,14 +44,20 @@ Each recipe is a goal, what you need before starting, the steps, and how to veri
 **You need:** two working configs. The second one does not need to be started separately.
 
 1. Make sure both configs are in your groups and each passes a URL test on its own.
-2. `Routing` → `Send traffic through another config`.
+2. Open `Routing` → `Send traffic through another config`.
 3. Choose what to match: `App name` for a program, or `Domain and its sub-domains` for a site. Type the value, for example the app's executable name or `example.com`.
 4. Choose the second config as the target and save the rule.
 5. Start your main config and connect.
 
+<div class="example">
+
+**Example:** your main config carries everyday traffic, and a rule matching `Domain and its sub-domains` = `example.com` sends that site and its sub-domains through the second config. Both run at once; you never start the second config by hand.
+
+</div>
+
 <div class="verify">
 
-**Check it worked:** open the app or site, then look at `Connections`: that traffic shows the second config as its outbound, and hovering shows the rule you just made. Everything else shows the main config. **Undo:** remove the rule from the Routing page list; the configs themselves are untouched.
+**Check it worked:** open the app or site, then look at `Connections`: that traffic shows the second config as its outbound, and hovering shows the rule you just made. Everything else shows the main config.
 
 </div>
 
@@ -52,6 +66,8 @@ Each recipe is a goal, what you need before starting, the steps, and how to veri
 **Common mistake:** matching the app by its display name when the rule wants the executable name. If `Connections` shows the app under a different name than you typed, copy that exact name into the rule.
 
 </div>
+
+**Undo:** remove the rule from the Routing page list. The configs themselves are untouched.
 
 ## Find a config that works for a service {#service-ready}
 
@@ -73,9 +89,17 @@ Each recipe is a goal, what you need before starting, the steps, and how to veri
 
 <div class="verify">
 
-**Check it worked:** the chosen config shows a latency, a flag, and green service icons before you ever connect to it — and the service opens without a region complaint once connected. **Undo:** nothing to undo; tests never change your connection.
+**Check it worked:** the chosen config shows a latency, a flag, and green service icons before you ever connect to it — and the service opens without a region complaint once connected.
 
 </div>
+
+<div class="mistakes">
+
+**Common mistakes:** picking the lowest latency and ignoring the exit country and service icons — a fast exit the service refuses is still refused. And running the service check on everything, including `Unavailable` configs, instead of testing survivors only; `Compound test` already orders the steps that way for you.
+
+</div>
+
+**Undo:** nothing to undo. Tests never change your connection.
 
 ## Always the fastest working config {#always-fastest}
 
@@ -83,17 +107,31 @@ Each recipe is a goal, what you need before starting, the steps, and how to veri
 
 **You need:** a group with several working configs.
 
-1. `+` → `Enter manually` (Ctrl+N), and leave the type as **Auto Selector**. Name it "Auto — fastest".
+1. Click `+` → `Enter manually` (Ctrl+N), and leave the type as **Auto Selector**. Name it "Auto — fastest".
 2. Tick the groups to pool in `Profiles from`. The summary line confirms how many profiles qualify.
 3. Optionally restrict `Only countries`, for example `DE,NL`, if exits must stay in certain countries. Run a group URL test first so exit countries are known; untested profiles are skipped by this filter.
 4. Leave `Choose` on `Fastest` and the other defaults as they are.
 5. Save, then start the selector like any profile, with System Proxy or Tun Mode.
 
-<div class="verify">
+<div class="example">
 
-**Check it worked:** `Settings` → `Tools` → `Auto Selector Stats` shows the member carrying traffic, standbys ready, and the last switch reason. If one config must win for a while, pin it there with `Use this profile`, and release it with `Back to automatic`. **Undo:** stop the selector and start a normal profile; delete the selector whenever you like — the pooled profiles are unaffected.
+**Example:** a selector named "Auto — fastest" pooling your subscription group, with `Only countries` = `DE,NL` and `Choose` = `Fastest`. It starts on the fastest German or Dutch exit, and when that server dies or slows down, traffic moves to another qualifying profile without you touching the list.
 
 </div>
+
+<div class="verify">
+
+**Check it worked:** `Settings` → `Tools` → `Auto Selector Stats` shows the member carrying traffic, standbys ready, and the last switch reason. If one config must win for a while, pin it there with `Use this profile`, and release it with `Back to automatic`.
+
+</div>
+
+<div class="mistakes">
+
+**Common mistakes:** setting `Only countries` before ever running a URL test — exit countries are then unknown and untested profiles are skipped, so the pool is smaller than you expect. And pinning a profile with `Use this profile`, then wondering why nothing switches: it stays pinned until you choose `Back to automatic`.
+
+</div>
+
+**Undo:** stop the selector and start a normal profile. Delete the selector whenever you like — the pooled profiles are unaffected.
 
 ## Share the connection with a phone or console {#share}
 
@@ -102,44 +140,60 @@ Each recipe is a goal, what you need before starting, the steps, and how to veri
 **You need:** this computer connected first, and both devices on the same local network.
 
 1. Connect this computer and confirm pages load through the tunnel.
-2. `Settings` → `Network` → turn on `Allow other devices to connect`.
-3. `Basic Settings` → `Connection` → turn on `Enable authorization` and set a username and password. Do not skip this on any network you do not fully control.
-4. Find this computer's LAN address (the sidebar status shows it once sharing is on).
+2. Open `Settings` → `Network` and turn on `Allow other devices to connect`.
+3. Open `Basic Settings` → `Connection`, turn on `Enable authorization`, and set a username and password. Do not skip this on any network you do not fully control.
+4. Find this computer's LAN address; the sidebar status shows it once sharing is on.
 5. On the phone or console, set the proxy to that LAN address, port `2080`, with the username and password from step 3.
 
 <div class="example">
 
-**Example values:** if the status area shows the LAN address `192.168.1.50`, the phone's proxy is host `192.168.1.50`, port `2080`, plus your chosen username and password. If the phone cannot connect, check that both devices are really on the same Wi-Fi and that the computer's firewall is not blocking RebConnect.
+**Example values:** if the status area shows the LAN address `192.168.1.50`, the phone's proxy is host `192.168.1.50`, port `2080`, plus your chosen username and password.
 
 </div>
 
 <div class="verify">
 
-**Check it worked:** the sidebar status shows the LAN address instead of `127.0.0.1`, the other device appears as a source in `Connections`, and its traffic exits through your config. **Undo:** turn off `Allow other devices to connect` when you are done, especially on shared networks.
-
-</div>
-
-## Nothing leaks if the tunnel drops {#no-leaks}
-
-**Goal:** if the tunnel fails, traffic stops instead of silently going direct and exposing your real address.
-
-**You need:** a working config and Tun Mode (the kill switch guards the whole machine, so Tun is the right pairing).
-
-1. Connect with `Tun Mode` and confirm it works normally first.
-2. `Settings` → `Network` → turn on `Kill switch`.
-3. Optionally turn on `Remember last profile` and `Start with system` so a restart returns to the same protected state.
-
-<div class="verify">
-
-**Check it worked:** stop the profile. Pages should fail to load instead of loading directly. Start the profile again and they load through the tunnel. Do this check with a harmless site, not a sensitive account. **Undo:** turn `Kill switch` off — but only while you understand that a dropped tunnel then means direct traffic. Details in the [kill switch guide](@/guides/kill_switch.md).
+**Check it worked:** the sidebar status shows the LAN address instead of `127.0.0.1`, the other device appears as a source in `Connections`, and its traffic exits through your config.
 
 </div>
 
 <div class="mistakes">
 
-**Common mistake:** testing the kill switch by unplugging the network. That tests your Wi-Fi, not the kill switch. Stopping the profile while the network stays up is the honest test.
+**Common mistakes:** skipping `Enable authorization` on a shared network — anyone on it could then use your tunnel. Entering `127.0.0.1` on the phone instead of the computer's LAN address. And if the phone cannot connect at all, check that both devices are really on the same Wi-Fi and that the computer's firewall is not blocking RebConnect.
 
 </div>
+
+**Undo:** turn off `Allow other devices to connect` when you are done, especially on shared networks.
+
+## Nothing leaks if the tunnel drops {#no-leaks}
+
+**Goal:** if the tunnel fails, traffic stops instead of silently going direct and exposing your real address.
+
+**You need:** a working config and Tun Mode — the kill switch guards the whole machine, so Tun is the right pairing.
+
+1. Connect with `Tun Mode` and confirm it works normally first.
+2. Open `Settings` → `Network` and turn on `Kill switch`.
+3. Optionally turn on `Remember last profile` and `Start with system` so a restart returns to the same protected state.
+
+<div class="example">
+
+**Example:** Tun Mode connected, `Kill switch` on. You stop the profile and a harmless test page fails to load instead of loading directly. You start the profile again and the page loads through the tunnel. That failure in the middle is the protection working.
+
+</div>
+
+<div class="verify">
+
+**Check it worked:** stop the profile. Pages should fail to load instead of loading directly. Start the profile again and they load through the tunnel. Do this check with a harmless site, not a sensitive account. Details in the [kill switch guide](@/guides/kill_switch.md).
+
+</div>
+
+<div class="mistakes">
+
+**Common mistakes:** testing the kill switch by unplugging the network — that tests your Wi-Fi, not the kill switch; stopping the profile while the network stays up is the honest test. And turning `Kill switch` on before confirming Tun Mode works normally, which leaves you unable to tell a broken setup from the protection doing its job.
+
+</div>
+
+**Undo:** turn `Kill switch` off — but only while you understand that a dropped tunnel then means direct traffic.
 
 ## Block ads everywhere {#block-ads}
 
@@ -151,11 +205,25 @@ Each recipe is a goal, what you need before starting, the steps, and how to veri
 2. In `Options`, turn on `Block ads`.
 3. Connect as usual. The option applies to the active routing profile's traffic immediately.
 
-<div class="verify">
+<div class="example">
 
-**Check it worked:** open a page you know carries ads; the ad slots stay empty, and `Connections` shows those domains hitting the block outbound. **Undo:** turn `Block ads` off. If a site breaks because it serves its own content from an ad domain, that is the trade-off — turn it off, or route that one site direct with a rule from the [routing rules guide](@/guides/routing_rules.md).
+**Example:** with `Block ads` on, a page you know carries ads loads with the ad slots empty, and `Connections` shows those ad domains hitting the block outbound instead of connecting.
 
 </div>
+
+<div class="verify">
+
+**Check it worked:** open a page you know carries ads; the ad slots stay empty, and `Connections` shows those domains hitting the block outbound.
+
+</div>
+
+<div class="mistakes">
+
+**Common mistake:** assuming a broken site means a broken config. If a site serves its own content from an ad domain, blocking that domain breaks the site too — that is the trade-off of blocking everywhere at once.
+
+</div>
+
+**Undo:** turn `Block ads` off. Or keep it on and route that one broken site direct with a rule from the [routing rules guide](@/guides/routing_rules.md).
 
 ## Exit through WARP instead of your server {#warp-exit}
 
@@ -163,15 +231,29 @@ Each recipe is a goal, what you need before starting, the steps, and how to veri
 
 **You need:** a working config. No WARP account or license is involved.
 
-1. `Routing` → `Exit through` → choose `Cloudflare WARP`.
+1. Open `Routing` → `Exit through` and choose `Cloudflare WARP`.
 2. If RebConnect asks to generate a WARP identity, confirm; it registers an anonymous device with Cloudflare. See [DNS, WARP and IP lists](@/guides/dns_warp.md) for the identity options.
 3. Connect with your usual config.
 
-<div class="verify">
+<div class="example">
 
-**Check it worked:** an exit-IP check (profile menu → `Test` → `Exit IP`, or any "what is my IP" page while connected) shows a Cloudflare address instead of your server's. **Undo:** set `Exit through` back to `Selected profile`. Note the order: WARP is chained **after** your selected profile, so your config must still work — WARP here is an exit, not a replacement server.
+**Example:** your config exits from your server's address, and a service refuses that address range. With `Exit through` = `Cloudflare WARP`, traffic still travels through your config first, but the service now sees a Cloudflare address as the final exit.
 
 </div>
+
+<div class="verify">
+
+**Check it worked:** an exit-IP check (profile menu → `Test` → `Exit IP`, or any "what is my IP" page while connected) shows a Cloudflare address instead of your server's.
+
+</div>
+
+<div class="mistakes">
+
+**Common mistake:** treating WARP as a replacement server. WARP here is chained **after** your selected profile, so your config must still work — if the config is dead, WARP cannot rescue the connection. It is an exit, not a free standalone server.
+
+</div>
+
+**Undo:** set `Exit through` back to `Selected profile`.
 
 ## Send one config to your phone {#send-config}
 
@@ -183,11 +265,25 @@ Each recipe is a goal, what you need before starting, the steps, and how to veri
 2. Scan the QR code with the other device's app, or copy the link and send it to yourself.
 3. On the other device, import it the way that app expects. If the other device also runs RebConnect, `Copy deep link` gives a `rebconnect://add/…` link that imports in one click.
 
-<div class="verify">
+<div class="example">
 
-**Check it worked:** the profile appears on the other device with the same name and passes its own test there. **Undo:** delete it on the other device. Remember a share link is a credential — send it through a channel you trust, and never post it publicly.
+**Example:** a profile named "DE — main" on this computer. You open `Share` → `QR code and link`, scan the code with the phone's app, and "DE — main" appears there ready to test — no server address, port or password typed by hand.
 
 </div>
+
+<div class="verify">
+
+**Check it worked:** the profile appears on the other device with the same name and passes its own test there.
+
+</div>
+
+<div class="mistakes">
+
+**Common mistakes:** posting the share link publicly or sending it through a channel you do not trust — a share link is a credential. And using the `rebconnect://add/…` deep link for an app that is not RebConnect; other apps take the QR code or link, imported the way that app expects.
+
+</div>
+
+**Undo:** delete the profile on the other device.
 
 ## Tidy a huge group {#tidy-group}
 
@@ -201,11 +297,25 @@ Each recipe is a goal, what you need before starting, the steps, and how to veri
 4. Optionally, in the same Advanced dialog, enable `Run URL test` after each update with sorting by latency, so new servers arrive tested and ranked.
 5. Press `Update now` and read the change report to confirm the group shrank the way you intended.
 
-<div class="verify">
+<div class="example">
 
-**Check it worked:** the group holds only working configs, the fastest is near the top, and the next automatic update keeps it that way. **Undo:** clear the filter fields and update again — the provider's full list comes back, because filters never change what the provider sends.
+**Example values:** `Countries` = `DE,NL` keeps only German and Dutch exits, and `Remove matching` = `expire|traffic` drops the provider's display-only entries. With `Run URL test` after each update and sorting by latency, the group stays short, tested and ranked on its own.
 
 </div>
+
+<div class="verify">
+
+**Check it worked:** the group holds only working configs, the fastest is near the top, and the next automatic update keeps it that way.
+
+</div>
+
+<div class="mistakes">
+
+**Common mistakes:** relying on one-off cleanup alone — `Remove unavailable` fixes today's list, but without filters you will be repeating it after updates. And setting filters without pressing `Update now` and reading the change report, so you never confirm the group shrank the way you intended.
+
+</div>
+
+**Undo:** clear the filter fields and update again — the provider's full list comes back, because filters never change what the provider sends.
 
 ## Move to a new computer {#move}
 
@@ -213,14 +323,28 @@ Each recipe is a goal, what you need before starting, the steps, and how to veri
 
 **You need:** RebConnect installed on both machines, and a channel you trust for the backup file.
 
-1. Old machine: `Basic Settings` → `Backup`, tick the parts you want, `Create backup`. Or upload to your WebDAV if you use it.
+1. On the old machine: `Basic Settings` → `Backup`, tick the parts you want, then `Create backup`. Or upload to your WebDAV if you use it.
 2. Move the backup file to the new machine through a channel you trust.
-3. New machine: `Restore from backup` (or `Restore from WebDAV`) and pick the same parts.
+3. On the new machine: `Restore from backup` (or `Restore from WebDAV`) and pick the same parts.
 4. Review host-level settings after restore: API key, kill switch and inbound authentication come with the Settings part, and they may not suit the new machine or network.
 5. Run a URL test on a known config before relying on the setup.
 
-<div class="verify">
+<div class="example">
 
-**Check it worked:** groups, routing profiles and OTP entries are present, and a URL test on a known config returns a latency. **Undo:** restore again from an older backup, or delete the imported groups. Remember the backup file is not encrypted; delete stray copies once the move is done. Full detail in [OTP and backup](@/guides/otp_backup.md#backup).
+**Example:** you tick the parts you want — including Settings, so API key, kill switch and inbound authentication travel too — create the backup on the old machine, carry the file over a channel you trust, and restore the same parts on the new machine. Groups, routing profiles and OTP entries are then present, and a URL test on a known config returns a latency.
 
 </div>
+
+<div class="verify">
+
+**Check it worked:** groups, routing profiles and OTP entries are present, and a URL test on a known config returns a latency. Full detail in [OTP and backup](@/guides/otp_backup.md#backup).
+
+</div>
+
+<div class="mistakes">
+
+**Common mistakes:** treating the backup file as protected — it is **not encrypted**, so move it only through a channel you trust and delete stray copies once the move is done. Skipping the host-level review after restore, even though API key, kill switch and inbound authentication may not suit the new machine or network. And relying on the setup before a URL test on a known config proves it works here.
+
+</div>
+
+**Undo:** restore again from an older backup, or delete the imported groups.
