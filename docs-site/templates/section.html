@@ -1,0 +1,34 @@
+{% include "header.html" %}
+{% include "partials/nav.html" %}
+{% include "partials/search.html" %}
+<div class="docs-container">
+{% include "partials/sidebar.html" %}
+  <main id="main" class="docs-main">
+    <article>
+      {% if page.title is present %}<h1 class="docs-title">{{ page.title | e }}</h1>{% endif %}
+      {% if page.description is present %}<p class="docs-lede">{{ page.description | e }}</p>{% endif %}
+      <div class="prose">
+        {{ content }}
+      </div>
+      <ul class="section-list">
+        {{ section.list }}
+      </ul>
+      {# Sections come from <url>/_index.md. See page.html for why the path is
+         rebuilt from the URL. #}
+      {% set src = page.url | replace(lang_prefix ~ "/", "/") %}
+      {% set src_end = src ~ "|" %}
+      <footer class="docs-article-footer">
+        {% if page.language == "en" %}
+        <a class="edit-link" href="https://github.com/rebeccapanel/RebConnect/edit/dev/docs-site/content{{ src_end | replace("/|", "/_index.md") }}" target="_blank" rel="noopener noreferrer">
+        {% else %}
+        <a class="edit-link" href="https://github.com/rebeccapanel/RebConnect/edit/dev/docs-site/content{{ src_end | replace("/|", "/_index." ~ page.language ~ ".md") }}" target="_blank" rel="noopener noreferrer">
+        {% endif %}
+          <svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>
+          {{ "ui.edit_page" | t }}
+        </a>
+        {% include "partials/prev-next.html" %}
+      </footer>
+    </article>
+  </main>
+  {% include "partials/toc.html" %}
+{% include "footer.html" %}

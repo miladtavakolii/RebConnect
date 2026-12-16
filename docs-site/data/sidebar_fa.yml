@@ -1,0 +1,32 @@
+# Sidebar structure. Keep in sync with page weights; all languages list the same URLs.
+- title: "شروع کار"
+  section: get_started
+  items:
+    - title: "نمای کلی"
+      url: /get_started/
+    - title: "نصب"
+      url: /get_started/installation/
+    - title: "دانلودها"
+      url: /get_started/downloads/
+    - title: "شروع سریع"
+      url: /get_started/configuration/
+- title: "راهنماها"
+  section: guides
+  items:
+    - title: "نمای کلی"
+      url: /guides/
+    - title: "مسیریابی"
+      url: /guides/routing/
+    - title: "پروکسی سیستمی و حالت Tun"
+      url: /guides/proxy_modes/
+    - title: "کیل‌سوییچ"
+      url: /guides/kill_switch/
+    - title: "اجرا همراه سیستم"
+      url: /guides/startup/
+- title: "راهنما"
+  section: help
+  items:
+    - title: "نمای کلی"
+      url: /help/
+    - title: "پرسش‌های متداول"
+      url: /help/faq/

@@ -1,0 +1,32 @@
+# Sidebar structure. Keep in sync with page weights; all languages list the same URLs.
+- title: "Get Started"
+  section: get_started
+  items:
+    - title: "Overview"
+      url: /get_started/
+    - title: "Installation"
+      url: /get_started/installation/
+    - title: "Downloads"
+      url: /get_started/downloads/
+    - title: "Quick Start"
+      url: /get_started/configuration/
+- title: "Guides"
+  section: guides
+  items:
+    - title: "Overview"
+      url: /guides/
+    - title: "Routing"
+      url: /guides/routing/
+    - title: "System Proxy and Tun mode"
+      url: /guides/proxy_modes/
+    - title: "Kill switch"
+      url: /guides/kill_switch/
+    - title: "Start with the system"
+      url: /guides/startup/
+- title: "Help"
+  section: help
+  items:
+    - title: "Overview"
+      url: /help/
+    - title: "FAQ"
+      url: /help/faq/
