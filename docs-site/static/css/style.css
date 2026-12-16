@@ -1383,3 +1383,103 @@ html[lang="fa"] .footer-col h3 { letter-spacing: 0; text-transform: none; font-s
 /* Latin code inside Persian prose keeps its own direction. */
 .prose code, .prose kbd { direction: ltr; unicode-bidi: isolate; }
 .faq summary::marker { color: var(--accent); font-size: 0.75em; }
+
+/* 17. Tilted screenshot backdrop hero (restored): the app windows lie
+   tilted behind the headline, one window tilted in front below it. */
+.landing .hero-tilt { margin-top: calc(var(--header-h) * -1); padding-top: var(--header-h); overflow: hidden; }
+.tilt-bg { position: absolute; inset: 0; perspective: 1400px; perspective-origin: 50% 0%; pointer-events: none; }
+.tilt-grid {
+  position: absolute; left: 50%; top: -10%; width: 190%;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem;
+  transform: translateX(-50%) rotateX(52deg) rotateZ(-22deg);
+  transform-origin: 50% 0%; opacity: 0.85;
+}
+.tilt-grid img { width: 100%; height: auto; border-radius: 1rem; border: 1px solid #2c2d35; box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+.tilt-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(48% 42% at 50% 36%, rgba(10,11,14,0.88) 25%, rgba(10,11,14,0.4) 70%, transparent 100%),
+    linear-gradient(to bottom, rgba(10,11,14,0.7), transparent 22%, transparent 70%, #0a0b0e);
+}
+.hero-center { display: block; text-align: center; position: relative; z-index: 1; padding-top: clamp(3rem, 9vh, 6rem); padding-bottom: 0; }
+.hero-center .hero-copy { margin-inline: auto; max-width: 46rem; }
+.hero-tilt h1 { max-width: 20ch; margin-inline: auto; }
+html[lang="fa"] .hero-tilt h1 { max-width: none; }
+.hero-tilt .hero-sub { margin-inline: auto; }
+.hero-tilt .hero-actions { justify-content: center; }
+.tilt-front { position: relative; margin: 3.5rem auto 0; max-width: 62rem; perspective: 2000px; }
+.tilt-front img {
+  display: block; width: 100%; height: auto; border-radius: 0.9rem 0.9rem 0 0;
+  border: 1px solid rgba(79,155,255,0.42); border-bottom: 0;
+  transform: rotateX(16deg) rotateZ(-1.2deg); transform-origin: 50% 100%;
+  box-shadow: 0 -10px 90px rgba(79,155,255,0.32), 0 40px 90px rgba(0,0,0,0.6);
+}
+.hero-tilt .route-strip { position: relative; z-index: 1; padding-top: 2.5rem; }
+@media (max-width: 56rem) { .tilt-grid { width: 320%; grid-template-columns: repeat(2, 1fr); } }
+/* The tilted hero is dark in both themes, so the bar over it is too. */
+.site-header[data-over-hero] { --hdr-fg: #f2f1ef; --hdr-dim: rgba(242,241,239,0.72); }
+
+/* 18. Tutorial components: numbered steps, worked examples, mistakes.
+   Used across the guides so every task reads the same way:
+   goal, steps, example, verify, mistakes. */
+.prose ol { counter-reset: step; list-style: none; padding-inline-start: 0; margin: 1.2rem 0; }
+.prose ol > li {
+  counter-increment: step; position: relative;
+  padding-inline-start: 2.6rem; margin: 0.85rem 0; line-height: 1.75;
+}
+.prose ol > li::before {
+  content: counter(step); position: absolute; inset-inline-start: 0; top: 0.12em;
+  width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 2px solid var(--accent); color: var(--accent-text);
+  font-family: var(--font-mono); font-size: 0.8rem; font-weight: 650;
+  background: var(--accent-tint);
+}
+.prose ol > li > ul, .prose ol > li > ol { margin-top: 0.4rem; }
+.example {
+  border: 1px solid var(--border); border-inline-start: 3px solid var(--accent);
+  border-radius: 10px; padding: 1rem 1.2rem; margin: 1.6rem 0;
+  background: var(--bg-subtle);
+}
+.example > :first-child { margin-top: 0; }
+.example > :last-child { margin-bottom: 0; }
+.mistakes {
+  border: 1px solid var(--border); border-inline-start: 3px solid var(--warn);
+  border-radius: 10px; padding: 1rem 1.2rem; margin: 1.6rem 0;
+}
+.mistakes > :first-child { margin-top: 0; }
+.mistakes > :last-child { margin-bottom: 0; }
+.prose h3 { margin-top: 1.9rem; }
+.prose table { font-size: 0.94em; }
+.prose blockquote { line-height: 1.8; }
+
+/* Landing: choose-your-path cards under the hero. */
+.paths { max-width: var(--page-max); margin-inline: auto; padding: clamp(2.5rem, 6vw, 4rem) var(--gutter) 0; }
+.paths-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1.6rem; }
+a.path-card {
+  display: block; border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.3rem 1.4rem; background: var(--surface); color: var(--text);
+  transition: border-color 0.18s var(--ease);
+}
+a.path-card:hover { border-color: var(--accent-edge); text-decoration: none; }
+.path-card .path-step { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--accent-text); letter-spacing: 0.06em; }
+html[lang="fa"] .path-card .path-step { font-family: "Vazirmatn", sans-serif; letter-spacing: 0; font-size: var(--fs-sm); }
+.path-card h3 { margin: 0.45rem 0 0.4rem; color: var(--heading); font-size: var(--fs-md); }
+.path-card p { margin: 0; color: var(--text-secondary); font-size: var(--fs-sm); line-height: 1.7; }
+.path-card .path-links { margin-top: 0.9rem; color: var(--accent-text); font-size: var(--fs-sm); font-weight: 550; }
+
+/* 19. Docs readability polish. */
+.prose { font-size: 1.02rem; }
+.prose p, .prose li { line-height: 1.8; }
+html[lang="fa"] .prose p, html[lang="fa"] .prose li { line-height: 2; }
+.prose > table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.prose th { text-align: start; }
+.docs-lede { font-size: 1.12rem; line-height: 1.75; }
+.sidebar a { line-height: 1.55; }
+.toc a { line-height: 1.55; }
+.prose figure { margin: 1.8rem 0; }
+.prose figcaption { line-height: 1.65; }
+@media (max-width: 56rem) {
+  .prose ol > li { padding-inline-start: 2.3rem; }
+  .example, .mistakes, .verify { padding: 0.9rem 1rem; }
+}

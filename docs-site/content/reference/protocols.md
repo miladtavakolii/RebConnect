@@ -7,6 +7,74 @@ toc = true
 
 `Enter manually` offers 32 profile types. Most arrive ready-made through subscriptions and share links; this page is for when you type or fix one by hand. Every server profile shares `Name`, `Address`, `Port` and an `Advanced Settings` button, described at the end.
 
+
+## Which protocols will you actually meet? {#which}
+
+Thirty-two types sounds like a lot, but everyday use touches only a handful. If a provider sent you a subscription, you never choose: the type arrives inside each config. This list is for recognising what you have.
+
+| You will meet | What it is, in plain words |
+| --- | --- |
+| **VLESS** (often with REALITY) | The most common modern setup. A UUID identifies you; REALITY camouflages the connection as an ordinary TLS visit to a real site. |
+| **Trojan** | A password over TLS, designed to look like normal HTTPS traffic. |
+| **Shadowsocks** | An older, simple encrypted proxy. Still common, especially as a fallback. |
+| **VMess** | The older V2Ray protocol. Works fine; new panels usually prefer VLESS. |
+| **Hysteria 2** | Built on QUIC/UDP; often fast on lossy or throttled networks. |
+| **WireGuard / WARP** | A real VPN tunnel. WARP is Cloudflare's free WireGuard service; RebConnect can also chain it after your selected config. |
+| **OpenVPN / OpenConnect / IKEv2** | Classic work and university VPNs. You meet these when an employer gives you a file or a gateway address, not from proxy panels. |
+| **Socks / HTTP** | Plain local proxies, for example another program on your own machine or LAN. |
+| **Auto Selector** | Not a protocol at all: a pool that picks the fastest working config for you. See [Auto Selector](@/guides/profiles.md#auto-selector). |
+
+Everything else — TUIC, Naive, AnyTLS, Mieru, Snell, ShadowTLS, TrustTunnel, MASQUE, SSH, Tailscale, the DNS tunnels (DNSTT/VayDNS, MasterDNS), custom JSON and Extra Core — is for specific providers or special networks. If your panel uses one, the subscription delivers it ready-made; you rarely type it by hand.
+
+<div class="example">
+
+**Example:** a group shows `VLESS / WEBSOCKET / TLS` under a config name. Read it left to right: protocol VLESS, transport WebSocket, security TLS. That one line already tells you which editor sections will be filled in.
+
+</div>
+
+## Reading a share link {#reading-a-link}
+
+A share link packs one whole profile into a single line. You do not need to decode it — pasting is enough — but knowing the parts helps when a link is broken or a provider asks what you received.
+
+```text
+vless://<uuid>@<server-address>:<port>?security=reality&sni=<site>&pbk=<public-key>&sid=<short-id>&type=tcp&flow=xtls-rprx-vision#<name>
+```
+
+| Part | Meaning |
+| --- | --- |
+| `vless://` | The protocol. The scheme must be lowercase, or the link is not recognised. |
+| `<uuid>` | Your identity on that server, like a username and password combined. |
+| `<server-address>:<port>` | Where to connect. |
+| `security=reality` | Camouflage mode; `tls` and blank are the other common values. |
+| `sni=` | The site name presented during the TLS handshake. |
+| `pbk=` / `sid=` | REALITY public key and short ID, issued by the server. |
+| `type=` | Transport: `tcp`, `ws`, `grpc`, `xhttp` and friends. |
+| `flow=` | A VLESS optimisation mode; must match the server. |
+| `#<name>` | The display name you see in the list. Cosmetic only. |
+
+Other protocols follow the same shape with their own fields: Trojan and Shadowsocks put a password where the UUID is, Hysteria links carry `sni` and obfuscation options, and WireGuard usually arrives as a `.conf` file instead of a link.
+
+<div class="mistakes">
+
+**Common mistakes with links:**
+
+- Editing a link by hand and breaking one character of the UUID or `pbk` — the config then fails every test. Re-copy instead of repairing.
+- Pasting a link with spaces or line breaks from a chat app. Paste the whole thing again from the original message.
+- Treating the name after `#` as proof of location. It is just a label; run the Exit IP test to see the real country.
+
+</div>
+
+## Typing a profile by hand {#manual-fields}
+
+`Enter manually` (Ctrl+N) opens the editor in the current group. Four ideas cover almost every type:
+
+1. **Name** — anything you like. It is only shown in your list.
+2. **Address and Port** — the server, exactly as the provider gave it. A domain is fine; RebConnect resolves it.
+3. **Your credential** — a UUID (VLESS/VMess/TUIC), a password (Trojan/Shadowsocks/AnyTLS), or keys (WireGuard). Copy it; do not retype it.
+4. **Transport and security** — how the connection is wrapped. These must match the server exactly; there is no auto-detect.
+
+If any of the four is missing, ask the provider for a share link or subscription instead. Guessing a transport or SNI almost never works, and a wrong guess looks exactly like a dead server in tests.
+
 ## Types at a glance {#types}
 
 | Type | Core | Notes |
@@ -48,13 +116,19 @@ toc = true
 
 ### Transport (sing-box) {#transport}
 
+The transport is the wrapping the protocol travels inside. Plain `tcp` is a direct connection. `ws` (WebSocket) and `grpc` ride inside web-like connections, which helps when a network or CDN only allows web traffic; they add a `Path` or `Service Name` that must match the server, plus a `Host` header. `httpupgrade` and `http` are similar web wrappings, and `quic` runs over UDP. You never choose freely: the server decides, and the share link carries the choice.
+
 For VLESS, VMess and Trojan: `Network` is `tcp`, `ws`, `httpupgrade`, `http`, `grpc` or `quic`, with `Path`, `Host`, `Headers`, `Method` for http, early-data fields for ws, and `Service Name` for grpc. XHTTP lives in the Xray editor.
 
 ### TLS (sing-box) {#tls}
 
+Security decides how the connection is disguised and encrypted. Blank means no TLS wrapping (rare, and usually only inside another tunnel). `tls` encrypts and presents a certificate for the `SNI` name, like a browser visiting that site. **REALITY** goes one step further: the server borrows the handshake of a real site, so probes see that site, while your client proves itself with the `Reality Pbk` public key and `Reality SID`. If `pbk` is present, it is REALITY — do not also tick `Allow insecure`, and do not change the SNI away from what the provider set.
+
 `Security` blank or `tls`. Settings: `Allow insecure`, `Certificate`, `ALPN`, `SNI`, `Handshake Timeout`. Camouflage: `Fragment` mode, uTLS `Fingerprint` (chrome, firefox, edge, safari, ios, android, random and more), `Cipher Suites`, and `Reality Pbk` / `Reality SID`; a non-empty public key means REALITY. TLS is locked on for protocols that require it.
 
 ### Multiplex {#multiplex}
+
+Multiplexing carries many small connections inside one bigger one. It can help on networks that penalise new connections, and hurt when one lossy connection stalls everything. Leave it on `Keep default` unless the provider tells you otherwise; the preset in [Preset Settings](@/guides/settings.md#preset-settings) then decides.
 
 For Shadowsocks, Trojan, VLESS and VMess: `Keep default`, `On`, `Off` or `Custom`. Custom sets protocol (`smux`, `yamux`, `h2mux`), max streams or connections, min streams, padding, and TCP Brutal with upload/download rates. Defaults come from [Preset Settings](@/guides/settings.md#preset-settings).
 
@@ -107,3 +181,18 @@ The button on server profiles opens dial and camouflage options:
 - **TLS**: disable SNI, ECH with query name/resolver/config, TLS version bounds, TLS spoof with SNI and method, TLS tricks, fragment fallback delay, certificate and public-key SHA256 pins, client certificate and key.
 - **QUIC** (Hysteria, TUIC, MASQUE): idle timeout, keep-alive, stream and connection receive windows, max concurrent streams, initial packet size, path MTU discovery.
 - **Interface** (OpenVPN, OpenConnect): system interface, interface name, UDP timeout, mapping, filtering and NAT limits.
+
+## If the provider offers several protocols {#choosing}
+
+Panels often give the same server in three or four protocols. You do not need to pick a winner in advance:
+
+1. Add the subscription and run the URL test on the whole group.
+2. Sort by latency, then run the Exit IP and service checks on the best few.
+3. Keep two or three working types. When one protocol is filtered on a given network, another usually passes.
+4. If you want this done for you, put the group behind an [Auto Selector](@/guides/profiles.md#auto-selector).
+
+<div class="verify">
+
+**Check it worked:** the profile passes the URL test, the Exit IP test shows the expected country, and a real page loads with the profile running. A green latency alone is not proof the exit is where you think it is.
+
+</div>

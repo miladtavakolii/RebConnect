@@ -5,8 +5,10 @@ template = "landing"
 +++
 
 <!-- no blank lines inside a section: CommonMark ends an HTML block at the first blank line -->
-<section class="hero">
-  <div class="hero-inner">
+<section class="hero hero-tilt">
+  <div class="hero-sentinel" aria-hidden="true"></div>
+  <div class="tilt-bg" aria-hidden="true"><div class="tilt-grid"><img src="./images/screens/routing.webp" alt="" loading="eager"><img src="./images/screens/settings.webp" alt="" loading="eager"><img src="./images/screens/subscriptions.webp" alt="" loading="eager"><img src="./images/screens/home.webp" alt="" loading="eager"><img src="./images/screens/settings.webp" alt="" loading="eager"><img src="./images/screens/routing.webp" alt="" loading="eager"><img src="./images/screens/home.webp" alt="" loading="eager"><img src="./images/screens/subscriptions.webp" alt="" loading="eager"><img src="./images/screens/routing.webp" alt="" loading="eager"></div></div>
+  <div class="hero-inner hero-center">
     <div class="hero-copy">
       <span class="hero-eyebrow">Open-source · Windows · Linux · macOS</span>
       <h1>Every connection, <em>routed your way</em>.</h1>
@@ -17,10 +19,7 @@ template = "landing"
       </div>
       <p class="hero-note">Free under <b>GPL-3.0</b> · Works with <b>any provider or panel</b>, including Rebecca</p>
     </div>
-    <figure class="hero-shot">
-      <img src="./images/screens/home.webp" alt="The RebConnect home screen with the connect card and a group of configs" width="1040" height="720" loading="eager">
-      <figcaption>Home — connect, System Proxy, Tun Mode and routing in one card</figcaption>
-    </figure>
+    <div class="tilt-front"><img src="./images/screens/home.webp" alt="The RebConnect home screen with the connect card and a group of configs" width="1040" height="720" loading="eager"></div>
   </div>
   <div class="route-strip" aria-label="Where traffic can go">
     <div class="route-line"></div>
@@ -31,6 +30,15 @@ template = "landing"
       <div class="route-exit"><b>WARP</b><span>leave through Cloudflare instead</span></div>
       <div class="route-exit"><b>Block</b><span>ads and trackers never connect</span></div>
     </div>
+  </div>
+</section>
+<section class="paths">
+  <div class="lp-head"><span class="eyebrow">Start here</span><h2>Pick the path that sounds like you</h2><p>Every guide is written as steps you can follow in order, with an example and a way to check it worked.</p></div>
+  <div class="paths-grid">
+    <a class="path-card" href="./get_started/configuration/"><span class="path-step">01 · NEW HERE</span><h3>I just want to connect</h3><p>Install, add your subscription link, test the configs and turn on System Proxy or Tun Mode. About five minutes.</p><div class="path-links">Quick start →</div></a>
+    <a class="path-card" href="./guides/recipes/"><span class="path-step">02 · EVERYDAY</span><h3>I want it set up my way</h3><p>Local sites direct, one app through a second config, the fastest config chosen automatically, sharing to your phone.</p><div class="path-links">Recipes →</div></a>
+    <a class="path-card" href="./guides/routing/"><span class="path-step">03 · CONTROL</span><h3>I want full control of routing</h3><p>Rule lists, quick lists, DNS, WARP exit, IP lists and the route lookup that shows which rule a site matches.</p><div class="path-links">Routing guide →</div></a>
+    <a class="path-card" href="./reference/providers/"><span class="path-step">04 · PROVIDERS</span><h3>I run a panel or sell subscriptions</h3><p>Subscription headers, announcements, HWID, deep links and delivering a routing profile with the subscription.</p><div class="path-links">For providers →</div></a>
   </div>
 </section>
 <section class="stats">

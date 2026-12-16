@@ -5,8 +5,10 @@ template = "landing"
 +++
 
 <!-- no blank lines inside a section: CommonMark ends an HTML block at the first blank line -->
-<section class="hero">
-  <div class="hero-inner">
+<section class="hero hero-tilt">
+  <div class="hero-sentinel" aria-hidden="true"></div>
+  <div class="tilt-bg" aria-hidden="true"><div class="tilt-grid"><img src="../images/screens/routing.webp" alt="" loading="eager"><img src="../images/screens/settings.webp" alt="" loading="eager"><img src="../images/screens/subscriptions.webp" alt="" loading="eager"><img src="../images/screens/home.webp" alt="" loading="eager"><img src="../images/screens/settings.webp" alt="" loading="eager"><img src="../images/screens/routing.webp" alt="" loading="eager"><img src="../images/screens/home.webp" alt="" loading="eager"><img src="../images/screens/subscriptions.webp" alt="" loading="eager"><img src="../images/screens/routing.webp" alt="" loading="eager"></div></div>
+  <div class="hero-inner hero-center">
     <div class="hero-copy">
       <span class="hero-eyebrow">متن‌باز · Windows · Linux · macOS</span>
       <h1>هر اتصال،<br><em>از مسیر دلخواه شما</em>.</h1>
@@ -17,10 +19,7 @@ template = "landing"
       </div>
       <p class="hero-note">رایگان تحت مجوز <b>GPL-3.0</b> · با <b>هر ارائه‌دهنده و پنلی</b> کار می‌کند، از جمله Rebecca</p>
     </div>
-    <figure class="hero-shot">
-      <img src="../images/screens/home.webp" alt="صفحهٔ اصلی RebConnect با کارت اتصال و گروه کانفیگ‌ها" width="1040" height="720" loading="eager">
-      <figcaption>Home — اتصال، System Proxy، Tun Mode و مسیریابی در یک کارت</figcaption>
-    </figure>
+    <div class="tilt-front"><img src="../images/screens/home.webp" alt="صفحهٔ اصلی RebConnect با کارت اتصال و گروه کانفیگ‌ها" width="1040" height="720" loading="eager"></div>
   </div>
   <div class="route-strip" aria-label="ترافیک کجا می‌تواند برود">
     <div class="route-line"></div>
@@ -31,6 +30,15 @@ template = "landing"
       <div class="route-exit"><b>WARP</b><span>خروج از Cloudflare به‌جای سرور</span></div>
       <div class="route-exit"><b>مسدود</b><span>تبلیغات و ردیاب‌ها اصلاً وصل نمی‌شوند</span></div>
     </div>
+  </div>
+</section>
+<section class="paths">
+  <div class="lp-head"><span class="eyebrow">از اینجا شروع کنید</span><h2>مسیری را انتخاب کنید که شبیه شماست</h2><p>هر راهنما قدم‌به‌قدم نوشته شده است؛ با مثال و روشی برای اینکه مطمئن شوید درست انجام شده است.</p></div>
+  <div class="paths-grid">
+    <a class="path-card" href="./get_started/configuration/"><span class="path-step">۰۱ · تازه شروع کرده‌ام</span><h3>فقط می‌خواهم وصل شوم</h3><p>نصب کنید، لینک اشتراک را اضافه کنید، کانفیگ‌ها را تست کنید و پروکسی سیستمی یا حالت Tun را روشن کنید. حدود پنج دقیقه.</p><div class="path-links">شروع سریع ←</div></a>
+    <a class="path-card" href="./guides/recipes/"><span class="path-step">۰۲ · استفادهٔ روزمره</span><h3>می‌خواهم به سلیقهٔ خودم تنظیمش کنم</h3><p>سایت‌های داخلی مستقیم، یک برنامه از کانفیگ دوم، انتخاب خودکار سریع‌ترین کانفیگ و اشتراک‌گذاری با گوشی.</p><div class="path-links">دستورالعمل‌های عملی ←</div></a>
+    <a class="path-card" href="./guides/routing/"><span class="path-step">۰۳ · کنترل کامل</span><h3>کنترل کامل مسیریابی را می‌خواهم</h3><p>فهرست قانون‌ها، لیست‌های سریع، DNS، خروجی WARP، فهرست‌های IP و ابزار Route lookup که نشان می‌دهد هر سایت با کدام قانون جور می‌شود.</p><div class="path-links">راهنمای مسیریابی ←</div></a>
+    <a class="path-card" href="./reference/providers/"><span class="path-step">۰۴ · ارائه‌دهنده‌ها</span><h3>پنل دارم یا اشتراک می‌فروشم</h3><p>هدرهای اشتراک، اطلاعیه، HWID، لینک‌های عمیق و ارسال پروفایل مسیریابی همراه اشتراک.</p><div class="path-links">برای ارائه‌دهنده‌ها ←</div></a>
   </div>
 </section>
 <section class="stats">

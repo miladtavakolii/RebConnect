@@ -25,6 +25,39 @@ The body may be a share-link list, base64 of one, sing-box or Xray JSON, Clash/m
 
 Requests send a `User-Agent` of `Throne/<version>` unless the user overrides it. Fetching is a single GET of one URL; there are no multiple-URL subscriptions.
 
+### One complete response, line by line {#example-response}
+
+This is the shape of a good answer. Values are placeholders; the header names and formats are the contract.
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+Subscription-UserInfo: upload=1073741824; download=5368709120; total=107374182400; expire=1798761600
+profile-update-interval: 12
+Profile-Title: Example Provider
+Profile-Web-Page-Url: https://panel.example.com/account
+Support-Url: https://panel.example.com/support
+Announce: Maintenance on Sunday 02:00 UTC; expect short drops.
+subscription-refill-date: 1798761600
+Content-Disposition: attachment; filename="example-provider.txt"
+
+vless://<uuid>@de1.example.com:443?security=reality&sni=<site>&pbk=<public-key>&sid=<short-id>#Germany-1
+trojan://<password>@nl1.example.com:443?sni=nl1.example.com#Netherlands-1
+```
+
+| Line | What the user sees, and what to get right |
+| --- | --- |
+| `Subscription-UserInfo` | The traffic bar. `upload` and `download` are bytes used, `total` is the quota in bytes (omit or use `0` for unlimited), `expire` is a Unix timestamp. Wrong units are the classic bug: if your bar shows petabytes, you sent kilobytes. |
+| `profile-update-interval` | Hours between automatic updates, honoured when the user enables server intervals. `12` means twice a day; do not send minutes. |
+| `Profile-Title` | The group name. Keep it short and stable; renaming it every update does not rename the user's group, it just looks broken in reports. |
+| `Profile-Web-Page-Url` / `Support-Url` | The portal and support buttons on the subscription card. Use pages that work without the proxy, since users open them when the proxy is down. |
+| `Announce` | Shown in the details dialog with a red dot until read. One short line; it is not a changelog. Remove it when the event passes, or users learn to ignore the dot. |
+| `subscription-refill-date` | When traffic resets, as a Unix timestamp. Only send it if you really reset on that date. |
+| `Content-Disposition` | Fallback group name when there is no `Profile-Title`. Harmless to send both. |
+| Body lines | One share link per line, or the whole list base64-encoded. Keep a stable order: your order becomes the user's group order. |
+
+Two response shapes to avoid: an HTML login or expired-account page with status 200 (RebConnect refuses it and leaves the group unchanged, so the user sees "nothing updated" with no explanation from you), and an empty body for a suspended account (same refusal). If the account is expired, still return the headers with `expire` in the past and an `Announce` saying so; the user then sees exactly what happened.
+
 ## Deep links {#deep-links}
 
 Offer these from your user panel. The scheme is `throne://`, exactly; there is no `rebconnect://` scheme.
@@ -35,6 +68,16 @@ Offer these from your user panel. The scheme is `throne://`, exactly; there is n
 | `throne://addsub/<url or base64#name>` | Ask, then add the subscription with auto-update on |
 | `throne://route/<base64>` | Ask, then import a routing profile |
 | `throne://remoteroute/…` | Ask, then add remote routing profiles and fetch them |
+
+In your panel, the buttons look like this. The subscription URL is percent-encoded or base64-carried depending on the form; test the exact link you ship by clicking it with RebConnect installed:
+
+```text
+throne://addsub/https%3A%2F%2Fpanel.example.com%2Fsub%2F<token>#Example%20Provider
+throne://add/<base64-json-of-one-profile>
+throne://route/<base64-routing-profile>
+```
+
+`addsub` asks the user first and enables auto-update, so it is safe as a one-click button. `add` imports silently into the Default group, which suits a "send this one config to the app" action but is a poor substitute for a subscription. Never put a raw subscription token in a link you log or share publicly; the deep link carries the same secret as the subscription URL itself.
 
 Wrapper links in Happ, Streisand, Hiddify and sing-box styles are also recognised when pasted, dropped, scanned or imported from a file, and become subscription offers. Encrypted `happ://crypt…` and `v2raytun://crypt…` links are refused, because only those apps hold the keys.
 
@@ -52,6 +95,18 @@ When the user enables HWID sending, requests carry `x-hwid`, `x-device-os`, `x-v
 
 Profiles reconcile by content, identity, then name; your ordering becomes the group order; pins and user-added auto selectors survive. A manual update shows added/updated/deleted; automatic updates log the same. An empty, HTML or all-filtered response leaves the group untouched and tells the user why, so an expired account page will not wipe their configs, but it also will not update them. Serve a clear announcement instead.
 
+## Walking the checklist {#checklist-walkthrough}
+
+Before announcing support, test your own panel the way a user would:
+
+1. Install RebConnect, click your `throne://addsub/…` button, and confirm the prompt names your service.
+2. Open the group: traffic bar, expiry badge, portal and support buttons, and your announcement with its red dot should all be present.
+3. Run the URL test on the group, connect to one config, and confirm the exit country matches the config name.
+4. Change one config on the panel (rename it, or rotate its port), update manually, and read the change report. It should list exactly that change.
+5. Expire the test account and update again. The group must explain itself — expired badge, announcement — not silently freeze.
+6. If you deliver routing, enable `Use the subscription's routing profile` for the group and check a domestic site goes direct while a foreign one is proxied, using Route lookup.
+7. If you enforce HWID, update once with HWID off and confirm the refusal is recognised and offered as one click, not a generic failure.
+
 ## Provider checklist {#checklist}
 
 - Traffic, total and expiry in `Subscription-UserInfo`.
@@ -61,3 +116,17 @@ Profiles reconcile by content, identity, then name; your ordering becomes the gr
 - Routing delivered in the header if you want domestic-direct defaults, knowing users opt in per group.
 - A one-click `throne://addsub/…` button in your panel, next to the raw link.
 - HWID only if you enforce device limits, with a recognisable refusal.
+
+<div class="mistakes">
+
+**Common provider mistakes:**
+
+- Sending `Subscription-UserInfo` in megabytes or kilobytes. The contract is bytes; the traffic bar exposes the error immediately.
+- `profile-update-interval` in minutes, causing clients that respect it to hammer your panel or update almost never.
+- Returning an HTML page for expired or suspended accounts. Clients refuse it and users report "update does nothing" instead of "my account expired".
+- Rotating every config's identity on each fetch (new UUIDs, new names, shuffled order), so every update looks like a full replacement and pins and test results are lost.
+- Putting the only support link behind the proxy itself, so users who cannot connect cannot reach support.
+- Enforcing HWID with a generic 403 page. Make the refusal recognisable so the client can offer the one-click fix.
+- Expecting delivered routing to apply by itself. It is opt-in per group, and DNS inside it is ignored by design.
+
+</div>
