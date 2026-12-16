@@ -20,7 +20,7 @@ import (
 	"syscall"
 	"time"
 
-	"ThroneCore/internal/pfctl"
+	"RebCore/internal/pfctl"
 
 	"github.com/sagernet/sing-box/option"
 	tun "github.com/sagernet/sing-tun"

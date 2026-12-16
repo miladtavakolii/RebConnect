@@ -188,7 +188,7 @@ Everyday program behaviour. Most people change `Language` here once and never co
 | Allow updating to beta versions | Off | Include prereleases in update checks |
 | Send RebConnect's own requests through the proxy | Off | Subscription and update fetches use the running profile |
 | Ignore TLS errors in RebConnect's own requests | Off | For broken certificate setups; weakens safety |
-| Register throne:// links at startup | Install-dependent | Handle `throne://` deep links, with Install/Uninstall buttons |
+| Register rebconnect:// links at startup | Install-dependent | Handle `rebconnect://` deep links, with Install/Uninstall buttons |
 | Register config files at startup | Off | Open JSON/YAML config files with RebConnect |
 
 When you would change these: `Hide main window at startup` pairs with start-with-system so the window never pops up at sign-in. `Disable tray` is for people who expect the close button to really quit. `Send RebConnect's own requests through the proxy` helps when subscription links are blocked on your direct connection — but note it needs a profile already running to fetch through. Leave `Ignore TLS errors…` off unless a provider's certificate is genuinely broken; it removes a real safety check. `Skip confirmation when deleting profiles` saves clicks and causes regrets; the default is safer.

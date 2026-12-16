@@ -16,7 +16,7 @@ import (
 	"syscall"
 	"time"
 
-	"ThroneCore/internal/pfctl"
+	"RebCore/internal/pfctl"
 )
 
 const pfTamperedMessage = "pf was disabled or the kill switch rules were removed by another program"

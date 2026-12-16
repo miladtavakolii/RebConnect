@@ -105,7 +105,7 @@ namespace Configs {
 
         // Endpoints travel as whole configs with credentials cleared; one that cannot is skipped into *warnings.
         QJsonObject ToShareObject(QString* warnings = nullptr);
-        // ToShareObject() compacted, base64url-encoded, wrapped as throne://route/<...>
+        // ToShareObject() compacted, base64url-encoded, wrapped as rebconnect://route/<...>
         QString ToShareLink(QString* warnings = nullptr);
         // *wasOldArray = legacy bare rule array (no name / default outbound). materializeEndpoints=false creates no profile and skips shared endpoints, unless newEndpointProfiles asks how many it would create.
         static std::shared_ptr<RouteProfile> FromShareInput(const QString& input, QString* fatalError, QString* warnings, bool* wasOldArray,

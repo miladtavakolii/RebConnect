@@ -8,19 +8,19 @@
 
 class QObject;
 
-// Windows: RebConnect runs as a standard user while RebConnectCore (the core and --guard) runs elevated through a per-user scheduled
+// Windows: RebConnect runs as a standard user while RebCore (the core and --guard) runs elevated through a per-user scheduled
 // task that a one-time UAC grant registers, the counterpart of the setuid core on Linux and macOS. Elsewhere a no-op.
 namespace Sys::CoreElevation {
     enum class Status {
         Unsupported,
         NotGranted,
-        // Granted for a RebConnectCore.exe that has changed since (an update): it needs a new grant.
+        // Granted for a RebCore.exe that has changed since (an update): it needs a new grant.
         Stale,
         Granted,
     };
 
-    // The task path RebConnectCore's unelevated stub runs; set only when the core should start elevated.
-    inline constexpr const char *kTaskEnv = "THRONE_ELEVATION_TASK";
+    // The task path RebCore's unelevated stub runs; set only when the core should start elevated.
+    inline constexpr const char *kTaskEnv = "REBCONNECT_ELEVATION_TASK";
 
     // Exit codes of the elevated helper mode; -1 from Grant()/Revoke()/RunUpdater() means UAC was declined.
     enum HelperExit : int {

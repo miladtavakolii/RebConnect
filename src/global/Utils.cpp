@@ -616,13 +616,13 @@ QString Deeplink_ExtractFromArgs(const QStringList &args) {
             i++;
             continue;
         }
-        if (args[i].startsWith("throne://")) return args[i];
+        if (args[i].startsWith("rebconnect://")) return args[i];
     }
     return {};
 }
 
 void Deeplink_Submit(const QString &url) {
-    if (url.isEmpty() || !url.startsWith("throne://")) return;
+    if (url.isEmpty() || !url.startsWith("rebconnect://")) return;
     if (MW_handle_deeplink) {
         MW_handle_deeplink(url);
     } else {
@@ -651,7 +651,7 @@ QStringList LaunchFiles_ExtractFromArgs(const QStringList &args, const QDir &lau
             if (launchArgTakesValue(arg)) i++;
             continue;
         }
-        if (arg.startsWith("throne://")) continue;
+        if (arg.startsWith("rebconnect://")) continue;
 
         // A relative path resolves against the directory we were launched from, which main() abandons early.
         auto path = arg.startsWith("file://") ? QUrl(arg).toLocalFile() : arg;

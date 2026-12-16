@@ -30,7 +30,7 @@
 
 namespace {
 #ifdef Q_OS_MACOS
-    // macOS reuses the running app and delivers throne:// URLs and opened files as a QFileOpenEvent, never via argv.
+    // macOS reuses the running app and delivers rebconnect:// URLs and opened files as a QFileOpenEvent, never via argv.
     class MacOpenEventFilter : public QObject {
     public:
         using QObject::QObject;
@@ -40,7 +40,7 @@ namespace {
             if (event->type() == QEvent::FileOpen) {
                 const auto openEvent = static_cast<QFileOpenEvent *>(event);
                 const QString url = openEvent->url().toString();
-                if (url.startsWith("throne://")) {
+                if (url.startsWith("rebconnect://")) {
                     Deeplink_Submit(url);
                     return true;
                 }
@@ -177,7 +177,7 @@ namespace GuiStartup {
     }
 
     void HandleLaunchLine([[maybe_unused]] QLocalSocket *socket, const QString &line) {
-        if (line.startsWith("throne://")) {
+        if (line.startsWith("rebconnect://")) {
             Deeplink_Submit(line);
         } else if (line.startsWith("file://")) {
             LaunchFiles_Submit({QUrl(line).toLocalFile()});
@@ -297,7 +297,7 @@ namespace GuiStartup {
         const auto holder = Sys::HostPresence::OtherHeadless();
         if (!holder) return;
         const QString text = QCoreApplication::translate("GuiStartup", "A background RebConnect (PID %1) is running on this computer (data directory: %2). "
-                                                                       "Tun mode is unavailable here while it runs; stop it or use thronectl.")
+                                                                       "Tun mode is unavailable here while it runs; stop it or use rebctl.")
                                  .arg(QString::number(holder->pid), QDir::toNativeSeparators(holder->dataDir));
         MW_show_log("[Warn] " + text);
         // An autostart must not leave a parentless box behind; setTun's own notice covers an actual Tun attempt.

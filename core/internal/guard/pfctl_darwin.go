@@ -3,7 +3,7 @@ package guard
 import (
 	"regexp"
 
-	"ThroneCore/internal/pfctl"
+	"RebCore/internal/pfctl"
 )
 
 // /etc/pf.conf evaluates the com.apple/* children in name order: "000." runs before Apple's and the bridge's.

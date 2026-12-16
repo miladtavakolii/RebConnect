@@ -65,7 +65,7 @@ namespace Engine::HeadlessCli {
             return QString::fromLocal8Bit(std::strerror(error));
         }
 
-        // Every missing component is created 0700 at once, so no other user can slip a config/ or throne.db in first.
+        // Every missing component is created 0700 at once, so no other user can slip a config/ or rebconnect.db in first.
         bool headlessCliMakeDirs(const QString &path, QString *error) {
             QStringList missing;
             QString current = path;
@@ -218,7 +218,7 @@ namespace Engine::HeadlessCli {
         // Before any option: the default compacted mode would split -appdata or -headless into single letters.
         parser.setSingleDashWordOptionMode(QCommandLineParser::ParseAsLongOptions);
         parser.setApplicationDescription(
-            "RebConnect without a window, driven through the RebConnect API (thronectl). One or two dashes both work for every option.");
+            "RebConnect without a window, driven through the RebConnect API (rebctl). One or two dashes both work for every option.");
         parser.addHelpOption();
         parser.addVersionOption();
 
@@ -228,13 +228,13 @@ namespace Engine::HeadlessCli {
 
 #ifdef Q_OS_WIN
         parser.addOption({{kDataDir, "appdata"},
-                          "Data directory (THRONE_DATA_DIR). Default: %ProgramData%\\RebConnect with --service or as LocalSystem, "
+                          "Data directory (REBCONNECT_DATA_DIR). Default: %ProgramData%\\RebConnect with --service or as LocalSystem, "
                           "else the per-user configuration directory (%LOCALAPPDATA%\\RebConnect). A portable desktop install keeps "
                           "its data next to the program: pass --data-dir <program directory> to share it.",
                           "DIR"});
 #else
         parser.addOption({{kDataDir, "appdata"},
-                          "Data directory (THRONE_DATA_DIR). Default: $STATE_DIRECTORY, then /var/lib/rebconnect as root on Linux "
+                          "Data directory (REBCONNECT_DATA_DIR). Default: $STATE_DIRECTORY, then /var/lib/rebconnect as root on Linux "
                           "(/Library/Application Support/RebConnect on macOS), else the per-user configuration directory (such as "
                           "~/.config/RebConnect). A portable desktop install keeps its data next to the program: pass --data-dir "
                           "<program directory> to share it.",
@@ -243,37 +243,37 @@ namespace Engine::HeadlessCli {
         parser.addOption({kRestartMode,
                           "What a restart request (exit code 75) does: exit leaves it to the service manager, exec re-runs RebConnect "
                           "in place (on Windows: starts a new RebConnect process), auto picks exit under systemd, launchd, a container "
-                          "init or as a Windows service and exec otherwise (THRONE_RESTART_MODE). Default: auto.",
+                          "init or as a Windows service and exec otherwise (REBCONNECT_RESTART_MODE). Default: auto.",
                           "MODE"});
-        parser.addOption({kNoResume, "Do not reconnect the last profile at start (THRONE_RESUME=0)."});
+        parser.addOption({kNoResume, "Do not reconnect the last profile at start (REBCONNECT_RESUME=0)."});
         parser.addOption({kNoKillSwitch,
                           "Keep the kill switch off for this run even when the settings turn it on; profiles stay refused "
-                          "until kill_switch is turned off (THRONE_KILL_SWITCH=0)."});
+                          "until kill_switch is turned off (REBCONNECT_KILL_SWITCH=0)."});
         parser.addOption({kLogFormat,
-                          "Log format on stderr: auto, journal (systemd priority prefixes) or plain (THRONE_LOG_FORMAT). "
+                          "Log format on stderr: auto, journal (systemd priority prefixes) or plain (REBCONNECT_LOG_FORMAT). "
                           "Default: auto.",
                           "FORMAT"});
         parser.addOption({kApiListen,
-                          "RebConnect API listener: PORT, IPv4:PORT, [IPv6]:PORT, *:PORT, or off (THRONE_API_LISTEN). Default: "
+                          "RebConnect API listener: PORT, IPv4:PORT, [IPv6]:PORT, *:PORT, or off (REBCONNECT_API_LISTEN). Default: "
                           "127.0.0.1:9095, unless the settings enable the API.",
                           "LISTEN"});
         parser.addOption({kApiKeyFile,
-                          "RebConnect API key file; it must exist (create it with: thronectl keygen -o FILE) "
-                          "(THRONE_API_KEY_FILE). Default: <data dir>/config/api.key, created on the first start.",
+                          "RebConnect API key file; it must exist (create it with: rebctl keygen -o FILE) "
+                          "(REBCONNECT_API_KEY_FILE). Default: <data dir>/config/api.key, created on the first start.",
                           "FILE"});
         parser.addOption({kApiAdminLan,
                           "Accept management requests from the local network, not only from this device "
-                          "(THRONE_API_ADMIN_LAN=1)."});
+                          "(REBCONNECT_API_ADMIN_LAN=1)."});
         parser.addOption({kApiAllow,
                           "Addresses or subnets allowed to use a non-local API listener, separated by commas or spaces "
-                          "(THRONE_API_ALLOW). An empty value, or one with only separators, exits 64; leave THRONE_API_ALLOW "
+                          "(REBCONNECT_API_ALLOW). An empty value, or one with only separators, exits 64; leave REBCONNECT_API_ALLOW "
                           "unset to allow every address.",
                           "LIST"});
         parser.addOption({kHealth,
                           "Ask the running instance for its health and print one JSON line; exit 0 healthy, 1 not healthy "
                           "or starting, 2 no answer."});
         parser.addOption({kPrintConnection,
-                          "Print \"export THRONE_ADDR=...\" and \"export THRONE_KEY_FILE=...\" lines for thronectl: "
+                          "Print \"export REBCONNECT_ADDR=...\" and \"export REBCONNECT_KEY_FILE=...\" lines for rebctl: "
                           "eval \"$(RebConnect --print-connection)\"."});
         parser.addOption({kCheck, "Check whether this host can run RebConnect headless (data dir, TLS, core, Tun, kill switch, ports) "
                                   "and print one line per item."});
@@ -306,7 +306,7 @@ namespace Engine::HeadlessCli {
         if (parser.isSet(QStringLiteral("help")) || parser.isSet(QStringLiteral("help-all"))) return ParseOutcome::Help;
         if (parser.isSet(QStringLiteral("version"))) return ParseOutcome::Version;
         if (const auto positional = parser.positionalArguments(); !positional.isEmpty()) {
-            *message = QString("unexpected argument \"%1\": links and files are imported with thronectl").arg(positional.first());
+            *message = QString("unexpected argument \"%1\": links and files are imported with rebctl").arg(positional.first());
             return ParseOutcome::Usage;
         }
 
@@ -344,7 +344,7 @@ namespace Engine::HeadlessCli {
         out->trigger = out->client != ClientMode::None ? QStringLiteral("client mode")
                        : parser.isSet(QStringLiteral("headless")) ? QStringLiteral("--headless")
                        : out->service                             ? QStringLiteral("--service")
-                                                                  : QStringLiteral("THRONE_HEADLESS");
+                                                                  : QStringLiteral("REBCONNECT_HEADLESS");
 
         if (parser.isSet(kDataDir)) {
             const QString value = parser.value(kDataDir);
@@ -360,28 +360,28 @@ namespace Engine::HeadlessCli {
                 *message = QString("--restart-mode must be auto, exit or exec, not \"%1\"").arg(parser.value(kRestartMode));
                 return ParseOutcome::Usage;
             }
-        } else if (const QString value = env.value("THRONE_RESTART_MODE"); !value.isEmpty()) {
+        } else if (const QString value = env.value("REBCONNECT_RESTART_MODE"); !value.isEmpty()) {
             if (!headlessCliParseRestartMode(value, &out->restartMode)) {
-                *message = QString("THRONE_RESTART_MODE must be auto, exit or exec, not \"%1\"").arg(value);
+                *message = QString("REBCONNECT_RESTART_MODE must be auto, exit or exec, not \"%1\"").arg(value);
                 return ParseOutcome::Usage;
             }
         }
 
         out->resume = !parser.isSet(kNoResume);
-        if (const QString value = env.value("THRONE_RESUME"); !value.isEmpty()) {
+        if (const QString value = env.value("REBCONNECT_RESUME"); !value.isEmpty()) {
             const int resume = headlessCliParseBool(value);
             if (resume < 0) {
-                *message = QString("THRONE_RESUME must be 1, true, yes, on, 0, false, no or off, not \"%1\"").arg(value);
+                *message = QString("REBCONNECT_RESUME must be 1, true, yes, on, 0, false, no or off, not \"%1\"").arg(value);
                 return ParseOutcome::Usage;
             }
             if (resume == 0) out->resume = false;
         }
 
         out->noKillSwitch = parser.isSet(kNoKillSwitch);
-        if (const QString value = env.value("THRONE_KILL_SWITCH"); !value.isEmpty()) {
+        if (const QString value = env.value("REBCONNECT_KILL_SWITCH"); !value.isEmpty()) {
             const int killSwitch = headlessCliParseBool(value);
             if (killSwitch < 0) {
-                *message = QString("THRONE_KILL_SWITCH must be 1, true, yes, on, 0, false, no or off, not \"%1\"").arg(value);
+                *message = QString("REBCONNECT_KILL_SWITCH must be 1, true, yes, on, 0, false, no or off, not \"%1\"").arg(value);
                 return ParseOutcome::Usage;
             }
             if (killSwitch == 0) out->noKillSwitch = true;
@@ -392,9 +392,9 @@ namespace Engine::HeadlessCli {
                 *message = QString("--log-format must be auto, journal or plain, not \"%1\"").arg(parser.value(kLogFormat));
                 return ParseOutcome::Usage;
             }
-        } else if (const QString value = env.value("THRONE_LOG_FORMAT"); !value.isEmpty()) {
+        } else if (const QString value = env.value("REBCONNECT_LOG_FORMAT"); !value.isEmpty()) {
             if (!headlessCliParseLogFormat(value, &out->logFormat)) {
-                *message = QString("THRONE_LOG_FORMAT must be auto, journal or plain, not \"%1\"").arg(value);
+                *message = QString("REBCONNECT_LOG_FORMAT must be auto, journal or plain, not \"%1\"").arg(value);
                 return ParseOutcome::Usage;
             }
         }
@@ -408,11 +408,11 @@ namespace Engine::HeadlessCli {
         QString text = parser.helpText() + QStringLiteral(
             "\n"
             "Environment:\n"
-            "  THRONE_HEADLESS=1   run headless without --headless\n"
+            "  REBCONNECT_HEADLESS=1   run headless without --headless\n"
             "  Every option above names its variable; a flag wins over its variable.\n"
             "\n"
             "Exit codes:\n"
-            "  0   stopped (SIGTERM, SIGINT, Ctrl+C, a service stop, thronectl shutdown); --health: healthy; --check:\n"
+            "  0   stopped (SIGTERM, SIGINT, Ctrl+C, a service stop, rebctl shutdown); --health: healthy; --check:\n"
             "      nothing failed\n"
             "  1   start failed (data dir lock, instance socket, database (transient), core IPC listener, API address\n"
             "      never appeared); --health: not healthy or still starting; --check: an item failed\n"
@@ -422,13 +422,13 @@ namespace Engine::HeadlessCli {
             "  64  bad option, option value or environment value; --service not started by the Windows service manager\n"
             "  70  the core kept failing and RebConnect gave up, or it was not usable for 60 s (see Recovery)\n"
             "  71  the progress watchdog found the engine stuck (a profile connecting for 180 s or stopping for 90 s)\n"
-            "  75  restart requested (thronectl restart, SIGHUP, backup restore) with --restart-mode exit, or as a\n"
+            "  75  restart requested (rebctl restart, SIGHUP, backup restore) with --restart-mode exit, or as a\n"
             "      Windows service\n"
             "  78  configuration error (data directory, API key file, API listener, unusable database file)\n"
             "\n"
             "Recovery:\n"
             "  If saved settings keep RebConnect unreachable (kill switch, Tun), start it once with --no-resume\n"
-            "  --no-kill-switch: no profile starts and the kill switch stays off for that run, so thronectl on this host\n"
+            "  --no-kill-switch: no profile starts and the kill switch stays off for that run, so rebctl on this host\n"
             "  can change the settings. After three boots in a row without a working core, RebConnect stays up (degraded\n"
             "  core_gave_up) instead of exiting 70 or 71, so the API stays reachable.\n");
 #ifdef Q_OS_WIN
@@ -448,10 +448,10 @@ namespace Engine::HeadlessCli {
         if (!options->dataDir.isEmpty()) {
             path = options->dataDir;
             options->dataDirSource = QStringLiteral("--data-dir");
-        } else if (const QString value = env.value("THRONE_DATA_DIR"); !value.isEmpty()) {
+        } else if (const QString value = env.value("REBCONNECT_DATA_DIR"); !value.isEmpty()) {
             // Still the launch CWD: RunHeadless resolves the dir before OpenDataDir moves it.
             path = QDir::current().absoluteFilePath(value);
-            options->dataDirSource = QStringLiteral("THRONE_DATA_DIR");
+            options->dataDirSource = QStringLiteral("REBCONNECT_DATA_DIR");
 #ifdef Q_OS_WIN
         } else if (path = Sys::ServiceManager::SystemDataDir(options->service); !path.isEmpty()) {
             options->dataDirSource = QStringLiteral("ProgramData default");
@@ -473,7 +473,7 @@ namespace Engine::HeadlessCli {
             const bool xdgConfig = false;
 #endif
             if (!xdgConfig && (home.isEmpty() || home == "/")) {
-                *error = "HOME is not set (or is /), so there is no per-user data directory; pass --data-dir DIR or set THRONE_DATA_DIR";
+                *error = "HOME is not set (or is /), so there is no per-user data directory; pass --data-dir DIR or set REBCONNECT_DATA_DIR";
                 return ExitCode::Config;
             }
 #endif
@@ -481,7 +481,7 @@ namespace Engine::HeadlessCli {
             options->dataDirSource = QStringLiteral("user config");
         }
         path = QDir::cleanPath(path);
-        if (!path.isEmpty() && options->dataDirSource != QLatin1String("--data-dir") && options->dataDirSource != QLatin1String("THRONE_DATA_DIR") &&
+        if (!path.isEmpty() && options->dataDirSource != QLatin1String("--data-dir") && options->dataDirSource != QLatin1String("REBCONNECT_DATA_DIR") &&
             options->dataDirSource != QLatin1String("STATE_DIRECTORY")) {
             Bootstrap::MigrateLegacyDataDir(path);
         }
@@ -539,7 +539,7 @@ namespace Engine::HeadlessCli {
         return RestartMode::Exec;
 #else
         // Set by the image that exec'd us: the launching shell may be gone and our new parent says nothing about a supervisor.
-        if (env.value("THRONE_RESTART_INHERITED") == "exec") {
+        if (env.value("REBCONNECT_RESTART_INHERITED") == "exec") {
             *why = "inherited from the previous image";
             return RestartMode::Exec;
         }

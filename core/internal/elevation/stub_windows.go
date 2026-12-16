@@ -12,8 +12,8 @@ import (
 	"time"
 	"unsafe"
 
-	"ThroneCore/internal/ipc"
-	"ThroneCore/internal/parentcheck"
+	"RebCore/internal/ipc"
+	"RebCore/internal/parentcheck"
 
 	"golang.org/x/sys/windows"
 )
@@ -221,9 +221,9 @@ func parseOK(line string) (windows.Handle, error) {
 
 // handOverPipe dials RebConnect only now that the child is up: RebConnect probes the core's privilege as soon as the pipe connects.
 func (s *stub) handOverPipe() {
-	socketName := os.Getenv("THRONE_CORE_SOCKET")
+	socketName := os.Getenv("REBCONNECT_CORE_SOCKET")
 	if socketName == "" {
-		log.Fatal("THRONE_CORE_SOCKET not set")
+		log.Fatal("REBCONNECT_CORE_SOCKET not set")
 	}
 	var pipe windows.Handle
 	var err error

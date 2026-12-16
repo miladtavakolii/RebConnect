@@ -21,7 +21,7 @@
 
 namespace Engine::ServiceChecks {
     namespace {
-        const QString kServiceChecksUrl = QStringLiteral("https://raw.githubusercontent.com/throneproj/routeprofiles/servicecheck/checks-v1.json");
+        const QString kServiceChecksUrl = QStringLiteral("https://raw.githubusercontent.com/ppouria/routeprofiles/servicecheck/checks-v1.json");
         constexpr qint64 kServiceChecksAttemptIntervalSecs = 24 * 60 * 60;
         constexpr qint64 kServiceChecksMaxBytes = 256 * 1024;
         constexpr int kServiceChecksVersion = 1;

@@ -5,7 +5,7 @@ package rpc
 import (
 	"net/netip"
 
-	"ThroneCore/internal/winipcfg"
+	"RebCore/internal/winipcfg"
 )
 
 func interfaceResolvers(index int) []netip.Addr {

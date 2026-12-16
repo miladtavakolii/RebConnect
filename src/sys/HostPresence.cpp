@@ -46,7 +46,7 @@ namespace Sys::HostPresence {
         QString hostPresenceUserDir() {
             const QString runtime = qEnvironmentVariable("XDG_RUNTIME_DIR");
             if (runtime.isEmpty() || !QDir::isAbsolutePath(runtime)) return {};
-            return QDir(runtime).absoluteFilePath(QStringLiteral("throne"));
+            return QDir(runtime).absoluteFilePath(QStringLiteral("rebconnect"));
         }
 
         QString hostPresenceFile(const QString &dir) {

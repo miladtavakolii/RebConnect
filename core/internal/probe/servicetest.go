@@ -6,7 +6,7 @@ import (
 
 	"github.com/sagernet/sing-box/adapter"
 
-	"ThroneCore/internal/servicecheck"
+	"RebCore/internal/servicecheck"
 )
 
 var ServiceReporter resultBuffer[ServiceTestResult]

@@ -653,7 +653,7 @@ namespace Engine {
         const bool wasConnected = !failedToStart && gen == m_acceptedGen && !wasProbing;
         auto *killSwitch = Sys::KillSwitch::instance();
         if (!wasConnected && exitCode == Sys::KillSwitch::kCoreIdentityExitCode && !killSwitch->identityUnsupported()) {
-            // Not a start failure: the kill switch fails closed instead, and the next spawn omits THRONE_GUARD.
+            // Not a start failure: the kill switch fails closed instead, and the next spawn omits REBCONNECT_GUARD.
             const QString detail = m_lastCoreErrorGen == gen && !m_lastCoreError.isEmpty()
                                        ? m_lastCoreError
                                        : QStringLiteral("kill switch: cannot adopt the guard group");

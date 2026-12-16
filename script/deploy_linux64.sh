@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-# The relocatable Qt prefix from throneproj/buildqt that RebConnect was built against.
+# The relocatable Qt prefix from ppouria/buildqt that RebConnect was built against.
 QT_PREFIX="${QT_PREFIX:-$GITHUB_WORKSPACE/Qt}"
 
 rm -rf "$DEST"

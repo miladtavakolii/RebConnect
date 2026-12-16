@@ -67,7 +67,7 @@ namespace Engine::Bootstrap {
 
         bool ConfigDirIsUsable(const QDir &configDir) {
             if (!DirIsWritable(configDir)) return false;
-            const QString db = configDir.absoluteFilePath("throne.db");
+            const QString db = configDir.absoluteFilePath("rebconnect.db");
             if (!QFile::exists(db)) return true;
             QFile file(db);
             return file.open(QIODevice::ReadWrite);
@@ -99,7 +99,7 @@ namespace Engine::Bootstrap {
             MigrateLegacyDataDir(userWd.absolutePath());
             const QString userConfig = userWd.absoluteFilePath("config");
             QDir().mkpath(userConfig);
-            if (!QFile::exists(userConfig + "/throne.db") && QFile::exists(installConfig + "/throne.db")) {
+            if (!QFile::exists(userConfig + "/rebconnect.db") && QFile::exists(installConfig + "/rebconnect.db")) {
                 CopyDirContents(installConfig, userConfig);
                 LOG_WARN(QString("copied existing config from %1").arg(installConfig));
             }
@@ -198,7 +198,7 @@ namespace Engine::Bootstrap {
         }
         if (dumpConfigs) launch.mode = Mode::DumpConfigs;
         else if (client) launch.mode = Mode::HeadlessClient;
-        else if (headless || bootstrapEnvTruthy("THRONE_HEADLESS")) launch.mode = Mode::Headless;
+        else if (headless || bootstrapEnvTruthy("REBCONNECT_HEADLESS")) launch.mode = Mode::Headless;
         return launch;
     }
 
@@ -251,7 +251,7 @@ namespace Engine::Bootstrap {
         const QString name = QDir(dir).dirName();
         if (name != QLatin1String("RebConnect") && name != QLatin1String("rebconnect")) return;
         if (QFileInfo::exists(dir)) return;
-        const QString legacy = QDir::cleanPath(dir + QStringLiteral("/../") + (name == QLatin1String("RebConnect") ? QStringLiteral("Throne") : QStringLiteral("throne")));
+        const QString legacy = QDir::cleanPath(dir + QStringLiteral("/../") + (name == QLatin1String("RebConnect") ? QStringLiteral("RebConnect") : QStringLiteral("rebconnect")));
         if (!QFileInfo(legacy).isDir()) return;
         CopyDirContents(legacy, dir);
         LOG_INFO(QString("copied the data of %1 to %2").arg(legacy, dir));
@@ -376,7 +376,21 @@ namespace Engine::Bootstrap {
 #endif
     }
 
+    // The database files used to carry the old project name; rename them in place, with their WAL and SHM files, when the new ones do not exist.
+    void MigrateLegacyDatabase(const QDir &configDir) {
+        for (const QString &base : {QStringLiteral("throne.db"), QStringLiteral("throne_stats.db")}) {
+            for (const QString &suffix : {QString(), QStringLiteral("-wal"), QStringLiteral("-shm")}) {
+                QString renamed = base;
+                renamed.replace(QStringLiteral("throne"), QStringLiteral("rebconnect"));
+                const QString from = configDir.absoluteFilePath(base + suffix);
+                const QString to = configDir.absoluteFilePath(renamed + suffix);
+                if (QFileInfo::exists(from) && !QFileInfo::exists(to)) QFile::rename(from, to);
+            }
+        }
+    }
+
     void OpenDataDir(const DataDir &dataDir, const QStringList &arguments) {
+        MigrateLegacyDatabase(QDir(dataDir.configDir));
         const bool useAppdata = dataDir.useAppdata;
         const QString &appdataDir = dataDir.appdataDir;
         const QString &configDir = dataDir.configDir;
@@ -392,7 +406,7 @@ namespace Engine::Bootstrap {
 
         appStartEpoch = QDateTime::currentSecsSinceEpoch();
 
-        Configs::initDB(QString(QDir::currentPath() + QDir::separator() + "throne.db").toStdString());
+        Configs::initDB(QString(QDir::currentPath() + QDir::separator() + "rebconnect.db").toStdString());
         bootstrapRemoveTorPsiphonLeftovers();
         Configs::TidyTailscaleState();
 

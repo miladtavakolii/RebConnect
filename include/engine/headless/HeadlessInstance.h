@@ -53,7 +53,7 @@ namespace Engine::HeadlessInstance {
     // 0 ok / 1 not ok or starting / 2 no socket, no answer within 3 s, or unparsable.
     int RunHealth(const QDir &wd);
 
-    // stdout: "export THRONE_ADDR=<host:port>" and "export THRONE_KEY_FILE=<path>", single-quoted only when needed. From HEALTH's
+    // stdout: "export REBCONNECT_ADDR=<host:port>" and "export REBCONNECT_KEY_FILE=<path>", single-quoted only when needed. From HEALTH's
     // api block; with no instance, from the overlay/defaults and <config>/api.key if it exists (with a note on stderr). 0; 2 when
     // the API is off, not listening (failed, key_invalid) or its key is not in a file. Never prints the key.
     int RunPrintConnection(const QDir &wd, const RemoteApi::Overlay &overlay);

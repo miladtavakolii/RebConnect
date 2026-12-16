@@ -9,10 +9,10 @@ DEST=${DEST:-$PWD/deployment/android}
 
 mkdir -p "$DEST"
 
-#### Go: core/mobile -> RebConnectCore.aar ####
+#### Go: core/mobile -> RebCore.aar ####
 pushd core
 VERSION_SINGBOX=$(go list -m -f '{{.Version}}' github.com/sagernet/sing-box)
-gomobile bind -v -o "$DEST/RebConnectCore.aar" -target "$TARGET" -androidapi 24 -javapkg=io.throneproj -libname=throne -trimpath \
+gomobile bind -v -o "$DEST/RebCore.aar" -target "$TARGET" -androidapi 24 -javapkg=io.rebconnect -libname=rebconnect -trimpath \
   -ldflags "-s -w -checklinkname=0 -X github.com/sagernet/sing-box/constant.Version=${VERSION_SINGBOX} -X runtime.godebugDefault=multipathtcp=0,tlsdemote256ecc=0" \
   -tags "$TAGS" ./mobile
 popd

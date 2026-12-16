@@ -17,7 +17,7 @@
     <string>--data-dir=/Library/Application Support/RebConnect</string>
   </array>
   <key>EnvironmentVariables</key><dict>
-    <key>THRONE_RESTART_MODE</key><string>exit</string>
+    <key>REBCONNECT_RESTART_MODE</key><string>exit</string>
     <key>HOME</key><string>/var/root</string>
   </dict>
   <key>RunAtLoad</key><true/>

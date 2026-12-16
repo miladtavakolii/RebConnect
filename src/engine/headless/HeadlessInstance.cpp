@@ -112,11 +112,11 @@ namespace Engine::HeadlessInstance {
             return out;
         }
 
-        // Scheme and the throne:// action only: the query can carry subscription tokens.
+        // Scheme and the rebconnect:// action only: the query can carry subscription tokens.
         QString headlessInstanceLinkLabel(const QString &line) {
             const QUrl url(line);
             const auto scheme = url.scheme().toLower();
-            if (scheme == QLatin1String("throne") && !url.host().isEmpty()) return QStringLiteral("throne://") + headlessInstancePrintable(url.host());
+            if (scheme == QLatin1String("rebconnect") && !url.host().isEmpty()) return QStringLiteral("rebconnect://") + headlessInstancePrintable(url.host());
             return scheme + QStringLiteral("://");
         }
 
@@ -126,8 +126,8 @@ namespace Engine::HeadlessInstance {
                 LOG_DEBUG(QStringLiteral("[Instance] HELLO from %1").arg(headlessInstancePrintable(line.mid(6).trimmed())));
                 return QStringLiteral("HEADLESS pid=%1 version=%2").arg(QCoreApplication::applicationPid()).arg(QStringLiteral(NKR_VERSION)).toUtf8();
             }
-            if (line.startsWith(QLatin1String("throne://"), Qt::CaseInsensitive) || line.startsWith(QLatin1String("file://"), Qt::CaseInsensitive)) {
-                LOG_WARN(QStringLiteral("[Instance] Refused a %1 link from another launch: headless RebConnect takes links and files through thronectl.")
+            if (line.startsWith(QLatin1String("rebconnect://"), Qt::CaseInsensitive) || line.startsWith(QLatin1String("file://"), Qt::CaseInsensitive)) {
+                LOG_WARN(QStringLiteral("[Instance] Refused a %1 link from another launch: headless RebConnect takes links and files through rebctl.")
                              .arg(headlessInstanceLinkLabel(line)));
                 return QByteArrayLiteral("REJECT headless");
             }
@@ -431,7 +431,7 @@ namespace Engine::HeadlessInstance {
                                                 : QStringLiteral("No headless RebConnect answered on %1; using the flags, the environment and %2.")
                                                       .arg(headlessInstanceWhere(wd), defaultKeyFile));
             if (overlay.enabled.has_value() && !*overlay.enabled) {
-                headlessInstanceNote(QStringLiteral("The RebConnect API is turned off (--api-listen or THRONE_API_LISTEN)."));
+                headlessInstanceNote(QStringLiteral("The RebConnect API is turned off (--api-listen or REBCONNECT_API_LISTEN)."));
                 return ExitCode::NoInstance;
             }
             address = overlay.port.has_value() ? headlessInstanceConnectAddress(overlay.address.isNull() ? QHostAddress(QHostAddress::LocalHost) : overlay.address, *overlay.port)
@@ -440,14 +440,14 @@ namespace Engine::HeadlessInstance {
             else if (QFileInfo::exists(defaultKeyFile)) keyFile = defaultKeyFile;
         }
 
-        // Exported: eval of a bare assignment leaves it out of thronectl's environment.
-        headlessInstancePrint(stdout, (QStringLiteral("export THRONE_ADDR=") + headlessInstanceShellValue(address)).toLocal8Bit());
+        // Exported: eval of a bare assignment leaves it out of rebctl's environment.
+        headlessInstancePrint(stdout, (QStringLiteral("export REBCONNECT_ADDR=") + headlessInstanceShellValue(address)).toLocal8Bit());
         if (keyFile.isEmpty()) {
             headlessInstanceNote(QStringLiteral("The API key is not in a file (it comes from the settings, or none was created yet); "
-                                                "give thronectl THRONE_KEY or --key-file."));
+                                                "give rebctl REBCONNECT_KEY or --key-file."));
             return ExitCode::NoInstance;
         }
-        headlessInstancePrint(stdout, (QStringLiteral("export THRONE_KEY_FILE=") + headlessInstanceShellValue(keyFile)).toLocal8Bit());
+        headlessInstancePrint(stdout, (QStringLiteral("export REBCONNECT_KEY_FILE=") + headlessInstanceShellValue(keyFile)).toLocal8Bit());
         return ExitCode::Ok;
     }
 } // namespace Engine::HeadlessInstance

@@ -5,9 +5,9 @@ import (
 	"errors"
 	"time"
 
-	"ThroneCore/gen"
-	"ThroneCore/internal/netmon"
-	"ThroneCore/internal/probe"
+	"RebCore/gen"
+	"RebCore/internal/netmon"
+	"RebCore/internal/probe"
 )
 
 func (s *server) Test(ctx context.Context, in *gen.TestReq) (*gen.TestResp, error) {

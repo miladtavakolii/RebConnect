@@ -188,7 +188,7 @@ toc = true
 | Allow updating to beta versions | خاموش | گنجاندن پیش‌انتشارها در بررسی به‌روزرسانی |
 | Send RebConnect's own requests through the proxy | خاموش | دریافت اشتراک و به‌روزرسانی از پروفایل در حال اجرا می‌گذرد |
 | Ignore TLS errors in RebConnect's own requests | خاموش | برای چیدمان گواهی خراب؛ ایمنی را ضعیف می‌کند |
-| Register throne:// links at startup | وابسته به نصب | مدیریت لینک‌های عمیق `throne://` با دکمه‌های Install/Uninstall |
+| Register rebconnect:// links at startup | وابسته به نصب | مدیریت لینک‌های عمیق `rebconnect://` با دکمه‌های Install/Uninstall |
 | Register config files at startup | خاموش | باز کردن فایل کانفیگ JSON/YAML با RebConnect |
 
 کی این‌ها را عوض می‌کنید: `Hide main window at startup` با اجرا همراه سیستم جفت می‌شود تا پنجره هنگام ورود هرگز نپرد. `Disable tray` برای کسانی است که انتظار دارند دکمهٔ بستن واقعاً خروج کند. `Send RebConnect's own requests through the proxy` وقتی لینک‌های اشتراک روی اتصال مستقیم‌تان مسدودند کمک می‌کند — ولی توجه کنید برای دریافت از آن به پروفایلی از پیش در حال اجرا نیاز دارد. `Ignore TLS errors…` را خاموش بگذارید مگر گواهی ارائه‌دهنده‌ای واقعاً خراب باشد؛ بررسی ایمنی واقعی را حذف می‌کند. `Skip confirmation when deleting profiles` کلیک ذخیره و پشیمانی می‌سازد؛ پیش‌فرض امن‌تر است.

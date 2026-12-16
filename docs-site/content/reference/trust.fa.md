@@ -9,9 +9,9 @@ toc = true
 
 ## روی دستگاه شما {#on-device}
 
-همه‌چیز در پوشهٔ داده زندگی می‌کند: پروفایل‌ها، اشتراک‌ها، پروفایل‌های مسیریابی، تنظیمات و ورودی‌های OTP در `config/throne.db`، تاریخچهٔ ترافیک در `config/throne_stats.db` و آیکون‌ها، لاگ‌ها و فایل‌های موقت کنارشان. `Settings` ← `Tools` ← `Open config folder` آن را باز می‌کند. مکان هر سکو در [بدون رابط، API و رابط وب](@/reference/headless.fa.md#data-folders) است.
+همه‌چیز در پوشهٔ داده زندگی می‌کند: پروفایل‌ها، اشتراک‌ها، پروفایل‌های مسیریابی، تنظیمات و ورودی‌های OTP در `config/rebconnect.db`، تاریخچهٔ ترافیک در `config/rebconnect_stats.db` و آیکون‌ها، لاگ‌ها و فایل‌های موقت کنارشان. `Settings` ← `Tools` ← `Open config folder` آن را باز می‌کند. مکان هر سکو در [بدون رابط، API و رابط وب](@/reference/headless.fa.md#data-folders) است.
 
-نام‌های عملیاتی هنوز RebConnect می‌گویند: فایل‌های اجرایی `RebConnect` و `RebConnectCore`، `thronectl`، متغیرهای `THRONE_*`، لینک‌های `throne://`، پوشه‌های `RebConnect` و پشتیبان‌های `.thrbackup`. این نام‌گذاری به ارث رسیده است، نه برنامهٔ دوم.
+نام‌های عملیاتی هنوز RebConnect می‌گویند: فایل‌های اجرایی `RebConnect` و `RebCore`، `rebctl`، متغیرهای `REBCONNECT_*`، لینک‌های `rebconnect://`، پوشه‌های `RebConnect` و پشتیبان‌های `.thrbackup`. این نام‌گذاری به ارث رسیده است، نه برنامهٔ دوم.
 
 ### گشت در پوشهٔ داده {#data-walkthrough}
 
@@ -20,8 +20,8 @@ toc = true
 ```text
 RebConnect/
   config/
-    throne.db          profiles, subscriptions, routing, settings, OTP entries
-    throne_stats.db    traffic history
+    rebconnect.db          profiles, subscriptions, routing, settings, OTP entries
+    rebconnect_stats.db    traffic history
     api.key            headless/API key, only when the API has run
     icons/             custom icons you chose
     logs/              session logs
@@ -30,7 +30,7 @@ RebConnect/
   (geo assets)        routing databases, in the data root
 ```
 
-سه نتیجه دارد. اول، کپی کل پوشه کل چیدمانتان را کپی می‌کند — از جمله اطلاعات ورود و رازهای OTP — پس با کپی مثل پشتیبان رفتار کنید. دوم، حذف `throne_stats.db` فقط تاریخچهٔ ترافیک را از دست می‌دهد، درحالی‌که حذف `throne.db` هرچه مهم است را از دست می‌دهد. سوم، نسخهٔ پرتابل این پوشه را کنار برنامه نگه می‌دارد، پس حذف پوشهٔ برنامه داده‌تان را هم با خودش حذف می‌کند؛ اول پشتیبان بگیرید.
+سه نتیجه دارد. اول، کپی کل پوشه کل چیدمانتان را کپی می‌کند — از جمله اطلاعات ورود و رازهای OTP — پس با کپی مثل پشتیبان رفتار کنید. دوم، حذف `rebconnect_stats.db` فقط تاریخچهٔ ترافیک را از دست می‌دهد، درحالی‌که حذف `rebconnect.db` هرچه مهم است را از دست می‌دهد. سوم، نسخهٔ پرتابل این پوشه را کنار برنامه نگه می‌دارد، پس حذف پوشهٔ برنامه داده‌تان را هم با خودش حذف می‌کند؛ اول پشتیبان بگیرید.
 
 ## پورت‌هایی که باز می‌کند {#ports}
 
@@ -40,7 +40,7 @@ RebConnect/
 | `5533` | محلی | سرور DNS داخلی؛ فقط اگر فعالش کنید با LAN مشترک می‌شود |
 | `9095` | خاموش در رابط گرافیکی، لوپ‌بک بدون رابط | API مربوط به RebConnect برای اسکریپت‌ها |
 | Clash API / داشبورد sing-box | خاموش | فقط وقتی در Integration Settings پورت بگذارید |
-| `9096` | فقط رابط وب بدون رابط | `thronectl web`، پیش‌فرض لوپ‌بک |
+| `9096` | فقط رابط وب بدون رابط | `rebctl web`، پیش‌فرض لوپ‌بک |
 
 جدول را «چه کسی می‌تواند به آن برسد» بخوانید. `127.0.0.1` یعنی فقط برنامه‌های همین رایانه. این پیش‌فرض هر پورت بالاست و دلیلش این است که دستگاه‌های دیگر روی Wi-Fi شما تا اجازه ندهید نمی‌توانند از پروکسی‌تان استفاده کنند. لحظه‌ای که سوییچی پورتی را به LAN گسترش دهد، هرکس روی آن شبکه می‌تواند امتحانش کند — برای همین احراز هویت پروکسی و کلید API وجود دارند و رابط وب بیرون از لوپ‌بک رمز و TLS می‌خواهد.
 

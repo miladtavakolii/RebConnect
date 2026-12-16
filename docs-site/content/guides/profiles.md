@@ -21,7 +21,7 @@ A **profile** is one config: a server, a chain, or an auto selector that picks b
 | `+` → `Import from file` | Ctrl+O | Current group |
 | `+` → `Scan QR code` | Ctrl+Shift+Q | Default group |
 | Drag files or text onto the window | | Files to current group, text to Default |
-| `throne://add/…` deep link | | Default group |
+| `rebconnect://add/…` deep link | | Default group |
 
 ### Paste a config link {#add-paste}
 
@@ -64,11 +64,11 @@ Files are read by content, up to 50 MB each: share-link lists, base64 documents,
 
 The window hides for a moment, every screen is captured, and each QR code found is imported. A config QR becomes a profile in the Default group; a subscription QR becomes a subscription group. QR codes inside image files import through file import or drag-and-drop instead.
 
-Plain imports are not deduplicated: the same link twice makes two profiles, and `Clean up` → `Remove duplicates` fixes that. A `throne://add/…` deep link, for example from a provider's "add to app" button, imports into the Default group.
+Plain imports are not deduplicated: the same link twice makes two profiles, and `Clean up` → `Remove duplicates` fixes that. A `rebconnect://add/…` deep link, for example from a provider's "add to app" button, imports into the Default group.
 
 ### Link schemes {#schemes}
 
-Share links import for SOCKS (`socks5://`, `socks4://`, `socks4a://`, `socks://`), HTTP(S), `ss://`, `trojan://`, `vmess://`, `vless://` (Xray-only traits route to the Xray editor automatically), `hysteria://`, `hysteria2://` and `hy2://` including realm variants, `tuic://`, `naive+https://` and `naive+quic://`, `tt://` (TrustTunnel), `anytls://`, `mieru://` and `mierus://`, `snell://`, `shadowtls://`, `wg://`, `wireguard://`, `awg://`, `amneziawg://`, `warp://`, `masque://`, `ssh://`, `dnst://` and the `slipnet://` family, `masterdns://` and `stormdns://`, plus `json://` and `throne://add/` for whole profiles and AmneziaVPN `vpn://` links. Schemes must be lowercase.
+Share links import for SOCKS (`socks5://`, `socks4://`, `socks4a://`, `socks://`), HTTP(S), `ss://`, `trojan://`, `vmess://`, `vless://` (Xray-only traits route to the Xray editor automatically), `hysteria://`, `hysteria2://` and `hy2://` including realm variants, `tuic://`, `naive+https://` and `naive+quic://`, `tt://` (TrustTunnel), `anytls://`, `mieru://` and `mierus://`, `snell://`, `shadowtls://`, `wg://`, `wireguard://`, `awg://`, `amneziawg://`, `warp://`, `masque://`, `ssh://`, `dnst://` and the `slipnet://` family, `masterdns://` and `stormdns://`, plus `json://` and `rebconnect://add/` for whole profiles and AmneziaVPN `vpn://` links. Schemes must be lowercase.
 
 Wrapper links from other apps (`happ://`, `streisand://`, `hiddify://`, sing-box style) are recognised on paste, drop, QR and file import and become subscription offers. Encrypted `happ://crypt…` links are refused.
 
@@ -112,8 +112,8 @@ Right-click a profile. Multi-select with Ctrl or Shift first to act on several a
 2. **Protocol fields**: here VLESS (Xray) **UUID**, **Encryption** and **Flow**.
 3. **Security Settings**: **SNI**, **Fingerprint** and the Reality public key, short ID and SpiderX.
 4. **Settings**: **Network**, **Security**, **Finalmask** and **Multiplex** for this profile.
-- `QR code and link` shows a QR code another device can scan, and can switch between the native share link and a `throne://add/…` deep link.
-- `Copy link` copies the share link; `Copy deep link` copies the `throne://add/…` form. Send either to yourself on another device and paste it there.
+- `QR code and link` shows a QR code another device can scan, and can switch between the native share link and a `rebconnect://add/…` deep link.
+- `Copy link` copies the share link; `Copy deep link` copies the `rebconnect://add/…` form. Send either to yourself on another device and paste it there.
 - `Copy test result` copies the latency/exit summary as text — handy when reporting a slow server to your provider.
 - `Export config` shows the generated sing-box config, and the Xray config when the profile uses Xray, ready to copy into another tool.
 

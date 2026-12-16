@@ -39,11 +39,11 @@ Only if you enable HWID sending, globally or per group. It is off by default. So
 
 ## Can I use it on a server or router? {#headless}
 
-Yes: headless mode with API, `thronectl`, a web UI, Docker and systemd services. See [Headless, API and web UI](@/reference/headless.md).
+Yes: headless mode with API, `rebctl`, a web UI, Docker and systemd services. See [Headless, API and web UI](@/reference/headless.md).
 
 ## Why do files and links say RebConnect? {#rebconnect-names}
 
-RebConnect is built on the RebConnect codebase, and operational names were kept for compatibility: `throne://` links, `RebConnect` folders, `THRONE_*` variables, `.thrbackup` backups. The interface and documentation say RebConnect; the plumbing says RebConnect. Both mean this program.
+RebConnect is built on the RebConnect codebase, and operational names were kept for compatibility: `rebconnect://` links, `RebConnect` folders, `REBCONNECT_*` variables, `.thrbackup` backups. The interface and documentation say RebConnect; the plumbing says RebConnect. Both mean this program.
 
 ## How do I move to a new computer? {#move}
 
@@ -131,4 +131,4 @@ An ordered list of hops: traffic enters the first profile, exits through the nex
 
 ## Where are my files, and can I delete them? {#files}
 
-In the data folder (`Settings` → `Tools` → `Open config folder`): `throne.db` is everything important, `throne_stats.db` is only traffic history. Deleting the folder resets the app completely, credentials included. See [Data, ports and privacy](@/reference/trust.md#on-device).
+In the data folder (`Settings` → `Tools` → `Open config folder`): `rebconnect.db` is everything important, `rebconnect_stats.db` is only traffic history. Deleting the folder resets the app completely, credentials included. See [Data, ports and privacy](@/reference/trust.md#on-device).

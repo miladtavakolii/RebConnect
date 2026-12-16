@@ -27,7 +27,7 @@ namespace Engine::Bootstrap {
 
     // Runs before any Qt object exists, so it only looks at raw argv and the environment. -dump-configs wins; --health,
     // --print-connection or --check (one or two dashes) is HeadlessClient even without --headless; --headless/-headless or a truthy
-    // THRONE_HEADLESS (not ""/0/false/no/off) is Headless.
+    // REBCONNECT_HEADLESS (not ""/0/false/no/off) is Headless.
     Launch PreScan(int argc, char **argv);
 
     // software_name and software_core_name; before anything titles a dialog or notice.
@@ -46,8 +46,8 @@ namespace Engine::Bootstrap {
 
     QString InstanceServerName(const QDir &wd);
 
-    // The data directories used to be named Throne: copies one that sits next to dir under the old name into dir when dir does not exist
-    // yet. Copies rather than moves, since a Throne install may still use the old one. Does nothing for any other dir name.
+    // The data directories used to be named RebConnect: copies one that sits next to dir under the old name into dir when dir does not exist
+    // yet. Copies rather than moves, since a RebConnect install may still use the old one. Does nothing for any other dir name.
     void MigrateLegacyDataDir(const QString &dir);
 
     // An explicit -appdata dir used to keep its Xray geo assets in AppConfigLocation; copies the ones it lacks.

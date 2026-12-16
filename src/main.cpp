@@ -142,8 +142,8 @@ int main(int argc, char* argv[]) {
     if (claim.outcome == Engine::Bootstrap::ClaimOutcome::HandedOff) return 0;
     if (claim.outcome == Engine::Bootstrap::ClaimOutcome::HeldByHeadless) {
         const auto pid = claim.ownerPid;
-        const QString text = pid > 0 ? QObject::tr("RebConnect is running in the background (PID %1). Stop the service or use thronectl.").arg(pid)
-                                     : QObject::tr("RebConnect is running in the background. Stop the service or use thronectl.");
+        const QString text = pid > 0 ? QObject::tr("RebConnect is running in the background (PID %1). Stop the service or use rebctl.").arg(pid)
+                                     : QObject::tr("RebConnect is running in the background. Stop the service or use rebctl.");
         std::fputs(qPrintable(QString("%1 Data directory: %2\n").arg(text, QDir::toNativeSeparators(wd.absolutePath()))), stderr);
         if (!arguments.contains("-tray")) QMessageBox::information(nullptr, software_name, text);
         return 0;

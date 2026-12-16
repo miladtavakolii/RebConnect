@@ -15,8 +15,8 @@ import (
 	"syscall"
 	"unsafe"
 
-	"ThroneCore/internal/ipc"
-	"ThroneCore/internal/parentcheck"
+	"RebCore/internal/ipc"
+	"RebCore/internal/parentcheck"
 
 	"golang.org/x/sys/windows"
 )

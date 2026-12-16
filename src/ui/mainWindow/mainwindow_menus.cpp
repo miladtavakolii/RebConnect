@@ -224,7 +224,7 @@ void MainWindow::setupRoutingMenu() {
             action->setEnabled(false);
             action->setText(tr("%1 (downloading)").arg(label));
             runOnNewThread([this, guard = QPointer<QAction>(action), country, label] {
-                const auto resp = NetworkRequestHelper::HttpGet(Configs::get_jsdelivr_link("https://raw.githubusercontent.com/throneproj/routeprofiles/profile/Profile_" + country));
+                const auto resp = NetworkRequestHelper::HttpGet(Configs::get_jsdelivr_link("https://raw.githubusercontent.com/ppouria/routeprofiles/profile/Profile_" + country));
                 runOnUiThread([this, guard, label, resp] {
                     if (!guard) return;
                     guard->setText(label);

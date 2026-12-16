@@ -181,7 +181,7 @@ Each recipe is a goal, what you need before starting, the steps, and how to veri
 
 1. Right-click the profile → `Share` → `QR code and link`.
 2. Scan the QR code with the other device's app, or copy the link and send it to yourself.
-3. On the other device, import it the way that app expects. If the other device also runs RebConnect, `Copy deep link` gives a `throne://add/…` link that imports in one click.
+3. On the other device, import it the way that app expects. If the other device also runs RebConnect, `Copy deep link` gives a `rebconnect://add/…` link that imports in one click.
 
 <div class="verify">
 

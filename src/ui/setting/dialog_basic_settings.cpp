@@ -681,7 +681,7 @@ DialogBasicSettings::DialogBasicSettings(QWidget *parent)
         });
     };
     connectAssociation(Association::Links, &Configs::SettingsValues::url_scheme_auto_register, ui->url_scheme_auto_register,
-                       ui->url_scheme_install, ui->url_scheme_uninstall, tr("Could not register the handler for throne:// links."));
+                       ui->url_scheme_install, ui->url_scheme_uninstall, tr("Could not register the handler for rebconnect:// links."));
     connectAssociation(Association::ConfigFiles, &Configs::SettingsValues::file_assoc_auto_register, ui->file_assoc_auto_register,
                        ui->file_assoc_install, ui->file_assoc_uninstall, tr("Could not register the config file associations."));
     for (auto *widget : UnavailableWidgets(ui)) widget->hide();

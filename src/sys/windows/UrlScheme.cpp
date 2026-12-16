@@ -96,7 +96,7 @@ void UrlScheme_Remove(Association a) {
     // Removing from the parent key drops the whole subtree; QSettings::remove("") would only empty it and leave the node behind.
     QSettings classes(kClasses, QSettings::NativeFormat);
     if (a == Association::Links) {
-        classes.remove("throne");
+        classes.remove("rebconnect");
     } else {
         classes.remove(kProgId);
         classes.remove("Applications/" + exeName());

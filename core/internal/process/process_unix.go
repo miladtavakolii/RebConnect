@@ -12,7 +12,7 @@ import (
 	"strings"
 	"syscall"
 
-	"ThroneCore/internal/guard"
+	"RebCore/internal/guard"
 )
 
 func startChild(path string, args []string, noOut bool) (running, error) {

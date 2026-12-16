@@ -66,7 +66,7 @@ A bare `http(s)://` link is treated as a subscription and added without asking. 
 
 ### From a provider button or QR code {#add-deep-link}
 
-Many panels have a button like "Add to app". If it opens a `throne://addsub/…` link, RebConnect asks before adding, with `Auto update` already switched on — just confirm. A QR code works too: `+` → `Scan QR code` (**Ctrl+Shift+Q**) hides the window for a moment, captures every screen, and imports each QR code it finds; a subscription QR becomes a subscription group. QR codes saved as image files import through `Import from file` or drag-and-drop.
+Many panels have a button like "Add to app". If it opens a `rebconnect://addsub/…` link, RebConnect asks before adding, with `Auto update` already switched on — just confirm. A QR code works too: `+` → `Scan QR code` (**Ctrl+Shift+Q**) hides the window for a moment, captures every screen, and imports each QR code it finds; a subscription QR becomes a subscription group. QR codes saved as image files import through `Import from file` or drag-and-drop.
 
 The group is named from the link host, or from the name the provider sends. You can rename it later in the group editor; renaming never breaks the link. A group has exactly one subscription URL — for a second provider, add a second group, and the two update independently.
 
@@ -164,7 +164,7 @@ Two of these deserve a plain explanation. `Front Proxy` and `Landing Proxy` wrap
 
 ### The subscription's own routing {#subscription-routing}
 
-With `Use the subscription's routing profile` on, each update also imports routing the provider sends, in Happ format or as a `throne://route/…` link. It is stored as a group-owned routing profile, selected for the group automatically, refreshed in place on every update, and deleted with the group. DNS settings inside it are ignored; your DNS stays yours.
+With `Use the subscription's routing profile` on, each update also imports routing the provider sends, in Happ format or as a `rebconnect://route/…` link. It is stored as a group-owned routing profile, selected for the group automatically, refreshed in place on every update, and deleted with the group. DNS settings inside it are ignored; your DNS stays yours.
 
 ## Advanced group settings {#advanced}
 

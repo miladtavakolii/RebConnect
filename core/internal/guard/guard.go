@@ -29,7 +29,7 @@ import (
 const GID = 0x7448524F
 
 // EnvIdentity makes a root core adopt GID before it opens any socket.
-const EnvIdentity = "THRONE_GUARD"
+const EnvIdentity = "REBCONNECT_GUARD"
 
 // IdentityExitCode is the core's exit code when ApplyIdentity fails; it must match Sys::KillSwitch::kCoreIdentityExitCode.
 const IdentityExitCode = 86

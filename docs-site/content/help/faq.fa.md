@@ -39,11 +39,11 @@ System Proxy برای مرورگر و برنامه‌های روزمره، بد�
 
 ## روی سرور یا روتر می‌شود استفاده کرد؟ {#headless}
 
-بله: حالت بدون رابط با API، `thronectl`، رابط وب، Docker و سرویس‌های systemd. ببینید [بدون رابط، API و رابط وب](@/reference/headless.fa.md).
+بله: حالت بدون رابط با API، `rebctl`، رابط وب، Docker و سرویس‌های systemd. ببینید [بدون رابط، API و رابط وب](@/reference/headless.fa.md).
 
 ## چرا فایل‌ها و لینک‌ها RebConnect می‌گویند؟ {#rebconnect-names}
 
-RebConnect روی کد RebConnect ساخته شده و نام‌های عملیاتی برای سازگاری مانده‌اند: لینک‌های `throne://`، پوشه‌های `RebConnect`، متغیرهای `THRONE_*` و پشتیبان‌های `.thrbackup`. رابط و داکیومنت RebConnect می‌گویند و لوله‌کشی RebConnect. هر دو یعنی همین برنامه.
+RebConnect روی کد RebConnect ساخته شده و نام‌های عملیاتی برای سازگاری مانده‌اند: لینک‌های `rebconnect://`، پوشه‌های `RebConnect`، متغیرهای `REBCONNECT_*` و پشتیبان‌های `.thrbackup`. رابط و داکیومنت RebConnect می‌گویند و لوله‌کشی RebConnect. هر دو یعنی همین برنامه.
 
 ## چطور به رایانهٔ تازه بروم؟ {#move}
 
@@ -131,4 +131,4 @@ WARP سرویس رایگان WireGuard/MASQUE کلادفلر است. در RebCon
 
 ## فایل‌هایم کجا هستند و می‌توانم حذفشان کنم؟ {#files}
 
-در پوشهٔ داده (`Settings` ← `Tools` ← `Open config folder`): `throne.db` هرچه مهم است و `throne_stats.db` فقط تاریخچهٔ ترافیک است. حذف پوشه برنامه را کامل بازنشانی می‌کند، اطلاعات ورود هم همراهش. ببینید [داده، پورت‌ها و حریم خصوصی](@/reference/trust.fa.md#on-device).
+در پوشهٔ داده (`Settings` ← `Tools` ← `Open config folder`): `rebconnect.db` هرچه مهم است و `rebconnect_stats.db` فقط تاریخچهٔ ترافیک است. حذف پوشه برنامه را کامل بازنشانی می‌کند، اطلاعات ورود هم همراهش. ببینید [داده، پورت‌ها و حریم خصوصی](@/reference/trust.fa.md#on-device).

@@ -247,7 +247,7 @@ namespace Sys {
         if (overridden_) {
             closeGuard(std::exchange(pending_, nullptr));
             closeGuard(std::exchange(active_, nullptr));
-            const auto message = QStringLiteral("turned off for this run by --no-kill-switch (THRONE_KILL_SWITCH); profiles stay refused "
+            const auto message = QStringLiteral("turned off for this run by --no-kill-switch (REBCONNECT_KILL_SWITCH); profiles stay refused "
                                                 "until kill_switch is turned off");
             if (state() == State::Failed && failureCode_ == kOverridden && failureMessage_ == message) {
                 settle();

@@ -22,7 +22,7 @@ sc.exe query RebConnect >nul 2>&1 && (
 
 rem No --data-dir: in service mode RebConnect uses ProgramData\RebConnect and creates it for SYSTEM and Administrators only.
 sc.exe create RebConnect binPath= "\"%EXE%\" --headless --service" start= delayed-auto obj= LocalSystem DisplayName= "RebConnect (headless)" || exit /b 1
-sc.exe description RebConnect "RebConnect proxy manager without a window; manage it with thronectl."
+sc.exe description RebConnect "RebConnect proxy manager without a window; manage it with rebctl."
 rem A crash or any non-zero exit (75: restart requested) restarts the service; the failure count resets after a day.
 sc.exe failure RebConnect reset= 86400 actions= restart/3000/restart/10000/restart/60000
 sc.exe failureflag RebConnect 1

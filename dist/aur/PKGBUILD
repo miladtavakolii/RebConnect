@@ -13,7 +13,7 @@ depends=('glibc' 'qt6-base')
 makedepends=('cmake' 'gendesk' 'git' 'go' 'lld' 'protobuf' 'qt6-tools' 'vulkan-headers')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/rebeccapanel/RebConnect/archive/${pkgver}.tar.gz"
         "${pkgname}.sh"
-        "git+https://github.com/throneproj/routeprofiles.git#branch=rule-set")
+        "git+https://github.com/ppouria/routeprofiles.git#branch=rule-set")
 sha256sums=('0b01f134a82a888cf667e4a04e96ba287374a3008d5d507732ba572c56e5d26f'
             '3bb765a93afa8c4f3b4fbf4440507c79ba32e4e4600e94706ccd7705209e0c34'
             'SKIP')

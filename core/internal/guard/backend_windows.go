@@ -15,7 +15,7 @@ import (
 	"time"
 	"unsafe"
 
-	"ThroneCore/internal/winipcfg"
+	"RebCore/internal/winipcfg"
 
 	"golang.org/x/sys/windows"
 )
@@ -350,7 +350,7 @@ func (b *wfpBackend) verify() error {
 func resolveAppIDs(extraPaths []string) (appIDs []*fwpByteBlob, skipped []string, err error) {
 	self, err := os.Executable()
 	if err != nil {
-		return nil, nil, fmt.Errorf("locate the RebConnectCore executable: %w", err)
+		return nil, nil, fmt.Errorf("locate the RebCore executable: %w", err)
 	}
 	appID, err := appIDFromFile(self)
 	if err != nil {

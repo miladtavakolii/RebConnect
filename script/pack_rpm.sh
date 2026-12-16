@@ -17,7 +17,7 @@ SUFFIX=""
 [[ "$VARIANT" == "systemqt" ]] && SUFFIX="-system-qt"
 SRC_DIR="$PWD/linux-$ARCH$SUFFIX"
 DIST="$(cd "$(dirname "$0")/../dist/linux" && pwd)"
-[ -x "$SRC_DIR/thronectl" ] || { echo "$SRC_DIR has no thronectl" >&2; exit 1; }
+[ -x "$SRC_DIR/rebctl" ] || { echo "$SRC_DIR has no rebctl" >&2; exit 1; }
 
 DEPENDS=""
 if [[ "$VARIANT" == "systemqt" ]]; then
@@ -101,7 +101,7 @@ rm -f %{buildroot}/opt/RebConnect/RebConnect.debug
 mkdir -p %{buildroot}/usr/share/applications
 cp ${WORK}/RebConnect.desktop %{buildroot}/usr/share/applications/RebConnect.desktop
 mkdir -p %{buildroot}/usr/bin
-ln -s /opt/RebConnect/thronectl %{buildroot}/usr/bin/thronectl
+ln -s /opt/RebConnect/rebctl %{buildroot}/usr/bin/rebctl
 mkdir -p %{buildroot}/usr/lib/systemd/system %{buildroot}/etc/rebconnect
 install -m 0644 ${DIST}/rebconnect.service %{buildroot}/usr/lib/systemd/system/rebconnect.service
 install -m 0644 ${DIST}/rebconnect-web.service %{buildroot}/usr/lib/systemd/system/rebconnect-web.service
@@ -110,7 +110,7 @@ install -m 0644 ${DIST}/rebconnect-web.env %{buildroot}/etc/rebconnect/web.env
 
 %files
 /opt/RebConnect
-/usr/bin/thronectl
+/usr/bin/rebctl
 /usr/share/applications/RebConnect.desktop
 /usr/lib/systemd/system/rebconnect.service
 /usr/lib/systemd/system/rebconnect-web.service

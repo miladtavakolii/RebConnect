@@ -5,8 +5,8 @@ import (
 	"context"
 	"net/netip"
 
-	"ThroneCore/internal/probe"
-	"ThroneCore/internal/xray"
+	"RebCore/internal/probe"
+	"RebCore/internal/xray"
 )
 
 type Env[B probe.Box] struct {

@@ -21,7 +21,7 @@ toc = true
 | `+` ← `Import from file` | Ctrl+O | گروه فعلی |
 | `+` ← `Scan QR code` | Ctrl+Shift+Q | گروه Default |
 | کشیدن فایل یا متن روی پنجره | | فایل در گروه فعلی، متن در Default |
-| لینک عمیق `throne://add/…` | | گروه Default |
+| لینک عمیق `rebconnect://add/…` | | گروه Default |
 
 ### چسباندن لینک کانفیگ {#add-paste}
 
@@ -64,11 +64,11 @@ toc = true
 
 پنجره لحظه‌ای پنهان می‌شود، از همهٔ صفحه‌ها عکس گرفته می‌شود و هر کد QR پیدا شود وارد می‌شود. QR کانفیگ پروفایلی در گروه Default می‌شود؛ QR اشتراک گروه اشتراک می‌شود. کدهای QR داخل فایل تصویری با وارد کردن فایل یا کشیدن و رها کردن می‌آیند.
 
-ورود ساده تکراری‌زدایی نمی‌شود: همان لینک دو بار یعنی دو پروفایل و `Clean up` ← `Remove duplicates` درستش می‌کند. لینک عمیق `throne://add/…`، مثلاً از دکمهٔ «افزودن به برنامه» ارائه‌دهنده، در گروه Default وارد می‌شود.
+ورود ساده تکراری‌زدایی نمی‌شود: همان لینک دو بار یعنی دو پروفایل و `Clean up` ← `Remove duplicates` درستش می‌کند. لینک عمیق `rebconnect://add/…`، مثلاً از دکمهٔ «افزودن به برنامه» ارائه‌دهنده، در گروه Default وارد می‌شود.
 
 ### طرح‌های لینک {#schemes}
 
-لینک‌های اشتراک‌گذاری برای SOCKS ‏(`socks5://`، `socks4://`، `socks4a://`، `socks://`)، ‏HTTP(S)، `ss://`، `trojan://`، `vmess://`، `vless://` (ویژگی‌های مخصوص Xray خودکار به ویرایشگر Xray می‌روند)، `hysteria://`، `hysteria2://` و `hy2://` از جمله گونه‌های realm، `tuic://`، `naive+https://` و `naive+quic://`، `tt://` ‏(TrustTunnel)، `anytls://`، `mieru://` و `mierus://`، `snell://`، `shadowtls://`، `wg://`، `wireguard://`، `awg://`، `amneziawg://`، `warp://`، `masque://`، `ssh://`، `dnst://` و خانوادهٔ `slipnet://`، `masterdns://` و `stormdns://`، به‌علاوهٔ `json://` و `throne://add/` برای پروفایل کامل و لینک‌های `vpn://` ‏AmneziaVPN وارد می‌شوند. طرح‌ها باید حروف کوچک باشند.
+لینک‌های اشتراک‌گذاری برای SOCKS ‏(`socks5://`، `socks4://`، `socks4a://`، `socks://`)، ‏HTTP(S)، `ss://`، `trojan://`، `vmess://`، `vless://` (ویژگی‌های مخصوص Xray خودکار به ویرایشگر Xray می‌روند)، `hysteria://`، `hysteria2://` و `hy2://` از جمله گونه‌های realm، `tuic://`، `naive+https://` و `naive+quic://`، `tt://` ‏(TrustTunnel)، `anytls://`، `mieru://` و `mierus://`، `snell://`، `shadowtls://`، `wg://`، `wireguard://`، `awg://`، `amneziawg://`، `warp://`، `masque://`، `ssh://`، `dnst://` و خانوادهٔ `slipnet://`، `masterdns://` و `stormdns://`، به‌علاوهٔ `json://` و `rebconnect://add/` برای پروفایل کامل و لینک‌های `vpn://` ‏AmneziaVPN وارد می‌شوند. طرح‌ها باید حروف کوچک باشند.
 
 لینک‌های پوششی برنامه‌های دیگر (`happ://`، `streisand://`، `hiddify://`، سبک sing-box) هنگام چسباندن، رها کردن، QR و وارد کردن فایل شناخته می‌شوند و پیشنهاد اشتراک می‌شوند. لینک‌های رمز‌شدهٔ `happ://crypt…` رد می‌شوند.
 
@@ -112,8 +112,8 @@ toc = true
 2. **فیلدهای پروتکل**: اینجا **UUID** و **Encryption** و **Flow** در VLESS (Xray).
 3. **Security Settings**: ‏**SNI** و **Fingerprint** و کلید عمومی Reality و شناسهٔ کوتاه و SpiderX.
 4. **Settings**: ‏**Network** و **Security** و **Finalmask** و **Multiplex** همین پروفایل.
-- `QR code and link` کد QRای نشان می‌دهد که دستگاه دیگری اسکن کند و می‌تواند میان لینک اشتراک‌گذاری بومی و لینک عمیق `throne://add/…` جابه‌جا شود.
-- `Copy link` لینک اشتراک‌گذاری را کپی می‌کند؛ `Copy deep link` قالب `throne://add/…` را. هر کدام را برای خودتان به دستگاه دیگری بفرستید و آنجا بچسبانید.
+- `QR code and link` کد QRای نشان می‌دهد که دستگاه دیگری اسکن کند و می‌تواند میان لینک اشتراک‌گذاری بومی و لینک عمیق `rebconnect://add/…` جابه‌جا شود.
+- `Copy link` لینک اشتراک‌گذاری را کپی می‌کند؛ `Copy deep link` قالب `rebconnect://add/…` را. هر کدام را برای خودتان به دستگاه دیگری بفرستید و آنجا بچسبانید.
 - `Copy test result` خلاصهٔ تأخیر/خروج را به‌صورت متن کپی می‌کند؛ هنگام گزارش سرور کند به ارائه‌دهنده به کار می‌آید.
 - `Export config` کانفیگ ساخته‌شدهٔ sing-box و، وقتی پروفایل از Xray استفاده می‌کند، کانفیگ Xray را آمادهٔ کپی در ابزار دیگری نشان می‌دهد.
 

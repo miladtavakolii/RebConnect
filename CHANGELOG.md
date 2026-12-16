@@ -29,7 +29,7 @@
 * Fixes and Improvements
 
 **1**:
-Find WARP endpoint, in a WARP profile's editor or context menu, searches for endpoints and settings that work on your network, so WARP connects without a server of your own. Refer to the [documentation](https://throneproj.github.io/advanced/warp/#no-server) for more details.
+Find WARP endpoint, in a WARP profile's editor or context menu, searches for endpoints and settings that work on your network, so WARP connects without a server of your own. Refer to the [documentation](https://rebeccapanel.github.io/RebConnect/guides/warp/#no-server) for more details.
 
 **2**:
 The IP Scanner window, its CDN scan and the DPI evasion settings scan are removed. Resolvers are now found from a DNS tunnel profile, and IP Lists open from Routing Settings.
@@ -114,10 +114,10 @@ Tailscale profiles now keep their state in a fixed folder, so they need to log i
 New installs now start in Simple mode, which hides advanced options. Hidden options keep their values and still apply. Switch modes through Program > Advanced Mode or Basic Settings > Style > Interface.
 
 **2**:
-RebConnect can now run without a GUI through Docker or as a service, for routers, VMs and other machines without a desktop. Both headless and desktop RebConnect can be controlled remotely through the RebConnect API, using the `thronectl` tool or the library from [Throne-api](https://github.com/throneproj/Throne-api). `thronectl web` serves a password-protected web UI. Refer to the [documentation](https://throneproj.github.io/headless/thronectl/) for more details.
+RebConnect can now run without a GUI through Docker or as a service, for routers, VMs and other machines without a desktop. Both headless and desktop RebConnect can be controlled remotely through the RebConnect API, using the `rebctl` tool or the library from [rebconnect-api](https://github.com/ppouria/rebconnect-api). `rebctl web` serves a password-protected web UI. Refer to the [documentation](https://rebeccapanel.github.io/RebConnect/headless/rebctl/) for more details.
 
 **3**:
-Refer to the [documentation](https://throneproj.github.io/advanced/dns_tunnels/) for more details.
+Refer to the [documentation](https://rebeccapanel.github.io/RebConnect/guides/dns_tunnels/) for more details.
 
 **4**:
 The IP Scanner tests a list of IPs for specific traits, such as a TLS handshake or a URL test through a profile, to find reachable CDN or WARP ranges.
@@ -132,7 +132,6 @@ Backups can now be uploaded to and restored from any WebDAV server (Nextcloud, a
 The main macOS builds now require macOS 14.4 or newer; older macOS versions should use the `macoslegacy` build. The zip, deb and rpm builds that bundle Qt now run on older distributions such as Ubuntu 20.04, Debian 11 and RHEL/AlmaLinux 8.
 
 **8**:
-Stable releases are now published to RebConnect's own Homebrew tap (`brew install --cask rebeccapanel/tap/rebconnect`) and to apt, rpm and AUR repositories. Refer to the [documentation](https://throneproj.github.io/get_started/installation/) for more details.
 
 #### 1.4.0-beta.6
 
@@ -144,7 +143,7 @@ Stable releases are now published to RebConnect's own Homebrew tap (`brew instal
 * Fixes and Improvements
 
 **1**:
-DNS tunnels carry traffic inside DNS queries sent through public resolvers, for networks where little else gets through. They can be imported from `dnst://`, `slipnet://`, `masterdns://` and `stormdns://` links or added by hand, and the IP scanner can test resolvers for them. Refer to the [documentation](https://throneproj.github.io/advanced/dns_tunnels/) for more details.
+DNS tunnels carry traffic inside DNS queries sent through public resolvers, for networks where little else gets through. They can be imported from `dnst://`, `slipnet://`, `masterdns://` and `stormdns://` links or added by hand, and the IP scanner can test resolvers for them. Refer to the [documentation](https://rebeccapanel.github.io/RebConnect/guides/dns_tunnels/) for more details.
 
 **2**:
 The zip, deb and rpm builds that bundle Qt now run on older distributions such as Ubuntu 20.04, Debian 11 and RHEL/AlmaLinux 8. This does not affect system-qt builds.
@@ -178,7 +177,7 @@ New installs now start in Simple mode, which hides advanced options and merges s
 Each group can now use its own routing profile instead of the one chosen in the Routing menu. Subscription groups can also import the routing profile their provider sends (Happ format) on every update; that routing profile belongs to the group and is deleted along with it. DNS settings from the subscription are never used.
 
 **3**:
-`thronectl web` serves a password-protected web UI for headless and desktop RebConnect, to switch and test profiles, manage groups and subscriptions, follow traffic and logs, change settings, and back up and restore. The Docker image starts it when `THRONE_WEB_LISTEN` is set, and the deb/rpm packages ship a `rebconnect-web` service. Refer to the [documentation](https://throneproj.github.io/headless/web/) for more details.
+`rebctl web` serves a password-protected web UI for headless and desktop RebConnect, to switch and test profiles, manage groups and subscriptions, follow traffic and logs, change settings, and back up and restore. The Docker image starts it when `REBCONNECT_WEB_LISTEN` is set, and the deb/rpm packages ship a `rebconnect-web` service. Refer to the [documentation](https://rebeccapanel.github.io/RebConnect/headless/web/) for more details.
 
 #### 1.4.0-beta.4
 
@@ -202,7 +201,6 @@ Each group can now use its own routing profile instead of the one chosen in the 
 The main macOS builds now require macOS 14.4 or newer; older macOS versions should use the `macoslegacy` build.
 
 **2**:
-Stable releases are now published to RebConnect's own Homebrew tap and can be installed via `brew install --cask rebeccapanel/tap/rebconnect`, which also handles moving the app to `/Applications` and removing the quarantine flag. Refer to the [documentation](https://throneproj.github.io/get_started/installation/#homebrew) for more details.
 
 **3**:
 Backups can now be uploaded to and restored from any WebDAV server (Nextcloud, a NAS, Yandex Disk, ...) through the Backup section of Basic Settings. The WebDAV credentials stay on the device and are never included in a backup.
@@ -223,7 +221,7 @@ Due to security reasons, XDRIVE profiles have no `vless://` link and are shared 
 * Fixes and Improvements
 
 **1**:
-RebConnect can now be run as a process without GUI through docker or any daemon, controlled via the [API and our command line tool](https://github.com/throneproj/Throne-api), useful for automations and environments like raspberry-pi, routers or VMs without a Desktop. Refer to the [documentation](https://throneproj.github.io/headless/thronectl/) for more details.
+RebConnect can now be run as a process without GUI through docker or any daemon, controlled via the [API and our command line tool](https://github.com/ppouria/rebconnect-api), useful for automations and environments like raspberry-pi, routers or VMs without a Desktop. Refer to the [documentation](https://rebeccapanel.github.io/RebConnect/headless/rebctl/) for more details.
 
 #### 1.4.0-beta.2
 
@@ -236,7 +234,7 @@ RebConnect can now be run as a process without GUI through docker or any daemon,
 * Fixes and Improvements
 
 **1**:
-RebConnect now supports remote control via API calls, which enables integrating RebConnect in automation scripts/Remote machines as gateway. The API uses custom encryption and wire format, so the [Throne-api](https://github.com/throneproj/Throne-api) repository allows for communication with the API either as a helper library or the `thronectl` binary.
+RebConnect now supports remote control via API calls, which enables integrating RebConnect in automation scripts/Remote machines as gateway. The API uses custom encryption and wire format, so the [rebconnect-api](https://github.com/ppouria/rebconnect-api) repository allows for communication with the API either as a helper library or the `rebctl` binary.
 
 #### 1.4.0-beta.1
 
@@ -271,7 +269,7 @@ When enabled, no traffic will be able to leave the device (except some LAN/disco
 
 #### 1.3.1
 
-**RebConnect's Android client has had major rewrites to make it more compatible with the Desktop app in both logic and feature, please try the [v2.0.0 release](https://github.com/throneproj/ThroneForAndroid/releases/tag/v2.0.0) and file an issue for the problems you encounter**
+**RebConnect's Android client has had major rewrites to make it more compatible with the Desktop app in both logic and feature, please try the v2.0.0 release and file an issue for the problems you encounter**
 
 * Fix Testing on Linux failing when Tun is on
 * Fix DNS not being hijacked in Tun mode
@@ -292,7 +290,7 @@ Groups can now have custom UA/HWID, and perform testing/filtering automatically 
 
 #### 1.3.0
 
-**Introducing our [Android client](https://github.com/throneproj/ThroneForAndroid?utm_source=gemini)! Work is ongoing to bring the Android experience up to par with the desktop RebConnect app. Please submit any issues to the Android repo so we can continue improving the application.**
+**Introducing our Android client! Work is ongoing to bring the Android experience up to par with the desktop RebConnect app. Please submit any issues to the Android repo so we can continue improving the application.**
 
 * Fix Tun/DNS issues
 * Add OTP management
@@ -452,7 +450,7 @@ This should fix the tun issues on Linux.
 * Lots of Fixes and Improvements
 
 **1**:
-You can now add remote routing profiles which can be updated remotely as well, refer to [Deeplink docs](https://throneproj.github.io/advanced/deeplinks/) for more information on how to add them via Deeplinks
+You can now add remote routing profiles which can be updated remotely as well, refer to [Deeplink docs](https://rebeccapanel.github.io/RebConnect/guides/deeplinks/) for more information on how to add them via Deeplinks
 
 **2**:
 This module keeps an aggregated statistics of the traffic usage grouped by config/application, and can be disabled in settings
@@ -500,7 +498,7 @@ It should be enabled in the settings and is not enabled by default
 * Fixes and Improvements
 
 **1**:
-Route profiles can now be remotely subscribed to, allowing a route profile that gets updated from a remote source. Adding it can be done via [Deeplinks](https://throneproj.github.io/advanced/deeplinks/) as well.
+Route profiles can now be remotely subscribed to, allowing a route profile that gets updated from a remote source. Adding it can be done via [Deeplinks](https://rebeccapanel.github.io/RebConnect/guides/deeplinks/) as well.
 
 **2**:
 Previously, periodic jobs would run on an interval starting from the launch time, now they behave properly and trigger once the specified interval value has passed since the last update time.
@@ -824,7 +822,7 @@ You can now configure ECH, Dial fields and other TLS security options from the U
 We are planning to add a more comprehensive Xray outbound support to RebConnect in the upcoming releases, and the format and UI for such outbounds may change, so such options are not guaranteed to remain functional on the upcoming releases and may need to manual re-importing.
 
 **4**:
-You can now choose a square-dimensioned PNG file as Icon for each state of the app in the Tray, you can also refer to the [Iconsets](https://github.com/throneproj/Iconsets) repo to download or submit Iconsets for RebConnect.
+You can now choose a square-dimensioned PNG file as Icon for each state of the app in the Tray, you can also refer to the [Iconsets](https://github.com/ppouria/Iconsets) repo to download or submit Iconsets for RebConnect.
 
 #### 1.0.8
 

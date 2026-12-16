@@ -584,10 +584,6 @@ Outbound: %4</source>
         <translation>مهلة اختبار الرابط بالمللي ثانية؛ تحتاج ملفات التعريف التي تستخدم multiplex إلى وقت أطول.</translation>
     </message>
     <message>
-        <source>Register throne:// links at startup</source>
-        <translation>تسجيل روابط throne:// عند بدء التشغيل</translation>
-    </message>
-    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registers the handler now, without waiting for the next start.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;يسجّل المعالج الآن دون انتظار التشغيل التالي.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -788,6 +784,18 @@ Outbound: %4</source>
         <translation>السماح لتحديثات الاشتراك بإيقاف ملف التعريف قيد التشغيل لإزالته أو تحديثه.</translation>
     </message>
     <message>
+        <source>Make RebConnect the rebconnect:// link handler at every start.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Register rebconnect:// links at startup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove the rebconnect:// handler RebConnect registered.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Allow stopping the active profile</source>
         <translation>السماح بإيقاف ملف التعريف النشط</translation>
     </message>
@@ -862,14 +870,6 @@ Outbound: %4</source>
     <message>
         <source>Ignore TLS errors in RebConnect&apos;s own requests</source>
         <translation>تجاهل أخطاء TLS في طلبات RebConnect الخاصة</translation>
-    </message>
-    <message>
-        <source>Make RebConnect the throne:// link handler at every start.</source>
-        <translation>اجعل RebConnect معالج روابط throne:// عند كل بدء تشغيل.</translation>
-    </message>
-    <message>
-        <source>Remove the throne:// handler RebConnect registered.</source>
-        <translation>إزالة معالج throne:// الذي سجّله RebConnect.</translation>
     </message>
     <message>
         <source>Add RebConnect to Open with for JSON and YAML config files at every start.</source>
@@ -1052,10 +1052,6 @@ Outbound: %4</source>
         <translation>البدء دائمًا كمستخدم عادي</translation>
     </message>
     <message>
-        <source>Could not register the handler for throne:// links.</source>
-        <translation>تعذّر تسجيل معالج روابط throne://.</translation>
-    </message>
-    <message>
         <source>Could not register the config file associations.</source>
         <translation>تعذّر تسجيل ارتباطات ملفات التكوين.</translation>
     </message>
@@ -1212,6 +1208,10 @@ This backup may have been created with a newer version of the application.</sour
     <message>
         <source>Automatic</source>
         <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>Could not register the handler for rebconnect:// links.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Choose files</source>
@@ -3321,8 +3321,8 @@ RebConnect will restart to complete the restore.</source>
         <translation>&quot;%1&quot; مخصّص أيضًا لـ &quot;%2&quot;.</translation>
     </message>
     <message>
-        <source>Scripts connect with thronectl or the RebConnect API library.</source>
-        <translation>تتصل النصوص البرمجية عبر thronectl أو مكتبة RebConnect API.</translation>
+        <source>Scripts connect with rebctl or the RebConnect API library.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Hide</source>
@@ -9003,8 +9003,8 @@ Close without saving?</source>
 <context>
     <name>Engine::ConnectionManager</name>
     <message>
-        <source>A background RebConnect (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
-        <translation>يتحكم RebConnect آخر يعمل في الخلفية (PID %1) في Tun على هذا الحاسوب؛ أوقفه أو استخدم thronectl.</translation>
+        <source>A background RebConnect (PID %1) owns Tun on this computer; stop it or use rebctl.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9099,8 +9099,8 @@ Close without saving?</source>
 <context>
     <name>GuiStartup</name>
     <message>
-        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
-        <translation>يعمل RebConnect في الخلفية على هذا الحاسوب (PID %1، ومجلد البيانات: %2). وضع Tun غير متاح أثناء تشغيله؛ أوقفه أو استخدم thronectl.</translation>
+        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use rebctl.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>RebConnect is running in the background</source>
@@ -12798,12 +12798,12 @@ Deleted %5 Profiles:
         <translation>التحديث التلقائي: جارٍ تشغيل %1</translation>
     </message>
     <message>
-        <source>RebConnect is running in the background (PID %1). Stop the service or use thronectl.</source>
-        <translation>يعمل RebConnect في الخلفية (PID %1). أوقف الخدمة أو استخدم thronectl.</translation>
+        <source>RebConnect is running in the background (PID %1). Stop the service or use rebctl.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>RebConnect is running in the background. Stop the service or use thronectl.</source>
-        <translation>يعمل RebConnect في الخلفية. أوقف الخدمة أو استخدم thronectl.</translation>
+        <source>RebConnect is running in the background. Stop the service or use rebctl.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Another RebConnect instance (PID %1)</source>
@@ -14722,10 +14722,6 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>URL</translation>
     </message>
     <message>
-        <source>https://... (throne://route link, base64, or JSON)</source>
-        <translation>https://... (رابط throne://route أو base64 أو JSON)</translation>
-    </message>
-    <message>
         <source>Auto update</source>
         <translation>التحديث التلقائي</translation>
     </message>
@@ -14884,6 +14880,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Remote profile</source>
         <translation>ملف تعريف بعيد</translation>
+    </message>
+    <message>
+        <source>https://... (rebconnect://route link, base64, or JSON)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Re-fetch this profile from the URL when subscriptions auto-update.</source>

@@ -72,7 +72,7 @@ Type: files; Name: "{app}\updater.old"
 Filename: "{app}\RebConnect.exe"; Description: "{cm:LaunchProgram,RebConnect}"; Flags: postinstall nowait skipifsilent
 
 [UninstallRun]
-; Removes this user's elevated-core task and protected RebConnectCore copy; asks for UAC only when there is one.
+; Removes this user's elevated-core task and protected RebCore copy; asks for UAC only when there is one.
 Filename: "{app}\RebConnect.exe"; Parameters: "--elevated-helper uninstall"; Flags: runhidden waituntilterminated; RunOnceId: "RevokeCoreElevation"
 
 [Code]
@@ -171,7 +171,7 @@ begin
   try
     Locator := CreateOleObject('WbemScripting.SWbemLocator');
     Service := Locator.ConnectServer('.', 'root\CIMV2');
-    Processes := Service.ExecQuery('SELECT * FROM Win32_Process WHERE Name = ''RebConnect.exe'' OR Name = ''RebConnectCore.exe''');
+    Processes := Service.ExecQuery('SELECT * FROM Win32_Process WHERE Name = ''RebConnect.exe'' OR Name = ''RebCore.exe''');
     for I := 0 to Processes.Count - 1 do
     begin
       Process := Processes.ItemIndex(I);
@@ -249,13 +249,13 @@ begin
     StopRebConnect;
     RemoveAssociations;
     RemoveCrashDumpKey('RebConnect.exe');
-    RemoveCrashDumpKey('RebConnectCore.exe');
+    RemoveCrashDumpKey('RebCore.exe');
     DeleteUserData := SuppressibleMsgBox('Also delete your RebConnect profiles, settings and logs?' + #13#10#13#10 +
       'Choose No if you plan to reinstall RebConnect later and want to keep them.', mbConfirmation, MB_YESNO, IDYES) = IDYES;
   end
   else if (CurUninstallStep = usPostUninstall) and DeleteUserData then
   begin
-    if FileExists(App + '\config\throne.db') then
+    if FileExists(App + '\config\rebconnect.db') then
       DelTree(App + '\config', True, True, True);
     // Where RebConnect keeps its config when its own folder is not writable (Qt's AppConfigLocation).
     DelTree(ExpandConstant('{localappdata}\RebConnect\config'), True, True, True);

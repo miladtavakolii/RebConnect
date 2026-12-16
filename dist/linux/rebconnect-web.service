@@ -1,5 +1,5 @@
 [Unit]
-Description=RebConnect web UI (thronectl web)
+Description=RebConnect web UI (rebctl web)
 Documentation=https://github.com/rebeccapanel/RebConnect
 Wants=network-online.target
 After=rebconnect.service network-online.target
@@ -7,7 +7,7 @@ StartLimitIntervalSec=0
 
 [Service]
 Type=exec
-ExecStart=/usr/bin/thronectl web
+ExecStart=/usr/bin/rebctl web
 EnvironmentFile=-/etc/rebconnect/web.env
 DynamicUser=yes
 # /var/lib/rebconnect is root-only. Until RebConnect's first start creates the key, the start fails and Restart= retries.

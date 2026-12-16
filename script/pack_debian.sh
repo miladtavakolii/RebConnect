@@ -29,11 +29,11 @@ PKG=$(mktemp -d)
 trap 'rm -rf "$PKG"' EXIT
 chmod 0755 "$PKG"
 
-[ -x "linux-$ARCH$SUFFIX/thronectl" ] || { echo "linux-$ARCH$SUFFIX has no thronectl" >&2; exit 1; }
+[ -x "linux-$ARCH$SUFFIX/rebctl" ] || { echo "linux-$ARCH$SUFFIX has no rebctl" >&2; exit 1; }
 mkdir -p "$PKG/DEBIAN" "$PKG/opt" "$PKG/usr/bin" "$PKG/usr/lib/systemd/system" "$PKG/etc/rebconnect"
 cp -r "linux-$ARCH$SUFFIX" "$PKG/opt/RebConnect"
 rm -f "$PKG/opt/RebConnect/RebConnect.debug"
-ln -s /opt/RebConnect/thronectl "$PKG/usr/bin/thronectl"
+ln -s /opt/RebConnect/rebctl "$PKG/usr/bin/rebctl"
 
 # headless service and web UI: shipped disabled, never enabled or started by the package
 install -m 0644 "$DIST/rebconnect.service" "$PKG/usr/lib/systemd/system/rebconnect.service"

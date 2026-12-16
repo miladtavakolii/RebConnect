@@ -5,8 +5,8 @@ import (
 	"os"
 	"runtime"
 
-	"ThroneCore/gen"
-	"ThroneCore/internal/capcheck"
+	"RebCore/gen"
+	"RebCore/internal/capcheck"
 )
 
 func (s *server) IsPrivileged(ctx context.Context, _ *gen.EmptyReq) (*gen.IsPrivilegedResponse, error) {

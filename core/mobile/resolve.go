@@ -3,7 +3,7 @@ package mobile
 import (
 	"context"
 
-	"ThroneCore/internal/resolve"
+	"RebCore/internal/resolve"
 
 	E "github.com/sagernet/sing/common/exceptions"
 )

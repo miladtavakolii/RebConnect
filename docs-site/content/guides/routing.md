@@ -40,7 +40,7 @@ The simulator below lets you try this model with sample rules before touching yo
 
 ## Profiles {#profiles}
 
-Click a profile to make it active. The pencil edits its rules; `More` duplicates it, copies a `throne://route/…` share link, or deletes it. At least one routing profile must exist. The seeded **Default** profile has no rules and sends everything through the proxy.
+Click a profile to make it active. The pencil edits its rules; `More` duplicates it, copies a `rebconnect://route/…` share link, or deletes it. At least one routing profile must exist. The seeded **Default** profile has no rules and sends everything through the proxy.
 
 <figure class="shot">
   <img src="../../images/screens/routing-annotated.webp" alt="The Routing page, numbered" loading="lazy">

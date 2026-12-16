@@ -35,7 +35,7 @@ type request struct {
 func envAllowed(key string) bool {
 	key = strings.ToUpper(key)
 	switch key {
-	case "THRONE_CORE_SOCKET", "THRONE_CORE_DEBUG", "THRONE_GUARD", "GOTRACEBACK", "XRAY_LOCATION_ASSET":
+	case "REBCONNECT_CORE_SOCKET", "REBCONNECT_CORE_DEBUG", "REBCONNECT_GUARD", "GOTRACEBACK", "XRAY_LOCATION_ASSET":
 		return true
 	}
 	return strings.HasPrefix(key, "XRAY_") || strings.HasPrefix(key, "ENABLE_DEPRECATED_")

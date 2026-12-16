@@ -589,14 +589,6 @@ Outbound: %4</translation>
         <translation>Игнорировать ошибки TLS в собственных запросах RebConnect</translation>
     </message>
     <message>
-        <source>Make RebConnect the throne:// link handler at every start.</source>
-        <translation>При каждом запуске назначать RebConnect обработчиком ссылок throne://.</translation>
-    </message>
-    <message>
-        <source>Remove the throne:// handler RebConnect registered.</source>
-        <translation>Удалить обработчик throne://, зарегистрированный RebConnect.</translation>
-    </message>
-    <message>
         <source>Add RebConnect to Open with for JSON and YAML config files at every start.</source>
         <translation>При каждом запуске добавлять RebConnect в список «Открыть с помощью» для файлов конфигурации JSON и YAML.</translation>
     </message>
@@ -741,10 +733,6 @@ Outbound: %4</translation>
         <translation>Кол-во потоков</translation>
     </message>
     <message>
-        <source>Register throne:// links at startup</source>
-        <translation>Регистрировать обработчик ссылок throne:// при запуске</translation>
-    </message>
-    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registers the handler now, without waiting for the next start.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Регистрирует обработчик прямо сейчас, не дожидаясь следующего запуска.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -851,6 +839,18 @@ Outbound: %4</translation>
     <message>
         <source>Interval (minute, invalid if less than 30)</source>
         <translation>Интервал (мин, не менее 30)</translation>
+    </message>
+    <message>
+        <source>Make RebConnect the rebconnect:// link handler at every start.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Register rebconnect:// links at startup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove the rebconnect:// handler RebConnect registered.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Use the update interval a subscription server sends, if any.</source>
@@ -1123,10 +1123,6 @@ Select which parts to restore:</source>
         <translation>Автоматически</translation>
     </message>
     <message>
-        <source>Could not register the handler for throne:// links.</source>
-        <translation>Не удалось зарегистрировать обработчик ссылок throne://.</translation>
-    </message>
-    <message>
         <source>Could not register the config file associations.</source>
         <translation>Не удалось зарегистрировать ассоциации файлов конфигурации.</translation>
     </message>
@@ -1161,6 +1157,10 @@ Select which parts to restore:</source>
     <message>
         <source>Port %1 is already used by: %2. Choose a different port.</source>
         <translation>Порт %1 уже используется: %2. Выберите другой порт.</translation>
+    </message>
+    <message>
+        <source>Could not register the handler for rebconnect:// links.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>RebConnect API</source>
@@ -3183,8 +3183,8 @@ RebConnect will restart to complete the restore.</source>
         <translation>«%1» также назначено для «%2».</translation>
     </message>
     <message>
-        <source>Scripts connect with thronectl or the RebConnect API library.</source>
-        <translation>Скрипты подключаются через thronectl или библиотеку RebConnect API.</translation>
+        <source>Scripts connect with rebctl or the RebConnect API library.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Hide</source>
@@ -8919,8 +8919,8 @@ Close without saving?</source>
 <context>
     <name>Engine::ConnectionManager</name>
     <message>
-        <source>A background RebConnect (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
-        <translation>Tun на этом компьютере занят фоновым RebConnect (PID %1); остановите его или используйте thronectl.</translation>
+        <source>A background RebConnect (PID %1) owns Tun on this computer; stop it or use rebctl.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9015,8 +9015,8 @@ Close without saving?</source>
 <context>
     <name>GuiStartup</name>
     <message>
-        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
-        <translation>На этом компьютере работает фоновый RebConnect (PID %1, каталог данных: %2). Пока он работает, режим Tun здесь недоступен; остановите его или используйте thronectl.</translation>
+        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use rebctl.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>RebConnect is running in the background</source>
@@ -12391,12 +12391,12 @@ RebConnect продолжает попытки в фоне; перезапуск
         <translation>Слабый шифр</translation>
     </message>
     <message>
-        <source>RebConnect is running in the background (PID %1). Stop the service or use thronectl.</source>
-        <translation>RebConnect работает в фоновом режиме (PID %1). Остановите службу или используйте thronectl.</translation>
+        <source>RebConnect is running in the background (PID %1). Stop the service or use rebctl.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>RebConnect is running in the background. Stop the service or use thronectl.</source>
-        <translation>RebConnect работает в фоновом режиме. Остановите службу или используйте thronectl.</translation>
+        <source>RebConnect is running in the background. Stop the service or use rebctl.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Another RebConnect instance (PID %1)</source>
@@ -14590,10 +14590,6 @@ RebConnect продолжает попытки в фоне; перезапуск
         <translation>URL</translation>
     </message>
     <message>
-        <source>https://... (throne://route link, base64, or JSON)</source>
-        <translation>https://... (throne://route link, base64, или JSON)</translation>
-    </message>
-    <message>
         <source>Auto update</source>
         <translation>Автообновление</translation>
     </message>
@@ -14752,6 +14748,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Remote profile</source>
         <translation>Удаленный профиль</translation>
+    </message>
+    <message>
+        <source>https://... (rebconnect://route link, base64, or JSON)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Re-fetch this profile from the URL when subscriptions auto-update.</source>

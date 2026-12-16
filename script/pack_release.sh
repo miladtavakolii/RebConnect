@@ -99,9 +99,9 @@ windows)
 linux-amd64 | linux-arm64)
     arch="${TARGET#linux-}"
     untar "linux-$arch*" --exclude=RebConnect.debug
-    # The zip and both package variants carry thronectl next to RebConnect; the packages link it into /usr/bin.
+    # The zip and both package variants carry rebctl next to RebConnect; the packages link it into /usr/bin.
     for dir in "linux-$arch" "linux-$arch-system-qt"; do
-        install -m 0755 "${THRONECTL:?set THRONECTL to a linux/$arch thronectl}" "$DEPLOY/$dir/thronectl"
+        install -m 0755 "${REBCONNECTCTL:?set REBCONNECTCTL to a linux/$arch rebctl}" "$DEPLOY/$dir/rebctl"
     done
     TASKS=(
         "deb-$arch pack_deb $arch"

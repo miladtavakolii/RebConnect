@@ -198,10 +198,10 @@
           <item row="0" column="0">
            <widget class="QCheckBox" name="url_scheme_auto_register">
             <property name="toolTip">
-             <string>Make RebConnect the throne:// link handler at every start.</string>
+             <string>Make RebConnect the rebconnect:// link handler at every start.</string>
             </property>
             <property name="text">
-             <string>Register throne:// links at startup</string>
+             <string>Register rebconnect:// links at startup</string>
             </property>
            </widget>
           </item>
@@ -238,7 +238,7 @@
           <item row="0" column="4">
            <widget class="QPushButton" name="url_scheme_uninstall">
             <property name="toolTip">
-             <string>Remove the throne:// handler RebConnect registered.</string>
+             <string>Remove the rebconnect:// handler RebConnect registered.</string>
             </property>
             <property name="text">
              <string>Uninstall</string>

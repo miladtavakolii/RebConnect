@@ -67,7 +67,7 @@ namespace Sys::HostTun {
                 // Still refused: the Tun's prefix route would take that interface's subnet over.
                 if (hostTunLanLike(owner)) {
                     return QStringLiteral("the Tun address %1 is already used by the network interface %2 (a LAN, bridge or container "
-                                          "network such as Docker's); set tun_ipv4_cidr to an unused range (thronectl settings set "
+                                          "network such as Docker's); set tun_ipv4_cidr to an unused range (rebctl settings set "
                                           "tun_ipv4_cidr=CIDR)")
                         .arg(address.toString(), owner.humanReadableName());
                 }

@@ -1,4 +1,4 @@
-module ThroneCore
+module RebCore
 
 go 1.27
 
@@ -23,21 +23,20 @@ require (
 	golang.org/x/crypto v0.60.0
 	golang.org/x/net v0.64.0
 	golang.org/x/sys v0.51.0
-	google.golang.org/grpc v1.85.1
 	google.golang.org/protobuf v1.36.12
 )
 
-replace github.com/xtls/xray-core => github.com/throneproj/xray-core v1.251015.1-0.20261210041922-72744fb93cbd
+replace github.com/xtls/xray-core => github.com/ppouria/Xray-core v1.251015.1-0.20261216125348-710c85168737
 
-replace github.com/sagernet/sing-box => github.com/throneproj/sing-box v1.11.16-0.20261214000630-32c89c388bc7
+replace github.com/sagernet/sing-box => github.com/ppouria/sing-box v1.11.16-0.20261216125450-c3397ebf4e72
 
-replace github.com/sagernet/wireguard-go => github.com/throneproj/wireguard-go v0.0.0-20261214000550-5bc9460e784f
+replace github.com/sagernet/wireguard-go => github.com/ppouria/wireguard-go v0.0.0-20261214000550-5bc9460e784f
 
-replace github.com/sagernet/sing => github.com/throneproj/sing v0.9.4-0.20261206125103-760e2b01c326
+replace github.com/sagernet/sing => github.com/ppouria/sing v0.9.4-0.20261206125103-760e2b01c326
 
-replace github.com/sagernet/sing-openvpn => github.com/throneproj/sing-openvpn v0.1.1-0.20261212170648-052737a77a85
+replace github.com/sagernet/sing-openvpn => github.com/ppouria/sing-openvpn v0.1.1-0.20261212170648-052737a77a85
 
-replace github.com/metacubex/utls => github.com/throneproj/utls v0.0.0-20261122110438-55d28d9fd9a0
+replace github.com/metacubex/utls => github.com/ppouria/utls v0.0.0-20261122110438-55d28d9fd9a0
 
 require (
 	filippo.io/bigmod v0.1.0 // indirect
@@ -221,13 +220,14 @@ require (
 	golang.zx2c4.com/wireguard v0.0.0-20250521234502-f333402bd9cb // indirect
 	golang.zx2c4.com/wireguard/windows v1.1.1 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260817212433-ac3dfec99bb1 // indirect
+	google.golang.org/grpc v1.85.1 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 	layeh.com/gopher-luar v1.0.11 // indirect
 	lukechampine.com/blake3 v1.5.3 // indirect
 	zombiezen.com/go/capnproto2 v2.18.2+incompatible // indirect
 )
 
-// Built by github.com/throneproj/cronet-go with parhelia512's macOS 10.15 patch; script/build_go.sh checks it against the binding's headers.
-replace github.com/sagernet/cronet-go/lib/darwin_amd64 => github.com/throneproj/cronet-go/lib/darwin_amd64 v0.0.0-20261126125156-0e8a9f8b2c2f
+// Built by github.com/ppouria/cronet-go with parhelia512's macOS 10.15 patch; script/build_go.sh checks it against the binding's headers.
+replace github.com/sagernet/cronet-go/lib/darwin_amd64 => github.com/ppouria/cronet-go/lib/darwin_amd64 v0.0.0-20261126125156-0e8a9f8b2c2f
 
-replace github.com/sagernet/cronet-go/lib/darwin_arm64 => github.com/throneproj/cronet-go/lib/darwin_arm64 v0.0.0-20261126125156-0e8a9f8b2c2f
+replace github.com/sagernet/cronet-go/lib/darwin_arm64 => github.com/ppouria/cronet-go/lib/darwin_arm64 v0.0.0-20261126125156-0e8a9f8b2c2f

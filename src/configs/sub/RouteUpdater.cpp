@@ -245,7 +245,7 @@ namespace RouteUpdate {
 
         std::shared_ptr<Configs::RouteProfile> parseSubscriptionRoute(QString text, int* imported, int* dropped, QString* error) {
             if (text.isEmpty() || text.compare(QLatin1String("off"), Qt::CaseInsensitive) == 0) return nullptr;
-            if (text.startsWith(QLatin1String("throne://route/"), Qt::CaseInsensitive)) return fromRebConnectShare(text, imported, dropped, error);
+            if (text.startsWith(QLatin1String("rebconnect://route/"), Qt::CaseInsensitive)) return fromRebConnectShare(text, imported, dropped, error);
 
             static const QLatin1String kRouting("://routing/");
             if (const auto marker = text.indexOf(kRouting, 0, Qt::CaseInsensitive); marker >= 0) {

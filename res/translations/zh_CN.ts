@@ -579,10 +579,6 @@ Outbound: %4</source>
         <translation>URL 测试超时（毫秒）；多路复用配置档需要更多时间。</translation>
     </message>
     <message>
-        <source>Register throne:// links at startup</source>
-        <translation>启动时注册 throne:// 链接</translation>
-    </message>
-    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registers the handler now, without waiting for the next start.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;立即注册该处理工具，无需等待下次启动。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -783,6 +779,18 @@ Outbound: %4</source>
         <translation>让订阅更新停止正在运行的配置档以删除或更新它。</translation>
     </message>
     <message>
+        <source>Make RebConnect the rebconnect:// link handler at every start.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Register rebconnect:// links at startup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove the rebconnect:// handler RebConnect registered.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Allow stopping the active profile</source>
         <translation>允许停止活动配置档</translation>
     </message>
@@ -858,14 +866,6 @@ Outbound: %4</source>
     <message>
         <source>Ignore TLS errors in RebConnect&apos;s own requests</source>
         <translation>在 RebConnect 自身的请求中忽略 TLS 错误</translation>
-    </message>
-    <message>
-        <source>Make RebConnect the throne:// link handler at every start.</source>
-        <translation>每次启动时使 RebConnect 作为 throne:// 链接处理程序。</translation>
-    </message>
-    <message>
-        <source>Remove the throne:// handler RebConnect registered.</source>
-        <translation>移除 RebConnect 已注册的 throne:// 处理器。</translation>
     </message>
     <message>
         <source>Add RebConnect to Open with for JSON and YAML config files at every start.</source>
@@ -1048,10 +1048,6 @@ Outbound: %4</source>
         <translation>始终以标准用户身份启动</translation>
     </message>
     <message>
-        <source>Could not register the handler for throne:// links.</source>
-        <translation>无法为 throne:// 链接注册处理工具。</translation>
-    </message>
-    <message>
         <source>Could not register the config file associations.</source>
         <translation>无法注册配置文件关联。</translation>
     </message>
@@ -1208,6 +1204,10 @@ This backup may have been created with a newer version of the application.</sour
     <message>
         <source>Automatic</source>
         <translation>自动</translation>
+    </message>
+    <message>
+        <source>Could not register the handler for rebconnect:// links.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Choose files</source>
@@ -3271,8 +3271,8 @@ RebConnect will restart to complete the restore.</source>
         <translation>&quot;%1&quot; 也被分配给 &quot;%2&quot;。</translation>
     </message>
     <message>
-        <source>Scripts connect with thronectl or the RebConnect API library.</source>
-        <translation>脚本用 thronectl 或 RebConnect API 库进行连接。</translation>
+        <source>Scripts connect with rebctl or the RebConnect API library.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Hide</source>
@@ -8863,8 +8863,8 @@ Close without saving?</source>
 <context>
     <name>Engine::ConnectionManager</name>
     <message>
-        <source>A background RebConnect (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
-        <translation>这台电脑上后台 RebConnect (PID %1) 拥有 Tun；停止它或使用 thronectl。</translation>
+        <source>A background RebConnect (PID %1) owns Tun on this computer; stop it or use rebctl.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8959,8 +8959,8 @@ Close without saving?</source>
 <context>
     <name>GuiStartup</name>
     <message>
-        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
-        <translation>这台电脑上正在运行后台 RebConnect (PID %1) (数据目录: %2)。它运行期间此处无法使用 Tun 模式；请停止它或使用 thronectl。</translation>
+        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use rebctl.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>RebConnect is running in the background</source>
@@ -12613,12 +12613,12 @@ Deleted %5 Profiles:
         <translation>自动更新： 正在运行 %1</translation>
     </message>
     <message>
-        <source>RebConnect is running in the background (PID %1). Stop the service or use thronectl.</source>
-        <translation>RebConnect 正在后台运行 (PID %1)。请停止该服务或使用 thronectl。</translation>
+        <source>RebConnect is running in the background (PID %1). Stop the service or use rebctl.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>RebConnect is running in the background. Stop the service or use thronectl.</source>
-        <translation>RebConnect 正在后台运行。请停止该服务或使用 thronectl。</translation>
+        <source>RebConnect is running in the background. Stop the service or use rebctl.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Another RebConnect instance (PID %1)</source>
@@ -14502,10 +14502,6 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>URL</translation>
     </message>
     <message>
-        <source>https://... (throne://route link, base64, or JSON)</source>
-        <translation>https://... (throne://路由链接, base64 或 JSON)</translation>
-    </message>
-    <message>
         <source>Auto update</source>
         <translation>自动更新</translation>
     </message>
@@ -14664,6 +14660,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Remote profile</source>
         <translation>远程配置档</translation>
+    </message>
+    <message>
+        <source>https://... (rebconnect://route link, base64, or JSON)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Re-fetch this profile from the URL when subscriptions auto-update.</source>

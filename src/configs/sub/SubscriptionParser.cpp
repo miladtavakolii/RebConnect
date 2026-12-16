@@ -1380,7 +1380,7 @@ namespace Subscription {
                 jsonLink(toQString(line), false);
                 return;
             }
-            if (scan::startsWithNoCase(line, "throne://add/")) {
+            if (scan::startsWithNoCase(line, "rebconnect://add/")) {
                 jsonLink(toQString(line), true);
                 return;
             }
@@ -1442,7 +1442,7 @@ namespace Subscription {
             QString type;
             QString name;
             const auto source = [&] {
-                QString label = rebconnectAdd ? QStringLiteral("throne://add/") : QStringLiteral("json://");
+                QString label = rebconnectAdd ? QStringLiteral("rebconnect://add/") : QStringLiteral("json://");
                 label += type;
                 if (const auto shown = parserElide(name); !shown.isEmpty()) label += QStringLiteral(" #") + shown;
                 return label;
@@ -1689,7 +1689,7 @@ namespace Subscription {
         static const QRegularExpression cryptRe(QStringLiteral("^crypt\\d*$"));
         QString name;
         QString candidate;
-        if (scheme == QLatin1String("throne")) {
+        if (scheme == QLatin1String("rebconnect")) {
             if (command != QLatin1String("addsub")) return result;
             const auto payload = tail.startsWith('/') ? tail.mid(1) : QString();
             // A plain URL, else base64 (which never starts with "http") of the URL with its name as the fragment.

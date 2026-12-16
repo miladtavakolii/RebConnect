@@ -925,8 +925,8 @@ qt_add_executable(RebConnect
         ${PROJECT_SOURCES}
 )
 
-option(THRONE_ENGINE_LINT "Check the engine/UI boundary on every build" ON)
-if (THRONE_ENGINE_LINT)
+option(REBCONNECT_ENGINE_LINT "Check the engine/UI boundary on every build" ON)
+if (REBCONNECT_ENGINE_LINT)
     add_custom_target(engine_boundary
             COMMAND ${CMAKE_COMMAND} -DROOT=${CMAKE_SOURCE_DIR} -P ${CMAKE_SOURCE_DIR}/cmake/EngineBoundary.cmake
             COMMENT "Checking the engine/UI boundary"

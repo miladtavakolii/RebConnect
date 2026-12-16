@@ -6,10 +6,10 @@ import (
 	"net/netip"
 	"time"
 
-	"ThroneCore/gen"
-	"ThroneCore/internal/probe"
-	"ThroneCore/internal/scan"
-	"ThroneCore/internal/warpprobe"
+	"RebCore/gen"
+	"RebCore/internal/probe"
+	"RebCore/internal/scan"
+	"RebCore/internal/warpprobe"
 )
 
 func milliseconds(ms int32) time.Duration {

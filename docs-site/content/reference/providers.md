@@ -60,21 +60,21 @@ Two response shapes to avoid: an HTML login or expired-account page with status 
 
 ## Deep links {#deep-links}
 
-Offer these from your user panel. The scheme is `throne://`, exactly; there is no `rebconnect://` scheme.
+Offer these from your user panel. The scheme is `rebconnect://`, exactly; there is no `rebconnect://` scheme.
 
 | Link | Behaviour |
 | --- | --- |
-| `throne://add/<base64 JSON>` | Import one profile into the Default group, no confirmation |
-| `throne://addsub/<url or base64#name>` | Ask, then add the subscription with auto-update on |
-| `throne://route/<base64>` | Ask, then import a routing profile |
-| `throne://remoteroute/…` | Ask, then add remote routing profiles and fetch them |
+| `rebconnect://add/<base64 JSON>` | Import one profile into the Default group, no confirmation |
+| `rebconnect://addsub/<url or base64#name>` | Ask, then add the subscription with auto-update on |
+| `rebconnect://route/<base64>` | Ask, then import a routing profile |
+| `rebconnect://remoteroute/…` | Ask, then add remote routing profiles and fetch them |
 
 In your panel, the buttons look like this. The subscription URL is percent-encoded or base64-carried depending on the form; test the exact link you ship by clicking it with RebConnect installed:
 
 ```text
-throne://addsub/https%3A%2F%2Fpanel.example.com%2Fsub%2F<token>#Example%20Provider
-throne://add/<base64-json-of-one-profile>
-throne://route/<base64-routing-profile>
+rebconnect://addsub/https%3A%2F%2Fpanel.example.com%2Fsub%2F<token>#Example%20Provider
+rebconnect://add/<base64-json-of-one-profile>
+rebconnect://route/<base64-routing-profile>
 ```
 
 `addsub` asks the user first and enables auto-update, so it is safe as a one-click button. `add` imports silently into the Default group, which suits a "send this one config to the app" action but is a poor substitute for a subscription. Never put a raw subscription token in a link you log or share publicly; the deep link carries the same secret as the subscription URL itself.
@@ -83,7 +83,7 @@ Wrapper links in Happ, Streisand, Hiddify and sing-box styles are also recognise
 
 ## Delivering routing {#routing-delivery}
 
-Two channels: the `routing` header, or a `<scheme>://routing/…` line in the body. Happ-format routing (`GlobalProxy`, direct/proxy/block sites and IPs, `RouteOrder`) and `throne://route/…` are both accepted. DNS settings inside delivered routing are ignored; the user's DNS stays theirs.
+Two channels: the `routing` header, or a `<scheme>://routing/…` line in the body. Happ-format routing (`GlobalProxy`, direct/proxy/block sites and IPs, `RouteOrder`) and `rebconnect://route/…` are both accepted. DNS settings inside delivered routing are ignored; the user's DNS stays theirs.
 
 Delivery only applies when the user enables `Use the subscription's routing profile` for the group. The imported profile is group-owned, refreshed in place on every update, auto-selected for the group, and deleted with it. Sanitisation strips anything that would reach outside routing.
 
@@ -99,7 +99,7 @@ Profiles reconcile by content, identity, then name; your ordering becomes the gr
 
 Before announcing support, test your own panel the way a user would:
 
-1. Install RebConnect, click your `throne://addsub/…` button, and confirm the prompt names your service.
+1. Install RebConnect, click your `rebconnect://addsub/…` button, and confirm the prompt names your service.
 2. Open the group: traffic bar, expiry badge, portal and support buttons, and your announcement with its red dot should all be present.
 3. Run the URL test on the group, connect to one config, and confirm the exit country matches the config name.
 4. Change one config on the panel (rename it, or rotate its port), update manually, and read the change report. It should list exactly that change.
@@ -114,7 +114,7 @@ Before announcing support, test your own panel the way a user would:
 - An announcement when something changes; users get a red dot until they read it.
 - A sane `profile-update-interval`.
 - Routing delivered in the header if you want domestic-direct defaults, knowing users opt in per group.
-- A one-click `throne://addsub/…` button in your panel, next to the raw link.
+- A one-click `rebconnect://addsub/…` button in your panel, next to the raw link.
 - HWID only if you enforce device limits, with a recognisable refusal.
 
 <div class="mistakes">

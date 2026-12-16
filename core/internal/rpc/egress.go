@@ -9,9 +9,9 @@ import (
 	"sync/atomic"
 	"syscall"
 
-	"ThroneCore/gen"
-	"ThroneCore/internal/netmon"
-	"ThroneCore/internal/scan"
+	"RebCore/gen"
+	"RebCore/internal/netmon"
+	"RebCore/internal/scan"
 
 	"github.com/sagernet/sing-box/option"
 	tun "github.com/sagernet/sing-tun"

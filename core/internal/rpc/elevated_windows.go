@@ -1,6 +1,6 @@
 package rpc
 
-import "ThroneCore/internal/elevation"
+import "RebCore/internal/elevation"
 
 func isElevated() bool {
 	return elevation.Elevated()

@@ -524,16 +524,16 @@ Outbound: %4</source>
         <translation>پیوندها و فایل‌ها</translation>
     </message>
     <message>
-        <source>Register throne:// links at startup</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registers the handler now, without waiting for the next start.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Install</source>
         <translation>نصب</translation>
+    </message>
+    <message>
+        <source>Remove the rebconnect:// handler RebConnect registered.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Uninstall</source>
@@ -818,14 +818,6 @@ Outbound: %4</source>
     <message>
         <source>Ignore TLS errors in RebConnect&apos;s own requests</source>
         <translation>نادیده گرفتن خطاهای TLS در درخواست‌های خود RebConnect</translation>
-    </message>
-    <message>
-        <source>Make RebConnect the throne:// link handler at every start.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Remove the throne:// handler RebConnect registered.</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Add RebConnect to Open with for JSON and YAML config files at every start.</source>
@@ -1153,10 +1145,6 @@ This backup may have been created with a newer version of the application.</sour
         <translation>خودکار</translation>
     </message>
     <message>
-        <source>Could not register the handler for throne:// links.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Could not register the config file associations.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1353,6 +1341,10 @@ Select which parts to restore:</source>
     </message>
     <message>
         <source>Not a valid RebConnect backup file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not register the handler for rebconnect:// links.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1571,6 +1563,14 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>Use a menu bar icon that follows light and dark mode.</source>
         <translation>استفاده از آیکون نوار منو که با حالت روشن و تیره هماهنگ می‌شود.</translation>
+    </message>
+    <message>
+        <source>Make RebConnect the rebconnect:// link handler at every start.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Register rebconnect:// links at startup</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Monochrome tray icon</source>
@@ -3283,7 +3283,7 @@ RebConnect will restart to complete the restore.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Scripts connect with thronectl or the RebConnect API library.</source>
+        <source>Scripts connect with rebctl or the RebConnect API library.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8840,8 +8840,8 @@ Close without saving?</source>
 <context>
     <name>Engine::ConnectionManager</name>
     <message>
-        <source>A background RebConnect (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
-        <translation>حالت Tun روی این رایانه در اختیار یک RebConnect پس‌زمینه (PID %1) است؛ آن را متوقف کنید یا از thronectl استفاده کنید.</translation>
+        <source>A background RebConnect (PID %1) owns Tun on this computer; stop it or use rebctl.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8936,8 +8936,8 @@ Close without saving?</source>
 <context>
     <name>GuiStartup</name>
     <message>
-        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
-        <translation>یک RebConnect پس‌زمینه (PID %1) روی این رایانه در حال اجراست (پوشه داده: %2). تا زمانی که اجرا می‌شود، حالت Tun در اینجا در دسترس نیست؛ آن را متوقف کنید یا از thronectl استفاده کنید.</translation>
+        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use rebctl.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>RebConnect is running in the background</source>
@@ -13553,11 +13553,11 @@ Deleted %5 Profiles:
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>RebConnect is running in the background (PID %1). Stop the service or use thronectl.</source>
+        <source>RebConnect is running in the background (PID %1). Stop the service or use rebctl.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>RebConnect is running in the background. Stop the service or use thronectl.</source>
+        <source>RebConnect is running in the background. Stop the service or use rebctl.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -14523,6 +14523,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>نمایهٔ راه دور</translation>
     </message>
     <message>
+        <source>https://... (rebconnect://route link, base64, or JSON)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Re-fetch this profile from the URL when subscriptions auto-update.</source>
         <translation>هنگام به‌روزرسانی خودکار اشتراک‌ها، این نمایه دوباره از URL دریافت شود.</translation>
     </message>
@@ -14621,10 +14625,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>URL</source>
         <translation>URL</translation>
-    </message>
-    <message>
-        <source>https://... (throne://route link, base64, or JSON)</source>
-        <translation>https://... (پیوند throne://route، base64 یا JSON)</translation>
     </message>
     <message>
         <source>Auto update</source>

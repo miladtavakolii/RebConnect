@@ -15,18 +15,18 @@ import (
 
 	"github.com/xtls/xray-core/core"
 
-	"ThroneCore/internal/boxmain"
-	"ThroneCore/internal/capcheck"
-	"ThroneCore/internal/elevation"
-	"ThroneCore/internal/guard"
-	"ThroneCore/internal/ipc"
-	"ThroneCore/internal/parentcheck"
-	"ThroneCore/internal/rpc"
-	"ThroneCore/internal/sysdns"
+	"RebCore/internal/boxmain"
+	"RebCore/internal/capcheck"
+	"RebCore/internal/elevation"
+	"RebCore/internal/guard"
+	"RebCore/internal/ipc"
+	"RebCore/internal/parentcheck"
+	"RebCore/internal/rpc"
+	"RebCore/internal/sysdns"
 
 	C "github.com/sagernet/sing-box/constant"
 
-	_ "ThroneCore/internal/distro/all"
+	_ "RebCore/internal/distro/all"
 )
 
 const (
@@ -116,11 +116,11 @@ func releaseOnSignal() {
 
 // attached is set in the elevated child of a Windows stub, which already holds RebConnect's pipe and has no parentcheck parent.
 func RunCore(attached *elevation.Attached) {
-	socketName := os.Getenv("THRONE_CORE_SOCKET")
+	socketName := os.Getenv("REBCONNECT_CORE_SOCKET")
 	if socketName == "" {
-		log.Fatal("THRONE_CORE_SOCKET not set")
+		log.Fatal("REBCONNECT_CORE_SOCKET not set")
 	}
-	debug := os.Getenv("THRONE_CORE_DEBUG") == "1"
+	debug := os.Getenv("REBCONNECT_CORE_DEBUG") == "1"
 
 	if attached == nil {
 		parentcheck.CheckParentProcess()

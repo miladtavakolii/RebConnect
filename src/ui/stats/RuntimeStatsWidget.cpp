@@ -118,7 +118,7 @@ RuntimeStatsWidget::RuntimeStatsWidget(QWidget* parent) : QWidget(parent), ui(ne
     for (const int valueColumn : {1, 3, 5}) ui->formRunning->setColumnStretch(valueColumn, 1);
 
     const QList<LiveChartRow> processRows{
-        LiveChartRow{QStringLiteral("throne"), software_name, {}, kRuntimeRebConnectColor, 0, true},
+        LiveChartRow{QStringLiteral("rebconnect"), software_name, {}, kRuntimeRebConnectColor, 0, true},
         LiveChartRow{QStringLiteral("core"), tr("Core"), {}, kRuntimeCoreColor, 0, false},
     };
     cpuChart_ = new LiveChart(LiveChartOptions::sparkline(tr("CPU"), LiveChartAxis::percent()), this);
