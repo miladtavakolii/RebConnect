@@ -1045,7 +1045,7 @@ Outbound: %4</source>
     </message>
     <message>
         <source>Never start as administrator unless you ask for it.</source>
-        <translation>لا يبدأ Throne أبدًا بصلاحيات المسؤول ما لم تطلب ذلك.</translation>
+        <translation>لا يبدأ RebConnect أبدًا بصلاحيات المسؤول ما لم تطلب ذلك.</translation>
     </message>
     <message>
         <source>Always start as standard user</source>

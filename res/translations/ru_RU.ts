@@ -566,7 +566,7 @@ Outbound: %4</translation>
     </message>
     <message>
         <source>Links and Files</source>
-        <translation>Ссылки «throne://» и файлы</translation>
+        <translation>Ссылки «rebconnect://» и файлы</translation>
     </message>
     <message>
         <source>When imported VLESS profiles use Xray.</source>
@@ -674,7 +674,7 @@ Outbound: %4</translation>
     </message>
     <message>
         <source>Always start as standard user</source>
-        <translation>Всегда запускать Throne от имени обычного пользователя</translation>
+        <translation>Всегда запускать RebConnect от имени обычного пользователя</translation>
     </message>
     <message>
         <source>Never start as administrator unless you ask for it.</source>
