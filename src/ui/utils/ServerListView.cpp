@@ -78,6 +78,11 @@ namespace {
             out.fill(Qt::transparent);
             QPainter op(&out);
             op.setRenderHint(QPainter::Antialiasing);
+            // QtSvg ignores the circle mask inside the flag SVGs, so the flag
+            // would render as a rectangle; clip it to a circle ourselves.
+            QPainterPath circle;
+            circle.addEllipse(QRectF(0, 0, px, px));
+            op.setClipPath(circle);
             renderer.render(&op, QRectF(0, 0, px, px));
             op.end();
             out.setDevicePixelRatio(dpr);
