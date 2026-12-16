@@ -11,7 +11,7 @@ A proxy client is in a sensitive position: all of your traffic passes through it
 
 Everything RebConnect keeps lives in one data folder. Profiles, subscriptions, routing profiles, settings, and OTP entries sit in `config/rebconnect.db`; traffic history is kept separately in `config/rebconnect_stats.db`; and icons, logs, and temp files live alongside them. You can open the folder from **Settings** → **Tools** → **Open config folder**, and the location on each platform is listed in [Headless, API and web UI](@/reference/headless.md#data-folders).
 
-The names match the program: the binaries are `RebConnect` and `RebCore`, the command-line tool is `rebctl`, environment variables start with `REBCONNECT_*`, deep links use `rebconnect://`, and the folders are called `RebConnect`. Only the backup extension, `.thrbackup`, still carries the former project name, Throne; an old Throne data folder is copied and renamed on first start.
+The names match the program: the binaries are `RebConnect` and `RebCore`, the command-line tool is `rebctl`, environment variables start with `REBCONNECT_*`, deep links use `rebconnect://`, and the folders are called `RebConnect`. Only the backup extension, `.thrbackup`, is different: it is shared with the Android client.
 
 ### Walking the data folder {#data-walkthrough}
 

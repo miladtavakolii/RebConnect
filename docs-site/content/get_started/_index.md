@@ -10,7 +10,7 @@ toc = true
 
 **Goal of this page:** by the end of it you will know what RebConnect does, what it deliberately does not do, how a connection travels through it, and which words the rest of the documentation uses. No settings are changed here; this is the map you read before the first journey.
 
-RebConnect is a free, open-source desktop proxy client for Windows, Linux and macOS, built with Qt. It is a fork of Throne, and it runs two proxy cores, [sing-box](https://github.com/SagerNet/sing-box) and [Xray-core](https://github.com/xtls/xray-core). A core is the engine underneath the window: it is the part that actually speaks the proxy protocols and moves your traffic. You choose servers and rules in the interface; the core carries them out.
+RebConnect is a free, open-source desktop proxy client for Windows, Linux and macOS, built with Qt. It runs two proxy cores, [sing-box](https://github.com/SagerNet/sing-box) and [Xray-core](https://github.com/xtls/xray-core). A core is the engine underneath the window: it is the part that actually speaks the proxy protocols and moves your traffic. You choose servers and rules in the interface; the core carries them out.
 
 In everyday terms, RebConnect sits between your programs and the network. When your browser, a game or a terminal tool opens a connection, RebConnect can take that connection and send it out through a server you have chosen, instead of letting it leave directly from your own network. The site at the other end then sees the server's address rather than yours, and a site that is blocked or painfully slow from your network may load normally through the server.
 
@@ -121,7 +121,7 @@ The app and this documentation share a small vocabulary. Learn these seven words
 | **Inbound** | A local door into the core — by default `127.0.0.1:2080` — that other programs can use as a proxy address |
 | **Core** | sing-box or Xray, the engine that runs your profiles |
 
-Two naming notes prevent needless confusion later. First, interface labels are quoted in English, exactly as the app shows them and in bold, in both languages of this documentation, so the word you read here is the word you click there. Screenshots show the desktop app in its dark theme. Second, because RebConnect is a fork of Throne, the operational names match the app name: the process and core names RebConnect and RebCore, the `rebctl` command, `REBCONNECT_*` environment variables, `rebconnect://` links and the `rebconnect.db` database file. Earlier versions used the Throne name for these; the current names above are the ones the software actually uses, so the documentation uses them too.
+Two naming notes prevent needless confusion later. First, interface labels are quoted in English, exactly as the app shows them and in bold, in both languages of this documentation, so the word you read here is the word you click there. Screenshots show the desktop app in its dark theme. Second, the operational names match the app name: the process and core names RebConnect and RebCore, the `rebctl` command, `REBCONNECT_*` environment variables, `rebconnect://` links and the `rebconnect.db` database file. These are the names the software actually uses, so the documentation uses them too.
 
 ## Next {#next}
 

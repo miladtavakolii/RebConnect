@@ -8,7 +8,7 @@ toc = true
 On a server, a virtual machine or a router there is often no desktop to open, so the same program can run with no window at all. Profiles, subscriptions and routing are shared with the desktop app — with one firm limit: a single data folder belongs either to the GUI or to a headless instance at any moment, never to both simultaneously.
 
 > [!NOTE]
-> Every operational name uses the current branding: the binary is `RebConnect`, the core is `RebCore`, the command-line client is `rebctl`, environment variables begin with `REBCONNECT_`, and the data folders are called `RebConnect`. **Throne** survives only as the former name — an old data folder under that name is copied or renamed on first start. Copy the names exactly as they appear on this page.
+> Every operational name uses the current branding: the binary is `RebConnect`, the core is `RebCore`, the command-line client is `rebctl`, environment variables begin with `REBCONNECT_`, and the data folders are called `RebConnect`. Copy the names exactly as they appear on this page.
 
 ## Start headless {#start}
 
@@ -76,7 +76,7 @@ The `--health` invocation prints JSON and exits. The `curl` request can only suc
 
 - Launching headless while the GUI still owns the same data folder. Stop one side, or give each its own `--data-dir`.
 - Assuming the API is reachable across the network. It binds to loopback unless you explicitly opt into LAN access with `--api-admin-lan` and `--api-allow`.
-- Searching for a `Throne` or `thronectl` command out of old habit. Binary, CLI, service units and variables alike use the current naming: `RebConnect`, `rebctl`, `rebconnect.service`, `REBCONNECT_*`.
+- Looking for a differently named command. Binary, CLI, service units and variables alike use the same naming: `RebConnect`, `rebctl`, `rebconnect.service`, `REBCONNECT_*`.
 
 </div>
 
@@ -161,7 +161,7 @@ Within the data folder, the `config/` directory holds `rebconnect.db`, `rebconne
 | GUI installed | Linux `~/.config/RebConnect`, macOS `~/Library/Preferences/RebConnect`, Windows `%LOCALAPPDATA%\RebConnect` |
 | Headless | `--data-dir` first, then `REBCONNECT_DATA_DIR`, then the systemd state directory, then Linux `/var/lib/rebconnect`, macOS `/Library/Application Support/RebConnect`, or the Windows service location `%ProgramData%\RebConnect` |
 
-Backups are the clean way to move data between the GUI and a headless instance. They keep the `.thrbackup` extension from the former name, with `RebConnect-backup.thrbackup` as the default filename; see [OTP and backup](@/guides/otp_backup.md#backup). Note that restoring through the API rejects any archive containing extra-core or local-file profiles.
+Backups are the clean way to move data between the GUI and a headless instance. They use the `.thrbackup` extension, with `RebConnect-backup.thrbackup` as the default filename; see [OTP and backup](@/guides/otp_backup.md#backup). Note that restoring through the API rejects any archive containing extra-core or local-file profiles.
 
 ## Keeping the API key safe {#api-safety}
 

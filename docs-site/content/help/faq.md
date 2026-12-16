@@ -59,11 +59,11 @@ Yes. RebConnect is not limited to a desktop window: it has a headless mode with 
 
 That makes it usable on a server or router where nobody is sitting in front of a screen. The details are in [Headless, API and web UI](@/reference/headless.md).
 
-## Why do backups still end in .thrbackup? {#throne-names}
+## Why do backups end in .thrbackup? {#backup-extension}
 
-RebConnect grew out of the Throne codebase, and its operational names were renamed to match: `rebconnect://` links, `RebConnect` folders, `REBCONNECT_*` environment variables, the `RebCore` core and the `rebctl` command-line tool.
+Backup archives use the `.thrbackup` extension. It is the format the desktop app, the headless instance and the Android client all share, so a backup made by one can be restored by the others.
 
-Only the backup extension, `.thrbackup`, kept the old name, so existing backups stay recognisable. An old Throne data folder is copied and renamed on first start; there is nothing for you to fix.
+Only the extension is fixed; everything else, including `rebconnect://` links, `RebConnect` folders, `REBCONNECT_*` environment variables, the `RebCore` core and the `rebctl` command-line tool, carries the RebConnect name. There is nothing for you to change.
 
 ## How do I move to a new computer? {#move}
 
