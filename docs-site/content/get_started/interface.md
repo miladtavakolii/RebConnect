@@ -20,7 +20,7 @@ Now look at the header above the page. It carries the QR scan button, the search
 The screenshot below numbers the parts of **Home** you will touch most. Find each number in your own window before reading on; the list under the figure names them in order.
 
 <figure class="shot">
-  <img src="../images/screens/home-annotated.webp" alt="The RebConnect window, numbered" loading="lazy">
+  <img src="../../images/screens/home-annotated.webp" alt="The RebConnect window, numbered" loading="lazy">
   <figcaption>The RebConnect window, numbered</figcaption>
 </figure>
 

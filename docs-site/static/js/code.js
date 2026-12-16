@@ -2,8 +2,15 @@
 (function () {
   "use strict";
 
-  if (window.hljs && typeof window.hljs.highlightAll === "function") {
-    window.hljs.highlightAll();
+  /* highlight.js is 120 KB, so it is fetched only on pages that have a code block. */
+  function highlight() {
+    if (window.hljs && typeof window.hljs.highlightAll === "function") window.hljs.highlightAll();
+  }
+  if (document.querySelector(".prose pre code")) {
+    var vendored = document.createElement("script");
+    vendored.src = (window.NOIR_BASE || "") + "/assets/js/highlight.min.js";
+    vendored.onload = highlight;
+    document.head.appendChild(vendored);
   }
 
   var COPY_ICON = '<svg class="ic ic-copy" aria-hidden="true"><use href="#i-copy"/></svg>';

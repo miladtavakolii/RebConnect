@@ -14,7 +14,7 @@ Before you begin, have one of these ready: a subscription link from your provide
 Most providers hand out one subscription link, and that link is the easiest starting point. RebConnect fetches it and turns its contents into a group of configs on **Home**, so you do not add servers one by one. Each subscription group holds exactly one subscription URL; if you buy from a second provider, that second link gets its own group, and the two are fetched and updated independently.
 
 <figure class="shot">
-  <img src="../images/screens/add-menu.webp" alt="The Add menu on Home" loading="lazy">
+  <img src="../../images/screens/add-menu.webp" alt="The Add menu on Home" loading="lazy">
   <figcaption>The + menu: paste, enter manually, import, scan QR, add a subscription or a new group.</figcaption>
 </figure>
 

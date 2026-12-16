@@ -7,7 +7,7 @@ template = "landing"
 <!-- no blank lines inside a section: CommonMark ends an HTML block at the first blank line -->
 <section class="hero hero-tilt">
   <div class="hero-sentinel" aria-hidden="true"></div>
-  <div class="tilt-bg" aria-hidden="true"><div class="tilt-grid"><img src="./images/screens/routing.webp" alt="" loading="eager"><img src="./images/screens/settings.webp" alt="" loading="eager"><img src="./images/screens/subscriptions.webp" alt="" loading="eager"><img src="./images/screens/home.webp" alt="" loading="eager"><img src="./images/screens/settings.webp" alt="" loading="eager"><img src="./images/screens/routing.webp" alt="" loading="eager"><img src="./images/screens/home.webp" alt="" loading="eager"><img src="./images/screens/subscriptions.webp" alt="" loading="eager"><img src="./images/screens/routing.webp" alt="" loading="eager"></div></div>
+  <div class="tilt-bg" aria-hidden="true"><div class="tilt-grid"><img src="./images/screens/routing.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/settings.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/subscriptions.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/home.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/settings.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/routing.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/home.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/subscriptions.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/routing.webp" alt="" loading="eager" decoding="async" fetchpriority="low"></div></div>
   <div class="hero-inner hero-center">
     <div class="hero-copy">
       <span class="hero-eyebrow">Open-source · Windows · Linux · macOS</span>
@@ -19,7 +19,7 @@ template = "landing"
       </div>
       <p class="hero-note">Free under <b>GPL-3.0</b> · Works with <b>any provider or panel</b>, including Rebecca</p>
     </div>
-    <div class="tilt-front"><img src="./images/screens/home.webp" alt="The RebConnect home screen with the connect card and a group of configs" width="1040" height="720" loading="eager"></div>
+    <div class="tilt-front"><img src="./images/screens/home.webp" alt="The RebConnect home screen with the connect card and a group of configs" width="1040" height="720" loading="eager" fetchpriority="high"></div>
   </div>
   <div class="route-strip" aria-label="Where traffic can go">
     <div class="route-line"></div>

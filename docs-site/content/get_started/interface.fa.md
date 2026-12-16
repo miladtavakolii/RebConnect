@@ -20,7 +20,7 @@ RebConnect را باز کنید و کنار این صفحه نگه دارید. �
 تصویر زیر بخش‌هایی از **Home** را که بیشتر از همه با آن‌ها سر و کار دارید شماره‌گذاری کرده است. پیش از ادامهٔ خواندن، هر شماره را در پنجرهٔ خودتان پیدا کنید؛ فهرست زیر تصویر آن‌ها را به‌ترتیب نام می‌برد.
 
 <figure class="shot">
-  <img src="../../images/screens/home-annotated.webp" alt="پنجرهٔ RebConnect با شماره‌گذاری" loading="lazy">
+  <img src="../../../images/screens/home-annotated.webp" alt="پنجرهٔ RebConnect با شماره‌گذاری" loading="lazy">
   <figcaption>پنجرهٔ RebConnect با شماره‌گذاری</figcaption>
 </figure>
 
