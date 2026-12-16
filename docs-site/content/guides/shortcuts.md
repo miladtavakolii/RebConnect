@@ -11,6 +11,13 @@ You do not need to memorise anything to use RebConnect well. One shortcut, **Ctr
 
 Press **Ctrl+K** anywhere in the window. The palette searches every command and every labelled setting across Basic, Routing, Tun, Preset and Integration settings.
 
+<figure class="shot">
+  <img src="../../images/screens/palette.webp" alt="The command palette" loading="lazy">
+  <figcaption>The command palette (Ctrl+K): type to find a command or a setting, Enter runs it.</figcaption>
+</figure>
+
+1. **Search settings**: type a command or setting name; `>` limits to commands, `@` to settings.
+2. **Results**: each command with its shortcut; arrow keys move, Enter runs, Esc closes.
 - Type words to filter; all words must match.
 - `>` searches commands only, `@` settings only. With `@` and no text you can browse all settings.
 - `Enter` runs the command, or opens the setting's dialog with the field highlighted.
@@ -63,6 +70,10 @@ Everything below is reference. Come back when a specific action starts feeling r
 
 Global hotkeys work while RebConnect is in the background — even when the window is hidden in the tray and another program has focus. All start unbound, so nothing is taken from your other programs until you choose it. Set them in `Settings` → `General` → `Integration Settings` → `Global Hotkeys`.
 
+<figure class="shot">
+  <img src="../../images/screens/integration-settings.webp" alt="Global hotkeys settings" loading="lazy">
+  <figcaption>Integration Settings, Global Hotkeys: assign system-wide keys for the main window, proxy mode and Tun mode.</figcaption>
+</figure>
 | Hotkey | Action |
 | --- | --- |
 | Trigger main window | Show or hide the window |
@@ -106,6 +117,13 @@ A good first hotkey is `Trigger main window`: one chord brings RebConnect forwar
 
 These work while the RebConnect window has focus. Defaults below; almost all can be rebound or cleared in Integration Settings → `Shortcuts`. Clearing a binding unbinds it.
 
+<figure class="shot">
+  <img src="../../images/screens/shortcuts-page.webp" alt="Keyboard shortcuts settings" loading="lazy">
+  <figcaption>Integration Settings, Shortcuts tab: every in-app action and its current keys.</figcaption>
+</figure>
+
+1. **Tabs**: **Global Hotkeys**, **Shortcuts**, **RebConnect API** and **Core APIs** in Integration Settings.
+2. **Shortcut list**: every in-app action and its keys; click a row to rebind it.
 ### Everyday actions {#everyday}
 
 | Shortcut | Action |

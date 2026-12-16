@@ -11,6 +11,16 @@ This page is the editor behind a routing profile. For the everyday page, ready-m
 
 Every structured profile has a `Name`, a `Final Exit` for traffic no rule matched (`Proxy` by default, or `Direct`, `Block`, `Bypass WARP`), and tabs: `Quick lists`, `Rules`, `Endpoints` when relevant, and `DNS`. Unsaved changes are confirmed before closing.
 
+<figure class="shot">
+  <img src="../../images/screens/routing-editor.webp" alt="The routing profile editor" loading="lazy">
+  <figcaption>The editor: Name, Final Exit, and the Quick lists, Rules and DNS tabs. The four quick lists start empty.</figcaption>
+</figure>
+
+1. **Name and Final Exit**: the profile name, and where traffic that matches nothing goes — here **Proxy**.
+2. **Tabs**: **Quick lists** for simple lists, **Rules** for full rules, **DNS** for this profile's DNS.
+3. **Direct list**: entries that bypass the proxy; here `example.ir` and every `.ir` suffix.
+4. **Proxy list**: entries forced through the proxy; here `youtube.com`.
+5. **Block list**: entries refused outright; here anything matching the keyword `ads`. The fourth list, **Bypass WARP**, skips only the WARP exit.
 A **remote profile** adds a URL section: `Preview` fetches without applying, `Fetch now` replaces the rules that came from the URL. Rules you add yourself are kept across updates, and `Auto update` re-fetches when subscriptions auto-update.
 
 ## Build a profile from scratch {#build-from-scratch}

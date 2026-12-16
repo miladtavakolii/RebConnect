@@ -46,6 +46,14 @@ toc = true
 
 ### ظاهر {#appearance}
 
+<figure class="shot">
+  <img src="../../../images/screens/settings-annotated.webp" alt="صفحهٔ تنظیمات با شماره‌گذاری" loading="lazy">
+  <figcaption>صفحهٔ تنظیمات با شماره‌گذاری</figcaption>
+</figure>
+
+1. **Appearance**: ‏**Theme** و **Home layout** (کارت یا جدول).
+2. **General**: دیالوگ‌های تنظیمات — Basic و Tun و Preset و Integration و Keyboard shortcuts و OTP Manager.
+3. **Network**: اجازه به دستگاه‌های دیگر، kill switch، به‌خاطر سپردن آخرین پروفایل، اجرا همراه سیستم و راه‌اندازی دوبارهٔ هسته.
 | گزینه | پیش‌فرض | معنی |
 | --- | --- | --- |
 | Theme | `Default` | تم تیرهٔ داخلی، `System`، سبک‌های Qt سکوی شما یا تم داخلی: QDarkStyle، FlatGray، LightBlue، SoftPink، BlackSoft |
@@ -57,6 +65,15 @@ toc = true
 
 ردیف‌هایی که دیالوگ باز می‌کنند: `Basic Settings`، `Tun Settings`، `Preset Settings`، `Integration Settings`، `Keyboard shortcuts` (Integration Settings روی تب Shortcuts) و `OTP Manager`. این بخش را کشوی ابزار بدانید: هیچ ردیفی به‌تنهایی رفتار را عوض نمی‌کند، هر ردیف فقط جایی را باز می‌کند که تغییرش می‌دهید.
 
+<figure class="shot">
+  <img src="../../../images/screens/tun-settings.webp" alt="تنظیمات Tun" loading="lazy">
+  <figcaption>تنظیمات Tun: ‏MTU و strict route و آدرس‌های Tun و بازه‌های خصوصی که از تونل رد نمی‌شوند.</figcaption>
+</figure>
+
+1. **MTU**: اندازهٔ بستهٔ رابط Tun؛ 1500 مگر شبکه‌تان کمتر بخواهد.
+2. **کلیدها**: IPv6 و strict route و مسیریابی Tun و auto redirect.
+3. **آدرس‌های Tun**: بازه‌های IPv4 و IPv6 رابط تونل.
+4. **Private Range Bypass**: بازه‌های محلی که هرگز وارد تونل نمی‌شوند.
 ### شبکه {#network}
 
 <figure class="shot">
@@ -83,6 +100,14 @@ toc = true
 
 `Auto Selector Stats` تا وقتی انتخاب‌گر خودکار در حال اجراست دیده می‌شود. `Open web dashboard` وقتی پورت API مربوط به sing-box فعال باشد دیده می‌شود. `Traffic Statistics`، `Route lookup`، `Update rule-sets` (فقط وقتی پروفایلی در حال اجراست) و `Open config folder` همیشه اینجا هستند. `Check for updates` و `About` نسخه، نسخهٔ هسته‌ها و لینک‌های پروژه را نشان می‌دهند؛ `Hide window`، `Restart program` و `Quit` صفحه را تمام می‌کنند.
 
+<figure class="shot">
+  <img src="../../../images/screens/preset-settings.webp" alt="تنظیمات Preset" loading="lazy">
+  <figcaption>تنظیمات Preset: پیش‌فرض‌های multiplex و TLS و HTTP/2 و QUIC که روی پروفایل‌ها اعمال می‌شوند.</figcaption>
+</figure>
+
+1. **تب‌ها**: پیش‌فرض‌های **Multiplex** و **TLS** و **HTTP/2 & QUIC**.
+2. **Multiplex در sing-box**: پیش‌فرض‌های پروتکل، حالت، بیشینهٔ جریان و padding.
+3. **Multiplex در Xray**: پیش‌فرض‌های هم‌زمانی و رفتار با UDP.
 دو تا از این‌ها هر کدام جمله‌ای می‌ارزند. `Route lookup` بدون اتصال جواب می‌دهد «این سایت کجا می‌رود؟» — پیش از سرزنش سرور از آن استفاده کنید. `Open config folder` جایی است که داده‌تان زندگی می‌کند؛ به‌ندرت لازمش دارید، ولی وقتی پاسخ پشتیبانی به فایلی اشاره می‌کند اولین جا برای نگاه کردن است.
 
 ## آموزش‌های گام‌به‌گام {#walkthroughs}
@@ -105,6 +130,14 @@ toc = true
 
 این کار می‌گذارد گوشی، کنسول یا رایانهٔ دوم در همان شبکه ترافیکش را از RebConnect این رایانه بفرستد. در خانه به‌دردبخور و روی شبکه‌هایی که کنترلشان نمی‌کنید پرخطر است، پس اول رمز بگذارید.
 
+<figure class="shot">
+  <img src="../../../images/screens/basic-connection.webp" alt="تنظیمات اتصال" loading="lazy">
+  <figcaption>تنظیمات پایه، بخش Connection: آدرس و پورت شنود و اشتراک‌گذاری پروکسی با دستگاه‌های دیگر.</figcaption>
+</figure>
+
+1. **پروکسی محلی**: ‏**Listen Address** و **Listen Port** که برنامه‌های دیگر به آن وصل می‌شوند، به‌همراه کلیدهای پورت تصادفی و ورودی ترکیبی.
+2. **گزینه‌های ورودی**: قالب پروکسی، JSON ورودی سفارشی و راه‌اندازی دوبارهٔ پروکسی همراه پروکسی سیستمی.
+3. **Authentication**: خواستن نام کاربری و رمز روی پروکسی محلی.
 1. `Basic Settings` ← `Connection` را باز و `Enable authorization` را روشن کنید.
 2. `Inbound Username` و `Inbound Password` تنظیم کنید. هر کس در شبکه که به پورت برسد به این‌ها نیاز خواهد داشت.
 3. دیالوگ را تأیید کنید، بعد به `Settings` ← `Network` بروید و `Allow other devices to connect` را روشن کنید.
@@ -133,6 +166,15 @@ toc = true
 
 نه تب با فیلد جستجو در چپ. تغییرات هنگام تأیید دیالوگ اعمال می‌شوند. فیلد جستجو تنظیمات را با نام داخل دیالوگ فیلتر می‌کند؛ **Ctrl+K** از پنجرهٔ اصلی همین کار را میان همهٔ دیالوگ‌ها می‌کند و معمولاً سریع‌تر است. پایین‌تر هر تب با زبان ساده: برای چیست، کی عوضش می‌کنید و چه چیزی را دست‌نخورده بگذارید.
 
+<figure class="shot">
+  <img src="../../../images/screens/basic-settings.webp" alt="تنظیمات پایه" loading="lazy">
+  <figcaption>تنظیمات پایه: جست‌وجو در چپ، بخش‌ها از General تا Backup و Apply در بالا.</figcaption>
+</figure>
+
+1. **بخش‌ها**: جست‌وجو در بالا و بعد General و Appearance و Connection و Testing و Subscriptions و Core و Logs و Security و Backup.
+2. **Language**: زبان رابط؛ با راه‌اندازی دوباره اعمال می‌شود.
+3. **Window**: پنهان‌شدن هنگام شروع، رفتار سینی سیستم و تأیید حذف.
+4. **Updates and downloads**: نسخه‌های بتا و اینکه درخواست‌های خود RebConnect چطور بروند.
 ### عمومی {#basic-general}
 
 رفتار روزمرهٔ برنامه. بیشتر مردم `Language` را اینجا یک بار عوض می‌کنند و دیگر برنمی‌گردند.
@@ -181,6 +223,14 @@ toc = true
 
 تست‌های تأخیر، سرعت، خروجی و سرویس چطور رفتار می‌کنند. پیش‌فرض‌ها معقول‌اند؛ وقتی تست‌ها به شما دروغ می‌گویند عوضشان کنید.
 
+<figure class="shot">
+  <img src="../../../images/screens/basic-testing.webp" alt="تنظیمات تست" loading="lazy">
+  <figcaption>تنظیمات پایه، بخش Testing: آدرس URL test، مهلت و تعداد پروفایل‌هایی که هم‌زمان تست می‌شوند.</figcaption>
+</figure>
+
+1. **Latency**: ‏**Latency Test URL** و **Concurrency** و **Timeout** برای URL test.
+2. **Speed test**: حالت، مهلت و نشانی دانلود ساده.
+3. **Exit country**: پیدا کردن کشور خروجی و انتخاب سرویس جست‌وجو.
 | گزینه | پیش‌فرض | معنی |
 | --- | --- | --- |
 | Latency Test URL | `http://cp.cloudflare.com/` | آدرسی که تست URL از هر پروفایل درخواست می‌کند |

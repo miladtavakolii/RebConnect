@@ -11,6 +11,12 @@ You need a subscription link or a share link from your provider, or the details 
 
 A subscription is the normal way in: one link becomes a group of configs that updates itself. When your provider changes servers, adds countries or your traffic renews, the group follows on its own — you never paste the link again.
 
+<figure class="shot">
+  <img src="../images/screens/add-menu.webp" alt="The Add menu on Home" loading="lazy">
+  <figcaption>The + menu: paste, enter manually, import, scan QR, add a subscription or a new group.</figcaption>
+</figure>
+
+1. **Add menu**: **Paste from clipboard**, **Enter manually**, **Import from file** and **Scan QR code** add configs; **Add subscription** and **New group** add groups.
 1. Copy the subscription link from your provider's panel, bot or message. It is one long `https://` link; copy all of it, with nothing before or after.
 2. In RebConnect, open `Subscriptions` in the sidebar and click `Add`, or use `+` on Home and choose `Add subscription`. Both open the same dialog.
 3. Paste the link and confirm.

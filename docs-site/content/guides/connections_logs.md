@@ -11,6 +11,13 @@ When something behaves strangely — a site loads direct when it should be proxi
 
 The `Connections` page lists live connections grouped by program, refreshed every second. Unattributed traffic groups under `System`, and identical connections collapse into one row with a count.
 
+<figure class="shot">
+  <img src="../../images/screens/connections.webp" alt="The Connections page" loading="lazy">
+  <figcaption>Connections groups live traffic by process, with protocol, outbound, traffic and speed.</figcaption>
+</figure>
+
+1. **Columns**: process and destination, protocol, outbound, traffic and speed.
+2. **Connection list**: live connections grouped by process; empty while nothing is running.
 | Column | Shows |
 | --- | --- |
 | Process / Destination | Program, then destination domain or address with site icon |

@@ -18,6 +18,14 @@ Think of it this way: a single config link is one server, frozen in time. A subs
 
 There are four ways in, and they all end in the same place: a new group on Home and on the Subscriptions page. Use whichever matches how the provider handed you the link.
 
+<figure class="shot">
+  <img src="../../images/screens/subscriptions-annotated.webp" alt="The Subscriptions page, numbered" loading="lazy">
+  <figcaption>The Subscriptions page, numbered</figcaption>
+</figure>
+
+1. **Groups**: every group with its type and config count; pencil edits, the dots menu holds update and delete.
+2. **Subscription settings**: update interval, request options and notifications for all subscription groups.
+3. **Update all / + Add**: refresh every subscription now, or add a subscription or an empty group.
 ### From the Subscriptions page {#add-page}
 
 1. Open `Subscriptions` in the sidebar.
@@ -25,6 +33,15 @@ There are four ways in, and they all end in the same place: a new group on Home 
 3. Paste the link exactly as the provider gave it, with nothing before or after it.
 4. Confirm. RebConnect fetches the link immediately.
 
+<figure class="shot">
+  <img src="../../images/screens/add-subscription.webp" alt="Adding a subscription group" loading="lazy">
+  <figcaption>Edit Group for a new subscription: name it, paste the link into URL, then Apply.</figcaption>
+</figure>
+
+1. **Name**: your label for the group; the provider title can replace it after the first update.
+2. **Type / Front Proxy / Landing Proxy / Routing Profile**: group kind, optional chain proxies, and a routing profile pinned to this group.
+3. **URL**: paste the subscription link exactly as given; this is the only required field besides a name.
+4. **Options**: skip automatic update, use the subscription's routing profile, hide the card, or update when the app starts.
 **What you should see:** a new row on the Subscriptions page marked `Subscription`, with a config count greater than zero and a fresh updated time. Click the row and Home shows the configs inside the group.
 
 **If the count is zero or an error appears:** the link was probably copied with a missing character, or it needs HWID (see [Advanced group settings](#advanced)). Copy it again from the provider panel rather than retyping it, and check the report RebConnect shows — it says what came back instead of configs.

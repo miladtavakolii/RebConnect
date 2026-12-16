@@ -42,6 +42,15 @@ toc = true
 
 روی پروفایل بزنید تا فعال شود. مداد قانون‌هایش را ویرایش می‌کند؛ `More` تکثیر، کپی لینک اشتراکی `throne://route/…` یا حذف می‌کند. دست‌کم یک پروفایل مسیریابی باید وجود داشته باشد. پروفایل **Default** آماده هیچ قانونی ندارد و همه‌چیز را از پروکسی می‌فرستد.
 
+<figure class="shot">
+  <img src="../../../images/screens/routing-annotated.webp" alt="صفحهٔ مسیریابی با شماره‌گذاری" loading="lazy">
+  <figcaption>صفحهٔ مسیریابی با شماره‌گذاری</figcaption>
+</figure>
+
+1. **Profiles**: پروفایل‌های مسیریابی با تعداد قانون‌ها؛ تیک‌خورده **Active** است و مداد ویرایشش می‌کند.
+2. **Download a ready-made profile**: پروفایل‌های آمادهٔ چین، ایران و روسیه که برایتان گرفته می‌شوند.
+3. **Through other configs**: قانون‌هایی که یک سایت یا برنامه را از کانفیگ دوم می‌فرستند، بالای ردیف افزودن فهرست می‌شوند.
+4. **Options**: ‏**Block ads** و **Toggle WARP** و **Route lookup** و تنظیمات DNS و WARP و فهرست‌های IP.
 `New` پروفایل را چهار جور می‌سازد:
 
 | نوع | چیست |
@@ -84,6 +93,12 @@ toc = true
 
 `Send traffic through another config` قانونی به پروفایل فعال اضافه می‌کند: انتخاب کنید چه چیزی جور شود، مقدار را تایپ کنید و کانفیگ را انتخاب کنید. بقیه همچنان از کانفیگ انتخاب‌شده می‌روند. هر دو کانفیگ در یک هسته اجرا می‌شوند و اتصال دومی برای مدیریت نیست.
 
+<figure class="shot">
+  <img src="../../../images/screens/through-other.webp" alt="ارسال ترافیک از کانفیگ دیگر" loading="lazy">
+  <figcaption>«Send traffic through another config»: انتخاب کنید چه چیزی جور شود، مقدارش چیست و از کدام کانفیگ برود.</figcaption>
+</figure>
+
+1. **Send traffic through another config**: ‏**Match** مشخص می‌کند چه چیزی جور شود (دامنه، دامنهٔ دقیق، کلیدواژه، IP یا برنامه)، **Value** سایت یا برنامه است و **Config** کانفیگ دومی است که استفاده می‌شود؛ **OK** قانون را اضافه می‌کند.
 | جور شدن | مقدار نمونه |
 | --- | --- |
 | Domain and its sub-domains | `example.com` |
@@ -139,6 +154,15 @@ toc = true
 
 `Route lookup` برای یک مقصد جواب می‌دهد «این کجا می‌رود؟»، بدون اتصال. سریع‌ترین راه فهمیدن و اشکال‌زدایی پروفایل مسیریابی است.
 
+<figure class="shot">
+  <img src="../../../images/screens/route-lookup.webp" alt="Route Lookup" loading="lazy">
+  <figcaption>در Route Lookup یک برنامه، دامنه یا IP وارد کنید و Test را بزنید تا ببینید با کدام قانون جور می‌شود.</figcaption>
+</figure>
+
+1. **Routing profile**: پروفایلی که قانون‌هایش تست می‌شوند.
+2. **ورودی تست**: ‏**Process** و **Domain** و **IP address** و **Port** و **Network** و **Sniffed protocol** — هرچه می‌دانید پر کنید.
+3. **Test**: جست‌وجو را بدون وصل‌شدن اجرا می‌کند.
+4. **جدول نتیجه**: **Rule** جورشده، **Action** آن و **Details**.
 ### قدم‌به‌قدم {#route-lookup-walkthrough}
 
 1. `Routing` ← `Route lookup` را باز کنید. وقتی پروفایلی در حال اجراست کانفیگ زنده را تست می‌کند و می‌گوید؛ وگرنه پروفایل مسیریابی مورد تست را انتخاب می‌کنید.

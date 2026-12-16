@@ -11,6 +11,16 @@ RebConnect has no menu bar. Navigation is the sidebar, actions live in right-cli
 
 The sidebar lists `Home`, `Routing`, `Subscriptions`, `Logs`, `Connections` and `Settings`. On a narrow window it collapses to icons, so do not panic if the labels disappear when you shrink the window — widen it and they return. The header holds the QR scan button, search (card layout), the `+` add button, and the window controls.
 
+<figure class="shot">
+  <img src="../images/screens/home-annotated.webp" alt="The RebConnect window, numbered" loading="lazy">
+  <figcaption>The RebConnect window, numbered</figcaption>
+</figure>
+
+1. **Connect card**: the top switch connects the selected config; **System Proxy** and **Tun Mode** decide how traffic enters; **Routing** shows the active routing profile.
+2. **Group header**: group name and config count; the arrow folds the group, the info button opens group actions.
+3. **Config rows**: name on top, protocol and transport below; click to select, right-click for the menu.
+4. **Status area**: running state, the local mixed proxy address, and live proxy/direct traffic once connected.
+5. **+ button**: add configs, a subscription or a new group.
 A quick way to learn the sidebar: `Home` is where you connect, `Subscriptions` is where your configs come from, `Routing` decides where traffic goes, `Connections` and `Logs` are for looking at what is happening, and `Settings` is everything else. Day to day you will live on `Home`.
 
 ### The status area {#status-area}

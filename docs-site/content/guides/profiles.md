@@ -38,6 +38,15 @@ A **profile** is one config: a server, a chain, or an auto selector that picks b
 2. Pick the `Type` — the editor opens with **Auto Selector** preselected, which is a pool, not a server; for a server your provider described in text, choose its protocol instead.
 3. Fill in name, address, port and the protocol's own fields, then save.
 
+<figure class="shot">
+  <img src="../../images/screens/manual-add.webp" alt="Entering a profile by hand" loading="lazy">
+  <figcaption>Enter manually opens the editor; pick the Type first, then fill the fields for that protocol.</figcaption>
+</figure>
+
+1. **Type and Name**: pick the protocol type first — it decides which fields appear — then name the profile.
+2. **Profiles from**: for Auto Selector, the groups whose profiles it may choose from.
+3. **Choose**: how the selector picks, for example **Fastest** by measured latency.
+4. **Advanced**: the less common selector options, folded away until needed.
 Manual entry is for details given as text ("server: …, port: …, uuid: …") rather than as a link. Every type and its fields are in the [protocols reference](@/reference/protocols.md). The profile lands in the group you are currently viewing, including a subscription group.
 
 ### Import from a file {#add-file}
@@ -71,6 +80,12 @@ See [Import from a file](#add-file) above for the full list. The short version: 
 
 Right-click a profile. Multi-select with Ctrl or Shift first to act on several at once.
 
+<figure class="shot">
+  <img src="../../images/screens/profile-menu.webp" alt="The profile right-click menu" loading="lazy">
+  <figcaption>Right-click a config: Start, Test, Edit, Duplicate, Pin to top, Share and Delete live here.</figcaption>
+</figure>
+
+1. **Profile menu**: **Start** connects this config; **Test** opens the test submenu; **Edit**, **Duplicate** and **Pin to top** manage it; **Share** copies or exports it; **Delete** removes it.
 | Action | Meaning |
 | --- | --- |
 | Start / Stop | Run or stop the profile (`Enter` / Ctrl+S) |
@@ -88,6 +103,15 @@ Right-click a profile. Multi-select with Ctrl or Shift first to act on several a
 
 `Share` is how a config leaves RebConnect:
 
+<figure class="shot">
+  <img src="../../images/screens/profile-editor.webp" alt="Editing a VLESS profile" loading="lazy">
+  <figcaption>Edit shows every field of the profile; here a VLESS (Xray) Reality config with its SNI, fingerprint and keys.</figcaption>
+</figure>
+
+1. **Common**: **Name**, **Address** and **Port** of the server; **Advanced Settings** holds the rest of the common options.
+2. **Protocol fields**: here VLESS (Xray) **UUID**, **Encryption** and **Flow**.
+3. **Security Settings**: **SNI**, **Fingerprint** and the Reality public key, short ID and SpiderX.
+4. **Settings**: **Network**, **Security**, **Finalmask** and **Multiplex** for this profile.
 - `QR code and link` shows a QR code another device can scan, and can switch between the native share link and a `throne://add/…` deep link.
 - `Copy link` copies the share link; `Copy deep link` copies the `throne://add/…` form. Send either to yourself on another device and paste it there.
 - `Copy test result` copies the latency/exit summary as text — handy when reporting a slow server to your provider.
@@ -114,6 +138,13 @@ Group right-click offers the same tests for the whole group, `Clean up`, subscri
 
 Tests answer "is this config good?" before you connect to it. They run in a throwaway core and never disturb the running profile, so you can test a whole group while your current connection carries on. One test session runs at a time; `Stop testing` (Ctrl+.) cancels and keeps earlier results, `Clear results` wipes them.
 
+<figure class="shot">
+  <img src="../../images/screens/test-menu.webp" alt="The Test submenu" loading="lazy">
+  <figcaption>Test holds URL test, Speed test, Service check, Exit IP, Compound test and Resolve domain.</figcaption>
+</figure>
+
+1. **Test**: the entry that opens the test submenu for the selected profiles.
+2. **Test submenu**: **URL test** measures latency, **Speed test** throughput, **Service check** whether services open, **Exit IP** the address sites see, **Compound test** several at once, **Resolve domain** DNS only.
 | Test | What it tells you |
 | --- | --- |
 | URL test | Real latency through the profile: an HTTP request to the test URL, run twice, best time kept. Working profiles then get an exit-IP lookup automatically |

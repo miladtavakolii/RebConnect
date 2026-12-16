@@ -11,6 +11,14 @@ toc = true
 
 DNS دفتر تلفنی است که نام سایت را به آدرس تبدیل می‌کند. هر که جواب دهد می‌بیند چه نام‌هایی را جستجو می‌کنید و جواب اشتباه شما را جای اشتباه می‌فرستد؛ پس *کجا* حل شدن نام‌ها تقریباً به اندازهٔ خروجی ترافیک مهم است.
 
+<figure class="shot">
+  <img src="../../../images/screens/dns-tab.webp" alt="تنظیمات DNS" loading="lazy">
+  <figcaption>تنظیمات مسیریابی، تب DNS: سرورهای remote و direct، مسیریابی DNS و FakeIP.</figcaption>
+</figure>
+
+1. **تب‌ها**: ‏**Routing** و **DNS** و **Exit** — این تب DNS در تنظیمات مسیریابی است.
+2. **سرورها**: سرور **remote** که از پروکسی استفاده می‌شود و سرور **direct** که بیرون از آن.
+3. **Resolution**: ‏**Enable DNS routing** و رفتار با فایل hosts و گزینه‌های **FakeIP**.
 RebConnect نام‌ها را در دو جا حل می‌کند: **Remote DNS** برای ترافیک پروکسی‌شده که از داخل پروکسی پرسیده می‌شود تا شبکهٔ شما پرسش را نبیند و **Direct DNS** برای ترافیک مستقیم که آدرس خود سرورهای پروکسی شما را هم حل می‌کند.
 
 | گزینه | پیش‌فرض | معنی |
@@ -63,6 +71,13 @@ RebConnect نام‌ها را در دو جا حل می‌کند: **Remote DNS** 
 
 تب `Exit` میان `Selected profile` و `Cloudflare WARP` انتخاب می‌کند. با WARP ترافیک پروکسی‌شده اول از کانفیگ انتخاب‌شده و بعد از Cloudflare بیرون می‌رود تا سایت‌ها به‌جای آدرس سرور شما آدرس Cloudflare ببینند. قانون‌ها می‌توانند با عمل Bypass WARP برای هر سایت از آن بگذرند.
 
+<figure class="shot">
+  <img src="../../../images/screens/exit-tab.webp" alt="خروجی از WARP" loading="lazy">
+  <figcaption>تب Exit: ترافیک از پروفایل انتخاب‌شده بیرون می‌رود، یا از Cloudflare WARP که بعد از آن زنجیر شده است.</figcaption>
+</figure>
+
+1. **Exit Through**: ‏**Selected profile** ترافیک را از کانفیگی که شروع کرده‌اید بیرون می‌فرستد؛ **Cloudflare WARP** وارپ را بعد از آن زنجیر می‌کند.
+2. **WARP**: حالت (WireGuard یا MASQUE یا AmneziaWG)، endpoint و آدرس‌های رابط؛ **Generate WARP config** حساب را برایتان می‌سازد.
 `Generate WARP config` بعد از پرسیدن پذیرش شرایط WARP دستگاه ناشناس تازه‌ای در Cloudflare ثبت می‌کند و اندپوینت، آدرس‌های رابط و کلیدها را پر می‌کند. فیلد لایسنس WARP+ نیست؛ WARP داخلی ردهٔ رایگان است.
 
 ### راه‌اندازی WARP، قدم‌به‌قدم {#warp-setup}

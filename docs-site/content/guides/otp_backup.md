@@ -11,6 +11,14 @@ Two safety nets live here. The OTP Manager keeps your two-factor codes next to t
 
 RebConnect includes an authenticator for two-factor codes, so the codes for your panel and servers live next to the configs that need them. Open it from `Settings` → `General` → `OTP Manager`, or from the tray's `OTP codes`.
 
+<figure class="shot">
+  <img src="../../images/screens/otp-manager.webp" alt="OTP Manager" loading="lazy">
+  <figcaption>OTP Manager: your two-factor entries, with Import and Scan QR code at the bottom.</figcaption>
+</figure>
+
+1. **Entry list**: your two-factor entries with their codes; empty until you import or add one.
+2. **Import**: add entries from a link, text, file or clipboard.
+3. **Scan QR code**: add an entry by scanning its QR code.
 Each entry shows its name, the current code, and a countdown for TOTP or the counter for HOTP. Click an entry to copy the code. Hover for edit, export and delete; drag to reorder. The tray popup has search and stays open so you can copy several codes in a row.
 
 Quick vocabulary, because the setup screens use these words: **TOTP** codes change every 30 seconds by default and are what most services mean by "authenticator app". **HOTP** codes change each time you use one, driven by a counter. If a service shows you a QR code, it is almost certainly TOTP with the defaults.
@@ -96,6 +104,13 @@ Note the placeholder is only the literal text `{otp}`. There is no menu of other
 
 `Basic Settings` → `Backup` creates one backup file containing the parts you tick:
 
+<figure class="shot">
+  <img src="../../images/screens/basic-backup.webp" alt="Backup settings" loading="lazy">
+  <figcaption>Basic Settings, Backup: choose what goes into the backup file and where it is kept.</figcaption>
+</figure>
+
+1. **Create backup**: choose the parts — profiles, routing profiles, settings, OTP entries, IP lists and custom icons — then **Create backup**.
+2. **Restore backup**: pick a backup file and the parts to restore; the app restarts after restoring.
 - Profiles (groups and proxies)
 - Routing profiles
 - Settings

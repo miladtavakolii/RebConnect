@@ -42,6 +42,15 @@ The simulator below lets you try this model with sample rules before touching yo
 
 Click a profile to make it active. The pencil edits its rules; `More` duplicates it, copies a `throne://route/…` share link, or deletes it. At least one routing profile must exist. The seeded **Default** profile has no rules and sends everything through the proxy.
 
+<figure class="shot">
+  <img src="../../images/screens/routing-annotated.webp" alt="The Routing page, numbered" loading="lazy">
+  <figcaption>The Routing page, numbered</figcaption>
+</figure>
+
+1. **Profiles**: routing profiles with their rule count; the checked one is **Active**, the pencil edits it.
+2. **Download a ready-made profile**: China, Iran and Russia profiles fetched for you.
+3. **Through other configs**: rules that send one site or app through a second config, listed above the add row.
+4. **Options**: **Block ads**, **Toggle WARP**, **Route lookup** and the DNS/WARP/IP-lists settings.
 `New` creates a profile four ways:
 
 | Kind | What it is |
@@ -84,6 +93,12 @@ You do not need to read its rules to use it. If one site goes the wrong way, add
 
 `Send traffic through another config` adds a rule to the active profile: pick what to match, type the value, choose the config. Everything else keeps using the selected one. Both configs run in the same core, so there is no second connection to manage.
 
+<figure class="shot">
+  <img src="../../images/screens/through-other.webp" alt="Send traffic through another config" loading="lazy">
+  <figcaption>Send traffic through another config: choose what to match, the value, and the config it should use.</figcaption>
+</figure>
+
+1. **Send traffic through another config**: **Match** chooses what to match (domain, exact domain, keyword, IP or app), **Value** is the site or app, **Config** is the second config it will use; **OK** adds the rule.
 | Match | Example value |
 | --- | --- |
 | Domain and its sub-domains | `example.com` |
@@ -138,6 +153,15 @@ Pick a sample destination and a sample routing profile. This is an illustration 
 
 `Route lookup` answers "where would this go?" for one destination, without connecting. It is the fastest way to understand — and debug — a routing profile.
 
+<figure class="shot">
+  <img src="../../images/screens/route-lookup.webp" alt="Route Lookup" loading="lazy">
+  <figcaption>Route Lookup: fill in a process, domain or IP and press Test to see which rule it matches.</figcaption>
+</figure>
+
+1. **Routing profile**: the profile whose rules are tested.
+2. **Test input**: **Process**, **Domain**, **IP address**, **Port**, **Network** and **Sniffed protocol** — fill what you know.
+3. **Test**: runs the lookup without connecting.
+4. **Result table**: the matched **Rule**, its **Action** and **Details**.
 ### Walkthrough {#route-lookup-walkthrough}
 
 1. Open `Routing` → `Route lookup`. While a profile is running it tests the live configuration and says so; otherwise pick the routing profile to test.

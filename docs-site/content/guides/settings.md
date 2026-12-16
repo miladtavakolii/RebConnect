@@ -46,6 +46,14 @@ The settings people look for most, and exactly where each one lives:
 
 ### Appearance {#appearance}
 
+<figure class="shot">
+  <img src="../../images/screens/settings-annotated.webp" alt="The Settings page, numbered" loading="lazy">
+  <figcaption>The Settings page, numbered</figcaption>
+</figure>
+
+1. **Appearance**: **Theme** and **Home layout** (Cards or Table).
+2. **General**: the setting dialogs — Basic, Tun, Preset, Integration, Keyboard shortcuts and OTP Manager.
+3. **Network**: allow other devices, kill switch, remember last profile, start with system and restart core.
 | Option | Default | Meaning |
 | --- | --- | --- |
 | Theme | `Default` | The bundled dark theme, `System`, your platform's Qt styles, or a bundled theme: QDarkStyle, FlatGray, LightBlue, SoftPink, BlackSoft |
@@ -57,6 +65,15 @@ Change these whenever you like; they only affect how the window looks. `Cards` i
 
 Rows that open dialogs: `Basic Settings`, `Tun Settings`, `Preset Settings`, `Integration Settings`, `Keyboard shortcuts` (Integration Settings on the Shortcuts tab) and `OTP Manager`. Think of this section as the toolbox drawer: nothing here changes behaviour by itself, each row just opens the place where you change it.
 
+<figure class="shot">
+  <img src="../../images/screens/tun-settings.webp" alt="Tun Settings" loading="lazy">
+  <figcaption>Tun Settings: MTU, strict route, Tun addresses and the private ranges that bypass the tunnel.</figcaption>
+</figure>
+
+1. **MTU**: the Tun interface packet size; 1500 unless your network needs less.
+2. **Switches**: IPv6, strict route, Tun routing and auto redirect.
+3. **Tun addresses**: the IPv4 and IPv6 ranges the tunnel interface uses.
+4. **Private Range Bypass**: local ranges that never enter the tunnel.
 ### Network {#network}
 
 <figure class="shot">
@@ -83,6 +100,14 @@ These five are the switches with real consequences, so here is when you would to
 
 `Auto Selector Stats` appears while an auto selector runs. `Open web dashboard` appears when the sing-box API port is enabled. `Traffic Statistics`, `Route lookup`, `Update rule-sets` (only while a profile runs) and `Open config folder` are always here. `Check for updates` and `About` show the version, core versions and project links; `Hide window`, `Restart program` and `Quit` finish the page.
 
+<figure class="shot">
+  <img src="../../images/screens/preset-settings.webp" alt="Preset Settings" loading="lazy">
+  <figcaption>Preset Settings: multiplex, TLS and HTTP/2 & QUIC defaults applied to profiles.</figcaption>
+</figure>
+
+1. **Tabs**: **Multiplex**, **TLS** and **HTTP/2 & QUIC** presets.
+2. **Sing-box multiplex**: protocol, mode, max streams and padding defaults.
+3. **Xray multiplex**: concurrency and UDP handling defaults.
 Two of these deserve a sentence each. `Route lookup` answers "where would this site go?" without connecting — use it before blaming a server. `Open config folder` is where your data lives; you rarely need it, but it is the first place to look when a support answer mentions a file.
 
 ## Walkthroughs {#walkthroughs}
@@ -105,6 +130,14 @@ Two of these deserve a sentence each. `Route lookup` answers "where would this s
 
 This lets a phone, console or second computer on the same network send its traffic through this computer's RebConnect. It is handy at home and risky on networks you do not control, so set a password first.
 
+<figure class="shot">
+  <img src="../../images/screens/basic-connection.webp" alt="Connection settings" loading="lazy">
+  <figcaption>Basic Settings, Connection: listen address and port, and sharing the proxy with other devices.</figcaption>
+</figure>
+
+1. **Local proxy**: **Listen Address** and **Listen Port** other programs connect to, plus random port and mixed inbound switches.
+2. **Inbound options**: proxy format, custom inbound JSON and restarting the proxy with the system proxy.
+3. **Authentication**: require a username and password on the local proxy.
 1. Open `Basic Settings` → `Connection` and turn on `Enable authorization`.
 2. Set an `Inbound Username` and `Inbound Password`. Anyone on the network who can reach the port will need these.
 3. Confirm the dialog, then go to `Settings` → `Network` and turn on `Allow other devices to connect`.
@@ -133,6 +166,15 @@ When you are done sharing, turn `Allow other devices to connect` back off. The a
 
 Nine tabs with a search field on the left. Changes apply when you confirm the dialog. The search field filters settings by name inside the dialog; **Ctrl+K** from the main window does the same across all dialogs and is usually quicker. Below, each tab in plain words: what it is for, when you would change it, and what to leave alone.
 
+<figure class="shot">
+  <img src="../../images/screens/basic-settings.webp" alt="Basic Settings" loading="lazy">
+  <figcaption>Basic Settings: search on the left, sections from General to Backup, Apply at the top.</figcaption>
+</figure>
+
+1. **Sections**: search at the top, then General, Appearance, Connection, Testing, Subscriptions, Core, Logs, Security and Backup.
+2. **Language**: interface language; a restart applies it.
+3. **Window**: hide at startup, tray behaviour and delete confirmation.
+4. **Updates and downloads**: beta versions and how RebConnect's own requests travel.
 ### General {#basic-general}
 
 Everyday program behaviour. Most people change `Language` here once and never come back.
@@ -181,6 +223,14 @@ When you would change these: `Listen Port` if `2080` is taken by another program
 
 How the latency, speed, exit and service tests behave. The defaults are sensible; change them when tests lie to you.
 
+<figure class="shot">
+  <img src="../../images/screens/basic-testing.webp" alt="Testing settings" loading="lazy">
+  <figcaption>Basic Settings, Testing: the URL test address, timeout and how many profiles are tested at once.</figcaption>
+</figure>
+
+1. **Latency**: **Latency Test URL**, **Concurrency** and **Timeout** for the URL test.
+2. **Speed test**: mode, timeout and the simple-download address.
+3. **Exit country**: look up the exit country and choose the lookup service.
 | Option | Default | Meaning |
 | --- | --- | --- |
 | Latency Test URL | `http://cp.cloudflare.com/` | Address the URL test requests through each profile |

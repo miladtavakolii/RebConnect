@@ -11,6 +11,14 @@ Open these from `Routing` → `DNS, WARP and IP lists`. The window is called Rou
 
 DNS is the phone book that turns a site name into an address. Whoever answers can see which names you look up, and a wrong answer sends you to the wrong place — so *where* names are resolved matters almost as much as where traffic exits.
 
+<figure class="shot">
+  <img src="../../images/screens/dns-tab.webp" alt="DNS settings" loading="lazy">
+  <figcaption>Routing Settings, DNS tab: remote and direct servers, DNS routing and FakeIP.</figcaption>
+</figure>
+
+1. **Tabs**: **Routing**, **DNS** and **Exit** — this is the DNS tab of Routing Settings.
+2. **Servers**: the **remote** server used through the proxy and the **direct** server used outside it.
+3. **Resolution**: **Enable DNS routing**, hosts-file handling and **FakeIP** options.
 RebConnect resolves names in two places: **Remote DNS** for proxied traffic, queried through the proxy so your network never sees the question, and **Direct DNS** for direct traffic, which also resolves your proxy servers' own addresses.
 
 | Option | Default | Meaning |
@@ -63,6 +71,13 @@ A routing profile can carry its own DNS on its `DNS` tab; see [Routing rules](@/
 
 The `Exit` tab chooses between `Selected profile` and `Cloudflare WARP`. With WARP, proxied traffic leaves through your selected config first and then through Cloudflare, so sites see a Cloudflare address instead of your server's. Rules can skip it per site with the Bypass WARP action.
 
+<figure class="shot">
+  <img src="../../images/screens/exit-tab.webp" alt="Exit through WARP" loading="lazy">
+  <figcaption>The Exit tab: traffic leaves through the selected profile, or through Cloudflare WARP chained after it.</figcaption>
+</figure>
+
+1. **Exit Through**: **Selected profile** sends traffic out of the config you started; **Cloudflare WARP** chains WARP after it.
+2. **WARP**: mode (WireGuard, MASQUE or AmneziaWG), endpoint and interface addresses; **Generate WARP config** creates the account for you.
 `Generate WARP config` registers a new anonymous Cloudflare device, after asking you to accept the WARP terms, and fills the endpoint, interface addresses and keys. There is no WARP+ licence field; the built-in WARP is the free tier.
 
 ### WARP setup, step by step {#warp-setup}
