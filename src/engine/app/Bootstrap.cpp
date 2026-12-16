@@ -251,7 +251,7 @@ namespace Engine::Bootstrap {
         const QString name = QDir(dir).dirName();
         if (name != QLatin1String("RebConnect") && name != QLatin1String("rebconnect")) return;
         if (QFileInfo::exists(dir)) return;
-        const QString legacy = QDir::cleanPath(dir + QStringLiteral("/../") + (name == QLatin1String("RebConnect") ? QStringLiteral("RebConnect") : QStringLiteral("rebconnect")));
+        const QString legacy = QDir::cleanPath(dir + QStringLiteral("/../") + (name == QLatin1String("RebConnect") ? QStringLiteral("Throne") : QStringLiteral("throne")));
         if (!QFileInfo(legacy).isDir()) return;
         CopyDirContents(legacy, dir);
         LOG_INFO(QString("copied the data of %1 to %2").arg(legacy, dir));
