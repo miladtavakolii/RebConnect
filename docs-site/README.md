@@ -2,7 +2,7 @@
 
 Source of the RebConnect documentation site, in English and Persian (فارسی).
 Built with [Hwaro](https://github.com/hahwul/hwaro); the theme comes from the
-Throne documentation (GPL-3.0, see `LICENSE`).
+RebConnect documentation (GPL-3.0, see `LICENSE`).
 
 | Path | What it holds |
 | --- | --- |

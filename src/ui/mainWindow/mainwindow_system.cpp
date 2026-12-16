@@ -97,7 +97,7 @@ void MainWindow::openRouteProfileEditor(int routeId) {
         connect(item, &RouteItem::settingsChanged, this, onSaved);
         editor = item;
     }
-    editor->setProperty("throneReloadRoute", routeId);
+    editor->setProperty("rebconnectReloadRoute", routeId);
     // The API must not edit what this editor saves back on OK.
     auto routeLock = std::make_shared<Engine::EditLock>(Engine::EditTarget::Routes, routeId);
     connect(editor, &QDialog::finished, this, [this, editor, routeLock]() mutable {
@@ -127,7 +127,7 @@ void MainWindow::openNewRouteProfileEditor(int kind) {
         connect(item, &RouteItem::settingsChanged, this, onCreated);
         editor = item;
     }
-    editor->setProperty("throneCreates", true);
+    editor->setProperty("rebconnectCreates", true);
     auto routeLock = std::make_shared<Engine::EditLock>(Engine::EditTarget::Routes);
     connect(editor, &QDialog::finished, this, [this, editor, routeLock]() mutable {
         routeLock.reset();
@@ -224,8 +224,8 @@ void MainWindow::on_menu_exit_triggered() {
         relaunched = true;
     }
     if (reason == ExitReason::RunUpdater && !Windows_IsInAdmin() && !Sys::CoreElevation::InstallDirWritable()) {
-        // This Throne cannot replace its own files: the elevated helper starts the updater once this process has exited.
-        const int code = Sys::CoreElevation::RunUpdater(Configs::GetBasePath() + "/Throne.zip", QCoreApplication::applicationPid());
+        // This RebConnect cannot replace its own files: the elevated helper starts the updater once this process has exited.
+        const int code = Sys::CoreElevation::RunUpdater(Configs::GetBasePath() + "/RebConnect.zip", QCoreApplication::applicationPid());
         if (code != Sys::CoreElevation::HelperOk) {
             exitController()->setExitInProgress(false);
             exit_reason = ExitReason::None;
@@ -393,7 +393,7 @@ void MainWindow::OpenDashboard() {
     const auto show = [this, port] {
         Engine::Dashboard::SeedApi();
         // Fragment, not query: browsers never send it to the server.
-        QUrl url(QString("http://127.0.0.1:%1/dashboard/throne.html").arg(port));
+        QUrl url(QString("http://127.0.0.1:%1/dashboard/rebconnect.html").arg(port));
         url.setFragment(QString("secret=%1&url=127.0.0.1:%2")
                             .arg(QString::fromUtf8(QUrl::toPercentEncoding(Configs::dataManager->settingsRepo->core_box_api_secret)))
                             .arg(port),
@@ -420,7 +420,7 @@ void MainWindow::OpenDashboard() {
             });
             return;
         }
-        const auto archive = QString("throne-dashboard.zip");
+        const auto archive = QString("rebconnect-dashboard.zip");
         auto error = NetworkRequestHelper::DownloadAsset(dashboardDownloadURL, archive, true);
         if (error.isEmpty()) {
             bool ok = false;
@@ -525,7 +525,7 @@ void MainWindow::CheckUpdate() {
         const bool headlessSameInstall = headless && Sys::HostPresence::SameInstall(*headless, QCoreApplication::applicationDirPath());
         bool allow_updater = !Configs::dataManager->settingsRepo->flag_use_appdata;
 #ifdef Q_OS_WIN
-        // The elevated helper installs into a folder this Throne cannot write.
+        // The elevated helper installs into a folder this RebConnect cannot write.
         if (!Sys::CoreElevation::InstallDirWritable() && Sys::CoreElevation::CanGrant()) allow_updater = true;
 #endif
         allow_updater = allow_updater && !headlessSameInstall;
@@ -544,7 +544,7 @@ void MainWindow::CheckUpdate() {
                 }
                 QString errors;
                 if (!release_download_url.isEmpty()) {
-                    auto res = NetworkRequestHelper::DownloadAsset(release_download_url, "Throne.zip", false, true);
+                    auto res = NetworkRequestHelper::DownloadAsset(release_download_url, "RebConnect.zip", false, true);
                     if (!res.isEmpty()) {
                         errors += res;
                     }

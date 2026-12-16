@@ -71,14 +71,14 @@ Service Check, in the profile context menu, tests which services (ChatGPT, Gemin
 Scan DPI evasion settings, in the profile context menu, tests variations of a profile's anti-DPI settings on your network and lets you apply the one that works best.
 
 **5**:
-Tun mode and the kill switch now ask once to Grant Privileges, after which Throne itself no longer needs to run as administrator.
+Tun mode and the kill switch now ask once to Grant Privileges, after which RebConnect itself no longer needs to run as administrator.
 
 **6**:
 Tailscale profiles now keep their state in a fixed folder, so they need to log in once more after updating.
 
 #### 1.4.1
 
-### Join [Throne's Telegram channel](https://t.me/ThroneProj) for announcements and community support
+### Join [RebConnect's Telegram channel](https://t.me/RebConnectProj) for announcements and community support
 
 * Fix macOS Tun mode
 * Fix invalid geometry of the main window
@@ -87,7 +87,7 @@ Tailscale profiles now keep their state in a fixed folder, so they need to log i
 #### 1.4.0
 
 * Introducing Simple interface mode **1**
-* Introducing Headless mode, Throne API and Web UI **2**
+* Introducing Headless mode, RebConnect API and Web UI **2**
 * Add DNS tunnels: dnstt/VayDNS, MasterDNS/StormDNS and XDNS **3**
 * Add IP Scanner **4**
 * Add Kill switch **5**
@@ -114,7 +114,7 @@ Tailscale profiles now keep their state in a fixed folder, so they need to log i
 New installs now start in Simple mode, which hides advanced options. Hidden options keep their values and still apply. Switch modes through Program > Advanced Mode or Basic Settings > Style > Interface.
 
 **2**:
-Throne can now run without a GUI through Docker or as a service, for routers, VMs and other machines without a desktop. Both headless and desktop Throne can be controlled remotely through the Throne API, using the `thronectl` tool or the library from [Throne-api](https://github.com/throneproj/Throne-api). `thronectl web` serves a password-protected web UI. Refer to the [documentation](https://throneproj.github.io/headless/thronectl/) for more details.
+RebConnect can now run without a GUI through Docker or as a service, for routers, VMs and other machines without a desktop. Both headless and desktop RebConnect can be controlled remotely through the RebConnect API, using the `thronectl` tool or the library from [Throne-api](https://github.com/throneproj/Throne-api). `thronectl web` serves a password-protected web UI. Refer to the [documentation](https://throneproj.github.io/headless/thronectl/) for more details.
 
 **3**:
 Refer to the [documentation](https://throneproj.github.io/advanced/dns_tunnels/) for more details.
@@ -123,7 +123,7 @@ Refer to the [documentation](https://throneproj.github.io/advanced/dns_tunnels/)
 The IP Scanner tests a list of IPs for specific traits, such as a TLS handshake or a URL test through a profile, to find reachable CDN or WARP ranges.
 
 **5**:
-When enabled, no traffic can leave the device (except some LAN/discovery ranges) unless it is tunneled through Throne.
+When enabled, no traffic can leave the device (except some LAN/discovery ranges) unless it is tunneled through RebConnect.
 
 **6**:
 Backups can now be uploaded to and restored from any WebDAV server (Nextcloud, a NAS, Yandex Disk, ...) through the Backup section of Basic Settings. The WebDAV credentials stay on the device and are never included in a backup.
@@ -132,7 +132,7 @@ Backups can now be uploaded to and restored from any WebDAV server (Nextcloud, a
 The main macOS builds now require macOS 14.4 or newer; older macOS versions should use the `macoslegacy` build. The zip, deb and rpm builds that bundle Qt now run on older distributions such as Ubuntu 20.04, Debian 11 and RHEL/AlmaLinux 8.
 
 **8**:
-Stable releases are now published to Throne's own Homebrew tap (`brew install --cask throneproj/tap/throne`) and to apt, rpm and AUR repositories. Refer to the [documentation](https://throneproj.github.io/get_started/installation/) for more details.
+Stable releases are now published to RebConnect's own Homebrew tap (`brew install --cask rebeccapanel/tap/rebconnect`) and to apt, rpm and AUR repositories. Refer to the [documentation](https://throneproj.github.io/get_started/installation/) for more details.
 
 #### 1.4.0-beta.6
 
@@ -164,7 +164,7 @@ The zip, deb and rpm builds that bundle Qt now run on older distributions such a
 * Fix Hysteria2 links with `none` or `plain` obfs
 * Fix Xray XHTTP connections staying open after tests and profile switches
 * Fix DNS loop on macOS in Tun mode
-* Fix links and files opened with Throne being imported again after a restart
+* Fix links and files opened with RebConnect being imported again after a restart
 * Update sing-box and Xray, and add S3 storage to XDRIVE
 * Introducing Simple interface mode **1**
 * Add per-group routing profiles and subscription routing import **2**
@@ -178,7 +178,7 @@ New installs now start in Simple mode, which hides advanced options and merges s
 Each group can now use its own routing profile instead of the one chosen in the Routing menu. Subscription groups can also import the routing profile their provider sends (Happ format) on every update; that routing profile belongs to the group and is deleted along with it. DNS settings from the subscription are never used.
 
 **3**:
-`thronectl web` serves a password-protected web UI for headless and desktop Throne, to switch and test profiles, manage groups and subscriptions, follow traffic and logs, change settings, and back up and restore. The Docker image starts it when `THRONE_WEB_LISTEN` is set, and the deb/rpm packages ship a `throne-web` service. Refer to the [documentation](https://throneproj.github.io/headless/web/) for more details.
+`thronectl web` serves a password-protected web UI for headless and desktop RebConnect, to switch and test profiles, manage groups and subscriptions, follow traffic and logs, change settings, and back up and restore. The Docker image starts it when `THRONE_WEB_LISTEN` is set, and the deb/rpm packages ship a `rebconnect-web` service. Refer to the [documentation](https://throneproj.github.io/headless/web/) for more details.
 
 #### 1.4.0-beta.4
 
@@ -202,13 +202,13 @@ Each group can now use its own routing profile instead of the one chosen in the 
 The main macOS builds now require macOS 14.4 or newer; older macOS versions should use the `macoslegacy` build.
 
 **2**:
-Stable releases are now published to Throne's own Homebrew tap and can be installed via `brew install --cask throneproj/tap/throne`, which also handles moving the app to `/Applications` and removing the quarantine flag. Refer to the [documentation](https://throneproj.github.io/get_started/installation/#homebrew) for more details.
+Stable releases are now published to RebConnect's own Homebrew tap and can be installed via `brew install --cask rebeccapanel/tap/rebconnect`, which also handles moving the app to `/Applications` and removing the quarantine flag. Refer to the [documentation](https://throneproj.github.io/get_started/installation/#homebrew) for more details.
 
 **3**:
 Backups can now be uploaded to and restored from any WebDAV server (Nextcloud, a NAS, Yandex Disk, ...) through the Backup section of Basic Settings. The WebDAV credentials stay on the device and are never included in a backup.
 
 **4**:
-Due to security reasons, XDRIVE profiles have no `vless://` link and are shared as Throne JSON links only. Xray can now also optionally trust the system certificates (Basic Settings > Security), and Xray profiles without their own uTLS fingerprint now use the global one.
+Due to security reasons, XDRIVE profiles have no `vless://` link and are shared as RebConnect JSON links only. Xray can now also optionally trust the system certificates (Basic Settings > Security), and Xray profiles without their own uTLS fingerprint now use the global one.
 
 #### 1.4.0-beta.3
 
@@ -223,7 +223,7 @@ Due to security reasons, XDRIVE profiles have no `vless://` link and are shared 
 * Fixes and Improvements
 
 **1**:
-Throne can now be run as a process without GUI through docker or any daemon, controlled via the [API and our command line tool](https://github.com/throneproj/Throne-api), useful for automations and environments like raspberry-pi, routers or VMs without a Desktop. Refer to the [documentation](https://throneproj.github.io/headless/thronectl/) for more details.
+RebConnect can now be run as a process without GUI through docker or any daemon, controlled via the [API and our command line tool](https://github.com/throneproj/Throne-api), useful for automations and environments like raspberry-pi, routers or VMs without a Desktop. Refer to the [documentation](https://throneproj.github.io/headless/thronectl/) for more details.
 
 #### 1.4.0-beta.2
 
@@ -232,11 +232,11 @@ Throne can now be run as a process without GUI through docker or any daemon, con
 * Use monospace fonts for logs
 * Add real-time filter support for logs
 * Improve logs scroll behavior
-* Add Throne API **1**
+* Add RebConnect API **1**
 * Fixes and Improvements
 
 **1**:
-Throne now supports remote control via API calls, which enables integrating Throne in automation scripts/Remote machines as gateway. The API uses custom encryption and wire format, so the [Throne-api](https://github.com/throneproj/Throne-api) repository allows for communication with the API either as a helper library or the `thronectl` binary.
+RebConnect now supports remote control via API calls, which enables integrating RebConnect in automation scripts/Remote machines as gateway. The API uses custom encryption and wire format, so the [Throne-api](https://github.com/throneproj/Throne-api) repository allows for communication with the API either as a helper library or the `thronectl` binary.
 
 #### 1.4.0-beta.1
 
@@ -257,7 +257,7 @@ The new IP Scanner feature allows for scanning a list of IPs for specific traits
 The new go Tun stack of sing-box offers a significant performance boost while solving compatibility issues of other stacks, thus deprecating system/gvisor stacks
 
 **3**:
-When enabled, no traffic will be able to leave the device (except some LAN/discovery ranges) unless tunneled through throne, effectively blocking leaks. The kill switch is bound to Throne, and will be removed if you exit throne. Its primary range of effect is the gap between profile switches, core crash or accidental profile stops
+When enabled, no traffic will be able to leave the device (except some LAN/discovery ranges) unless tunneled through rebconnect, effectively blocking leaks. The kill switch is bound to RebConnect, and will be removed if you exit rebconnect. Its primary range of effect is the gap between profile switches, core crash or accidental profile stops
 
 #### 1.3.2
 
@@ -271,7 +271,7 @@ When enabled, no traffic will be able to leave the device (except some LAN/disco
 
 #### 1.3.1
 
-**Throne's Android client has had major rewrites to make it more compatible with the Desktop app in both logic and feature, please try the [v2.0.0 release](https://github.com/throneproj/ThroneForAndroid/releases/tag/v2.0.0) and file an issue for the problems you encounter**
+**RebConnect's Android client has had major rewrites to make it more compatible with the Desktop app in both logic and feature, please try the [v2.0.0 release](https://github.com/throneproj/ThroneForAndroid/releases/tag/v2.0.0) and file an issue for the problems you encounter**
 
 * Fix Testing on Linux failing when Tun is on
 * Fix DNS not being hijacked in Tun mode
@@ -292,7 +292,7 @@ Groups can now have custom UA/HWID, and perform testing/filtering automatically 
 
 #### 1.3.0
 
-**Introducing our [Android client](https://github.com/throneproj/ThroneForAndroid?utm_source=gemini)! Work is ongoing to bring the Android experience up to par with the desktop Throne app. Please submit any issues to the Android repo so we can continue improving the application.**
+**Introducing our [Android client](https://github.com/throneproj/ThroneForAndroid?utm_source=gemini)! Work is ongoing to bring the Android experience up to par with the desktop RebConnect app. Please submit any issues to the Android repo so we can continue improving the application.**
 
 * Fix Tun/DNS issues
 * Add OTP management
@@ -385,7 +385,7 @@ The behavior should remain the same, with the resource usage being significantly
 * Lots of fixes and improvements
 
 **1**:
-Many issues regarding looped connections in Tun mode have been fixed, it is suggested to upgrade Throne before submitting any more issues regarding such defects.
+Many issues regarding looped connections in Tun mode have been fixed, it is suggested to upgrade RebConnect before submitting any more issues regarding such defects.
 
 #### 1.2.4
 
@@ -431,7 +431,7 @@ This should fix the tun issues on Linux.
 
 #### 1.2.0
 
-**Throne is free and open-source, and will always remain so. If you'd like to support development, you can now do so via [GitHub Sponsors](https://github.com/sponsors/Mahdi-zarei).**
+**RebConnect is free and open-source, and will always remain so. If you'd like to support development, you can now do so via [GitHub Sponsors](https://github.com/sponsors/Mahdi-zarei).**
 
 * Add remote route profile support **1**
 * Add `block` and `warp-bypass` default route support
@@ -638,7 +638,7 @@ The core is now strictly required to be in the same directory as the GUI executa
 * Lots of fixes and improvements
 
 **1**:
-Instead of registry, now we use task scheduler to make throne start on startup. Creating a task requires UAC approval, and will start Throne as admin if it was running as admin before without a need for UAC approval on every start (unless you configure Throne to start as normal user in the security settings). Note that if you had auto startup enabled, you will be prompted to approve the task creation on starting this version of Throne, this is to migrate the old startup method to the new one.
+Instead of registry, now we use task scheduler to make rebconnect start on startup. Creating a task requires UAC approval, and will start RebConnect as admin if it was running as admin before without a need for UAC approval on every start (unless you configure RebConnect to start as normal user in the security settings). Note that if you had auto startup enabled, you will be prompted to approve the task creation on starting this version of RebConnect, this is to migrate the old startup method to the new one.
 
 #### 1.1.1
 
@@ -670,7 +670,7 @@ Instead of registry, now we use task scheduler to make throne start on startup. 
 Xray core is now supported for VLESS configs. Note that not all Transports are supported and that you cannot switch between the Cores. You can however, customize when Xray core is used when importing VLESS profiles from the settings.
 
 **2**:
-This improves Throne's performance and resource usage when having lots of profiles. The current database system is not compatible with the previous one, and you have to migrate your data by hand (via import/export).
+This improves RebConnect's performance and resource usage when having lots of profiles. The current database system is not compatible with the previous one, and you have to migrate your data by hand (via import/export).
 
 **3**:
 Determines the profile's outbound IP, country and availability.
@@ -689,7 +689,7 @@ Not all features added in sing-box are supported yet, but they are all planned f
 
 #### 1.1.0-beta.3
 
-**Important: We have migrated to SQLite for managing Throne's database. The versions below 1.1.0-beta.2 are not compatible with this version onwards and you have to migrate your data manually.**
+**Important: We have migrated to SQLite for managing RebConnect's database. The versions below 1.1.0-beta.2 are not compatible with this version onwards and you have to migrate your data manually.**
 
 * Fix multiple bugs related to operating massive profile counts
 * Fix core-gui connection multiplexing
@@ -702,10 +702,10 @@ The logs can now be filtered with granular control
 
 #### 1.1.0-beta.2
 
-**Important: We have migrated to SQLite for managing Throne's database. The versions below 1.1.0-beta.2 are not compatible with this version onwards and you have to migrate your data manually.**
+**Important: We have migrated to SQLite for managing RebConnect's database. The versions below 1.1.0-beta.2 are not compatible with this version onwards and you have to migrate your data manually.**
 
 * Fix parsing Xray links
-* Improve Throne's crash dumps **1**
+* Improve RebConnect's crash dumps **1**
 * Force reset the Core on Close hang-ups
 * Fix country test
 * Fix Xray access logs
@@ -726,7 +726,7 @@ The logs can now be filtered with granular control
 The crash dumps are now more readable, and can be more efficiently used for finding root causes of the crashes.
 
 **2**:
-This change makes Throne's memory usage independent of the count of profiles and resolves UI Lags when working with too many profiles.
+This change makes RebConnect's memory usage independent of the count of profiles and resolves UI Lags when working with too many profiles.
 
 **3**:
 Enabling it will remove the unavailable profiles after a URL test has finished.
@@ -821,10 +821,10 @@ We have refactored the internal structure we use for saving profiles. Some bugs 
 You can now configure ECH, Dial fields and other TLS security options from the UI. Note that some features are not yet supported in the sing-box version we use and are disabled for now.
 
 **3**:
-We are planning to add a more comprehensive Xray outbound support to Throne in the upcoming releases, and the format and UI for such outbounds may change, so such options are not guaranteed to remain functional on the upcoming releases and may need to manual re-importing.
+We are planning to add a more comprehensive Xray outbound support to RebConnect in the upcoming releases, and the format and UI for such outbounds may change, so such options are not guaranteed to remain functional on the upcoming releases and may need to manual re-importing.
 
 **4**:
-You can now choose a square-dimensioned PNG file as Icon for each state of the app in the Tray, you can also refer to the [Iconsets](https://github.com/throneproj/Iconsets) repo to download or submit Iconsets for Throne.
+You can now choose a square-dimensioned PNG file as Icon for each state of the app in the Tray, you can also refer to the [Iconsets](https://github.com/throneproj/Iconsets) repo to download or submit Iconsets for RebConnect.
 
 #### 1.0.8
 
@@ -957,7 +957,7 @@ Geo assets are no longer generated and kept locally, and are now listed and down
 * Improve auto complete dropdown
 * Update sing-box to `v1.12.1`
 * Add `TLS Fragment` and `TLS Record Fragment` support
-* Add Throne to RPM package
+* Add RebConnect to RPM package
 * Add Mozilla cert store support
 * Add `AnyTLS` support
 * Add `Tailscale` support
@@ -969,7 +969,7 @@ You will not be able to use the updater to update to this version, but it will w
 
 #### 1.0.0
 
-**The project has been renamed to `Throne`, You cannot use the in-app updater to update to this one. To update, extract the contents of the zip files, and copy the config folder from `nekoray` and paste it besides the `Throne` binary**
+**The project has been renamed to `RebConnect`, You cannot use the in-app updater to update to this one. To update, extract the contents of the zip files, and copy the config folder from `nekoray` and paste it besides the `RebConnect` binary**
 
 * Improve windows installer
 * Add Linux arm build
@@ -1049,7 +1049,7 @@ The built-in profiles are no longer included by default, and can now be download
 
 #### 1.0.0-beta.1
 
-**The project has been renamed to `Throne`, You cannot use the in-app updater to update to this one. To update, extract the contents of the zip files, and copy the config folder from nekoray and paste it besides the `Throne` binary**
+**The project has been renamed to `RebConnect`, You cannot use the in-app updater to update to this one. To update, extract the contents of the zip files, and copy the config folder from nekoray and paste it besides the `RebConnect` binary**
 
 * Improve windows installer
 * Fix traffic not being saved on exit

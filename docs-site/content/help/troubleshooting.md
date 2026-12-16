@@ -131,4 +131,4 @@ They start unbound; set them in Integration Settings → `Global Hotkeys`. On Li
 
 ## Web UI or API cannot be reached {#api-unreachable}
 
-**Symptom:** `thronectl web` or a script cannot connect. **Cause:** headless is not running, the API is off or on another port, or the key file path is wrong. **Check:** `Throne --health`, then `--print-connection` for the real `THRONE_ADDR` and `THRONE_KEY_FILE`. **Fix:** start headless first, align the environment, and remember the API is loopback-only until you open it. **Verify:** the UI loads on `127.0.0.1:9096` and health returns JSON.
+**Symptom:** `thronectl web` or a script cannot connect. **Cause:** headless is not running, the API is off or on another port, or the key file path is wrong. **Check:** `RebConnect --health`, then `--print-connection` for the real `THRONE_ADDR` and `THRONE_KEY_FILE`. **Fix:** start headless first, align the environment, and remember the API is loopback-only until you open it. **Verify:** the UI loads on `127.0.0.1:9096` and health returns JSON.

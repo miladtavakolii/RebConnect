@@ -8,12 +8,12 @@ toc = true
 The same program runs without a window for servers, VMs and routers. It shares profiles, subscriptions and routing with the desktop app, but a data folder can be used by either the GUI or a headless instance, not both at once.
 
 > [!NOTE]
-> Operational names still say **Throne**: the binary is `Throne`, the core `ThroneCore`, the CLI `thronectl`, environment variables start with `THRONE_`, and data folders are named `Throne`. Use them exactly as written here.
+> Operational names still say **RebConnect**: the binary is `RebConnect`, the core `RebConnectCore`, the CLI `thronectl`, environment variables start with `THRONE_`, and data folders are named `RebConnect`. Use them exactly as written here.
 
 ## Start headless {#start}
 
 ```bash
-Throne --headless
+RebConnect --headless
 ```
 
 `THRONE_HEADLESS` set to a truthy value does the same, and on Windows `--service` runs under the Service Control Manager. Useful flags; each also has an environment form where noted:
@@ -39,22 +39,22 @@ GUI flags include `-appdata [DIR]`, `-tray`, `-many` for multiple instances, and
 
 ## First run on Linux, step by step {#first-run}
 
-You need the program installed so that `Throne` and `thronectl` are on your path (Linux packages and Docker provide both), and a subscription link or a backup from the desktop app. Then:
+You need the program installed so that `RebConnect` and `thronectl` are on your path (Linux packages and Docker provide both), and a subscription link or a backup from the desktop app. Then:
 
 1. **Stop the desktop app first.** One data folder serves either the GUI or a headless instance, never both. If you plan to run headless permanently, give it its own folder with `--data-dir`.
 2. **Check the binary answers:**
 
 ```bash
-Throne --version
-Throne --check
+RebConnect --version
+RebConnect --check
 ```
 
-`--version` prints `RebConnect <version>` even though the binary is called `Throne`. `--check` runs preflight checks and exits; fix anything it reports before going further.
+`--version` prints `RebConnect <version>` even though the binary is called `RebConnect`. `--check` runs preflight checks and exits; fix anything it reports before going further.
 
 3. **Start it in the foreground once**, so you see the log with your own eyes:
 
 ```bash
-Throne --headless --data-dir /var/lib/throne
+RebConnect --headless --data-dir /var/lib/rebconnect
 ```
 
 On first start it creates the data folder, generates the API key at `config/api.key` inside it, and listens for API clients on `127.0.0.1:9095`. The local proxy inbound is `127.0.0.1:2080`, same as the desktop.
@@ -63,7 +63,7 @@ On first start it creates the data folder, generates the API key at `config/api.
 5. **Verify from another terminal:**
 
 ```bash
-Throne --health
+RebConnect --health
 curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_code}\n'
 ```
 
@@ -77,7 +77,7 @@ curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_cod
 
 - Starting headless while the GUI still holds the same data folder. One of them must stop, or use separate `--data-dir` values.
 - Expecting the API on the network. By default it is loopback-only; LAN access is an explicit opt-in (`--api-admin-lan`, `--api-allow`).
-- Looking for a `rebconnect` command. The binary, CLI, units and variables all say Throne: `Throne`, `thronectl`, `throne.service`, `THRONE_*`.
+- Looking for a `rebconnect` command. The binary, CLI, units and variables all say RebConnect: `RebConnect`, `thronectl`, `rebconnect.service`, `THRONE_*`.
 
 </div>
 
@@ -90,7 +90,7 @@ Endpoints cover status, groups, profiles, routes, live and historical traffic st
 Scripts connect with `thronectl` or the API library; `Copy for scripts` in Integration Settings and `--print-connection` hand you the address and key reference:
 
 ```bash
-Throne --headless --data-dir /var/lib/throne --print-connection
+RebConnect --headless --data-dir /var/lib/rebconnect --print-connection
 ```
 
 That prints `THRONE_ADDR` and `THRONE_KEY_FILE` lines you can paste into a script's environment. Prefer the key **file** over the raw key: the file stays owner-only on disk, while a key pasted into shell history, a unit file or a chat log is copied forever.
@@ -116,11 +116,11 @@ The web password is generated and logged once on first start; change it in the U
 2. Read the generated password from the first-start log line. It is shown once; if you missed it, reset it with `thronectl web passwd` instead of hunting through old logs.
 3. Open `http://127.0.0.1:9096` on the same machine, or tunnel to it over SSH. Log in and change the password immediately.
 4. Add a subscription or restore a backup, pick a profile, and connect — the same objects as the desktop app, in a browser.
-5. Check traffic and logs in the UI, then confirm from a shell with `Throne --health` and the `curl` proxy test above.
+5. Check traffic and logs in the UI, then confirm from a shell with `RebConnect --health` and the `curl` proxy test above.
 
 ## Docker {#docker}
 
-The image runs headless, with data in the `/var/lib/throne` volume, and starts the web UI when `THRONE_WEB_LISTEN` is set. Tun mode inside a container needs `NET_ADMIN` and the `/dev/net/tun` device, as in the shipped compose file, which also publishes the local proxy port 2080. A healthcheck runs `Throne --health`.
+The image runs headless, with data in the `/var/lib/rebconnect` volume, and starts the web UI when `THRONE_WEB_LISTEN` is set. Tun mode inside a container needs `NET_ADMIN` and the `/dev/net/tun` device, as in the shipped compose file, which also publishes the local proxy port 2080. A healthcheck runs `RebConnect --health`.
 
 A minimal compose file looks like this. Replace the image name with the image you built or were given; everything else is the shape that matters:
 
@@ -141,7 +141,7 @@ services:
       - "127.0.0.1:2080:2080"
       - "127.0.0.1:9096:9096"
     volumes:
-      - rebconnect-data:/var/lib/throne
+      - rebconnect-data:/var/lib/rebconnect
 volumes:
   rebconnect-data:
 ```
@@ -150,7 +150,7 @@ Read it line by line: `NET_ADMIN` plus the TUN device are only needed for Tun mo
 
 ## Services {#services}
 
-Linux packages ship systemd units that are never enabled automatically: `throne.service` for headless, `throne-web.service` for the web UI, and a per-user unit. Ambient capabilities can replace running as root, at the cost of the kill switch. macOS has a launchd plist for headless, and Windows installs a service named `Throne`.
+Linux packages ship systemd units that are never enabled automatically: `rebconnect.service` for headless, `rebconnect-web.service` for the web UI, and a per-user unit. Ambient capabilities can replace running as root, at the cost of the kill switch. macOS has a launchd plist for headless, and Windows installs a service named `RebConnect`.
 
 ## Data folders {#data-folders}
 
@@ -159,8 +159,8 @@ Inside the data folder, `config/` holds `throne.db`, `throne_stats.db`, the head
 | Mode | Default location |
 | --- | --- |
 | GUI portable | `config/` next to the program |
-| GUI installed | Linux `~/.config/Throne`, macOS `~/Library/Preferences/Throne`, Windows `%LOCALAPPDATA%\Throne` |
-| Headless | `--data-dir`, then `THRONE_DATA_DIR`, then systemd state directory, then Linux `/var/lib/throne`, macOS `/Library/Application Support/Throne`, Windows service `%ProgramData%\Throne` |
+| GUI installed | Linux `~/.config/RebConnect`, macOS `~/Library/Preferences/RebConnect`, Windows `%LOCALAPPDATA%\RebConnect` |
+| Headless | `--data-dir`, then `THRONE_DATA_DIR`, then systemd state directory, then Linux `/var/lib/rebconnect`, macOS `/Library/Application Support/RebConnect`, Windows service `%ProgramData%\RebConnect` |
 
 Backups move data between GUI and headless cleanly; see [OTP and backup](@/guides/otp_backup.md#backup). API restores refuse archives containing extra-core or local-file profiles.
 
@@ -176,6 +176,6 @@ The API key is full control: whoever holds it can read profiles, change routing,
 
 <div class="verify">
 
-**Check it worked:** `Throne --health` returns JSON, `curl` through `127.0.0.1:2080` succeeds with a profile running, and the web UI loads on `127.0.0.1:9096` after login. From another machine on the network, both ports should refuse connections unless you deliberately opened them.
+**Check it worked:** `RebConnect --health` returns JSON, `curl` through `127.0.0.1:2080` succeeds with a profile running, and the web UI loads on `127.0.0.1:9096` after login. From another machine on the network, both ports should refuse connections unless you deliberately opened them.
 
 </div>

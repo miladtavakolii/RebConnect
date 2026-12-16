@@ -353,7 +353,7 @@ namespace Configs {
                     MW_show_log("Custom Xray full config is not valid JSON");
                     return false;
                 }
-                // Throne never runs these; it prepends its own bridge inbound instead.
+                // RebConnect never runs these; it prepends its own bridge inbound instead.
                 xrayConf.remove("inbounds");
                 // Checked as buildOutboundChain runs it: Xray now refuses the legacy shapes this rewrites.
                 UpgradeXrayConfig(xrayConf);

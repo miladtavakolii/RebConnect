@@ -156,7 +156,7 @@ For syncing between your own machines, backups can go to a WebDAV server you con
 ### Set up WebDAV {#webdav-setup}
 
 1. Open `Basic Settings` → `Backup` and open `WebDAV Settings`.
-2. Enter the server URL, username and password. Set the folder (default `Throne`) and a device name you will recognise in the backup list, for example the computer's name.
+2. Enter the server URL, username and password. Set the folder (default `RebConnect`) and a device name you will recognise in the backup list, for example the computer's name.
 3. Decide whether to connect through the proxy. Turn it on if the WebDAV server is only reachable through your tunnel; leave it off if it is on your local network.
 4. Press `Test`. Fix URL or credentials until the test passes; do not upload blind.
 5. Save the settings. These credentials are never written into a backup file.

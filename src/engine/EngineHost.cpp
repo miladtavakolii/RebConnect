@@ -214,7 +214,7 @@ namespace Engine {
             return engineHostInstance;
         }
         Sys::KillSwitch::instance();
-        Throne::PeriodicRunner::instance();
+        RebConnect::PeriodicRunner::instance();
         Subscription::updater();
         EngineEvents::instance();
         AssetUpdates::SetUnattendedFetch(options.geoAutoDownload);
@@ -380,7 +380,7 @@ namespace Engine {
             m_connection->setSystemProxy(true, change);
         }
         if (has(Schema::AutoRun)) AutoRun_FixTaskIfNeeded();
-        if (has(Schema::Periodic)) Throne::PeriodicRunner::instance()->CheckNow();
+        if (has(Schema::Periodic)) RebConnect::PeriodicRunner::instance()->CheckNow();
         if (has(Schema::KillSwitch)) Sys::KillSwitch::instance()->apply();
         if (has(Schema::RemoteApi)) RemoteApi::Server::instance()->apply(RemoteApi::EffectiveConfig().config);
         const bool tunRestart = has(Schema::RestartTun) && settings->spmode_vpn;
@@ -582,7 +582,7 @@ namespace Engine {
     }
 
     void EngineHost::registerPeriodicJobs() {
-        auto* runner = Throne::PeriodicRunner::instance();
+        auto* runner = RebConnect::PeriodicRunner::instance();
         // Interval is sign-encoded in settings (negative = disabled); < 30 min counts as off.
         const auto minutesOf = [](int v) { return v >= 30 ? v : 0; };
         // Every poll while any group has a schedule: each keeps its own, persisted as its sub_last_update.

@@ -18,7 +18,7 @@ namespace {
         switch (status) {
             case Icon::TrayIconStatus::None: return QStringLiteral("Off");
             case Icon::TrayIconStatus::Connecting: return QStringLiteral("Connecting");
-            case Icon::TrayIconStatus::Running: return QStringLiteral("Throne");
+            case Icon::TrayIconStatus::Running: return QStringLiteral("RebConnect");
             case Icon::TrayIconStatus::SystemProxy: return QStringLiteral("Proxy");
             case Icon::TrayIconStatus::Vpn: return QStringLiteral("Tun");
         }
@@ -34,12 +34,12 @@ namespace {
                 if (const auto custom = QPixmap(QStringLiteral("icons/") + candidate + QStringLiteral(".png")); !custom.isNull()) return QIcon(custom);
             }
         }
-        return QIcon(QStringLiteral(":/Throne/") + name + QStringLiteral(".png"));
+        return QIcon(QStringLiteral(":/RebConnect/") + name + QStringLiteral(".png"));
     }
 
 #ifdef Q_OS_MACOS
     QIcon loadMonochromeIcon(const QString &name) {
-        const QString base = QStringLiteral(":/Throne/monochrome/") + name;
+        const QString base = QStringLiteral(":/RebConnect/monochrome/") + name;
         QIcon icon;
         icon.addFile(base + QStringLiteral(".png"));
         icon.addFile(base + QStringLiteral("@2x.png"));
@@ -90,7 +90,7 @@ QIcon Icon::GetTaskbarIcon(TrayIconStatus status) {
     const auto &settings = Configs::dataManager->settingsRepo;
     // The bundled icon only: a custom PNG has no room for the padding macOS adds in the dock.
     if (settings->use_custom_icons && !settings->follow_status_in_taskbar) {
-        return QIcon(QStringLiteral(":/Throne/Throne.png"));
+        return QIcon(QStringLiteral(":/RebConnect/RebConnect.png"));
     }
 #ifdef Q_OS_MACOS
     // Keep the Dock icon full-color: a monochrome template mask is meant for the menu bar only.

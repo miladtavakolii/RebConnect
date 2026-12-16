@@ -320,7 +320,7 @@ namespace Engine::SettingsRegistryImpl {
     }
 
     // EffectiveConfig() once values are saved: only the GUI edits remote_api_*, and it never installs an overlay.
-    std::optional<int> throneApiPort(const Settings &values) {
+    std::optional<int> rebconnectApiPort(const Settings &values) {
         if (RemoteApi::CurrentOverlay().headless) {
             const auto api = RemoteApi::EffectiveConfig().config;
             return api.enabled ? std::optional<int>(api.port) : std::nullopt;
@@ -359,7 +359,7 @@ namespace Engine::SettingsRegistryImpl {
             portUser(QStringLiteral("core_box_api_port"), QStringLiteral("singbox_api_port"), QStringLiteral("the sing-box API"),
                      listenerPort(current.core_box_api_port), listenerPort(next.core_box_api_port),
                      current.core_box_api_port == next.core_box_api_port),
-            portUser(QStringLiteral("remote_api_port"), {}, QStringLiteral("the RebConnect API"), throneApiPort(current), throneApiPort(next),
+            portUser(QStringLiteral("remote_api_port"), {}, QStringLiteral("the RebConnect API"), rebconnectApiPort(current), rebconnectApiPort(next),
                      current.remote_api_port == next.remote_api_port),
         };
         const auto keyOf = [apiNames](const PortUser &user) { return apiNames && !user.apiKey.isEmpty() ? user.apiKey : user.dbKey; };

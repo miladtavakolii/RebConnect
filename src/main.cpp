@@ -153,7 +153,7 @@ int main(int argc, char* argv[]) {
         // An autostart must not leave a box behind.
         if (!arguments.contains("-tray")) {
             const QString who = pid > 0 ? QObject::tr("Another RebConnect instance (PID %1)").arg(pid) : QObject::tr("Another RebConnect instance");
-            QMessageBox::warning(nullptr, "Throne", QObject::tr("%1 is using this data directory:\n%2").arg(who, QDir::toNativeSeparators(wd.absolutePath())));
+            QMessageBox::warning(nullptr, "RebConnect", QObject::tr("%1 is using this data directory:\n%2").arg(who, QDir::toNativeSeparators(wd.absolutePath())));
         }
         return 0;
     }

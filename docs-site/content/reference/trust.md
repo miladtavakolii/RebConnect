@@ -11,14 +11,14 @@ A proxy client sees all your traffic and sometimes asks for administrator rights
 
 Everything lives in the data folder: profiles, subscriptions, routing profiles, settings and OTP entries in `config/throne.db`, traffic history in `config/throne_stats.db`, icons, logs and temp files beside them. `Settings` → `Tools` → `Open config folder` opens it. Locations per platform are in [Headless, API and web UI](@/reference/headless.md#data-folders).
 
-Operational names still say Throne: binaries `Throne` and `ThroneCore`, `thronectl`, `THRONE_*` variables, `throne://` links, `Throne` folders, `.thrbackup` backups. That is inherited naming, not a second program.
+Operational names still say RebConnect: binaries `RebConnect` and `RebConnectCore`, `thronectl`, `THRONE_*` variables, `throne://` links, `RebConnect` folders, `.thrbackup` backups. That is inherited naming, not a second program.
 
 ### Walking the data folder {#data-walkthrough}
 
 Open it from `Settings` → `Tools` → `Open config folder` and you will see roughly this:
 
 ```text
-Throne/
+RebConnect/
   config/
     throne.db          profiles, subscriptions, routing, settings, OTP entries
     throne_stats.db    traffic history
@@ -67,7 +67,7 @@ The program runs as your normal user. Administrator or root rights are requested
 
 - **Browsing with System Proxy on.** Programs that follow the system proxy send their traffic to the selected config's server; programs that ignore it connect directly and your provider never sees them. Routing rules then split the proxied part between proxy, second config, direct, WARP and block.
 - **Tun Mode with the kill switch on.** Everything leaves through RebConnect's routing decisions or not at all. If the tunnel drops, connections stop instead of falling back to your real address.
-- **Updating a subscription.** One GET to the provider's URL, from your real address by default, carrying the `Throne/<version>` user agent and HWID headers only if you enabled them. Enable the through-proxy option if even that request should not reveal your address to the provider.
+- **Updating a subscription.** One GET to the provider's URL, from your real address by default, carrying the `RebConnect/<version>` user agent and HWID headers only if you enabled them. Enable the through-proxy option if even that request should not reveal your address to the provider.
 - **Testing configs.** URL, exit-IP and service tests go through the tested profile, so the test services see the exit address, not yours. The exit-country lookup asks the lookup service you chose, also through the profile.
 - **Sharing to your phone.** With other devices allowed, the phone's traffic arrives at your computer first and then follows the same routing. Your computer must stay on and connected for the phone to work.
 

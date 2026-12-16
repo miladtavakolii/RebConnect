@@ -32,7 +32,7 @@ namespace Configs {
     namespace Information {
         inline QString SimpleRuleInfo = "You can add rules with the following format:\ndomain:<your-domain>\nsuffix:<your-domain-suffix>\nkeyword:<your-domain-keyword>\nregex:<your-domain-keyword>\nruleset:<ruleset-name> or ruleset:<remote-ruleset-URL>\nip:<ip-cidr>\nprocessName:<process name>\nprocessPath:<process path>\nRules are validated on tab change or when pressing trying to save and exit.";
         inline QString CustomIconManual = "Pick square PNG images (for example 512x512, each under 100 KB).\n\nName each file after the icon it replaces: Off.png, Proxy.png, RebConnect.png or Tun.png.\n\nYou can pick only some of them; the other icons stay as they are.";
-        inline QStringList iconNames = {"Off.png", "Proxy.png", "Throne.png", "Tun.png"};
+        inline QStringList iconNames = {"Off.png", "Proxy.png", "RebConnect.png", "Tun.png"};
     }
 
     namespace TestConfig

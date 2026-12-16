@@ -39,7 +39,7 @@ namespace RemoteApi::RouterFeedsImpl {
         {Engine::ChangeTopic::Settings, "settings"},
     };
 
-    // New with every process, so a client sees that Throne restarted.
+    // New with every process, so a client sees that RebConnect restarted.
     const QString &instanceId() {
         static const QString id = QString::number(QRandomGenerator::system()->generate64(), 16).rightJustified(16, QLatin1Char('0'));
         return id;

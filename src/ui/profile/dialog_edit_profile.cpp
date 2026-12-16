@@ -219,7 +219,7 @@ DialogEditProfile::DialogEditProfile(const QString &_type, int profileOrGroupId,
     });
 
     newEnt = !_type.isEmpty();
-    setProperty("throneCreates", newEnt);
+    setProperty("rebconnectCreates", newEnt);
     if (newEnt) {
         groupId = profileOrGroupId;
         type = _type;

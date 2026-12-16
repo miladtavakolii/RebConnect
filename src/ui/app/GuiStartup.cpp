@@ -58,7 +58,7 @@ namespace {
     QTranslator *guiStartupTranslator = nullptr;
 
     void guiStartupLoadTranslate(const QString &locale) {
-        // Throne ships no qtbase_*.qm, so Qt's own button and context menu texts are translated through these keys.
+        // RebConnect ships no qtbase_*.qm, so Qt's own button and context menu texts are translated through these keys.
         QT_TRANSLATE_NOOP("QPlatformTheme", "OK");
         QT_TRANSLATE_NOOP("QPlatformTheme", "Save");
         QT_TRANSLATE_NOOP("QPlatformTheme", "Save All");
@@ -204,7 +204,7 @@ namespace GuiStartup {
         {
             settings->windows_set_admin = false; // so that if permission denied, we will run as user on the next run
             settings->Save();
-            // The grant's one UAC prompt replaces the elevated relaunch; declined, Throne carries on unelevated. With a grant
+            // The grant's one UAC prompt replaces the elevated relaunch; declined, RebConnect carries on unelevated. With a grant
             // already in place, the elevated session was chosen over it (it did not take effect), so the relaunch stays.
             if (Sys::CoreElevation::CanGrant() && elevationStatus != Sys::CoreElevation::Status::Granted) {
                 const int code = Sys::CoreElevation::Grant();

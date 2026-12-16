@@ -1,11 +1,11 @@
-# systemd user unit: Throne headless in your own session, sharing the desktop app's data.
+# systemd user unit: RebConnect headless in your own session, sharing the desktop app's data.
 # Install:
-#   install -Dm644 throne-user.service ~/.config/systemd/user/throne.service
-#   systemctl --user daemon-reload && systemctl --user enable --now throne
+#   install -Dm644 rebconnect-user.service ~/.config/systemd/user/rebconnect.service
+#   systemctl --user daemon-reload && systemctl --user enable --now rebconnect
 #   loginctl enable-linger "$USER"    # start at boot, without a login
-# Quit the desktop app first; while the unit runs, the app reports that Throne is running in the background.
+# Quit the desktop app first; while the unit runs, the app reports that RebConnect is running in the background.
 # Tun needs a setuid-root core: the desktop app sets it up when it first asks for privileges, and
-# Throne --check prints the commands.
+# RebConnect --check prints the commands.
 [Unit]
 Description=RebConnect (headless, user)
 Documentation=https://github.com/rebeccapanel/RebConnect
@@ -13,7 +13,7 @@ After=network-online.target
 
 [Service]
 Type=notify
-ExecStart=/opt/Throne/Throne --headless --data-dir=%h/.config/Throne
+ExecStart=/opt/RebConnect/RebConnect --headless --data-dir=%h/.config/RebConnect
 Restart=on-failure
 RestartSec=3
 RestartForceExitStatus=75

@@ -23,7 +23,7 @@ The body may be a share-link list, base64 of one, sing-box or Xray JSON, Clash/m
 | `routing` | Routing profile offered to the group |
 | `Content-Disposition` filename | Fallback group name |
 
-Requests send a `User-Agent` of `Throne/<version>` unless the user overrides it. Fetching is a single GET of one URL; there are no multiple-URL subscriptions.
+Requests send a `User-Agent` of `RebConnect/<version>` unless the user overrides it. Fetching is a single GET of one URL; there are no multiple-URL subscriptions.
 
 ### One complete response, line by line {#example-response}
 

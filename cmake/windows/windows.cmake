@@ -6,13 +6,13 @@ set(PLATFORM_HEADLESS_SOURCES src/sys/windows/ServiceManager_win.cpp src/sys/win
 include(cmake/windows/generate_product_version.cmake)
 generate_product_version(
         QV2RAY_RC
-        ICON "${CMAKE_SOURCE_DIR}/res/Throne.ico"
-        NAME "Throne"
-        BUNDLE "Throne"
-        COMPANY_NAME "Throne"
-        COMPANY_COPYRIGHT "Throne"
-        FILE_DESCRIPTION "Throne"
-        ORIGINAL_FILENAME "Throne.exe"
+        ICON "${CMAKE_SOURCE_DIR}/res/RebConnect.ico"
+        NAME "RebConnect"
+        BUNDLE "RebConnect"
+        COMPANY_NAME "RebConnect"
+        COMPANY_COPYRIGHT "RebConnect"
+        FILE_DESCRIPTION "RebConnect"
+        ORIGINAL_FILENAME "RebConnect.exe"
         VERSION_MAJOR ${NKR_VERSION_MAJOR}
         VERSION_MINOR ${NKR_VERSION_MINOR}
         VERSION_PATCH ${NKR_VERSION_PATCH}

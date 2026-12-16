@@ -52,9 +52,9 @@ namespace Engine::HeadlessCli {
 #ifndef Q_OS_WIN
         QString headlessCliRootDefault() {
 #if defined(Q_OS_LINUX)
-            if (::geteuid() == 0) return QStringLiteral("/var/lib/throne");
+            if (::geteuid() == 0) return QStringLiteral("/var/lib/rebconnect");
 #elif defined(Q_OS_MACOS)
-            if (::geteuid() == 0) return QStringLiteral("/Library/Application Support/Throne");
+            if (::geteuid() == 0) return QStringLiteral("/Library/Application Support/RebConnect");
 #endif
             return {};
         }
@@ -124,7 +124,7 @@ namespace Engine::HeadlessCli {
             return QString("group gid %1").arg(gid);
         }
 
-        // The dir holds the settings that name the programs Throne starts: root refuses one other users can write. Another owner is
+        // The dir holds the settings that name the programs RebConnect starts: root refuses one other users can write. Another owner is
         // only warned about, since a bind mount or a sudo run on one's own dir is owned by the invoking user.
         bool headlessCliVetDir(const QString &path, QString *error) {
             const QByteArray encoded = QFile::encodeName(path);
@@ -182,7 +182,7 @@ namespace Engine::HeadlessCli {
             }
 #endif
             // A fresh random name, created exclusively: a planted link or file is never followed or truncated.
-            QTemporaryFile probe(QDir(path).absoluteFilePath(".throne-write-test-XXXXXX"));
+            QTemporaryFile probe(QDir(path).absoluteFilePath(".rebconnect-write-test-XXXXXX"));
             if (!probe.open()) {
                 *error = QString("%1 is not writable: %2").arg(QDir::toNativeSeparators(path), probe.errorString());
                 return false;
@@ -228,15 +228,15 @@ namespace Engine::HeadlessCli {
 
 #ifdef Q_OS_WIN
         parser.addOption({{kDataDir, "appdata"},
-                          "Data directory (THRONE_DATA_DIR). Default: %ProgramData%\\Throne with --service or as LocalSystem, "
-                          "else the per-user configuration directory (%LOCALAPPDATA%\\Throne). A portable desktop install keeps "
+                          "Data directory (THRONE_DATA_DIR). Default: %ProgramData%\\RebConnect with --service or as LocalSystem, "
+                          "else the per-user configuration directory (%LOCALAPPDATA%\\RebConnect). A portable desktop install keeps "
                           "its data next to the program: pass --data-dir <program directory> to share it.",
                           "DIR"});
 #else
         parser.addOption({{kDataDir, "appdata"},
-                          "Data directory (THRONE_DATA_DIR). Default: $STATE_DIRECTORY, then /var/lib/throne as root on Linux "
-                          "(/Library/Application Support/Throne on macOS), else the per-user configuration directory (such as "
-                          "~/.config/Throne). A portable desktop install keeps its data next to the program: pass --data-dir "
+                          "Data directory (THRONE_DATA_DIR). Default: $STATE_DIRECTORY, then /var/lib/rebconnect as root on Linux "
+                          "(/Library/Application Support/RebConnect on macOS), else the per-user configuration directory (such as "
+                          "~/.config/RebConnect). A portable desktop install keeps its data next to the program: pass --data-dir "
                           "<program directory> to share it.",
                           "DIR"});
 #endif
@@ -254,7 +254,7 @@ namespace Engine::HeadlessCli {
                           "Default: auto.",
                           "FORMAT"});
         parser.addOption({kApiListen,
-                          "Throne API listener: PORT, IPv4:PORT, [IPv6]:PORT, *:PORT, or off (THRONE_API_LISTEN). Default: "
+                          "RebConnect API listener: PORT, IPv4:PORT, [IPv6]:PORT, *:PORT, or off (THRONE_API_LISTEN). Default: "
                           "127.0.0.1:9095, unless the settings enable the API.",
                           "LISTEN"});
         parser.addOption({kApiKeyFile,
@@ -274,13 +274,13 @@ namespace Engine::HeadlessCli {
                           "or starting, 2 no answer."});
         parser.addOption({kPrintConnection,
                           "Print \"export THRONE_ADDR=...\" and \"export THRONE_KEY_FILE=...\" lines for thronectl: "
-                          "eval \"$(Throne --print-connection)\"."});
+                          "eval \"$(RebConnect --print-connection)\"."});
         parser.addOption({kCheck, "Check whether this host can run RebConnect headless (data dir, TLS, core, Tun, kill switch, ports) "
                                   "and print one line per item."});
         // Registered everywhere so that Parse can name the platform instead of reporting an unknown option.
         QCommandLineOption service(kService,
                                    "Run as a Windows service, started by the Service Control Manager (install-service.bat); started "
-                                   "any other way it exits 64. The data directory defaults to %ProgramData%\\Throne, and a restart "
+                                   "any other way it exits 64. The data directory defaults to %ProgramData%\\RebConnect, and a restart "
                                    "request exits 75 for the service's recovery actions.");
 #ifndef Q_OS_WIN
         service.setFlags(QCommandLineOption::HiddenFromHelp);
@@ -435,7 +435,7 @@ namespace Engine::HeadlessCli {
         text += QStringLiteral(
             "\n"
             "Windows:\n"
-            "  Throne.exe returns to the prompt at once. For the exit code run it with start \"\" /wait Throne.exe ... in\n"
+            "  RebConnect.exe returns to the prompt at once. For the exit code run it with start \"\" /wait RebConnect.exe ... in\n"
             "  cmd, or with Start-Process -Wait -PassThru in PowerShell.\n");
 #endif
         return text;
@@ -465,7 +465,7 @@ namespace Engine::HeadlessCli {
 #endif
         } else {
 #ifdef Q_OS_UNIX
-            // Without a home, AppConfigLocation becomes /.config/Throne.
+            // Without a home, AppConfigLocation becomes /.config/RebConnect.
             const QString home = QDir::cleanPath(env.value("HOME"));
 #ifdef Q_OS_LINUX
             const bool xdgConfig = QDir::isAbsolutePath(env.value("XDG_CONFIG_HOME"));
@@ -481,6 +481,10 @@ namespace Engine::HeadlessCli {
             options->dataDirSource = QStringLiteral("user config");
         }
         path = QDir::cleanPath(path);
+        if (!path.isEmpty() && options->dataDirSource != QLatin1String("--data-dir") && options->dataDirSource != QLatin1String("THRONE_DATA_DIR") &&
+            options->dataDirSource != QLatin1String("STATE_DIRECTORY")) {
+            Bootstrap::MigrateLegacyDataDir(path);
+        }
         if (path.isEmpty()) {
             *error = "no data directory could be determined; pass --data-dir DIR";
             return ExitCode::Config;
@@ -539,7 +543,7 @@ namespace Engine::HeadlessCli {
             *why = "inherited from the previous image";
             return RestartMode::Exec;
         }
-        // getppid() is 0 when Throne itself is PID 1 in a container without an init.
+        // getppid() is 0 when RebConnect itself is PID 1 in a container without an init.
         if (bootParentPid <= 1) {
             *why = "parent is PID 1 (system manager, container init) or we are PID 1";
             return RestartMode::Exit;

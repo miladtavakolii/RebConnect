@@ -1,5 +1,5 @@
 #!/bin/bash
-# The built-in rule-sets of the route presets (throneproj/routeprofiles Profile_*). Throne passes them to the core as
+# The built-in rule-sets of the route presets (throneproj/routeprofiles Profile_*). RebConnect passes them to the core as
 # initial_path, so the first start of a preset does not depend on downloading them.
 set -euo pipefail
 

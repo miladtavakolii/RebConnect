@@ -17,7 +17,7 @@ namespace Configs {
     namespace {
         const QStringList masqueHttpVersions = {"0", "2", "3"};
 
-        // The edge Throne's WARP registration hands out; it serves both HTTP/3 and HTTP/2.
+        // The edge RebConnect's WARP registration hands out; it serves both HTTP/3 and HTTP/2.
         constexpr auto kMasqueWarpEndpoint = "162.159.198.2";
         // WARP gives every device this IPv4 address.
         constexpr auto kMasqueWarpAddress = "172.16.0.2/32";

@@ -37,9 +37,9 @@ namespace Sys::HostPresence {
 
         QString hostPresenceRootDir() {
 #ifdef Q_OS_LINUX
-            return QStringLiteral("/run/throne");
+            return QStringLiteral("/run/rebconnect");
 #else
-            return QStringLiteral("/var/run/throne");
+            return QStringLiteral("/var/run/rebconnect");
 #endif
         }
 

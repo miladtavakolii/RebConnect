@@ -10,7 +10,7 @@
 // In QSettings NativeFormat the value name "Default" is a key's unnamed (Default) value, and '/' separates subkeys.
 
 static const QString kClasses = "HKEY_CURRENT_USER\\Software\\Classes";
-static const QString kProgId = "Throne.Config";
+static const QString kProgId = "RebConnect.Config";
 
 static const QStringList kConfigExtensions = {".json", ".conf", ".yaml", ".yml"};
 // Claimed before 1.3; never registered again, only taken back.
@@ -26,7 +26,7 @@ static QString exeName() {
 
 // None of these is keyed by install path, so two portable copies write the same keys and the last launched one wins.
 static QStringList commandKeys(Association a) {
-    if (a == Association::Links) return {kClasses + "\\throne"};
+    if (a == Association::Links) return {kClasses + "\\rebconnect"};
     return {kClasses + "\\" + kProgId, kClasses + "\\Applications\\" + exeName()};
 }
 
@@ -34,7 +34,7 @@ static QStringList commandKeys(Association a) {
 bool UrlScheme_AutoRegisterByDefault() {
     const QString appDir = QDir(QApplication::applicationDirPath()).canonicalPath();
     for (const QString &root : {QStringLiteral("HKEY_CURRENT_USER"), QStringLiteral("HKEY_LOCAL_MACHINE")}) {
-        const QString installPath = QSettings(root + "\\Software\\Throne", QSettings::NativeFormat).value("InstallPath").toString();
+        const QString installPath = QSettings(root + "\\Software\\RebConnect", QSettings::NativeFormat).value("InstallPath").toString();
         if (!installPath.isEmpty() && QDir(installPath).canonicalPath().compare(appDir, Qt::CaseInsensitive) == 0) return true;
     }
     return false;
@@ -54,7 +54,7 @@ bool UrlScheme_IsCurrent(Association a) {
 }
 
 static void applyLinks(const QString &command) {
-    QSettings scheme(kClasses + "\\throne", QSettings::NativeFormat);
+    QSettings scheme(kClasses + "\\rebconnect", QSettings::NativeFormat);
     scheme.setValue("Default", "URL:RebConnect Protocol");
     scheme.setValue("URL Protocol", "");
     scheme.setValue("shell/open/command/Default", command);
@@ -76,7 +76,7 @@ static void applyConfigFiles(const QString &command) {
 
     // Applications\<exe> is what "Open with > Choose another app" reads, the only route for an extensionless file.
     QSettings app(kClasses + "\\Applications\\" + exeName(), QSettings::NativeFormat);
-    app.setValue("FriendlyAppName", "Throne");
+    app.setValue("FriendlyAppName", "RebConnect");
     app.setValue("shell/open/command/Default", command);
     app.remove("SupportedTypes");
     for (const QString &ext : kConfigExtensions) {

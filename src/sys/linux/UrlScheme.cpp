@@ -10,9 +10,9 @@
 #include <QTextStream>
 
 // Both associations live in this one entry, told apart by its MimeType list.
-static const QString kDesktopId = "throne-url-handler.desktop";
+static const QString kDesktopId = "rebconnect-url-handler.desktop";
 
-static const QStringList kLinkTypes = {"x-scheme-handler/throne"};
+static const QStringList kLinkTypes = {"x-scheme-handler/rebconnect"};
 static const QStringList kConfigTypes = {"application/json", "application/yaml", "text/yaml"};
 
 static const QStringList &typesOf(Association a) {
@@ -42,13 +42,13 @@ static QString desktopFilePath() {
     return appsDir() + "/" + kDesktopId;
 }
 
-// "throne" is in no icon theme for the /opt and AppImage layouts, so unpack a copy and use an absolute path.
+// "rebconnect" is in no icon theme for the /opt and AppImage layouts, so unpack a copy and use an absolute path.
 static QString iconTarget() {
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-    const QString path = dir + "/throne.png";
+    const QString path = dir + "/rebconnect.png";
     QDir().mkpath(dir);
     QFile::remove(path);
-    return QFile::copy(":/Throne/Throne.png", path) ? path : QStringLiteral("throne");
+    return QFile::copy(":/RebConnect/RebConnect.png", path) ? path : QStringLiteral("rebconnect");
 }
 
 struct DesktopEntry {
@@ -78,7 +78,7 @@ static void writeEntry(const QStringList &types) {
     if (types.isEmpty()) {
         QFile::remove(path);
         const QString dataDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-        QFile::remove(dataDir + "/throne.png");
+        QFile::remove(dataDir + "/rebconnect.png");
         QDir().rmdir(dataDir);
     } else {
         QDir().mkpath(QFileInfo(path).absolutePath());
@@ -107,13 +107,13 @@ QString UrlScheme_DesiredState(Association a) {
     return (a == Association::Links ? "v4|" : "v1|") + execTarget();
 }
 
-// The deb, the rpm and install_linux.py each install a Throne.desktop that launches this binary; a zip copy has none pointing at itself.
+// The deb, the rpm and install_linux.py each install a RebConnect.desktop that launches this binary; a zip copy has none pointing at itself.
 bool UrlScheme_AutoRegisterByDefault() {
 #ifdef NKR_DESKTOP_EXEC
     return true;
 #else
     const QString target = execTarget();
-    for (const QString &path : QStandardPaths::locateAll(QStandardPaths::ApplicationsLocation, "Throne.desktop")) {
+    for (const QString &path : QStandardPaths::locateAll(QStandardPaths::ApplicationsLocation, "RebConnect.desktop")) {
         QFile f(path);
         if (!f.open(QIODevice::ReadOnly | QIODevice::Text)) continue;
         while (!f.atEnd()) {

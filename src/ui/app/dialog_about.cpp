@@ -87,7 +87,7 @@ DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
     hero->setAlignment(Qt::AlignHCenter);
     hero->setSpacing(6);
     auto *icon = new QLabel(this);
-    icon->setPixmap(QIcon(QStringLiteral(":/Throne/Throne.png")).pixmap(72));
+    icon->setPixmap(QIcon(QStringLiteral(":/RebConnect/RebConnect.png")).pixmap(72));
     icon->setAlignment(Qt::AlignCenter);
     hero->addWidget(icon);
     auto *title = new QLabel(software_name, this);

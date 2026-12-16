@@ -31,7 +31,7 @@ type request struct {
 	Env    map[string]string `json:"env"`
 }
 
-// The child's environment is the user's own from Task Scheduler; only these keys come from Throne.
+// The child's environment is the user's own from Task Scheduler; only these keys come from RebConnect.
 func envAllowed(key string) bool {
 	key = strings.ToUpper(key)
 	switch key {

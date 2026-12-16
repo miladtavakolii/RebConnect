@@ -74,7 +74,7 @@ func watchMemory() {
 
 func writeHeapProfile() (string, error) {
 	// Core runs privileged: a guessable clock-derived name lets a planted symlink turn this into a root-owned write anywhere.
-	f, err := os.CreateTemp("", "throne-core-heap-*.pprof")
+	f, err := os.CreateTemp("", "rebconnect-core-heap-*.pprof")
 	if err != nil {
 		return "", err
 	}
@@ -114,7 +114,7 @@ func releaseOnSignal() {
 	log.Fatalln("received", received)
 }
 
-// attached is set in the elevated child of a Windows stub, which already holds Throne's pipe and has no parentcheck parent.
+// attached is set in the elevated child of a Windows stub, which already holds RebConnect's pipe and has no parentcheck parent.
 func RunCore(attached *elevation.Attached) {
 	socketName := os.Getenv("THRONE_CORE_SOCKET")
 	if socketName == "" {
@@ -160,7 +160,7 @@ func RunCore(attached *elevation.Attached) {
 		}
 	}
 
-	fmt.Println("Core Has Successfully Connected to Throne!")
+	fmt.Println("Core Has Successfully Connected to RebConnect!")
 	rpc.Serve(conn, debug)
 	sysdns.Release()
 	log.Fatal("IPC connection dropped, exiting")

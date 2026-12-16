@@ -66,7 +66,7 @@ namespace Configs {
         QList<std::shared_ptr<RouteRule>> Rules;
         int defaultOutboundID = proxyID;
 
-        // rawRoute is a whole sing-box `route` JSON object; preventModifications uses it verbatim, otherwise Throne still injects its plumbing.
+        // rawRoute is a whole sing-box `route` JSON object; preventModifications uses it verbatim, otherwise RebConnect still injects its plumbing.
         bool isRaw = false;
         QString rawRoute = "";
         bool preventModifications = false;

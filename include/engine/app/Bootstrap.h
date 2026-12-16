@@ -46,6 +46,10 @@ namespace Engine::Bootstrap {
 
     QString InstanceServerName(const QDir &wd);
 
+    // The data directories used to be named Throne: copies one that sits next to dir under the old name into dir when dir does not exist
+    // yet. Copies rather than moves, since a Throne install may still use the old one. Does nothing for any other dir name.
+    void MigrateLegacyDataDir(const QString &dir);
+
     // An explicit -appdata dir used to keep its Xray geo assets in AppConfigLocation; copies the ones it lacks.
     void AdoptLegacyGeoAssets(const DataDir &dataDir);
 
@@ -89,7 +93,7 @@ namespace Engine::Bootstrap {
 
     // Owned also covers a lock that could not be taken at all: that run continues unlocked, as before.
     // handOff false (headless): Busy is HeldByOther right after the relaunch wait and no payload is handed off; the legacy probe
-    // answering (HandedOff) then means an older lock-less Throne owns the dir. handOff true (GUI): a busy lock whose owner mode is
+    // answering (HandedOff) then means an older lock-less RebConnect owns the dir. handOff true (GUI): a busy lock whose owner mode is
     // "headless" is HeldByHeadless at once; at the hand-off deadline a HELLO answered by a headless owner is HeldByHeadless too.
     Claim ClaimDataDir(DataDirLock &lock, const DataDir &dataDir, const QString &serverName, const QString &lockMode,
                        const QStringList &payload, const RelaunchParent &relaunchParent, bool handOff = true);

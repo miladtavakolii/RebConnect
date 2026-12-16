@@ -29,7 +29,7 @@ EOF
 )
 else
     # Fedora/RHEL name first, then openSUSE. usr/lib bundles only Qt and xcb-cursor/xcb-util, and the TLS plugin links
-    # OpenSSL statically; Throne links libxcb itself, and the bundled Qt loads the rest from the system even headless.
+    # OpenSSL statically; RebConnect links libxcb itself, and the bundled Qt loads the rest from the system even headless.
     DEPENDS=$(cat <<'EOF'
 Requires: (libglvnd-egl or libEGL1)
 Requires: (libglvnd-opengl or libOpenGL0)
@@ -50,7 +50,7 @@ fi
 
 # AutoReqProv is off, so the glibc floor comes from the highest GLIBC_ symbol version any packed ELF file needs (readelf
 # skips the rest).
-GLIBC_NEED=$( (find "$SRC_DIR" -type f ! -name Throne.debug -exec readelf -V -W {} + 2>/dev/null || true) \
+GLIBC_NEED=$( (find "$SRC_DIR" -type f ! -name RebConnect.debug -exec readelf -V -W {} + 2>/dev/null || true) \
     | { grep -o 'GLIBC_[0-9][0-9.]*' || true; } | sed 's/^GLIBC_//' | sort -Vu | tail -n1)
 if [ -n "$GLIBC_NEED" ]; then
     DEPENDS="Requires: glibc >= $GLIBC_NEED
@@ -62,22 +62,22 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS}
 
-cat >"$WORK/Throne.desktop" <<-EOF
+cat >"$WORK/RebConnect.desktop" <<-EOF
 [Desktop Entry]
-Name=Throne
+Name=RebConnect
 Comment=Qt based cross-platform GUI proxy configuration manager (backend: sing-box)
-Exec=sh -c "PATH=/opt/Throne:\$PATH /opt/Throne/Throne -appdata"
-Icon=/opt/Throne/Throne.png
+Exec=sh -c "PATH=/opt/RebConnect:\$PATH /opt/RebConnect/RebConnect -appdata"
+Icon=/opt/RebConnect/RebConnect.png
 Terminal=false
 Type=Application
 Categories=Network;Application;
 EOF
 
-# Scriptlets: POSIX sh, never fail the transaction, never enable or start throne.service or throne-web.service, and
+# Scriptlets: POSIX sh, never fail the transaction, never enable or start rebconnect.service or rebconnect-web.service, and
 # touch systemd only when it is running (not in a chroot or container). On upgrade the new %post runs after the new
 # files are in place.
-cat >"$WORK/Throne.spec" <<-EOF
-Name: throne
+cat >"$WORK/RebConnect.spec" <<-EOF
+Name: rebconnect
 Version: ${RPM_VERSION}
 Release: 1
 Summary: Qt based cross-platform GUI proxy configuration manager (backend: sing-box)
@@ -95,46 +95,46 @@ Qt based cross-platform GUI proxy configuration manager (backend: sing-box).
 
 %install
 rm -rf %{buildroot}
-mkdir -p %{buildroot}/opt/Throne
-cp -a ${SRC_DIR}/. %{buildroot}/opt/Throne/
-rm -f %{buildroot}/opt/Throne/Throne.debug
+mkdir -p %{buildroot}/opt/RebConnect
+cp -a ${SRC_DIR}/. %{buildroot}/opt/RebConnect/
+rm -f %{buildroot}/opt/RebConnect/RebConnect.debug
 mkdir -p %{buildroot}/usr/share/applications
-cp ${WORK}/Throne.desktop %{buildroot}/usr/share/applications/Throne.desktop
+cp ${WORK}/RebConnect.desktop %{buildroot}/usr/share/applications/RebConnect.desktop
 mkdir -p %{buildroot}/usr/bin
-ln -s /opt/Throne/thronectl %{buildroot}/usr/bin/thronectl
-mkdir -p %{buildroot}/usr/lib/systemd/system %{buildroot}/etc/throne
-install -m 0644 ${DIST}/throne.service %{buildroot}/usr/lib/systemd/system/throne.service
-install -m 0644 ${DIST}/throne-web.service %{buildroot}/usr/lib/systemd/system/throne-web.service
-install -m 0644 ${DIST}/throne.env %{buildroot}/etc/throne/throne.env
-install -m 0644 ${DIST}/throne-web.env %{buildroot}/etc/throne/web.env
+ln -s /opt/RebConnect/thronectl %{buildroot}/usr/bin/thronectl
+mkdir -p %{buildroot}/usr/lib/systemd/system %{buildroot}/etc/rebconnect
+install -m 0644 ${DIST}/rebconnect.service %{buildroot}/usr/lib/systemd/system/rebconnect.service
+install -m 0644 ${DIST}/rebconnect-web.service %{buildroot}/usr/lib/systemd/system/rebconnect-web.service
+install -m 0644 ${DIST}/rebconnect.env %{buildroot}/etc/rebconnect/rebconnect.env
+install -m 0644 ${DIST}/rebconnect-web.env %{buildroot}/etc/rebconnect/web.env
 
 %files
-/opt/Throne
+/opt/RebConnect
 /usr/bin/thronectl
-/usr/share/applications/Throne.desktop
-/usr/lib/systemd/system/throne.service
-/usr/lib/systemd/system/throne-web.service
-%dir /etc/throne
-%config(noreplace) /etc/throne/throne.env
-%config(noreplace) /etc/throne/web.env
+/usr/share/applications/RebConnect.desktop
+/usr/lib/systemd/system/rebconnect.service
+/usr/lib/systemd/system/rebconnect-web.service
+%dir /etc/rebconnect
+%config(noreplace) /etc/rebconnect/rebconnect.env
+%config(noreplace) /etc/rebconnect/web.env
 
 %post
 update-desktop-database >/dev/null 2>&1 || :
 if [ -d /run/systemd/system ]; then
     systemctl daemon-reload >/dev/null 2>&1 || :
     if [ "\$1" -gt 1 ]; then
-        systemctl try-restart throne.service throne-web.service >/dev/null 2>&1 || :
+        systemctl try-restart rebconnect.service rebconnect-web.service >/dev/null 2>&1 || :
     fi
 fi
 
 %preun
 if [ "\$1" -eq 0 ]; then
     if [ -d /run/systemd/system ]; then
-        systemctl stop throne-web.service throne.service >/dev/null 2>&1 || :
+        systemctl stop rebconnect-web.service rebconnect.service >/dev/null 2>&1 || :
     fi
     if command -v systemctl >/dev/null 2>&1; then
-        systemctl --no-reload disable throne-web.service >/dev/null 2>&1 || :
-        systemctl --no-reload disable throne.service >/dev/null 2>&1 || :
+        systemctl --no-reload disable rebconnect-web.service >/dev/null 2>&1 || :
+        systemctl --no-reload disable rebconnect.service >/dev/null 2>&1 || :
     fi
 fi
 
@@ -150,6 +150,6 @@ rpmbuild -bb \
   --define "_topdir $WORK" \
   --define "_binary_payload w19T0.zstdio" \
   --target "$RPM_ARCH" \
-  "$WORK/Throne.spec"
+  "$WORK/RebConnect.spec"
 
-mv "$WORK/RPMS/$RPM_ARCH/throne-${RPM_VERSION}-1.${RPM_ARCH}.rpm" "Throne-$TAG-fedora-$ARCH$SUFFIX.rpm"
+mv "$WORK/RPMS/$RPM_ARCH/rebconnect-${RPM_VERSION}-1.${RPM_ARCH}.rpm" "RebConnect-$TAG-fedora-$ARCH$SUFFIX.rpm"

@@ -150,7 +150,7 @@ namespace Engine::BackupArchive {
             return columns;
         }
 
-        // Rows of the parts about to be restored that Throne would not accept from a remote client; empty when none.
+        // Rows of the parts about to be restored that RebConnect would not accept from a remote client; empty when none.
         QString BackupUntrustedRefusal(const QString &dbPath, const Configs::BackupParts &parts) {
             QStringList shown;
             qsizetype count = 0;

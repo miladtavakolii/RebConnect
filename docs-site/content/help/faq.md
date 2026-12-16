@@ -41,9 +41,9 @@ Only if you enable HWID sending, globally or per group. It is off by default. So
 
 Yes: headless mode with API, `thronectl`, a web UI, Docker and systemd services. See [Headless, API and web UI](@/reference/headless.md).
 
-## Why do files and links say Throne? {#throne-names}
+## Why do files and links say RebConnect? {#rebconnect-names}
 
-RebConnect is built on the Throne codebase, and operational names were kept for compatibility: `throne://` links, `Throne` folders, `THRONE_*` variables, `.thrbackup` backups. The interface and documentation say RebConnect; the plumbing says Throne. Both mean this program.
+RebConnect is built on the RebConnect codebase, and operational names were kept for compatibility: `throne://` links, `RebConnect` folders, `THRONE_*` variables, `.thrbackup` backups. The interface and documentation say RebConnect; the plumbing says RebConnect. Both mean this program.
 
 ## How do I move to a new computer? {#move}
 

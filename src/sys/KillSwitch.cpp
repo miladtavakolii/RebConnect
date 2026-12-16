@@ -52,13 +52,13 @@ namespace Sys {
 #ifdef Q_OS_MACOS
             return {};
 #else
-            return QStringLiteral("throne-tun");
+            return QStringLiteral("rebconnect-tun");
 #endif
         }
 
         QString bridgeName() {
 #ifdef Q_OS_LINUX
-            if (Configs::dataManager->settingsRepo->vpn_l3_bridge) return QStringLiteral("throne-br");
+            if (Configs::dataManager->settingsRepo->vpn_l3_bridge) return QStringLiteral("rebconnect-br");
 #endif
             return {};
         }

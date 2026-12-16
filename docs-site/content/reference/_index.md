@@ -31,5 +31,5 @@ Guides explain tasks; this section is for looking things up. Press **Ctrl+K** an
 Reference pages name things exactly as the program does, so you can match them against your screen. Three habits make them easier:
 
 1. Words in `code style` are literal: a field name, a file, a port, a command. Type them exactly, including capital letters.
-2. Names that say **Throne** are not a mistake. The window says RebConnect, but the binary, folders, `throne://` links and `THRONE_*` variables kept their old names. Each page flags where that matters.
+2. Names that say **RebConnect** are not a mistake. The window says RebConnect, but the binary, folders, `throne://` links and `THRONE_*` variables kept their old names. Each page flags where that matters.
 3. If a term is new — profile, group, routing profile, exit — the glossary on the [overview](@/get_started/_index.md#glossary) defines it in one line.

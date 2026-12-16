@@ -105,7 +105,7 @@ namespace Engine::RouteService {
             return std::nullopt;
         }
 
-        // Only http and https: a file:// URL would make Throne read local files for a remote client.
+        // Only http and https: a file:// URL would make RebConnect read local files for a remote client.
         bool routeServiceHttpUrl(const QString &text) {
             const QUrl url(text, QUrl::StrictMode);
             if (!url.isValid() || url.host().isEmpty()) return false;

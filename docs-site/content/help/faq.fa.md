@@ -41,9 +41,9 @@ System Proxy برای مرورگر و برنامه‌های روزمره، بد�
 
 بله: حالت بدون رابط با API، `thronectl`، رابط وب، Docker و سرویس‌های systemd. ببینید [بدون رابط، API و رابط وب](@/reference/headless.fa.md).
 
-## چرا فایل‌ها و لینک‌ها Throne می‌گویند؟ {#throne-names}
+## چرا فایل‌ها و لینک‌ها RebConnect می‌گویند؟ {#rebconnect-names}
 
-RebConnect روی کد Throne ساخته شده و نام‌های عملیاتی برای سازگاری مانده‌اند: لینک‌های `throne://`، پوشه‌های `Throne`، متغیرهای `THRONE_*` و پشتیبان‌های `.thrbackup`. رابط و داکیومنت RebConnect می‌گویند و لوله‌کشی Throne. هر دو یعنی همین برنامه.
+RebConnect روی کد RebConnect ساخته شده و نام‌های عملیاتی برای سازگاری مانده‌اند: لینک‌های `throne://`، پوشه‌های `RebConnect`، متغیرهای `THRONE_*` و پشتیبان‌های `.thrbackup`. رابط و داکیومنت RebConnect می‌گویند و لوله‌کشی RebConnect. هر دو یعنی همین برنامه.
 
 ## چطور به رایانهٔ تازه بروم؟ {#move}
 

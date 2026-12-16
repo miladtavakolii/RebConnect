@@ -2,18 +2,18 @@
 Description=RebConnect web UI (thronectl web)
 Documentation=https://github.com/rebeccapanel/RebConnect
 Wants=network-online.target
-After=throne.service network-online.target
+After=rebconnect.service network-online.target
 StartLimitIntervalSec=0
 
 [Service]
 Type=exec
 ExecStart=/usr/bin/thronectl web
-EnvironmentFile=-/etc/throne/web.env
+EnvironmentFile=-/etc/rebconnect/web.env
 DynamicUser=yes
-# /var/lib/throne is root-only. Until Throne's first start creates the key, the start fails and Restart= retries.
-LoadCredential=api.key:/var/lib/throne/config/api.key
-# Password hash and TLS certificate; with DynamicUser it lives in /var/lib/private/throne-web.
-StateDirectory=throne-web
+# /var/lib/rebconnect is root-only. Until RebConnect's first start creates the key, the start fails and Restart= retries.
+LoadCredential=api.key:/var/lib/rebconnect/config/api.key
+# Password hash and TLS certificate; with DynamicUser it lives in /var/lib/private/rebconnect-web.
+StateDirectory=rebconnect-web
 StateDirectoryMode=0700
 UMask=0077
 Restart=on-failure

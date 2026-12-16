@@ -122,7 +122,7 @@ namespace Subscription {
             return c == '{' || c == '[' || c == '"' || c == ']' || c == '-' || std::isdigit(static_cast<unsigned char>(c));
         }
 
-        // The column counts bytes; Qt's error texts stay English, as Throne ships no qtbase translations.
+        // The column counts bytes; Qt's error texts stay English, as RebConnect ships no qtbase translations.
         QString jsonSyntaxMessage(std::string_view text, const QJsonParseError &error) {
             const auto offset = static_cast<std::size_t>(std::clamp<qsizetype>(error.offset, 0, static_cast<qsizetype>(text.size())));
             int line = 1;
@@ -377,7 +377,7 @@ namespace Subscription {
             return out;
         }
 
-        // Set sing-box keys no bean stores; local knobs such as kernel TLS are Throne's to choose and go silently.
+        // Set sing-box keys no bean stores; local knobs such as kernel TLS are RebConnect's to choose and go silently.
         void singBoxReportUnmodelled(const QJsonObject &out, Validation::Issues &issues) {
             QStringList dropped;
             const auto tls = out["tls"].toObject();
@@ -906,7 +906,7 @@ namespace Subscription {
             void openVpnFile(std::string_view text, const QString &fallbackName);
             void openConnectProfile(std::string_view text, const QString &fallbackName);
             void link(std::string_view line, int depth, const QString &overrideName);
-            void jsonLink(const QString &str, bool throneAdd);
+            void jsonLink(const QString &str, bool rebconnectAdd);
             void vpnLink(const QString &str, int depth);
         };
 
@@ -1062,7 +1062,7 @@ namespace Subscription {
                 auto ent = Configs::ProfilesRepo::NewProfile(protocol->Id());
                 Validation::Issues issues;
                 const bool parsed = scoped([&] { return ent->outbound->ParseFromJson(out); }, issues);
-                // PasarGuard marks every WireGuard endpoint system; a kernel interface needs privileges and is Throne's to choose.
+                // PasarGuard marks every WireGuard endpoint system; a kernel interface needs privileges and is RebConnect's to choose.
                 if (auto *wireguard = ent->Wireguard(); parsed && wireguard != nullptr) wireguard->system = false;
                 if (parsed) singBoxReportUnmodelled(out, issues);
                 accept(ent, parsed, std::move(issues), source);
@@ -1083,7 +1083,7 @@ namespace Subscription {
                     auto cfg = c.toObject();
                     if (!cfg.contains("outbounds")) continue;
                     if (cfg["outbounds"].isArray()) cfg["outbounds"] = xrayProxySettingsToDialers(cfg["outbounds"].toArray());
-                    // Throne runs its own bridge inbound in place of the client listener, kept for its tag and settings;
+                    // RebConnect runs its own bridge inbound in place of the client listener, kept for its tag and settings;
                     // the other inbounds only risk port-bind conflicts.
                     Configs::KeepXrayClientListener(cfg);
                     auto ent = Configs::ProfilesRepo::NewProfile("custom");
@@ -1438,11 +1438,11 @@ namespace Subscription {
             accept(ent, parsed, std::move(issues), [&] { return linkSource(str, ent->outbound.get()); }, std::move(linked));
         }
 
-        void Parser::jsonLink(const QString &str, bool throneAdd) {
+        void Parser::jsonLink(const QString &str, bool rebconnectAdd) {
             QString type;
             QString name;
             const auto source = [&] {
-                QString label = throneAdd ? QStringLiteral("throne://add/") : QStringLiteral("json://");
+                QString label = rebconnectAdd ? QStringLiteral("throne://add/") : QStringLiteral("json://");
                 label += type;
                 if (const auto shown = parserElide(name); !shown.isEmpty()) label += QStringLiteral(" #") + shown;
                 return label;
@@ -1454,10 +1454,10 @@ namespace Subscription {
                 damaged(QCoreApplication::translate("Validation", "The link is damaged: it is not a valid URL."));
                 return;
             }
-            auto dataBytes = throneAdd ? DecodeB64IfValid(link.path().mid(1))
+            auto dataBytes = rebconnectAdd ? DecodeB64IfValid(link.path().mid(1))
                                        : DecodeB64IfValid(link.fragment(QUrl::FullyDecoded).toUtf8(), QByteArray::Base64UrlEncoding);
             // ExportJsonLink emits the url-safe alphabet, which the standard decoder rejects whenever '-' or '_' occurs.
-            if (dataBytes.isEmpty() && throneAdd) dataBytes = DecodeB64IfValid(link.path().mid(1), QByteArray::Base64UrlEncoding);
+            if (dataBytes.isEmpty() && rebconnectAdd) dataBytes = DecodeB64IfValid(link.path().mid(1), QByteArray::Base64UrlEncoding);
             if (dataBytes.isEmpty()) {
                 damaged(QCoreApplication::translate("Validation", "The link is damaged: its payload is not valid base64."));
                 return;
@@ -1669,7 +1669,7 @@ namespace Subscription {
         const auto sep = text.indexOf(QLatin1String("://"));
         if (sep <= 0 || text.contains('\n')) return result;
         const auto scheme = text.left(sep).toLower();
-        // A share link of a protocol Throne imports is never a wrapper, whatever its host is called.
+        // A share link of a protocol RebConnect imports is never a wrapper, whatever its host is called.
         if (const auto utf8 = text.toUtf8(); Configs::Protocols::ForLink(std::string_view(utf8.constData(), static_cast<std::size_t>(utf8.size()))) != nullptr) {
             return result;
         }

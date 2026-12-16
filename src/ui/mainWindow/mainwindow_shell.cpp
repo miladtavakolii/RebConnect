@@ -618,7 +618,7 @@ void MainWindow::attachApplyButton(QDialog *dialog) {
     new EnableMirror(accept, dialogApply);
     dialogApply->show();
     dialogApplyConn = connect(dialogApply, &QPushButton::clicked, dialog, [this, dialog, accept] {
-        const bool stay = !dialog->property("throneCreates").toBool();
+        const bool stay = !dialog->property("rebconnectCreates").toBool();
         const bool wasUsing = dialog_is_using;
         dialogStayAfterAccept = stay;
         accept->click();
@@ -656,7 +656,7 @@ void MainWindow::embedDialog(QDialog *dialog) {
         // Apply on an existing item: the callers' handlers already ran (and queued the dialog's deletion); keep it.
         if (dialogStayAfterAccept) {
             // Saving reshapes a routing profile (empty rules are dropped), so its editor is opened afresh on the saved one.
-            if (const auto route = dialog->property("throneReloadRoute"); route.isValid()) {
+            if (const auto route = dialog->property("rebconnectReloadRoute"); route.isValid()) {
                 QTimer::singleShot(0, this, [this, id = route.toInt()] { openRouteProfileEditor(id); });
                 return;
             }
@@ -679,7 +679,7 @@ int MainWindow::execEmbedded(QDialog *dialog) {
         result = r;
         loop.quit();
     });
-    dialog->setProperty("throneCreates", true);
+    dialog->setProperty("rebconnectCreates", true);
     embedDialog(dialog);
     loop.exec();
     return result;

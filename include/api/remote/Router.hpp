@@ -216,7 +216,7 @@ namespace RemoteApi {
         // Catches writes made straight to the repos, as the window's are; groups and settings count only when their API view changed.
         void pollRepos();
         void pollLogs();
-        // Once Throne exits, the transport has closed every connection: drops the held feeds and their timers.
+        // Once RebConnect exits, the transport has closed every connection: drops the held feeds and their timers.
         bool releaseFeedsOnExit();
 
         Engine::EngineControl *engine_;

@@ -55,7 +55,7 @@ namespace {
         PostNotice({NoticeLevel::Warning, QObject::tr("IPv4 forwarding breaks Tun mode"),
                     QObject::tr("IPv4 forwarding is on for the network adapter \"%1\", usually because Mobile Hotspot or Internet Connection Sharing is sharing it.\n\n"
                                 "Windows then ignores the adapter binding that keeps RebConnect's own connections out of the Tun, so they loop back into it and fail.\n\n"
-                                "To fix this, share the hotspot from the throne-tun adapter instead of \"%1\" (Settings > Mobile hotspot > Share my internet connection from), or turn the hotspot off while using Tun mode.")
+                                "To fix this, share the hotspot from the rebconnect-tun adapter instead of \"%1\" (Settings > Mobile hotspot > Share my internet connection from), or turn the hotspot off while using Tun mode.")
                         .arg(adapter)});
     }
 
@@ -194,7 +194,7 @@ namespace Engine {
         m_debugMode = (Configs::dataManager->settingsRepo->log_level == "debug");
 
         Configs::dataManager->settingsRepo->core_socket_name =
-            "throneIPC-" + QUuid::createUuid().toString(QUuid::WithoutBraces);
+            "rebconnectIPC-" + QUuid::createUuid().toString(QUuid::WithoutBraces);
         m_server = new QLocalServer(this);
         m_server->setSocketOptions(QLocalServer::UserAccessOption);
         const bool listening = m_server->listen(Configs::dataManager->settingsRepo->core_socket_name);

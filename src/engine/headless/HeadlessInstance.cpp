@@ -35,7 +35,7 @@ namespace Engine::HeadlessInstance {
         constexpr int kHeadlessInstanceIdleMs = 5000;
         constexpr int kHeadlessInstanceClientMs = 3000;
         constexpr qsizetype kHeadlessInstanceMaxReply = 1 << 20;
-        constexpr char kHeadlessInstanceAnswered[] = "throneHeadlessAnswered";
+        constexpr char kHeadlessInstanceAnswered[] = "rebconnectHeadlessAnswered";
         constexpr char kHeadlessInstanceForbidden[] = "ERR forbidden";
 
         QString headlessInstanceHash(const QDir &wd) {
@@ -48,14 +48,14 @@ namespace Engine::HeadlessInstance {
         // not ours alone; without create nothing is made, and a missing dir is fine (nothing listens in it).
         QString headlessInstancePrivateDir(bool create, QString *why) {
             const auto euid = ::geteuid();
-            QByteArray dir = QByteArrayLiteral("/tmp/throne-") + QByteArray::number(qulonglong(euid));
+            QByteArray dir = QByteArrayLiteral("/tmp/rebconnect-") + QByteArray::number(qulonglong(euid));
             if (euid == 0) {
                 // Under a root-only parent: no user can pre-create it.
 #ifdef Q_OS_MACOS
-                dir = QByteArrayLiteral("/var/run/throne");
+                dir = QByteArrayLiteral("/var/run/rebconnect");
 #else
                 struct stat run{};
-                dir = ::stat("/run", &run) == 0 && S_ISDIR(run.st_mode) ? QByteArrayLiteral("/run/throne") : QByteArrayLiteral("/var/run/throne");
+                dir = ::stat("/run", &run) == 0 && S_ISDIR(run.st_mode) ? QByteArrayLiteral("/run/rebconnect") : QByteArrayLiteral("/var/run/rebconnect");
 #endif
             }
             struct stat st{};
@@ -297,7 +297,7 @@ namespace Engine::HeadlessInstance {
     QString SocketName(const QDir &wd, bool create) {
 #ifdef Q_OS_WIN
         Q_UNUSED(create)
-        return QStringLiteral("throne-headless-") + headlessInstanceHash(wd);
+        return QStringLiteral("rebconnect-headless-") + headlessInstanceHash(wd);
 #else
         // sun_path is 104 bytes on macOS and 108 on Linux.
         const auto path = QDir(wd.absoluteFilePath(QStringLiteral("config"))).absoluteFilePath(QStringLiteral(".instance"));
@@ -431,7 +431,7 @@ namespace Engine::HeadlessInstance {
                                                 : QStringLiteral("No headless RebConnect answered on %1; using the flags, the environment and %2.")
                                                       .arg(headlessInstanceWhere(wd), defaultKeyFile));
             if (overlay.enabled.has_value() && !*overlay.enabled) {
-                headlessInstanceNote(QStringLiteral("The Throne API is turned off (--api-listen or THRONE_API_LISTEN)."));
+                headlessInstanceNote(QStringLiteral("The RebConnect API is turned off (--api-listen or THRONE_API_LISTEN)."));
                 return ExitCode::NoInstance;
             }
             address = overlay.port.has_value() ? headlessInstanceConnectAddress(overlay.address.isNull() ? QHostAddress(QHostAddress::LocalHost) : overlay.address, *overlay.port)

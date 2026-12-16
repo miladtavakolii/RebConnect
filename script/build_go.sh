@@ -109,5 +109,5 @@ if $IS_LEGACY; then
   BUILD_FLAGS=(-modfile="$LEGACY_WORK/go.mod")
 fi
 # tlsdemote256ecc=0: Go 1.27.5 moved the default TLS key share from X25519 to P-384; keep the ClientHello unchanged
-$GOCMD build -v "${BUILD_FLAGS[@]}" -o $DEST -trimpath -ldflags "-w -s -X 'github.com/sagernet/sing-box/constant.Version=${VERSION_SINGBOX}' -X 'runtime.godebugDefault=multipathtcp=0,tlsdemote256ecc=0' -checklinkname=0" -tags "$TAGS"
+$GOCMD build -v "${BUILD_FLAGS[@]}" -o "$DEST/RebConnectCore$([[ "$GOOS" == "windows" ]] && echo .exe)" -trimpath -ldflags "-w -s -X 'github.com/sagernet/sing-box/constant.Version=${VERSION_SINGBOX}' -X 'runtime.godebugDefault=multipathtcp=0,tlsdemote256ecc=0' -checklinkname=0" -tags "$TAGS"
 popd

@@ -23,7 +23,7 @@ namespace Configs {
         constexpr qint64 kWireguardIntMax = std::numeric_limits<int>::max();
         constexpr qint64 kWireguardUint32Max = std::numeric_limits<quint32>::max();
 
-        // Cloudflare's WARP peer, the same for every account, and the endpoint Throne's registration falls back to.
+        // Cloudflare's WARP peer, the same for every account, and the endpoint RebConnect's registration falls back to.
         constexpr auto kWireguardWarpPeerKey = "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=";
         constexpr auto kWireguardWarpEndpoint = "engage.cloudflareclient.com";
         constexpr int kWireguardWarpPort = 2408;
@@ -608,7 +608,7 @@ namespace Configs {
                 else if (key == "randomtrailers" || key == "random_trailers") random_trailers = ParseAmneziaBool(value), enable_amnezia = true;
                 else if (key == "disablecookies" || key == "disable_cookies") disable_cookies = ParseAmneziaBool(value), enable_amnezia = true;
                 else if (key == "allowedips") current().allowedIps << value.remove(' ').split(',', Qt::SkipEmptyParts);
-                // wg-quick's host-side settings: Throne owns DNS and routing.
+                // wg-quick's host-side settings: RebConnect owns DNS and routing.
                 else if (key != "dns" && key != "listenport" && key != "table" && key != "fwmark" && key != "saveconfig" &&
                          key != "preup" && key != "postup" && key != "predown" && key != "postdown") {
                     ParseDiag::Warn(rawKey, QCoreApplication::translate("Validation", "Unknown setting, ignored."));
@@ -790,7 +790,7 @@ namespace Configs {
             if (wireguardKeep("udp_timeout", value, Validation::Rules::Duration())) udp_timeout = value;
         }
 
-        // Throne's amnezia_wg, Hiddify's awg, sing-box-extended's amnezia, or sing-box-lx's keys at the top level.
+        // RebConnect's amnezia_wg, Hiddify's awg, sing-box-extended's amnezia, or sing-box-lx's keys at the top level.
         QString block;
         for (const auto* name : {"amnezia_wg", "awg", "amnezia"}) {
             if (!object.value(QLatin1String(name)).isObject()) continue;

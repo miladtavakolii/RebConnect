@@ -16,11 +16,11 @@ namespace Engine {
 // The instance socket of a headless process and its two client modes.
 namespace Engine::HeadlessInstance {
     // Unix: <config>/.instance, or FallbackSocketName(wd, create) when that path encodes to >= 100 bytes. Windows: the pipe
-    // "throne-headless-<md5hex(wd)>". Never the GUI's throne-<md5>. "" when the fallback fails its checks (logged).
+    // "rebconnect-headless-<md5hex(wd)>". Never the GUI's rebconnect-<md5>. "" when the fallback fails its checks (logged).
     QString SocketName(const QDir &wd, bool create = false);
 
-    // Unix: <private dir>/headless-<md5hex(wd)>; the private dir is /run/throne (root, Linux), /var/run/throne (root, macOS) or
-    // /tmp/throne-<euid>, mode 0700 and owned by us (checked). The listener also uses it when <config> cannot hold a socket
+    // Unix: <private dir>/headless-<md5hex(wd)>; the private dir is /run/rebconnect (root, Linux), /var/run/rebconnect (root, macOS) or
+    // /tmp/rebconnect-<euid>, mode 0700 and owned by us (checked). The listener also uses it when <config> cannot hold a socket
     // (FAT, exFAT, sshfs). create: make the dir, for the listener only; clients never create anything. "" on Windows, or when
     // the dir fails its checks (logged only with create).
     QString FallbackSocketName(const QDir &wd, bool create = false);

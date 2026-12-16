@@ -32,11 +32,11 @@ import (
 )
 
 const (
-	stateDir  = "/var/db/Throne"
+	stateDir  = "/var/db/RebConnect"
 	stateFile = stateDir + "/system-dns.json"
 	lockFile  = stateDir + "/system-dns.lock"
 	// Ahead of Apple's children, like the kill switch's anchors.
-	redirectAnchor = pfctl.RootAnchor + "/000.throne-dns"
+	redirectAnchor = pfctl.RootAnchor + "/000.rebconnect-dns"
 	// Must match kCoreSupervisorDnsRestoreMarker in src/engine/supervisor/CoreSupervisor.cpp.
 	restoreFailedMarker = "The system DNS could not be restored on: "
 

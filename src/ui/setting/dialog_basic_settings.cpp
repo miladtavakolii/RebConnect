@@ -1216,7 +1216,7 @@ void DialogBasicSettings::on_backup_create_clicked() {
     QString filePath = NativeFileDialog::getSaveFileName(
         this,
         tr("Create backup"),
-        QDir::homePath() + "/Throne-backup.thrbackup",
+        QDir::homePath() + "/RebConnect-backup.thrbackup",
         tr("RebConnect Backup (*.thrbackup)")
     );
     if (filePath.isEmpty()) return;
@@ -1375,7 +1375,7 @@ void DialogBasicSettings::showWebDavSettings() {
     auto *pass = new QLineEdit(settings.webdav_pass, dlg);
     pass->setEchoMode(QLineEdit::Password);
     auto *folder = new QLineEdit(settings.webdav_path, dlg);
-    folder->setPlaceholderText(QStringLiteral("Throne"));
+    folder->setPlaceholderText(QStringLiteral("RebConnect"));
     auto *device = new QLineEdit(settings.device_name, dlg);
     device->setPlaceholderText(QSysInfo::machineHostName());
     form->addRow(tr("Server URL"), server);

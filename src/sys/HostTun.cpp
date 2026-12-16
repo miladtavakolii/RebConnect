@@ -7,7 +7,7 @@
 
 namespace Sys::HostTun {
     namespace {
-        // The name of a live interface called throne-tun, or empty.
+        // The name of a live interface called rebconnect-tun, or empty.
         QString hostTunNamedInterface() {
 #if defined(Q_OS_LINUX)
             // A non-persistent tun vanishes with the fd that created it, so its sysfs entry means a live owner.
@@ -15,7 +15,7 @@ namespace Sys::HostTun {
 #elif defined(Q_OS_WIN)
             for (const auto &netif : QNetworkInterface::allInterfaces()) {
                 const auto flags = netif.flags();
-                // A crash leaves "throne-tun N" adapters behind, but they are down.
+                // A crash leaves "rebconnect-tun N" adapters behind, but they are down.
                 if (!flags.testFlag(QNetworkInterface::IsUp) || !flags.testFlag(QNetworkInterface::IsRunning)) continue;
                 if (netif.humanReadableName().startsWith(QLatin1String(kTunName), Qt::CaseInsensitive) ||
                     netif.name().startsWith(QLatin1String(kTunName), Qt::CaseInsensitive)) {

@@ -134,7 +134,7 @@ namespace Configs {
             return changed;
         }
 
-        // dialerProxy names an outbound of the source config, and domainStrategy would outrank ThroneWiring's resolver; Xray folds case.
+        // dialerProxy names an outbound of the source config, and domainStrategy would outrank RebConnectWiring's resolver; Xray folds case.
         bool xrayStreamStripDialerKeys(QJsonObject& sockopt)
         {
             bool removed = xrayStreamRemoveNamed(sockopt, QStringLiteral("dialerProxy"));
@@ -1384,7 +1384,7 @@ namespace Configs {
     {
         const auto tag = listener.value("tag").toString();
         if (!tag.isEmpty()) bridgeInbound["tag"] = tag;
-        // An absent block is usually a template omission; Throne's own sniffing stays then.
+        // An absent block is usually a template omission; RebConnect's own sniffing stays then.
         if (listener.contains("sniffing")) bridgeInbound["sniffing"] = listener.value("sniffing");
         const auto listenerSettings = listener.value("settings").toObject();
         if (listenerSettings.contains("userLevel")) {
@@ -1561,7 +1561,7 @@ namespace Configs {
             bool edited = false;
             for (qsizetype i = 0; i < outbounds.size(); ++i) {
                 auto outbound = outbounds.at(i).toObject();
-                // Throne gives no outbound of a full config a dialerProxy, so its blackholes can become the blocking Freedom.
+                // RebConnect gives no outbound of a full config a dialerProxy, so its blackholes can become the blocking Freedom.
                 const auto protocol = XrayLower(xrayStreamValue(outbound, QStringLiteral("protocol"), false).toString());
                 const bool blackhole = protocol == "blackhole" || protocol == "block";
                 if (!(blackhole ? xrayUpgradeBlackhole(outbound) : UpgradeXrayOutbound(outbound))) continue;
@@ -2599,7 +2599,7 @@ namespace Configs {
     }
 
     BuildResult xrayStreamSetting::Build(const QString& owner) {
-        // Default-NIC binding and domain resolution are wired on at instance creation (ThroneWiring), not here.
+        // Default-NIC binding and domain resolution are wired on at instance creation (RebConnectWiring), not here.
         auto object = ExportToJson();
         object.remove(QStringLiteral("xdnsResolvers"));
         object.remove(QStringLiteral("xdnsResolverList"));

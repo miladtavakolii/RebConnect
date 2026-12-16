@@ -116,7 +116,7 @@ namespace Engine {
         }
 
         // A return before exec() never emits aboutToQuit: without this the socket file stays, the next boot reports a crash,
-        // and once init() ran the core and the guard outlive Throne.
+        // and once init() ran the core and the guard outlive RebConnect.
         class HeadlessEarlyExit {
         public:
             explicit HeadlessEarlyExit(InstanceServer &server) : m_server(server) {}
@@ -332,7 +332,7 @@ namespace Engine {
         QList<QByteArray> savedArgv;
         for (int i = 0; i < argc; i++) savedArgv << QByteArray(argv[i]);
         const qint64 bootParentPid = ::getppid();
-        // A closed journald or docker log pipe must fail the write, not kill Throne.
+        // A closed journald or docker log pipe must fail the write, not kill RebConnect.
         ::signal(SIGPIPE, SIG_IGN);
 #else
         const qint64 bootParentPid = 0;
@@ -349,7 +349,7 @@ namespace Engine {
         // Declared first so it is released last; the exec restart releases it explicitly.
         DataDirLock lock;
         auto app = std::make_unique<QCoreApplication>(argc, argv);
-        QCoreApplication::setApplicationName("Throne");
+        QCoreApplication::setApplicationName("RebConnect");
         QCoreApplication::setApplicationVersion(NKR_VERSION);
         // Now: the cached value survives an in-place upgrade and the working directory moving to <config>.
         const QString exePath = QCoreApplication::applicationFilePath();
@@ -379,7 +379,7 @@ namespace Engine {
                 headlessMainPrint(stdout, QStringLiteral("RebConnect " NKR_VERSION));
                 return ExitCode::Ok;
             case HeadlessCli::ParseOutcome::Usage:
-                headlessMainPrint(stderr, message + QStringLiteral("\nThe options: Throne --headless --help"));
+                headlessMainPrint(stderr, message + QStringLiteral("\nThe options: RebConnect --headless --help"));
                 return ExitCode::Usage;
             case HeadlessCli::ParseOutcome::Run:
                 break;

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var KEY = "throne-theme";
+  var KEY = "rebconnect-theme";
   var MODES = ["auto", "light", "dark"];
   var root = document.documentElement;
   var btn = document.getElementById("themeToggle");

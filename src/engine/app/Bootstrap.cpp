@@ -49,7 +49,7 @@
 #include <libproc.h>
 #endif
 
-#define LOCAL_SERVER_PREFIX "throne-"
+#define LOCAL_SERVER_PREFIX "rebconnect-"
 
 namespace Engine::Bootstrap {
     namespace {
@@ -58,7 +58,7 @@ namespace Engine::Bootstrap {
         // QFileInfo::isWritable reports the read-only attribute, not what a UAC-filtered token can actually do.
         bool DirIsWritable(const QDir &dir) {
             if (!dir.exists() && !QDir().mkpath(dir.absolutePath())) return false;
-            QFile probe(dir.absoluteFilePath(".throne-write-test"));
+            QFile probe(dir.absoluteFilePath(".rebconnect-write-test"));
             if (!probe.open(QIODevice::WriteOnly)) return false;
             probe.close();
             probe.remove();
@@ -96,6 +96,7 @@ namespace Engine::Bootstrap {
             const QString installConfig = installWd.absoluteFilePath("config");
             if (ConfigDirIsUsable(QDir(installConfig))) return false;
 
+            MigrateLegacyDataDir(userWd.absolutePath());
             const QString userConfig = userWd.absoluteFilePath("config");
             QDir().mkpath(userConfig);
             if (!QFile::exists(userConfig + "/throne.db") && QFile::exists(installConfig + "/throne.db")) {
@@ -219,11 +220,12 @@ namespace Engine::Bootstrap {
 #ifdef NKR_CPP_USE_APPDATA
         res.useAppdata = true;
 #endif
-        QCoreApplication::setApplicationName("Throne");
+        QCoreApplication::setApplicationName("RebConnect");
         if (res.useAppdata) {
             if (!res.appdataDir.isEmpty()) {
                 res.wd.setPath(relativeBase.absoluteFilePath(res.appdataDir));
             } else {
+                MigrateLegacyDataDir(QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation));
                 res.wd.setPath(QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation));
             }
         } else {
@@ -243,6 +245,16 @@ namespace Engine::Bootstrap {
         QByteArray hashBytes = QCryptographicHash::hash(wd.absolutePath().toUtf8(), QCryptographicHash::Md5).toBase64(QByteArray::OmitTrailingEquals);
         hashBytes.replace('+', '0').replace('/', '1');
         return LOCAL_SERVER_PREFIX + QString::fromUtf8(hashBytes);
+    }
+
+    void MigrateLegacyDataDir(const QString &dir) {
+        const QString name = QDir(dir).dirName();
+        if (name != QLatin1String("RebConnect") && name != QLatin1String("rebconnect")) return;
+        if (QFileInfo::exists(dir)) return;
+        const QString legacy = QDir::cleanPath(dir + QStringLiteral("/../") + (name == QLatin1String("RebConnect") ? QStringLiteral("Throne") : QStringLiteral("throne")));
+        if (!QFileInfo(legacy).isDir()) return;
+        CopyDirContents(legacy, dir);
+        LOG_INFO(QString("copied the data of %1 to %2").arg(legacy, dir));
     }
 
     void AdoptLegacyGeoAssets(const DataDir &dataDir) {
@@ -341,7 +353,7 @@ namespace Engine::Bootstrap {
             }
             QThread::msleep(100);
         }
-        // A Throne older than the lock only answers on its socket; a restarted one would only find its exiting parent there.
+        // A RebConnect older than the lock only answers on its socket; a restarted one would only find its exiting parent there.
         if (relaunchParent.gone() && (handOff || bootstrapLegacySocketIsOurs(serverName)) && InstanceServer::HandOff(serverName, payload)) {
             return {ClaimOutcome::HandedOff};
         }
