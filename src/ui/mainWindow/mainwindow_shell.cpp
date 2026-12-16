@@ -330,11 +330,15 @@ void MainWindow::setupShell() {
         auto *box = new QFrame(ui->sidebar);
         m_sidebarStatus = box;
         box->setObjectName(QStringLiteral("sidebarStatus"));
+        // Keep the card at its natural height at the bottom of the sidebar;
+        // without this it stretches over the whole empty sidebar area.
+        box->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
         auto *sl = new QVBoxLayout(box);
         sl->setContentsMargins(10, 8, 10, 8);
         sl->setSpacing(2);
         for (QLabel *l : {static_cast<QLabel *>(ui->label_running), ui->label_inbound, ui->label_speed}) {
             l->setParent(box);
+            l->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
             l->setWordWrap(l != static_cast<QLabel *>(ui->label_running));
             sl->addWidget(l);
         }
@@ -366,6 +370,9 @@ void MainWindow::setupShell() {
         exitInfo->hide();
         sl->addWidget(exitInfo);
         ui->label_running->setProperty("statusRole", "title");
+        // The spacer from the .ui file does not expand, so without an explicit
+        // stretch the layout spreads the nav buttons over the whole sidebar.
+        ui->sidebarLayout->addStretch(1);
         ui->sidebarLayout->addWidget(box);
         ui->horizontalLayout->setContentsMargins(0, 0, 0, 0);
     }
