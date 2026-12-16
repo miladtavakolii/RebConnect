@@ -54,6 +54,7 @@ func setuidBinary() bool {
 	return err == nil && info.Mode()&os.ModeSetuid != 0
 }
 
+//go:fix inline
 func flag(value bool) *bool {
-	return &value
+	return new(value)
 }

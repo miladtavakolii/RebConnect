@@ -221,20 +221,15 @@ func startGates(configs []string, idle time.Duration, prepare func(*core.Instanc
 		return nil, errs[0]
 	}
 
-	workers := runtime.NumCPU()
-	if workers < 1 {
-		workers = 1
-	}
+	workers := max(runtime.NumCPU(), 1)
 	slots := make(chan struct{}, workers)
 	var wg sync.WaitGroup
 	for i := 1; i < len(configs); i++ {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			slots <- struct{}{}
 			defer func() { <-slots }()
 			gates[i], errs[i] = StartGate(configs[i], idle, prepare)
-		}()
+		})
 	}
 	wg.Wait()
 

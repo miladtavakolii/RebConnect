@@ -227,7 +227,7 @@ func (s *stub) handOverPipe() {
 	}
 	var pipe windows.Handle
 	var err error
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		pipe, err = ipc.DialPipeHandle(socketName, parentcheck.ParentPID)
 		if err == nil {
 			break

@@ -92,8 +92,7 @@ func newError(code string, format string, args ...any) error {
 }
 
 func errorCode(err error) string {
-	var guardErr *Error
-	if errors.As(err, &guardErr) {
+	if guardErr, ok := errors.AsType[*Error](err); ok {
 		return guardErr.Code
 	}
 	return CodeInternal

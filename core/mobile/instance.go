@@ -231,8 +231,7 @@ func (i *Instance) Start() error {
 	i.started = true
 	i.stateAccess.Unlock()
 	if err := i.handle.Start(); err != nil {
-		var dnsErr *localDNSError
-		if errors.As(err, &dnsErr) {
+		if dnsErr, ok := errors.AsType[*localDNSError](err); ok {
 			i.stateAccess.Lock()
 			i.localDNSFailure = &LocalDNSFailure{Servers: dnsErr.servers}
 			i.stateAccess.Unlock()

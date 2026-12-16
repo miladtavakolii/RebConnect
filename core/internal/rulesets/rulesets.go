@@ -28,9 +28,7 @@ func UpdateAll(ctx context.Context, router adapter.Router) (updated int32, error
 		if !ok {
 			continue
 		}
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			slots <- struct{}{}
 			defer func() { <-slots }()
 			err := updatable.Update(ctx)
@@ -41,7 +39,7 @@ func UpdateAll(ctx context.Context, router adapter.Router) (updated int32, error
 				return
 			}
 			updated++
-		}()
+		})
 	}
 	wg.Wait()
 	slices.Sort(failures)

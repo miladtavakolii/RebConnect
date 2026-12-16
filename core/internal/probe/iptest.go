@@ -234,7 +234,7 @@ func parseIPAPICo(body []byte) (string, string, error) {
 
 func parseCloudflareTrace(body []byte) (string, string, error) {
 	var ip, country string
-	for _, line := range strings.Split(string(body), "\n") {
+	for line := range strings.SplitSeq(string(body), "\n") {
 		key, value, found := strings.Cut(line, "=")
 		if !found {
 			continue

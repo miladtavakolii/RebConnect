@@ -27,8 +27,8 @@ func buildConfig(config string) (*core.Config, error) {
 // Closing a probe closes this feature too, which ends the probe's lifetime: its pending dials abort and its sockets close.
 type probeLifetime context.CancelFunc
 
-func (probeLifetime) Type() interface{} { return (*probeLifetime)(nil) }
-func (probeLifetime) Start() error      { return nil }
+func (probeLifetime) Type() any    { return (*probeLifetime)(nil) }
+func (probeLifetime) Start() error { return nil }
 func (l probeLifetime) Close() error {
 	l()
 	return nil

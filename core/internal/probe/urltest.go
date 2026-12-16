@@ -116,7 +116,7 @@ func traceCloudflareColo(ctx context.Context, client *http.Client, timeout time.
 		return ""
 	}
 	body, _ := io.ReadAll(io.LimitReader(resp.Body, cloudflareTraceLimit))
-	for _, line := range strings.Split(string(body), "\n") {
+	for line := range strings.SplitSeq(string(body), "\n") {
 		if value, found := strings.CutPrefix(strings.TrimSpace(line), "colo="); found {
 			return validColo(value)
 		}

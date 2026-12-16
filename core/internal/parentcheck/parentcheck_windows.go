@@ -27,7 +27,7 @@ func getDrivePath(devicePath string) string {
 
 	var drives []string
 	start := 0
-	for i := 0; i < len(buf); i++ {
+	for i := range buf {
 		if buf[i] == 0 {
 			if i == start {
 				break
@@ -52,8 +52,8 @@ func getDrivePath(devicePath string) string {
 
 		targetDevice := windows.UTF16ToString(targetBuf)
 
-		if strings.HasPrefix(devicePath, targetDevice) {
-			return drive + strings.TrimPrefix(devicePath, targetDevice)
+		if after, ok := strings.CutPrefix(devicePath, targetDevice); ok {
+			return drive + after
 		}
 	}
 

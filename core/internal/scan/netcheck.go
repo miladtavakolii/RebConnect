@@ -94,7 +94,7 @@ func queryResolver(ctx context.Context, egress Egress, resolver netip.AddrPort, 
 	_, _ = rand.Read(random[:])
 	id := binary.BigEndian.Uint16(random[:])
 	query, err := (&dnsmessage.Message{
-		Header:    dnsmessage.Header{ID: id, RecursionDesired: true},
+		ID: id, RecursionDesired: true,
 		Questions: []dnsmessage.Question{question},
 	}).Pack()
 	if err != nil {

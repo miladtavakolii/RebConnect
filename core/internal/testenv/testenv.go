@@ -4,6 +4,7 @@ package testenv
 import (
 	"context"
 	"net/netip"
+	"slices"
 
 	"RebCore/internal/probe"
 	"RebCore/internal/xray"
@@ -50,8 +51,8 @@ func Prepare[B probe.Box](request Request, egress func() (string, uint32),
 
 	var cleanups []func()
 	unwind := func() {
-		for i := len(cleanups) - 1; i >= 0; i-- {
-			cleanups[i]()
+		for _, cleanup := range slices.Backward(cleanups) {
+			cleanup()
 		}
 	}
 

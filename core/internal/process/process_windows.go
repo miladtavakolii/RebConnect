@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"runtime"
+	"slices"
 	"strings"
 	"sync"
 	"syscall"
@@ -450,10 +451,8 @@ func candidateSessions() []uint32 {
 		if id == 0 || id == 0xFFFFFFFF {
 			return
 		}
-		for _, seen := range out {
-			if seen == id {
-				return
-			}
+		if slices.Contains(out, id) {
+			return
 		}
 		out = append(out, id)
 	}

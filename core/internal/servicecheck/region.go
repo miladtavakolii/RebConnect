@@ -24,7 +24,7 @@ var (
 )
 
 func init() {
-	for _, entry := range strings.Fields(isoCountries) {
+	for entry := range strings.FieldsSeq(isoCountries) {
 		alpha3To2[entry[:3]] = entry[3:]
 		alpha2[entry[3:]] = true
 	}

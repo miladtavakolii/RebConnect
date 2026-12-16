@@ -3,6 +3,7 @@ package servicecheck
 import (
 	"fmt"
 	"net/http"
+	"slices"
 	"strconv"
 )
 
@@ -30,8 +31,8 @@ type Outcome struct {
 // Evaluate turns a check's responses (indexed like Requests; nil = not sent) into an outcome:
 // the first matching rule decides, then a known region outside the service's coverage overrides it.
 func (c *Check) Evaluate(responses []*Response) Outcome {
-	out := Outcome{ID: c.ID, Name: c.Name, Category: c.Category}
-	out.Region = c.region(responses)
+	out := Outcome{ID: c.ID, Name: c.Name, Category: c.Category,
+		Region: c.region(responses)}
 	for _, r := range c.Rules {
 		if r.matches(responses) {
 			out.Status = r.result
@@ -134,13 +135,7 @@ func (c *condition) matches(responses []*Response) bool {
 		return false
 	}
 	for _, h := range c.headers {
-		matched := false
-		for _, value := range r.Header.Values(h.name) {
-			if h.match.MatchString(value) {
-				matched = true
-				break
-			}
-		}
+		matched := slices.ContainsFunc(r.Header.Values(h.name), h.match.MatchString)
 		if !matched {
 			return false
 		}

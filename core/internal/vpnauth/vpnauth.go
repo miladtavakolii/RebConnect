@@ -125,8 +125,8 @@ func errorIsAuthFailure(text string) bool {
 }
 
 func errorHasSegment(text string, want string) bool {
-	for _, joined := range strings.Split(text, " | ") {
-		for _, segment := range strings.Split(joined, ": ") {
+	for joined := range strings.SplitSeq(text, " | ") {
+		for segment := range strings.SplitSeq(joined, ": ") {
 			if strings.TrimLeft(segment, "(") == want {
 				return true
 			}
@@ -383,11 +383,9 @@ func Collect(ctx context.Context, boxCtx context.Context, tags []string, timeout
 			out[idx] = &Status{Tag: tag, Error: err.Error()}
 			continue
 		}
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			out[idx] = Await(ctx, endpoint, timeout)
-		}()
+		})
 	}
 	wg.Wait()
 	return out
