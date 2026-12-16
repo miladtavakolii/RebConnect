@@ -1,4 +1,5 @@
 #include <QEventLoop>
+#include "include/ui/mainWindow/MainWindowInternal.h"
 #include <QLibrary>
 #include <QPointer>
 #include <QWindow>

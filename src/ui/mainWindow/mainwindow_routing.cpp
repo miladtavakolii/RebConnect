@@ -1,4 +1,5 @@
 #include "include/ui/mainwindow.h"
+#include "include/configs/ExitThrough.h"
 
 #include <QAction>
 #include <QApplication>

@@ -1,4 +1,5 @@
 #include "include/ui/mainwindow.h"
+#include "include/ui/mainWindow/MainWindowInternal.h"
 
 #include <QApplication>
 #include <QClipboard>
