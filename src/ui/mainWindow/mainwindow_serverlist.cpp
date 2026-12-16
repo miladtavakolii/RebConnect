@@ -3,12 +3,14 @@
 
 #include <QApplication>
 #include <QClipboard>
+#include <QScopedValueRollback>
 #include <QItemSelectionModel>
 #include <QMenu>
 #include <QVBoxLayout>
 
 #include "include/database/GroupsRepo.h"
 #include "include/global/RunningProfiles.hpp"
+#include "include/ui/mainWindow/MainWindowInternal.h"
 #include "include/ui/utils/ProfilesFilterProxyModel.h"
 #include "include/ui/utils/ProfilesTableModel.h"
 #include "include/ui/utils/LucideIcon.h"

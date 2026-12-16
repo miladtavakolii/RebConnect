@@ -21,6 +21,7 @@
 #include <QVBoxLayout>
 #include <functional>
 
+#include "include/configs/ExitThrough.h"
 #include "include/database/GroupsRepo.h"
 #include "include/database/ProfilesRepo.h"
 #include "include/database/RoutesRepo.h"

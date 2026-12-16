@@ -1,6 +1,7 @@
 #include "include/ui/widget/SettingsPage.h"
 #include <QApplication>
 
+#include <QApplication>
 #include <QAbstractButton>
 #include <QComboBox>
 #include <QStyleFactory>

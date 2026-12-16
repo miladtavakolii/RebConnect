@@ -22,6 +22,7 @@
 #include <QToolButton>
 #include <QLineEdit>
 #include <QShortcut>
+#include "include/ui/mainWindow/MainWindowInternal.h"
 #include "include/engine/EditLocks.h"
 #include "include/engine/services/SettingsService.h"
 #include "include/global/Utils.hpp"
