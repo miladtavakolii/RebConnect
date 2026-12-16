@@ -12745,12 +12745,8 @@ Direct: %2</source>
 
 Windows then ignores the adapter binding that keeps RebConnect&apos;s own connections out of the Tun, so they loop back into it and fail.
 
-To fix this, share the hotspot from the throne-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
-        <translation>IPv4 转发在网络适配器 &quot;%1&quot; 上开启，这通常是因为“移动热点”或“Internet 连接共享”功能共享它。
-
-然后，导致 Windows 忽略旨在阻止 RebConnect 自身的连接进入 Tun 模式的适配器绑定，从而使流量回环到其本身而导致连接失败。
-
-要修复这个问题，从 throne-tun 适配器而不是 &quot;%1&quot; 中共享热点 (设置&gt; 移动热点 &gt; 共享我的互联网连接来自)，或者在运行 Tun 模式时关闭热点。</translation>
+To fix this, share the hotspot from the rebconnect-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>After Tun stopped, RebConnect could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
@@ -16005,16 +16001,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>该辅助程序是用无效参数启动的。</translation>
     </message>
     <message>
-        <source>Could not copy ThroneCore into its protected folder.</source>
-        <translation>无法复制 ThroneCore 到其保护的文件夹中。</translation>
+        <source>Could not copy RebConnectCore into its protected folder.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Could not register the scheduled task that starts ThroneCore as administrator.</source>
-        <translation>无法注册以管理员权限启动 ThroneCore 的计划任务。</translation>
+        <source>Could not register the scheduled task that starts RebConnectCore as administrator.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Could not remove the scheduled task or the protected copy of ThroneCore.</source>
-        <translation>无法删除计划任务或 ThroneCore 的受保护副本。</translation>
+        <source>Could not remove the scheduled task or the protected copy of RebConnectCore.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Could not prepare or start the updater.</source>

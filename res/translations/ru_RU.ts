@@ -12085,20 +12085,16 @@ Deleted %5 Profiles:
         <translation>Пересылка IPv4 нарушает работу режима Tun</translation>
     </message>
     <message>
-        <source>System DNS not restored</source>
-        <translation>Системный DNS не восстановлен</translation>
-    </message>
-    <message>
         <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
 
 Windows then ignores the adapter binding that keeps RebConnect&apos;s own connections out of the Tun, so they loop back into it and fail.
 
-To fix this, share the hotspot from the throne-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
-        <translation>Для сетевого адаптера «%1» включена пересылка IPv4 — обычно потому, что через него раздаёт интернет мобильный хот-спот или общий доступ к подключению к Интернету (ICS).
-
-В этом случае Windows игнорирует привязку к адаптеру, которая не пускает собственные подключения RebConnect в Tun, поэтому они зацикливаются обратно в него и не работают.
-
-Чтобы это исправить, раздавайте хот-спот с адаптера throne-tun вместо «%1» (Параметры &gt; Мобильный хот-спот &gt; Совместное использование подключения к Интернету) или отключайте хот-спот на время работы в режиме Tun.</translation>
+To fix this, share the hotspot from the rebconnect-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>System DNS not restored</source>
+        <translation>Системный DNS не восстановлен</translation>
     </message>
     <message>
         <source>After Tun stopped, RebConnect could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
@@ -16139,16 +16135,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Вспомогательный процесс запущен с неверными аргументами.</translation>
     </message>
     <message>
-        <source>Could not copy ThroneCore into its protected folder.</source>
-        <translation>Не удалось скопировать ThroneCore в защищённую папку.</translation>
+        <source>Could not copy RebConnectCore into its protected folder.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Could not register the scheduled task that starts ThroneCore as administrator.</source>
-        <translation>Не удалось зарегистрировать задачу планировщика, запускающую ThroneCore от имени администратора.</translation>
+        <source>Could not register the scheduled task that starts RebConnectCore as administrator.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Could not remove the scheduled task or the protected copy of ThroneCore.</source>
-        <translation>Не удалось удалить задачу планировщика или защищённую копию ThroneCore.</translation>
+        <source>Could not remove the scheduled task or the protected copy of RebConnectCore.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Could not prepare or start the updater.</source>

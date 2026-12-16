@@ -12930,12 +12930,8 @@ Direct: %2</source>
 
 Windows then ignores the adapter binding that keeps RebConnect&apos;s own connections out of the Tun, so they loop back into it and fail.
 
-To fix this, share the hotspot from the throne-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
-        <translation>إعادة توجيه IPv4 مفعّلة لمحوِّل الشبكة &quot;%1&quot;، ويحدث ذلك عادةً بسبب مشاركة نقطة الاتصال المحمولة أو مشاركة الاتصال بالإنترنت لهذا المحوِّل.
-
-عندها يتجاهل Windows ربط المحوِّل الذي يُبقي اتصالات RebConnect نفسها خارج Tun، فتعود هذه الاتصالات إلى Tun وتفشل.
-
-لإصلاح ذلك، شارِك نقطة الاتصال من محوِّل throne-tun بدلًا من &quot;%1&quot; (الإعدادات &gt; نقطة الاتصال المحمولة &gt; مشاركة اتصالي بالإنترنت من)، أو أوقف نقطة الاتصال أثناء استخدام وضع Tun.</translation>
+To fix this, share the hotspot from the rebconnect-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>After Tun stopped, RebConnect could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
@@ -16340,16 +16336,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>بدأ المساعد بوسائط غير صالحة.</translation>
     </message>
     <message>
-        <source>Could not copy ThroneCore into its protected folder.</source>
-        <translation>تعذّر نسخ ThroneCore إلى المجلد المحمي الخاص به.</translation>
+        <source>Could not copy RebConnectCore into its protected folder.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Could not register the scheduled task that starts ThroneCore as administrator.</source>
-        <translation>تعذّر إنشاء المهمة المجدولة التي تشغّل ThroneCore بصلاحيات المسؤول.</translation>
+        <source>Could not register the scheduled task that starts RebConnectCore as administrator.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Could not remove the scheduled task or the protected copy of ThroneCore.</source>
-        <translation>تعذّر حذف المهمة المجدولة أو النسخة المحمية من ThroneCore.</translation>
+        <source>Could not remove the scheduled task or the protected copy of RebConnectCore.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Could not prepare or start the updater.</source>

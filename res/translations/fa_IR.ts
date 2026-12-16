@@ -11895,18 +11895,6 @@ Direct: %2</source>
         <translation type="unfinished">تغییر %1:</translation>
     </message>
     <message>
-        <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
-
-Windows then ignores the adapter binding that keeps RebConnect&apos;s own connections out of the Tun, so they loop back into it and fail.
-
-To fix this, share the hotspot from the throne-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
-        <translation>فورواردینگ IPv4 برای آداپتور شبکهٔ «%1» روشن است، معمولاً چون هات‌اسپات موبایل یا اشتراک‌گذاری اتصال اینترنت (ICS) آن را به اشتراک گذاشته است.
-
-در این حالت ویندوز بایند شدن به آداپتور را که اتصال‌های خود RebConnect را بیرون از Tun نگه می‌دارد نادیده می‌گیرد، پس این اتصال‌ها دوباره وارد Tun می‌شوند و شکست می‌خورند.
-
-برای رفع این مشکل، هات‌اسپات را به‌جای «%1» از آداپتور throne-tun به اشتراک بگذارید (Settings &gt; Mobile hotspot &gt; Share my internet connection from)، یا هنگام استفاده از حالت Tun هات‌اسپات را خاموش کنید.</translation>
-    </message>
-    <message>
         <source>After Tun stopped, RebConnect could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
 
 RebConnect keeps retrying in the background, and restarting RebConnect retries as well.</source>
@@ -12328,6 +12316,14 @@ RebConnect در پس‌زمینه دوباره تلاش می‌کند و راه�
     </message>
     <message>
         <source>IPv4 forwarding breaks Tun mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
+
+Windows then ignores the adapter binding that keeps RebConnect&apos;s own connections out of the Tun, so they loop back into it and fail.
+
+To fix this, share the hotspot from the rebconnect-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -15970,16 +15966,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>برنامهٔ کمکی با آرگومان‌های نامعتبر اجرا شد.</translation>
     </message>
     <message>
-        <source>Could not copy ThroneCore into its protected folder.</source>
-        <translation>کپی ThroneCore در پوشهٔ محافظت‌شده ممکن نشد.</translation>
+        <source>Could not copy RebConnectCore into its protected folder.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Could not register the scheduled task that starts ThroneCore as administrator.</source>
-        <translation>ثبت وظیفهٔ زمان‌بندی‌شده‌ای که ThroneCore را با دسترسی مدیر اجرا می‌کند ممکن نشد.</translation>
+        <source>Could not register the scheduled task that starts RebConnectCore as administrator.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Could not remove the scheduled task or the protected copy of ThroneCore.</source>
-        <translation>حذف وظیفهٔ زمان‌بندی‌شده یا نسخهٔ محافظت‌شدهٔ ThroneCore ممکن نشد.</translation>
+        <source>Could not remove the scheduled task or the protected copy of RebConnectCore.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Could not prepare or start the updater.</source>
