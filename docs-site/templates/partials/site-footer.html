@@ -1,0 +1,43 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="{{ base_url }}/images/rebconnect-logo.webp" alt="" width="34" height="34">
+      <b>RebConnect</b>
+      <p>{{ "ui.footer_tagline" | t }}</p>
+    </div>
+    <nav class="footer-col" aria-label="{{ "ui.footer_docs" | t }}">
+      <h3>{{ "ui.footer_docs" | t }}</h3>
+      <ul>
+        <li><a href="{{ base_url }}{{ lang_prefix }}/get_started/">{{ "ui.get_started" | t }}</a></li>
+        <li><a href="{{ base_url }}{{ lang_prefix }}/get_started/configuration/">{{ "ui.footer_quick_start" | t }}</a></li>
+        <li><a href="{{ base_url }}{{ lang_prefix }}/guides/subscriptions/">{{ "ui.footer_subscriptions" | t }}</a></li>
+        <li><a href="{{ base_url }}{{ lang_prefix }}/guides/routing/">{{ "ui.footer_routing" | t }}</a></li>
+        <li><a href="{{ base_url }}{{ lang_prefix }}/get_started/downloads/">{{ "ui.downloads" | t }}</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="{{ "ui.footer_project" | t }}">
+      <h3>{{ "ui.footer_project" | t }}</h3>
+      <ul>
+        <li><a href="https://github.com/rebeccapanel/RebConnect" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/rebeccapanel/RebConnect/releases" target="_blank" rel="noopener noreferrer">{{ "ui.all_releases" | t }}</a></li>
+        <li><a href="{{ base_url }}{{ lang_prefix }}/reference/protocols/">{{ "ui.footer_protocols" | t }}</a></li>
+        <li><a href="{{ base_url }}{{ lang_prefix }}/reference/headless/">{{ "ui.footer_headless" | t }}</a></li>
+        <li><a href="https://github.com/rebeccapanel/Rebecca" target="_blank" rel="noopener noreferrer">Rebecca</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="{{ "ui.footer_help" | t }}">
+      <h3>{{ "ui.footer_help" | t }}</h3>
+      <ul>
+        <li><a href="{{ base_url }}{{ lang_prefix }}/help/faq/">{{ "ui.footer_faq" | t }}</a></li>
+        <li><a href="{{ base_url }}{{ lang_prefix }}/help/troubleshooting/">{{ "ui.footer_troubleshooting" | t }}</a></li>
+        <li><a href="https://github.com/rebeccapanel/RebConnect/issues" target="_blank" rel="noopener noreferrer">{{ "ui.footer_issues" | t }}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-base">
+    <span class="route-dots" aria-hidden="true">
+      <i style="--c:#4f9bff"></i><i style="--c:#4ac78e"></i><i style="--c:#a9a7a3"></i><i style="--c:#e8b860"></i><i style="--c:#f06e6e"></i>
+    </span>
+    <span>RebConnect · {{ "ui.footer_license" | t }}</span>
+  </div>
+</footer>

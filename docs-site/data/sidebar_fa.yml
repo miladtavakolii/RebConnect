@@ -10,19 +10,52 @@
       url: /get_started/downloads/
     - title: "شروع سریع"
       url: /get_started/configuration/
+    - title: "پنجرهٔ برنامه"
+      url: /get_started/interface/
 - title: "راهنماها"
   section: guides
   items:
     - title: "نمای کلی"
       url: /guides/
-    - title: "مسیریابی"
-      url: /guides/routing/
+    - title: "اشتراک‌ها"
+      url: /guides/subscriptions/
+    - title: "پروفایل‌ها و تست"
+      url: /guides/profiles/
+    - title: "دستورالعمل‌های عملی"
+      url: /guides/recipes/
     - title: "پروکسی سیستمی و حالت Tun"
       url: /guides/proxy_modes/
+    - title: "مسیریابی"
+      url: /guides/routing/
+    - title: "قانون‌های مسیریابی"
+      url: /guides/routing_rules/
+    - title: "DNS، WARP و فهرست‌های IP"
+      url: /guides/dns_warp/
+    - title: "تنظیمات"
+      url: /guides/settings/
+    - title: "شورتکات‌ها و پالت فرمان"
+      url: /guides/shortcuts/
+    - title: "اتصال‌ها، لاگ و ترافیک"
+      url: /guides/connections_logs/
+    - title: "OTP و پشتیبان‌گیری"
+      url: /guides/otp_backup/
     - title: "کیل‌سوییچ"
       url: /guides/kill_switch/
     - title: "اجرا همراه سیستم"
       url: /guides/startup/
+- title: "مرجع"
+  section: reference
+  items:
+    - title: "نمای کلی"
+      url: /reference/
+    - title: "پروتکل‌ها"
+      url: /reference/protocols/
+    - title: "بدون رابط، API و رابط وب"
+      url: /reference/headless/
+    - title: "برای ارائه‌دهنده‌ها و پنل‌ها"
+      url: /reference/providers/
+    - title: "داده، پورت‌ها و حریم خصوصی"
+      url: /reference/trust/
 - title: "راهنما"
   section: help
   items:
@@ -30,3 +63,5 @@
       url: /help/
     - title: "پرسش‌های متداول"
       url: /help/faq/
+    - title: "رفع اشکال"
+      url: /help/troubleshooting/

@@ -1,100 +1,107 @@
 +++
 title = "RebConnect"
-description = "کلاینت پروکسی دسکتاپ؛ چندپلتفرمی و مبتنی بر sing-box و Xray-core."
+description = "کلاینت پروکسی دسکتاپ با اشتراک، مسیریابی مبتنی بر قانون، پروکسی سیستمی و حالت Tun، با موتور sing-box و Xray-core."
 template = "landing"
 +++
 
 <!-- no blank lines inside a section: CommonMark ends an HTML block at the first blank line -->
-<section class="hero hero-tilt">
-  <div class="hero-sentinel" aria-hidden="true"></div>
-  <div class="tilt-bg" aria-hidden="true"><div class="tilt-grid"><img src="../images/screens/routing.png" alt="" loading="eager"><img src="../images/screens/settings.png" alt="" loading="eager"><img src="../images/screens/subscriptions.png" alt="" loading="eager"><img src="../images/screens/home.png" alt="" loading="eager"><img src="../images/screens/settings.png" alt="" loading="eager"><img src="../images/screens/routing.png" alt="" loading="eager"><img src="../images/screens/home.png" alt="" loading="eager"><img src="../images/screens/subscriptions.png" alt="" loading="eager"><img src="../images/screens/routing.png" alt="" loading="eager"></div></div>
-  <div class="hero-inner hero-center">
+<section class="hero">
+  <div class="hero-inner">
     <div class="hero-copy">
-      <span class="hero-badge">متن‌باز · Windows · Linux · macOS</span>
-      <h1>یک کلاینت برای <em>هر اتصال</em>.</h1>
-      <p class="hero-sub">اشتراک‌ها، مسیریابی مبتنی بر قانون، پروکسی سیستمی و حالت Tun، با موتور sing-box و Xray-core.</p>
+      <span class="hero-eyebrow">متن‌باز · Windows · Linux · macOS</span>
+      <h1>هر اتصال،<br><em>از مسیر دلخواه شما</em>.</h1>
+      <p class="hero-sub">RebConnect کلاینت پروکسی دسکتاپی است که با موتورهای <bdi>sing-box</bdi> و <bdi>Xray-core</bdi> کار می‌کند. یک بار اشتراک را اضافه کنید، تأخیر و کشور خروجی همهٔ کانفیگ‌ها را بسنجید و بعد سایت‌به‌سایت و برنامه‌به‌برنامه تعیین کنید چه چیزی از پروکسی بگذرد، چه چیزی مستقیم برود و چه چیزی اصلاً بیرون نرود.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="../get_started/">
-          شروع کار
-          <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="../get_started/downloads/">
-          دانلودها
-        </a>
+        <a class="btn btn-primary" href="./get_started/configuration/">شروع کار<svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></a>
+        <a class="btn btn-ghost" href="./get_started/downloads/">دانلود</a>
       </div>
+      <p class="hero-note">رایگان تحت مجوز <b>GPL-3.0</b> · با <b>هر ارائه‌دهنده و پنلی</b> کار می‌کند، از جمله Rebecca</p>
     </div>
-    <div class="tilt-front"><img src="../images/screens/home.png" alt="صفحهٔ اصلی RebConnect" width="1000" loading="eager"></div>
+    <figure class="hero-shot">
+      <img src="../images/screens/home.webp" alt="صفحهٔ اصلی RebConnect با کارت اتصال و گروه کانفیگ‌ها" width="1040" height="720" loading="eager">
+      <figcaption>Home — اتصال، System Proxy، Tun Mode و مسیریابی در یک کارت</figcaption>
+    </figure>
+  </div>
+  <div class="route-strip" aria-label="ترافیک کجا می‌تواند برود">
+    <div class="route-line"></div>
+    <div class="route-exits">
+      <div class="route-exit"><b>پروکسی</b><span>از کانفیگی که انتخاب کرده‌اید</span></div>
+      <div class="route-exit"><b>کانفیگ دوم</b><span>سایت یا برنامهٔ انتخابی، در همان هسته</span></div>
+      <div class="route-exit"><b>مستقیم</b><span>سایت‌های داخلی، داخلی و سریع می‌مانند</span></div>
+      <div class="route-exit"><b>WARP</b><span>خروج از Cloudflare به‌جای سرور</span></div>
+      <div class="route-exit"><b>مسدود</b><span>تبلیغات و ردیاب‌ها اصلاً وصل نمی‌شوند</span></div>
+    </div>
   </div>
 </section>
-<!-- no blank lines inside a section -->
 <section class="stats">
-  <div><b>20+</b><span>پروتکل</span></div>
+  <div><b>32</b><span>نوع پروفایل برای افزودن دستی</span></div>
   <div><b>2</b><span>هسته: sing-box و Xray</span></div>
   <div><b>3</b><span>سیستم‌عامل دسکتاپ</span></div>
-  <div><b>5</b><span>زبان رابط</span></div>
+  <div><b>5</b><span>زبان رابط کاربری، از جمله فارسی</span></div>
 </section>
 <section class="row">
-  <div class="row-text"><span class="eyebrow">مسیریابی</span><h2>تعیین کنید هر درخواست به کجا برود</h2><p>پروفایل مسیریابی فهرستی از قانون‌هاست: این سایت از پروکسی بگذرد، آن یکی مستقیم برود، تبلیغات مسدود شود. از پروفایل آمادهٔ چین، ایران یا روسیه شروع کنید یا با ویرایشگر قانون پروفایل خودتان را بنویسید. ابزار «Route lookup» پیش از اتصال نشان می‌دهد یک میزبان با کدام قانون جور می‌شود.</p><a class="text-link" href="../guides/routing/">خواندن راهنمای مسیریابی →</a></div>
-  <div class="row-shot"><img src="../images/screens/routing.png" alt="مسیریابی" loading="lazy"></div>
+  <div class="row-text"><span class="eyebrow">اشتراک‌ها</span><h2>یک بار اضافه کنید؛ خودش به‌روز می‌ماند.</h2><p>لینک اشتراک را بچسبانید تا به گروهی تبدیل شود که طبق زمان‌بندی خودش تازه می‌شود. بعد از هر به‌روزرسانی دقیقاً می‌بینید چه چیزی اضافه، عوض یا حذف شده است. فیلترها فقط کشورها و پروتکل‌های دلخواه را نگه می‌دارند و کارت اشتراک مصرف، انقضا و اطلاعیهٔ ارائه‌دهنده را نشان می‌دهد.</p><a class="text-link" href="./guides/subscriptions/">راهنمای اشتراک‌ها ←</a></div>
+  <figure class="row-shot"><img src="../images/screens/subscriptions.webp" alt="صفحهٔ اشتراک‌ها و گروه‌ها" loading="lazy"><figcaption>Subscriptions — گروه‌ها، وضعیت به‌روزرسانی و تنظیمات</figcaption></figure>
 </section>
 <section class="row rev">
-  <div class="row-text"><span class="eyebrow">دو کانفیگ، یک هسته</span><h2>هم‌زمان از بیش از یک سرور استفاده کنید</h2><p>حالت Tun را روی کانفیگ X نگه دارید و باز هم یک سایت، یک محدودهٔ آدرس یا یک برنامه را از کانفیگ Z عبور دهید. هر دو داخل یک هسته اجرا می‌شوند، پس فرایند دومی برای راه‌اندازی، نظارت یا ری‌استارت نیست. قانون را در چهار کلیک از صفحهٔ Routing اضافه کنید.</p><a class="text-link" href="../guides/routing/#other-configs">چطور کار می‌کند →</a></div>
-  <div class="row-shot"><img src="../images/screens/home.png" alt="دو کانفیگ، یک هسته" loading="lazy"></div>
+  <div class="row-text"><span class="eyebrow">مسیریابی</span><h2>تعیین کنید هر درخواست به کجا برود</h2><p>پروفایل مسیریابی فهرستی از قانون‌هاست: این سایت از پروکسی، آن یکی مستقیم، تبلیغات مسدود و یک برنامه از کانفیگ دوم. از پروفایل آمادهٔ ایران، چین یا روسیه شروع کنید، برای ورودی‌های ساده از فهرست‌های سریع استفاده کنید یا ویرایشگر قانون را برای پورت، برنامه، rule-set و بیشتر باز کنید. Route lookup پیش از اتصال نشان می‌دهد یک میزبان با کدام قانون جور می‌شود.</p><a class="text-link" href="./guides/routing/">راهنمای مسیریابی ←</a></div>
+  <figure class="row-shot"><img src="../images/screens/routing.webp" alt="صفحهٔ مسیریابی با پروفایل‌ها و گزینه‌ها" loading="lazy"><figcaption>Routing — پروفایل‌ها، دانلود آماده و گزینه‌ها</figcaption></figure>
 </section>
 <section class="row">
-  <div class="row-text"><span class="eyebrow">اشتراک‌ها</span><h2>یک بار اضافه کنید، همیشه به‌روز بمانید</h2><p>لینک اشتراک را بچسبانید تا RebConnect آن را به یک گروه تبدیل کند. گروه‌ها خودشان تازه می‌شوند و بعد از هر به‌روزرسانی نشان می‌دهند چه چیزی اضافه، عوض یا حذف شده است. تأخیر کل گروه را تست کنید و بعد از پایان تست کشور هر خروجی را با پرچم ببینید.</p><a class="text-link" href="../get_started/configuration/">شروع سریع →</a></div>
-  <div class="row-shot"><img src="../images/screens/subscriptions.png" alt="اشتراک‌ها" loading="lazy"></div>
+  <div class="row-text"><span class="eyebrow">تست</span><h2>بدانید کدام کانفیگ واقعاً خوب است</h2><p>یک تست تأخیر واقعی را از داخل پروفایل می‌سنجد، آی‌پی و کشور خروجی را پیدا می‌کند و می‌تواند بررسی کند ChatGPT، Netflix، YouTube Premium و سرویس‌های دیگر از آن خروجی کار می‌کنند یا نه. تست سرعت، تست ترکیبی مرحله‌ای و انتخاب‌گر خودکاری که سریع‌ترین پروفایل را آماده نگه می‌دارد هم داخل برنامه است.</p><a class="text-link" href="./guides/profiles/#testing">تست و انتخاب‌گر خودکار ←</a></div>
+  <figure class="row-shot"><img src="../images/screens/home-profiles.webp" alt="فهرست کانفیگ‌ها با پرچم و نتیجهٔ تأخیر" loading="lazy"><figcaption>کانفیگ‌ها با پرچم کشور و نتیجهٔ تأخیر</figcaption></figure>
 </section>
 <section class="row rev">
-  <div class="row-text"><span class="eyebrow">تنظیمات</span><h2>کنترل‌های کوچک برای چیزهای مهم</h2><p>کیل‌سوییچ، اجرا همراه سیستم، به‌خاطر سپردن آخرین پروفایل، اجازه به دستگاه‌های دیگر شبکه: هر کدام یک سوییچ در Settings است. تم را انتخاب کنید و میان فهرست کارتی و جدول با مرتب‌سازی، فیلتر و ستون‌های دلخواه یکی را بردارید.</p><a class="text-link" href="../guides/startup/">اجرا همراه سیستم →</a></div>
-  <div class="row-shot"><img src="../images/screens/settings.png" alt="تنظیمات" loading="lazy"></div>
+  <div class="row-text"><span class="eyebrow">تنظیمات</span><h2>کنترل‌های کوچک، گزینه‌های عمیق</h2><p>کیل‌سوییچ، اجرا همراه سیستم، به‌خاطر سپردن آخرین پروفایل و اجازه به دستگاه‌های دیگر؛ هر کدام یک سوییچ است. زیر آن، Basic Settings پورت شنود، آدرس‌های تست، درخواست‌های اشتراک، DNS، گواهی‌ها و پشتیبان‌گیری را دارد و همه با Ctrl+K قابل جستجوست.</p><a class="text-link" href="./guides/settings/">توضیح تک‌تک تنظیمات ←</a></div>
+  <figure class="row-shot"><img src="../images/screens/settings.webp" alt="صفحهٔ تنظیمات" loading="lazy"><figcaption>Settings — ظاهر، عمومی، شبکه، ابزارها و درباره</figcaption></figure>
 </section>
 <section class="lp">
-  <div class="lp-head"><h2>دو راه برای اتصال</h2><p>یکی را روشن کنید، یا هر دو را با هم.</p></div>
+  <div class="lp-head"><span class="eyebrow">دو راه ورود</span><h2>System Proxy، Tun Mode یا هر دو</h2><p>یکی را روشن کنید یا هر دو را با هم. قانون‌های مسیریابی در هر دو حالت اعمال می‌شوند.</p></div>
   <div class="cards two">
-    <div class="card"><h3>پروکسی سیستمی</h3><p>پروکسی سیستم‌عامل را روی RebConnect تنظیم می‌کند. مرورگرها و هر برنامه‌ای که از پروکسی سیستم پیروی کند از آن می‌گذرد. سبک است و دسترسی ویژه نمی‌خواهد.</p></div>
-    <div class="card"><h3>حالت Tun</h3><p>یک آداپتور شبکهٔ مجازی می‌سازد و ترافیک کل رایانه را عبور می‌دهد: بازی‌ها، ابزارهای خط فرمان، DNS و برنامه‌هایی که تنظیمات پروکسی را نادیده می‌گیرند. دسترسی ادمین یا root لازم دارد.</p></div>
+    <div class="card"><h3>System Proxy</h3><p>پروکسی سیستم‌عامل را روی RebConnect تنظیم می‌کند. مرورگرها و هر برنامه‌ای که از پروکسی سیستم پیروی کند از آن می‌گذرد. سبک، فوری و بدون دسترسی ادمین.</p><span class="card-link"><a class="text-link" href="./guides/proxy_modes/">مقایسهٔ حالت‌ها ←</a></span></div>
+    <div class="card"><h3>Tun Mode</h3><p>یک آداپتور شبکهٔ مجازی ترافیک کل رایانه را عبور می‌دهد: بازی‌ها، ابزارهای خط فرمان، DNS و برنامه‌هایی که تنظیمات پروکسی را نادیده می‌گیرند. یک بار دسترسی ادمین یا root لازم دارد.</p><span class="card-link"><a class="text-link" href="./guides/proxy_modes/#tun">Tun چطور کار می‌کند ←</a></span></div>
   </div>
 </section>
 <section class="band">
-  <div class="band-inner"><span class="eyebrow">کیل‌سوییچ</span><h2>اگر تونل قطع شود، چیزی نشت نمی‌کند.</h2><p>وقتی کیل‌سوییچ روشن است، RebConnect هر اتصالی را که از آن عبور نکند مسدود می‌کند، حتی وقتی هیچ پروفایلی اجرا نمی‌شود. برای سایت‌ها و سرویس‌های حساس، قطع شدن اتصال یعنی بی‌اتصال شدن، نه لو رفتن آدرس واقعی شما.</p><a class="text-link" href="../guides/kill_switch/">دربارهٔ کیل‌سوییچ بخوانید →</a></div>
+  <div class="band-inner"><span class="eyebrow">کیل‌سوییچ</span><h2>اگر تونل قطع شود، چیزی نشت نمی‌کند.</h2><p>وقتی کیل‌سوییچ روشن است، RebConnect هر اتصالی را که از آن عبور نکند مسدود می‌کند، حتی وقتی هیچ پروفایلی اجرا نمی‌شود. برای سایت‌ها و سرویس‌های حساس، قطع شدن اتصال یعنی بی‌اتصال شدن، نه لو رفتن آدرس واقعی شما.</p><a class="text-link" href="./guides/kill_switch/">دربارهٔ کیل‌سوییچ بخوانید ←</a></div>
 </section>
 <section class="lp">
-  <div class="lp-head"><h2>و جزئیات کوچک</h2></div>
+  <div class="lp-head"><span class="eyebrow">و بقیهٔ چیزها</span><h2>جزئیات کوچک هم پوشش داده شده‌اند</h2></div>
   <div class="cards">
-    <div class="card"><h3>همان‌جا که بودید</h3><p>همراه سیستم اجرا شود و به آخرین کانفیگ در آخرین حالت وصل شود.</p></div>
-    <div class="card"><h3>اتصال‌های زنده</h3><p>ببینید کدام برنامه با کدام سایت صحبت می‌کند، با آیکون هر مقصد.</p></div>
-    <div class="card"><h3>Cloudflare WARP</h3><p>با یک سوییچ در صفحهٔ Routing به‌جای سرور از WARP خارج شوید.</p></div>
-    <div class="card"><h3>تأخیر و کشور خروجی</h3><p>یک کانفیگ را تست کنید و ببینید ترافیکش واقعاً از کجا بیرون می‌آید.</p></div>
-    <div class="card"><h3>شورتکات‌ها</h3><p>بیشتر کارها شورتکاتی دارند که می‌توانید عوضش کنید، و پنجره همان لحظهٔ باز شدن فوکوس می‌گیرد.</p></div>
-    <div class="card"><h3>پنج زبان</h3><p>English، فارسی، العربية، Русский و 简体中文.</p></div>
+    <a class="card" href="./guides/connections_logs/"><h3>اتصال‌های زنده</h3><p>ببینید کدام برنامه با کدام سایت صحبت می‌کند و با کدام قانون جور شده؛ همان‌جا مسیرش را عوض یا قطعش کنید.</p></a>
+    <a class="card" href="./guides/dns_warp/"><h3>DNS و WARP</h3><p>DNS راه‌دور و مستقیم، FakeIP، WARP کلادفلر در سه حالت و یابندهٔ اندپوینت سالم WARP.</p></a>
+    <a class="card" href="./guides/otp_backup/"><h3>مدیر OTP</h3><p>احراز هویت داخلی برای کدهای TOTP و HOTP، با ورود QR و کپی یک‌کلیکی از سینی سیستم.</p></a>
+    <a class="card" href="./guides/shortcuts/"><h3>شورتکات و پالت فرمان</h3><p>Ctrl+K هر فرمان و تنظیمی را پیدا می‌کند. هات‌کی‌های سراسری و شورتکات‌های داخلی قابل تغییرند.</p></a>
+    <a class="card" href="./guides/otp_backup/#backup"><h3>پشتیبان و WebDAV</h3><p>از پروفایل‌ها، مسیریابی، تنظیمات و OTP در فایل یا سرور WebDAV خودتان پشتیبان بگیرید.</p></a>
+    <a class="card" href="./reference/headless/"><h3>بدون رابط و API</h3><p>روی سرور یا روتر بدون پنجره اجرا کنید و با API یا رابط وب کنترلش کنید.</p></a>
   </div>
 </section>
 <section class="lp">
-  <div class="lp-head"><h2>سه قدم</h2></div>
+  <div class="lp-head"><span class="eyebrow">شروع سریع</span><h2>سه قدم تا اتصال</h2></div>
   <div class="cards">
-    <div class="card"><span class="num">1</span><h3>افزودن</h3><p>لینک را بچسبانید، QR را اسکن کنید یا اشتراک اضافه کنید.</p></div>
-    <div class="card"><span class="num">2</span><h3>مسیریابی</h3><p>یک پروفایل مسیریابی انتخاب کنید، یا بخشی از ترافیک را از کانفیگ دیگری بفرستید.</p></div>
-    <div class="card"><span class="num">3</span><h3>اتصال</h3><p>System Proxy یا Tun Mode را روشن کنید تا وصل شوید.</p></div>
+    <div class="card"><span class="num">1</span><h3>افزودن</h3><p>لینک بچسبانید، QR اسکن کنید، فایل وارد کنید یا اشتراک اضافه کنید.</p></div>
+    <div class="card"><span class="num">2</span><h3>تست و مسیریابی</h3><p>تست تأخیر بگیرید، پروفایل مسیریابی انتخاب کنید و اگر خواستید بخشی از ترافیک را جای دیگری بفرستید.</p></div>
+    <div class="card"><span class="num">3</span><h3>اتصال</h3><p>System Proxy یا Tun Mode را روشن کنید. تمام آیین همین است.</p></div>
   </div>
 </section>
 <section class="lp">
-  <div class="lp-head"><h2>پروتکل‌های متنوع</h2><p>و برای هر چیز دیگری، خروجی سفارشی sing-box یا Xray.</p></div>
-  <div class="chips"><span>VLESS</span><span>VMess</span><span>Trojan</span><span>Shadowsocks</span><span>Hysteria2</span><span>TUIC</span><span>WireGuard</span><span>AnyTLS</span><span>ShadowTLS</span><span>NaïveProxy</span><span>SSH</span><span>SOCKS</span><span>HTTP</span><span>XHTTP</span><span>MASQUE</span><span>AmneziaWG</span><span>Mieru</span><span>Snell</span><span>OpenVPN</span><span>OpenConnect</span><span>IKEv2</span></div>
+  <div class="lp-head"><span class="eyebrow">پروتکل‌ها</span><h2>تقریباً همه‌چیز، در یک فهرست</h2><p>لینک اشتراکی، اشتراک، Clash و JSON مربوط به sing-box و Xray، فایل‌های WireGuard و OpenVPN. و برای هر چیز دیگری، خروجی یا کانفیگ کامل سفارشی.</p></div>
+  <div class="chips"><span>VLESS</span><span>VLESS (Xray)</span><span>XHTTP</span><span>VMess</span><span>Trojan</span><span>Shadowsocks</span><span>Hysteria2</span><span>TUIC</span><span>WireGuard</span><span>AmneziaWG</span><span>AnyTLS</span><span>ShadowTLS</span><span>NaïveProxy</span><span>TrustTunnel</span><span>MASQUE</span><span>Mieru</span><span>Snell</span><span>SSH</span><span>SOCKS</span><span>HTTP</span><span>OpenVPN</span><span>OpenConnect</span><span>IKEv2</span><span>Tailscale</span><span>DNSTT</span><span>MasterDNS</span></div>
+  <p style="margin-top:1.4rem"><a class="text-link" href="./reference/protocols/">همهٔ پروتکل‌ها و فیلدهایشان ←</a></p>
 </section>
 <section class="lp faq">
-  <div class="lp-head"><h2>پرسش‌ها</h2></div>
-  <details><summary>آیا RebConnect رایگان است؟</summary><p>بله. متن‌باز و تحت مجوز GPL-3.0 است.</p></details>
+  <div class="lp-head"><span class="eyebrow">پرسش‌ها</span><h2>پیش از آن‌که بپرسید</h2></div>
+  <details><summary>آیا RebConnect رایگان است؟</summary><p>بله. متن‌باز و تحت مجوز GPL-3.0 است؛ بدون حساب کاربری و بدون ردیابی ترافیک شما.</p></details>
   <details><summary>با کدام سرورها و پنل‌ها کار می‌کند؟</summary><p>با همه. RebConnect یک کلاینت مستقل است و لینک اشتراک و لینک اشتراکی هر ارائه‌دهنده یا پنلی را، از جمله Rebecca، می‌پذیرد.</p></details>
-  <details><summary>آیا دو کانفیگ هم‌زمان اجرا می‌شوند؟</summary><p>بله، داخل یک هسته. با یک قانون مسیریابی ترافیک انتخابی را از کانفیگ دوم عبور دهید.</p></details>
-  <details><summary>چرا بدون اجرای هیچ پروفایلی اینترنت مسدود است؟</summary><p>کیل‌سوییچ روشن است. یک پروفایل را اجرا کنید یا آن را در Settings خاموش کنید.</p></details>
-  <details><summary>روی کدام سیستم‌ها اجرا می‌شود؟</summary><p>Windows، Linux و macOS.</p></details>
+  <details><summary>آیا دو کانفیگ هم‌زمان اجرا می‌شوند؟</summary><p>بله، داخل یک هسته. یک قانون مسیریابی سایت‌ها، محدوده‌های آدرس یا برنامه‌های انتخابی را از کانفیگ دوم عبور می‌دهد و بقیه از کانفیگ انتخاب‌شده می‌روند.</p></details>
+  <details><summary>چرا بدون اجرای هیچ پروفایلی اینترنت مسدود است؟</summary><p>کیل‌سوییچ روشن است. یک پروفایل را اجرا کنید یا آن را در Settings ← Network خاموش کنید.</p></details>
+  <details><summary>روی کدام سیستم‌ها اجرا می‌شود؟</summary><p>Windows، Linux و macOS، به‌علاوهٔ حالت بدون رابط برای سرورها، ماشین‌های مجازی و روترها.</p></details>
 </section>
 <section class="cta">
   <h2>آمادهٔ اتصال هستید؟</h2>
-  <p>رایگان، متن‌باز، و چند دقیقه تا اولین اتصال.</p>
+  <p>رایگان، متن‌باز و چند دقیقه تا اولین اتصال.</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="../get_started/downloads/">دانلود RebConnect</a>
+    <a class="btn btn-primary" href="./get_started/downloads/">دانلود RebConnect</a>
     <a class="btn btn-ghost" href="https://github.com/rebeccapanel/RebConnect">GitHub</a>
   </div>
 </section>

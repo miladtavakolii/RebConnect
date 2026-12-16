@@ -10,19 +10,52 @@
       url: /get_started/downloads/
     - title: "Quick Start"
       url: /get_started/configuration/
+    - title: "The window"
+      url: /get_started/interface/
 - title: "Guides"
   section: guides
   items:
     - title: "Overview"
       url: /guides/
-    - title: "Routing"
-      url: /guides/routing/
+    - title: "Subscriptions"
+      url: /guides/subscriptions/
+    - title: "Profiles and testing"
+      url: /guides/profiles/
+    - title: "Recipes"
+      url: /guides/recipes/
     - title: "System Proxy and Tun mode"
       url: /guides/proxy_modes/
+    - title: "Routing"
+      url: /guides/routing/
+    - title: "Routing rules"
+      url: /guides/routing_rules/
+    - title: "DNS, WARP and IP lists"
+      url: /guides/dns_warp/
+    - title: "Settings"
+      url: /guides/settings/
+    - title: "Shortcuts and command palette"
+      url: /guides/shortcuts/
+    - title: "Connections, logs and traffic"
+      url: /guides/connections_logs/
+    - title: "OTP and backup"
+      url: /guides/otp_backup/
     - title: "Kill switch"
       url: /guides/kill_switch/
     - title: "Start with the system"
       url: /guides/startup/
+- title: "Reference"
+  section: reference
+  items:
+    - title: "Overview"
+      url: /reference/
+    - title: "Protocols"
+      url: /reference/protocols/
+    - title: "Headless, API and web UI"
+      url: /reference/headless/
+    - title: "For providers and panels"
+      url: /reference/providers/
+    - title: "Data, ports and privacy"
+      url: /reference/trust/
 - title: "Help"
   section: help
   items:
@@ -30,3 +63,5 @@
       url: /help/
     - title: "FAQ"
       url: /help/faq/
+    - title: "Troubleshooting"
+      url: /help/troubleshooting/

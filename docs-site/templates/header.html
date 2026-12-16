@@ -46,12 +46,15 @@
   {{ hreflang_tags }}
 
   <link rel="icon" href="{{ base_url }}/logos/favicon.ico" sizes="any">
-  <link rel="icon" href="{{ base_url }}/logos/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{{ base_url }}/logos/favicon-96x96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="{{ base_url }}/logos/apple-touch-icon.png">
   <link rel="manifest" href="{{ base_url }}/logos/site.webmanifest">
 
+  {% if page_language == "fa" %}
+  <link rel="preload" href="{{ base_url }}/fonts/vazirmatn-arabic-variable.woff2" as="font" type="font/woff2" crossorigin>
+  {% else %}
   <link rel="preload" href="{{ base_url }}/fonts/geist-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  {% endif %}
 
   {# hwaro's highlight_css emits a root-absolute /assets/ path that ignores
      base_url and 404s under a sub-path, so the vendored sheet is referenced

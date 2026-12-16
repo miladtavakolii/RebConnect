@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/logo.png" width="128" alt="RebConnect logo">
+<img src="docs/logo.webp" width="128" alt="RebConnect logo">
 
 # RebConnect
 
@@ -17,12 +17,12 @@ RebConnect is a cross-platform desktop proxy client. It manages proxy profiles a
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/home.png" width="49%" alt="Home">
-  <img src="docs/screenshots/routing.png" width="49%" alt="Routing">
+  <img src="docs/screenshots/home.webp" width="49%" alt="Home">
+  <img src="docs/screenshots/routing.webp" width="49%" alt="Routing">
 </p>
 <p align="center">
-  <img src="docs/screenshots/subscriptions.png" width="49%" alt="Subscriptions">
-  <img src="docs/screenshots/settings.png" width="49%" alt="Settings">
+  <img src="docs/screenshots/subscriptions.webp" width="49%" alt="Subscriptions">
+  <img src="docs/screenshots/settings.webp" width="49%" alt="Settings">
 </p>
 
 ## Features

@@ -23,7 +23,8 @@ SPECIAL_TEMPLATES = {"landing", "downloads", "download"}
 # The download redirect helper exists in the default language only.
 SINGLE_LANGUAGE = {"download"}
 STATIC_PREFIXES = ("/images/", "/logos/", "/css/", "/js/", "/fonts/", "/assets/")
-HTML_TAGS = {"a", "abbr", "b", "br", "code", "details", "div", "em", "i", "img", "kbd", "li", "ol", "p", "pre",
+HTML_TAGS = {"a", "abbr", "b", "br", "button", "code", "details", "div", "em", "figcaption", "figure", "i",
+             "img", "input", "kbd", "label", "li", "ol", "option", "p", "pre", "script", "select",
              "s", "small", "span", "strong", "sub", "summary", "sup", "table", "tbody", "td", "th", "thead", "tr",
              "u", "ul"}
 
