@@ -119,7 +119,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p golang.org
-          curl -fL "https://github.com/throneproj/go/releases/download/go${GO_VERSION}_legacy/go${GO_VERSION}.$(go env GOHOSTOS)-$(go env GOHOSTARCH).tar.gz" | tar -xz -C golang.org
+          curl -fL "https://github.com/ppouria/go/releases/download/go${GO_VERSION}_legacy/go${GO_VERSION}.$(go env GOHOSTOS)-$(go env GOHOSTARCH).tar.gz" | tar -xz -C golang.org
           golang.org/go/bin/go version
           echo "$PWD/golang.org/go/bin" >> "$GITHUB_PATH"
           # never let a newer go line swap the patched toolchain for an unpatched official one
@@ -340,7 +340,7 @@ jobs:
         if: contains( matrix.platform, 'windows' ) && steps.cache-winqt.outputs.cache-hit != 'true'
         run: |
           curl -fL -o qt.7z https://github.com/${{ env.QT_OWNER }}/buildqt/releases/download/Qt_${{ matrix.qt_version }}/Qt_${{ matrix.qt_version }}_${{ matrix.target }}.7z
-          curl -fL -o openssl.7z https://github.com/throneproj/env_windows_legacy/releases/download/latest/openssl_${{ matrix.target }}.7z
+          curl -fL -o openssl.7z https://github.com/ppouria/env_windows_legacy/releases/download/latest/openssl_${{ matrix.target }}.7z
       - name: Windows - Generate MakeFile and Build
         shell: bash
         if: contains( matrix.platform, 'windows' )
