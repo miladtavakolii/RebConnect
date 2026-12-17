@@ -11,8 +11,10 @@ on:
           - release
         default: none
 env:
-  # Whose buildqt releases the Qt archives come from. ppouria/buildqt has none yet, so the upstream builds are used.
-  QT_OWNER: throneproj
+  # Whose buildqt releases the Windows and Linux Qt archives come from.
+  QT_OWNER: ppouria
+  # ppouria/buildqt has no macOS archives yet (its macOS runners never get picked up), so those still come from upstream.
+  QT_OWNER_MACOS: throneproj
   # Every job's Go, and the golang image the Dockerfile builds rebctl with. The x64/x86 Windows and the macOS cores
   # take the same release from throneproj/go (branch legacy/go<version>), which adds Windows 7 SP1 and macOS 11 support
   # behind run-time checks.
@@ -316,7 +318,7 @@ jobs:
           key: MacQt-${{ matrix.qt_version }}-${{ env.QT_BUILD_REV }}
       - name: macOS - Download Qt
         if: contains( matrix.platform, 'macos' ) && steps.cache-macqt.outputs.cache-hit != 'true'
-        run: curl -fLo qt.tar.xz https://github.com/${{ env.QT_OWNER }}/buildqt/releases/download/Qt_${{ matrix.qt_version }}/Qt_${{ matrix.qt_version }}_macos.tar.xz
+        run: curl -fLo qt.tar.xz https://github.com/${{ env.QT_OWNER_MACOS }}/buildqt/releases/download/Qt_${{ matrix.qt_version }}/Qt_${{ matrix.qt_version }}_macos.tar.xz
       # Later steps use only this PATH entry: cmake finds Qt through it and deploy_macos.sh runs macdeployqt from it.
       - name: macOS - Extract Qt
         if: contains( matrix.platform, 'macos' )
