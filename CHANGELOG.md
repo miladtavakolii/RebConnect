@@ -30,7 +30,7 @@ Turn off Basic Settings > Appearance > Monochrome tray icon to bring back the co
 The `macoslegacy` build now requires macOS 11 or newer; 1.4.6 is the last version for macOS 10.15.
 
 **4**:
-The APT and RPM repositories now carry the packages that include Qt, which also run on Debian 10, Ubuntu 20.04 and RHEL 8. To use the Qt of your system, for example for fcitx, build Throne from source with `make`, as the [installation guide](https://throneproj.github.io/get_started/installation/#build-linux) describes.
+The APT and RPM repositories now carry the packages that include Qt, which also run on Debian 10, Ubuntu 20.04 and RHEL 8. To use the Qt of your system, for example for fcitx, build RebConnect from source with `make`, as the [README](https://github.com/rebeccapanel/RebConnect#building) describes.
 
 #### 1.4.6
 
