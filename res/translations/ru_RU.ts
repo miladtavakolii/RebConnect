@@ -56,7 +56,7 @@
     </message>
     <message>
         <source>Routing</source>
-        <translation type="unfinished"></translation>
+        <translation>Маршрутизация</translation>
     </message>
 </context>
 <context>
@@ -2068,6 +2068,10 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>MASQUE</source>
         <translation>MASQUE</translation>
+    </message>
+    <message>
+        <source>MASQUE IP</source>
+        <translation>MASQUE IP</translation>
     </message>
     <message>
         <source>MasterDNS</source>
@@ -6657,6 +6661,30 @@ Close without saving?</source>
         <source>Password</source>
         <translation>Пароль</translation>
     </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Доп. настройки</translation>
+    </message>
+    <message>
+        <source>HTTP Version</source>
+        <translation type="unfinished">Версия HTTP</translation>
+    </message>
+    <message>
+        <source>Auto uses HTTP/2 over TLS and HTTP/1.1 otherwise.</source>
+        <translation>Авто: HTTP/2 поверх TLS, иначе HTTP/1.1.</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished">Авто</translation>
+    </message>
+    <message>
+        <source>Fail instead of falling back to a lower HTTP version.</source>
+        <translation>Завершаться ошибкой вместо перехода на более старую версию HTTP.</translation>
+    </message>
+    <message>
+        <source>Disable version fallback</source>
+        <translation>Отключить откат версии</translation>
+    </message>
 </context>
 <context>
     <name>EditHysteria</name>
@@ -7159,6 +7187,101 @@ Close without saving?</source>
     <message>
         <source>Search for a WARP endpoint that works on this network.</source>
         <translation>Найти конечную точку WARP, которая работает в этой сети.</translation>
+    </message>
+</context>
+<context>
+    <name>EditMasqueClient</name>
+    <message>
+        <source>Username</source>
+        <translation type="unfinished">Имя пользователя</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation type="unfinished">Пароль</translation>
+    </message>
+    <message>
+        <source>Path</source>
+        <translation>Путь (Path)</translation>
+    </message>
+    <message>
+        <source>URI template of the server&apos;s IP proxying resource.</source>
+        <translation>URI-шаблон ресурса IP-проксирования на сервере.</translation>
+    </message>
+    <message>
+        <source>HTTP Version</source>
+        <translation type="unfinished">Версия HTTP</translation>
+    </message>
+    <message>
+        <source>Auto is HTTP/3 with fallback to HTTP/2.</source>
+        <translation>Авто: HTTP/3 с откатом на HTTP/2.</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished">Авто</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Доп. настройки</translation>
+    </message>
+    <message>
+        <source>Fail instead of falling back to a lower HTTP version.</source>
+        <translation>Завершаться ошибкой вместо перехода на более старую версию HTTP.</translation>
+    </message>
+    <message>
+        <source>Disable version fallback</source>
+        <translation>Отключить откат версии</translation>
+    </message>
+    <message>
+        <source>HTTP/2 CONNECT Mode</source>
+        <translation>Режим HTTP/2 CONNECT</translation>
+    </message>
+    <message>
+        <source>Plain sends a classic CONNECT for servers without Extended CONNECT.</source>
+        <translation>Обычный режим отправляет классический CONNECT серверам без Extended CONNECT.</translation>
+    </message>
+    <message>
+        <source>Extended</source>
+        <translation>Расширенный</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>Обычный</translation>
+    </message>
+    <message>
+        <source>Turn off for servers that send raw IP packets in capsules.</source>
+        <translation>Отключите для серверов, передающих в капсулах сырые IP-пакеты.</translation>
+    </message>
+    <message>
+        <source>Include context ID in capsules</source>
+        <translation>Включать Context ID в капсулы</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation type="unfinished">Протокол</translation>
+    </message>
+    <message>
+        <source>Upgrade token sent to the server.</source>
+        <translation>Токен Upgrade, отправляемый серверу.</translation>
+    </message>
+    <message>
+        <source>Local Address</source>
+        <translation type="unfinished">Локальный адрес</translation>
+    </message>
+    <message>
+        <source>Static tunnel addresses, comma-separated.</source>
+        <translation>Статические адреса туннеля через запятую.</translation>
+    </message>
+    <message>
+        <source>assigned by the server</source>
+        <translation>назначаются сервером</translation>
+    </message>
+    <message>
+        <source>Extra Headers</source>
+        <translation type="unfinished">Доп. заголовки</translation>
+    </message>
+    <message>
+        <source>Extra request headers as Name=&quot;value&quot; pairs.</source>
+        <translation>Доп. заголовки запроса в виде пар Name=&quot;value&quot;.</translation>
     </message>
 </context>
 <context>
@@ -10922,7 +11045,7 @@ Name: %1</source>
     </message>
     <message>
         <source>System</source>
-        <translation type="unfinished"></translation>
+        <translation>Система</translation>
     </message>
     <message>
         <source>API</source>
@@ -11166,7 +11289,7 @@ Error: %2</source>
     </message>
     <message>
         <source>Update</source>
-        <translation type="unfinished"></translation>
+        <translation>Обновление</translation>
     </message>
     <message>
         <source>Copy URL</source>
@@ -16148,15 +16271,15 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Could not copy RebConnectCore into its protected folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось скопировать RebConnectCore в защищённую папку.</translation>
     </message>
     <message>
         <source>Could not register the scheduled task that starts RebConnectCore as administrator.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось зарегистрировать задачу планировщика, запускающую RebConnectCore от имени администратора.</translation>
     </message>
     <message>
         <source>Could not remove the scheduled task or the protected copy of RebConnectCore.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось удалить задачу планировщика или защищённую копию RebConnectCore.</translation>
     </message>
     <message>
         <source>Could not prepare or start the updater.</source>
@@ -16841,6 +16964,22 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Введите также имя пользователя; без него пароль не отправляется.</translation>
     </message>
     <message>
+        <source>HTTP/3 needs TLS.</source>
+        <translation>HTTP/3 требует TLS.</translation>
+    </message>
+    <message>
+        <source>HTTP/2 without fallback needs TLS.</source>
+        <translation>HTTP/2 без отката требует TLS.</translation>
+    </message>
+    <message>
+        <source>A path or Host header works only with HTTP/1.1.</source>
+        <translation>Путь или заголовок Host работают только с HTTP/1.1.</translation>
+    </message>
+    <message>
+        <source>uTLS is not used with HTTP/3.</source>
+        <translation>uTLS не используется с HTTP/3.</translation>
+    </message>
+    <message>
         <source>The headers must alternate names and values separated by commas, for example User-Agent,curl, so they were ignored.</source>
         <translation>Заголовки проигнорированы: имена и значения должны чередоваться через запятую, например User-Agent,curl.</translation>
     </message>
@@ -16921,8 +17060,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Должен быть ключ в base64 из регистрации WARP (стандартный base64 с дополнением =).</translation>
     </message>
     <message>
-        <source>This link is for a MASQUE server that signs in with a password, such as a 3x-ui panel. That needs a generic MASQUE client, which RebConnect does not have yet; RebConnect connects only to Cloudflare WARP.</source>
-        <translation>Эта ссылка для сервера MASQUE со входом по паролю, например панели 3x-ui. Для него нужен универсальный клиент MASQUE, которого в RebConnect пока нет; RebConnect подключается только к Cloudflare WARP.</translation>
+        <source>This link is for a MASQUE server that signs in with an Authorization header. Add it as a MASQUE IP profile with the header under Extra Headers.</source>
+        <translation>Эта ссылка для сервера MASQUE со входом по заголовку Authorization. Добавьте его как профиль MASQUE IP, указав заголовок в поле «Доп. заголовки».</translation>
     </message>
     <message>
         <source>Ignored; RebConnect opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
@@ -17711,6 +17850,38 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Not valid JSON: %1 at line %2, column %3.</source>
         <translation>Недопустимый JSON: %1 в строке %2, столбце %3.</translation>
+    </message>
+    <message>
+        <source>RebConnect connects to MASQUE servers only over TLS, so TLS was turned on.</source>
+        <translation>RebConnect подключается к серверам MASQUE только через TLS, поэтому TLS включён.</translation>
+    </message>
+    <message>
+        <source>Must start with /, as in /.well-known/masque/ip/{target}/{ipproto}/.</source>
+        <translation>Должен начинаться с /, например /.well-known/masque/ip/{target}/{ipproto}/.</translation>
+    </message>
+    <message>
+        <source>Use printable ASCII characters without spaces.</source>
+        <translation>Используйте печатаемые символы ASCII без пробелов.</translation>
+    </message>
+    <message>
+        <source>Unsupported template expression %1; use simple ones such as {target}.</source>
+        <translation>Неподдерживаемое выражение шаблона %1; используйте простые, например {target}.</translation>
+    </message>
+    <message>
+        <source>Must be from 1280 (the minimum for IPv6) to 65535.</source>
+        <translation>Должно быть от 1280 (минимум для IPv6) до 65535.</translation>
+    </message>
+    <message>
+        <source>The headers value must be a JSON object, so it was ignored.</source>
+        <translation>Значение headers должно быть объектом JSON, поэтому оно проигнорировано.</translation>
+    </message>
+    <message>
+        <source>Unknown ALPN, so HTTP/3 with fallback to HTTP/2 is used.</source>
+        <translation>Неизвестный ALPN, поэтому используется HTTP/3 с откатом на HTTP/2.</translation>
+    </message>
+    <message>
+        <source>MASQUE does not run over REALITY, so its settings were ignored.</source>
+        <translation>MASQUE не работает поверх REALITY, поэтому настройки REALITY проигнорированы.</translation>
     </message>
     <message>
         <source>RebConnect cannot store these settings, so they were ignored: %1.</source>
@@ -19457,7 +19628,7 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Security</source>
-        <translation type="unfinished"></translation>
+        <translation>Безопасность</translation>
     </message>
     <message>
         <source>SNI</source>
@@ -19489,7 +19660,7 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Path</source>
-        <translation type="unfinished"></translation>
+        <translation>Путь (Path)</translation>
     </message>
     <message>
         <source>Mode</source>
@@ -19497,7 +19668,7 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Download</source>
-        <translation type="unfinished"></translation>
+        <translation>Загрузить</translation>
     </message>
     <message>
         <source>Edit as JSON…</source>
@@ -19592,7 +19763,7 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Path</source>
-        <translation type="unfinished"></translation>
+        <translation>Путь (Path)</translation>
     </message>
     <message>
         <source>path: URI template; default /.well-known/masque/ip/{target}/{ipproto}/</source>

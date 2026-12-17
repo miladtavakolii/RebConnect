@@ -209,11 +209,11 @@ Outbound: %4</source>
     </message>
     <message>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>شروع</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>توقف</translation>
     </message>
     <message>
         <source>Show in folder</source>
@@ -413,7 +413,7 @@ Outbound: %4</source>
     </message>
     <message>
         <source>%1 ms</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 ms</translation>
     </message>
     <message>
         <source>Best %1 ms, worst %2 ms</source>
@@ -1480,7 +1480,7 @@ RebConnect will restart to complete the restore.</source>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف</translation>
     </message>
     <message>
         <source>Unknown device</source>
@@ -1992,6 +1992,10 @@ RebConnect will restart to complete the restore.</source>
         <translation>MASQUE</translation>
     </message>
     <message>
+        <source>MASQUE IP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>IKEv2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2065,7 +2069,7 @@ RebConnect will restart to complete the restore.</source>
     </message>
     <message>
         <source>Update</source>
-        <translation type="unfinished"></translation>
+        <translation>به‌روزرسانی</translation>
     </message>
     <message>
         <source>Minutes between automatic updates of this subscription.</source>
@@ -3589,7 +3593,7 @@ RebConnect will restart to complete the restore.</source>
     </message>
     <message>
         <source>Update</source>
-        <translation type="unfinished"></translation>
+        <translation>به‌روزرسانی</translation>
     </message>
     <message>
         <source>Remote DNS servers, e.g. tls://8.8.8.8 or https://domain/path.</source>
@@ -4256,11 +4260,11 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     </message>
     <message>
         <source>Copied</source>
-        <translation type="unfinished"></translation>
+        <translation>کپی شده است</translation>
     </message>
     <message>
         <source>Confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>تاییدیه</translation>
     </message>
     <message>
         <source>Delete &quot;%1&quot;? Its secret cannot be recovered.</source>
@@ -6578,6 +6582,30 @@ Close without saving?</source>
         <source>Password</source>
         <translation type="unfinished">کلمه عبور</translation>
     </message>
+    <message>
+        <source>Advanced</source>
+        <translation type="unfinished">پیشرفته</translation>
+    </message>
+    <message>
+        <source>HTTP Version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto uses HTTP/2 over TLS and HTTP/1.1 otherwise.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fail instead of falling back to a lower HTTP version.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disable version fallback</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>EditHysteria</name>
@@ -7083,6 +7111,101 @@ Close without saving?</source>
     </message>
 </context>
 <context>
+    <name>EditMasqueClient</name>
+    <message>
+        <source>Username</source>
+        <translation type="unfinished">نام کاربری</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation type="unfinished">کلمه عبور</translation>
+    </message>
+    <message>
+        <source>Path</source>
+        <translation type="unfinished">مسیر</translation>
+    </message>
+    <message>
+        <source>URI template of the server&apos;s IP proxying resource.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HTTP Version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto is HTTP/3 with fallback to HTTP/2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation type="unfinished">پیشرفته</translation>
+    </message>
+    <message>
+        <source>Fail instead of falling back to a lower HTTP version.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disable version fallback</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HTTP/2 CONNECT Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Plain sends a classic CONNECT for servers without Extended CONNECT.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extended</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Turn off for servers that send raw IP packets in capsules.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Include context ID in capsules</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation type="unfinished">پروتکل</translation>
+    </message>
+    <message>
+        <source>Upgrade token sent to the server.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Local Address</source>
+        <translation type="unfinished">نشانی محلی</translation>
+    </message>
+    <message>
+        <source>Static tunnel addresses, comma-separated.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>assigned by the server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extra Headers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extra request headers as Name=&quot;value&quot; pairs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>EditMasterDns</name>
     <message>
         <source>Domains</source>
@@ -7206,6 +7329,14 @@ Close without saving?</source>
     <message>
         <source>For DPI that drops new sessions, as on Russian mobile networks.</source>
         <translation>برای DPI که نشست‌های تازه را قطع می‌کند، مانند شبکه‌های موبایل روسیه.</translation>
+    </message>
+    <message>
+        <source>Fragment First Packet</source>
+        <translation>تکه‌تکه کردن بستهٔ نخست</translation>
+    </message>
+    <message>
+        <source>Splits each connection&apos;s first packet, for DPI that inspects it.</source>
+        <translation>نخستین بستهٔ هر اتصال را تکه‌تکه می‌کند، برای DPI که آن را بررسی می‌کند.</translation>
     </message>
     <message>
         <source>Handshake</source>
@@ -7774,7 +7905,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف</translation>
     </message>
     <message>
         <source>Edit certificate</source>
@@ -9428,6 +9559,10 @@ Close without saving?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Profiles: %1</source>
+        <translation>نمایه‌ها: %1</translation>
+    </message>
+    <message>
         <source>Last updated</source>
         <translation type="unfinished">آخرین به‌روزرسانی</translation>
     </message>
@@ -11065,7 +11200,7 @@ Error: %2</source>
     </message>
     <message>
         <source>Update</source>
-        <translation type="unfinished"></translation>
+        <translation>به‌روزرسانی</translation>
     </message>
     <message>
         <source>Copy URL</source>
@@ -11275,7 +11410,7 @@ Error: %2</source>
     </message>
     <message>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف</translation>
     </message>
     <message>
         <source>Failed to save routing rule</source>
@@ -11397,15 +11532,15 @@ Error: %2</source>
     <name>OtpItem</name>
     <message>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>ویرایش</translation>
     </message>
     <message>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>خروجی گرفتن</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف</translation>
     </message>
     <message>
         <source>invalid</source>
@@ -13159,7 +13294,7 @@ Deleted %5 Profiles:
     </message>
     <message>
         <source>Unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>غیرقابل دسترسی</translation>
     </message>
     <message>
         <source>missing profile</source>
@@ -15121,7 +15256,7 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>غیرقابل دسترسی</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -15720,7 +15855,7 @@ Remove that endpoint from this routing profile as well?</source>
     <name>StartStopButton</name>
     <message>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>شروع</translation>
     </message>
     <message>
         <source>Select a profile to start</source>
@@ -15736,7 +15871,7 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>توقف</translation>
     </message>
     <message>
         <source>Stopping</source>
@@ -15967,15 +16102,15 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Could not copy RebConnectCore into its protected folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>کپی RebConnectCore در پوشهٔ محافظت‌شده ممکن نشد.</translation>
     </message>
     <message>
         <source>Could not register the scheduled task that starts RebConnectCore as administrator.</source>
-        <translation type="unfinished"></translation>
+        <translation>ثبت وظیفهٔ زمان‌بندی‌شده‌ای که RebConnectCore را با دسترسی مدیر اجرا می‌کند ممکن نشد.</translation>
     </message>
     <message>
         <source>Could not remove the scheduled task or the protected copy of RebConnectCore.</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف وظیفهٔ زمان‌بندی‌شده یا نسخهٔ محافظت‌شدهٔ RebConnectCore ممکن نشد.</translation>
     </message>
     <message>
         <source>Could not prepare or start the updater.</source>
@@ -16120,7 +16255,7 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Copied</source>
-        <translation type="unfinished"></translation>
+        <translation>کپی شده است</translation>
     </message>
 </context>
 <context>
@@ -16930,6 +17065,38 @@ Remove that endpoint from this routing profile as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>RebConnect connects to MASQUE servers only over TLS, so TLS was turned on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Must start with /, as in /.well-known/masque/ip/{target}/{ipproto}/.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use printable ASCII characters without spaces.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unsupported template expression %1; use simple ones such as {target}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Must be from 1280 (the minimum for IPv6) to 65535.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The headers value must be a JSON object, so it was ignored.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unknown ALPN, so HTTP/3 with fallback to HTTP/2 is used.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MASQUE does not run over REALITY, so its settings were ignored.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>RebConnect cannot store these settings, so they were ignored: %1.</source>
         <translation>RebConnect نمی‌تواند این تنظیمات را ذخیره کند، بنابراین نادیده گرفته شدند: %1.</translation>
     </message>
@@ -17598,8 +17765,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>This link is for a MASQUE server that signs in with a password, such as a 3x-ui panel. That needs a generic MASQUE client, which RebConnect does not have yet; RebConnect connects only to Cloudflare WARP.</source>
-        <translation>این پیوند برای سروری از نوع MASQUE است که با کلمه عبور وارد می‌شود، مانند پنل 3x-ui. این کار به یک کلاینت عمومی MASQUE نیاز دارد که RebConnect هنوز ندارد؛ RebConnect فقط به Cloudflare WARP وصل می‌شود.</translation>
+        <source>This link is for a MASQUE server that signs in with an Authorization header. Add it as a MASQUE IP profile with the header under Extra Headers.</source>
+        <translation>این پیوند برای سرور MASQUE است که با سرآیند Authorization وارد می‌شود. آن را به‌صورت نمایه MASQUE IP اضافه کنید و سرآیند را در «سرآیندهای اضافی» بگذارید.</translation>
     </message>
     <message>
         <source>Ignored; RebConnect opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
@@ -18623,6 +18790,22 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>ShadowTLS v2 and v3 need the password set on the server.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HTTP/3 needs TLS.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HTTP/2 without fallback needs TLS.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A path or Host header works only with HTTP/1.1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>uTLS is not used with HTTP/3.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

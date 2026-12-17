@@ -2079,6 +2079,10 @@ RebConnect will restart to complete the restore.</source>
         <translation>MASQUE</translation>
     </message>
     <message>
+        <source>MASQUE IP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>IKEv2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6741,6 +6745,30 @@ Close without saving?</source>
         <source>Password</source>
         <translation>كلمة المرور</translation>
     </message>
+    <message>
+        <source>Advanced</source>
+        <translation type="unfinished">متقدم</translation>
+    </message>
+    <message>
+        <source>HTTP Version</source>
+        <translation type="unfinished">إصدار HTTP</translation>
+    </message>
+    <message>
+        <source>Auto uses HTTP/2 over TLS and HTTP/1.1 otherwise.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished">تلقائي</translation>
+    </message>
+    <message>
+        <source>Fail instead of falling back to a lower HTTP version.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disable version fallback</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>EditHysteria</name>
@@ -6904,7 +6932,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Transport</source>
-        <translation type="unfinished"></translation>
+        <translation>النقل</translation>
     </message>
     <message>
         <source>Identity the server must present. Empty: its certificate must match the address.</source>
@@ -6932,7 +6960,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Not set</source>
-        <translation type="unfinished"></translation>
+        <translation>غير معيّن</translation>
     </message>
     <message>
         <source>Block traffic outside the subnets the VPN server advertises.</source>
@@ -7044,7 +7072,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>لا شيء</translation>
     </message>
     <message>
         <source>Prefer</source>
@@ -7056,7 +7084,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Already set</source>
-        <translation type="unfinished"></translation>
+        <translation>معيّن</translation>
     </message>
     <message>
         <source>Advanced: %1</source>
@@ -7159,7 +7187,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>إيقاف</translation>
     </message>
     <message>
         <source>Preferred</source>
@@ -7243,6 +7271,101 @@ Close without saving?</source>
     <message>
         <source>Search for a WARP endpoint that works on this network.</source>
         <translation>ابحث عن نقطة نهاية WARP تعمل على هذه الشبكة.</translation>
+    </message>
+</context>
+<context>
+    <name>EditMasqueClient</name>
+    <message>
+        <source>Username</source>
+        <translation type="unfinished">اسم المستخدم</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation type="unfinished">كلمة المرور</translation>
+    </message>
+    <message>
+        <source>Path</source>
+        <translation type="unfinished">المسار</translation>
+    </message>
+    <message>
+        <source>URI template of the server&apos;s IP proxying resource.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HTTP Version</source>
+        <translation type="unfinished">إصدار HTTP</translation>
+    </message>
+    <message>
+        <source>Auto is HTTP/3 with fallback to HTTP/2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished">تلقائي</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation type="unfinished">متقدم</translation>
+    </message>
+    <message>
+        <source>Fail instead of falling back to a lower HTTP version.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disable version fallback</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HTTP/2 CONNECT Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Plain sends a classic CONNECT for servers without Extended CONNECT.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extended</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Turn off for servers that send raw IP packets in capsules.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Include context ID in capsules</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation type="unfinished">البروتوكول</translation>
+    </message>
+    <message>
+        <source>Upgrade token sent to the server.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Local Address</source>
+        <translation type="unfinished">العنوان المحلي</translation>
+    </message>
+    <message>
+        <source>Static tunnel addresses, comma-separated.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>assigned by the server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extra Headers</source>
+        <translation type="unfinished">الرؤوس الإضافية</translation>
+    </message>
+    <message>
+        <source>Extra request headers as Name=&quot;value&quot; pairs.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10079,7 +10202,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>الافتراضي</translation>
     </message>
     <message>
         <source>Update now</source>
@@ -11262,7 +11385,7 @@ Error: %2</source>
     </message>
     <message>
         <source>Update</source>
-        <translation type="unfinished"></translation>
+        <translation>التحديث</translation>
     </message>
     <message>
         <source>Copy URL</source>
@@ -13805,7 +13928,7 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
     </message>
     <message>
         <source>Subscription</source>
-        <translation type="unfinished"></translation>
+        <translation>الاشتراك</translation>
     </message>
     <message numerus="yes">
         <source>%n config(s)</source>
@@ -16349,15 +16472,15 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Could not copy RebConnectCore into its protected folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذّر نسخ RebConnectCore إلى المجلد المحمي الخاص به.</translation>
     </message>
     <message>
         <source>Could not register the scheduled task that starts RebConnectCore as administrator.</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذّر إنشاء المهمة المجدولة التي تشغّل RebConnectCore بصلاحيات المسؤول.</translation>
     </message>
     <message>
         <source>Could not remove the scheduled task or the protected copy of RebConnectCore.</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذّر حذف المهمة المجدولة أو النسخة المحمية من RebConnectCore.</translation>
     </message>
     <message>
         <source>Could not prepare or start the updater.</source>
@@ -17178,6 +17301,22 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>أدخل اسم المستخدم أيضًا، وإلا فلن تُرسل كلمة المرور.</translation>
     </message>
     <message>
+        <source>HTTP/3 needs TLS.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HTTP/2 without fallback needs TLS.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A path or Host header works only with HTTP/1.1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>uTLS is not used with HTTP/3.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The headers must alternate names and values separated by commas, for example User-Agent,curl, so they were ignored.</source>
         <translation>يجب أن تتناوب الترويسات بين الأسماء والقيم مفصولة بفواصل، مثل User-Agent,curl، لذلك تم تجاهلها.</translation>
     </message>
@@ -17262,8 +17401,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>يجب أن يكون المفتاح بترميز base64 الناتج عن تسجيل WARP (base64 قياسي مع الحشو =).</translation>
     </message>
     <message>
-        <source>This link is for a MASQUE server that signs in with a password, such as a 3x-ui panel. That needs a generic MASQUE client, which RebConnect does not have yet; RebConnect connects only to Cloudflare WARP.</source>
-        <translation>هذا الرابط لخادم MASQUE يسجّل الدخول بكلمة مرور، مثل لوحة 3x-ui. ويتطلب ذلك عميل MASQUE عامًّا لا يملكه RebConnect بعد؛ إذ لا يتصل RebConnect إلا بـ Cloudflare WARP.</translation>
+        <source>This link is for a MASQUE server that signs in with an Authorization header. Add it as a MASQUE IP profile with the header under Extra Headers.</source>
+        <translation>هذا الرابط لخادم MASQUE يسجّل الدخول عبر رأس Authorization. أضفه كملف تعريف MASQUE IP وضع الرأس في «الرؤوس الإضافية».</translation>
     </message>
     <message>
         <source>Ignored; RebConnect opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
@@ -18063,6 +18202,38 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Not valid JSON: %1 at line %2, column %3.</source>
         <translation>ليس JSON صالحًا: %1 في السطر %2، العمود %3.</translation>
+    </message>
+    <message>
+        <source>RebConnect connects to MASQUE servers only over TLS, so TLS was turned on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Must start with /, as in /.well-known/masque/ip/{target}/{ipproto}/.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use printable ASCII characters without spaces.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unsupported template expression %1; use simple ones such as {target}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Must be from 1280 (the minimum for IPv6) to 65535.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The headers value must be a JSON object, so it was ignored.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unknown ALPN, so HTTP/3 with fallback to HTTP/2 is used.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MASQUE does not run over REALITY, so its settings were ignored.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>RebConnect cannot store these settings, so they were ignored: %1.</source>
@@ -19578,7 +19749,7 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Upload</source>
-        <translation type="unfinished"></translation>
+        <translation>الرفع</translation>
     </message>
     <message>
         <source>Session ID placement</source>
@@ -19694,7 +19865,7 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Security</source>
-        <translation type="unfinished"></translation>
+        <translation>الأمان</translation>
     </message>
     <message>
         <source>SNI</source>
@@ -19730,11 +19901,11 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
     <message>
         <source>Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>الوضع</translation>
     </message>
     <message>
         <source>Download</source>
-        <translation type="unfinished"></translation>
+        <translation>تنزيل</translation>
     </message>
     <message>
         <source>Edit as JSON…</source>
