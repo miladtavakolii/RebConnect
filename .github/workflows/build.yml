@@ -11,6 +11,8 @@ on:
           - release
         default: none
 env:
+  # Whose buildqt releases the Qt archives come from. ppouria/buildqt has none yet, so the upstream builds are used.
+  QT_OWNER: throneproj
   # Every job's Go, and the golang image the Dockerfile builds rebctl with. The x64/x86 Windows and the macOS cores
   # take the same release from throneproj/go (branch legacy/go<version>), which adds Windows 7 SP1 and macOS 11 support
   # behind run-time checks.
@@ -314,7 +316,7 @@ jobs:
           key: MacQt-${{ matrix.qt_version }}-${{ env.QT_BUILD_REV }}
       - name: macOS - Download Qt
         if: contains( matrix.platform, 'macos' ) && steps.cache-macqt.outputs.cache-hit != 'true'
-        run: curl -fLo qt.tar.xz https://github.com/${{ endsWith(matrix.qt_version, '_legacy') && 'throneproj' || 'ppouria' }}/buildqt/releases/download/Qt_${{ matrix.qt_version }}/Qt_${{ matrix.qt_version }}_macos.tar.xz
+        run: curl -fLo qt.tar.xz https://github.com/${{ env.QT_OWNER }}/buildqt/releases/download/Qt_${{ matrix.qt_version }}/Qt_${{ matrix.qt_version }}_macos.tar.xz
       # Later steps use only this PATH entry: cmake finds Qt through it and deploy_macos.sh runs macdeployqt from it.
       - name: macOS - Extract Qt
         if: contains( matrix.platform, 'macos' )
@@ -335,7 +337,7 @@ jobs:
         shell: bash
         if: contains( matrix.platform, 'windows' ) && steps.cache-winqt.outputs.cache-hit != 'true'
         run: |
-          curl -fL -o qt.7z https://github.com/${{ endsWith(matrix.qt_version, '_legacy') && 'throneproj' || 'ppouria' }}/buildqt/releases/download/Qt_${{ matrix.qt_version }}/Qt_${{ matrix.qt_version }}_${{ matrix.target }}.7z
+          curl -fL -o qt.7z https://github.com/${{ env.QT_OWNER }}/buildqt/releases/download/Qt_${{ matrix.qt_version }}/Qt_${{ matrix.qt_version }}_${{ matrix.target }}.7z
           curl -fL -o openssl.7z https://github.com/throneproj/env_windows_legacy/releases/download/latest/openssl_${{ matrix.target }}.7z
       - name: Windows - Generate MakeFile and Build
         shell: bash
@@ -433,7 +435,7 @@ jobs:
           key: LinuxQt-${{ matrix.qt_version }}-${{ matrix.target }}-${{ env.QT_BUILD_REV }}
       - name: Download Qt
         if: steps.cache-qt.outputs.cache-hit != 'true'
-        run: curl -fLo qt.tar.xz https://github.com/ppouria/buildqt/releases/download/Qt_${{ matrix.qt_version }}/Qt_${{ matrix.qt_version }}_linux_${{ matrix.target }}.tar.xz
+        run: curl -fLo qt.tar.xz https://github.com/${{ env.QT_OWNER }}/buildqt/releases/download/Qt_${{ matrix.qt_version }}/Qt_${{ matrix.qt_version }}_linux_${{ matrix.target }}.tar.xz
       # No -static-libgcc: the toolset links the system's GCC 8 libgcc_s, which the bundled Qt loads anyway.
       - name: Generate MakeFile and Build
         run: |
