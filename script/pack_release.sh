@@ -12,11 +12,13 @@ JOBS="${PACK_JOBS:-$(nproc)}"
 rm -rf "$WORK"
 mkdir -p "$WORK/logs" "$DEPLOY"
 
-# Common tarballs are skipped: every build tarball already carries its core.
+# Common tarballs are skipped: every build tarball already carries its core. download-artifact extracts a pattern that
+# matches one artifact straight into download-artifact/, and several into a folder each.
 untar() {
     local glob="$1"
     shift
-    find download-artifact -path "*/RebConnect-*-$glob/artifacts.tgz" -not -path '*-Common-*' -print0 |
+    find download-artifact \( -path "*/RebConnect-*-$glob/artifacts.tgz" -o -path download-artifact/artifacts.tgz \) \
+        -not -path '*-Common-*' -print0 |
         xargs -0 -r -I{} -P "$JOBS" tar xzf {} "$@"
 }
 
@@ -92,22 +94,20 @@ windows)
         "installer build_installer"
         "zip-windows64 zip_dir windows-amd64 windows64"
         "zip-windows-arm64 zip_dir windows-arm64 windows-arm64"
-        "zip-windows32 zip_dir windowslegacy-386 windows32"
-        "zip-windowslegacy64 zip_dir windowslegacy-amd64 windowslegacy64"
+        "zip-windows32 zip_dir windows-386 windows32"
+        # 1.4.7 and older legacy installs update from windowslegacy64. Drop it once a stable release has shipped it: their
+        # updater walks the release list back to the newest release with a match.
+        "zip-windowslegacy64 zip_dir windows-amd64 windowslegacy64"
     )
     ;;
 linux-amd64 | linux-arm64)
     arch="${TARGET#linux-}"
-    untar "linux-$arch*" --exclude=RebConnect.debug
-    # The zip and both package variants carry rebctl next to RebConnect; the packages link it into /usr/bin.
-    for dir in "linux-$arch" "linux-$arch-system-qt"; do
-        install -m 0755 "${REBCONNECTCTL:?set REBCONNECTCTL to a linux/$arch rebctl}" "$DEPLOY/$dir/rebctl"
-    done
+    untar "linux-$arch" --exclude=RebConnect.debug
+    # The zip and the packages carry rebctl next to RebConnect; the packages link it into /usr/bin.
+    install -m 0755 "${REBCONNECTCTL:?set REBCONNECTCTL to a linux/$arch rebctl}" "$DEPLOY/linux-$arch/rebctl"
     TASKS=(
         "deb-$arch pack_deb $arch"
         "rpm-$arch pack_rpm $arch"
-        "deb-$arch-system-qt pack_deb $arch systemqt"
-        "rpm-$arch-system-qt pack_rpm $arch systemqt"
         "zip-linux-$arch zip_dir linux-$arch linux-$arch"
     )
     ;;
@@ -116,7 +116,6 @@ macos)
     TASKS=(
         "zip-macos-arm64 zip_app darwin-arm64 macos-arm64"
         "zip-macos-amd64 zip_app darwin-amd64 macos-amd64"
-        "zip-macoslegacy-amd64 zip_app darwinlegacy-amd64 macoslegacy-amd64"
     )
     ;;
 debug)
@@ -128,12 +127,11 @@ debug)
     mkdir -p debug
     mv linux-amd64/RebConnect.debug "debug/RebConnect-$TAG-linux-amd64.debug"
     mv linux-arm64/RebConnect.debug "debug/RebConnect-$TAG-linux-arm64.debug"
-    for dir in windows-amd64 windows-arm64 windowslegacy-386 windowslegacy-amd64; do
+    for dir in windows-amd64 windows-arm64 windows-386; do
         mv "$dir/RebConnect.pdb" "debug/RebConnect-$TAG-$dir.pdb"
     done
     mv darwin-arm64/RebConnect.dSYM "debug/RebConnect-$TAG-macos-arm64.dSYM"
     mv darwin-amd64/RebConnect.dSYM "debug/RebConnect-$TAG-macos-amd64.dSYM"
-    mv darwinlegacy-amd64/RebConnect.dSYM "debug/RebConnect-$TAG-macoslegacy-amd64.dSYM"
     TASKS=("debug-symbols zip_debug")
     ;;
 *)

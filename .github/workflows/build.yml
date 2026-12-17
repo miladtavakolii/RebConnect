@@ -2,18 +2,24 @@ name: RebConnect build matrix
 on:
   workflow_dispatch:
     inputs:
-      tag:
-        description: "Release Tag and version"
-        required: true
       publish:
-        description: "r for normal release, p for prerelease, leave empty to not publish anything"
-        required: false
+        description: "Publish (the version is the newest CHANGELOG.md section)"
+        type: choice
+        options:
+          - none
+          - prerelease
+          - release
+        default: none
 env:
-  # Every job's Go, and the golang image the Dockerfile builds rebctl with. The legacy builds use MetaCubeX's Go 1.26.
+  # Every job's Go, and the golang image the Dockerfile builds rebctl with. The x64/x86 Windows and the macOS cores
+  # take the same release from throneproj/go (branch legacy/go<version>), which adds Windows 7 SP1 and macOS 11 support
+  # behind run-time checks.
   GO_VERSION: "1.27.5"
+  # Part of the fork-built cores' cache keys: bump it whenever throneproj/go republishes a go<version>_legacy release.
+  GO_LEGACY_REV: "1"
   PROTOC_VERSION: "36.2"
   # ppouria/cronet-go commit whose Chromium toolchain builds the Linux core.
-  CRONET_GO_REF: "a3b5ddc9b059c09c337c5f57898d21569af06fe8"
+  CRONET_GO_REF: "e06f659afd6fa1dcafde3a1e15a6e88b7f4b2ede"
   # rebctl's source for the Linux zips and packages and the Docker image; the commit must be pushed to
   # ppouria/rebconnect-api.
   # A REBCONNECT_API_REF repository variable overrides it.
@@ -25,14 +31,33 @@ jobs:
     permissions:
       contents: read
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - name: Checking out sources
         uses: actions/checkout@v7.0.1
+      - name: Reading the version
+        id: version
+        run: |
+          version=$(awk '{ sub(/\r$/, "") } /^#### / { print substr($0, 6); exit }' CHANGELOG.md | xargs)
+          if [[ ! "$version" =~ ^[0-9A-Za-z][0-9A-Za-z._+-]*$ ]]; then
+            echo "::error::CHANGELOG.md's first '#### ' heading is '$version', not a version"
+            exit 1
+          fi
+          echo "Version $version"
+          echo "version=$version" >>"$GITHUB_OUTPUT"
       - name: Checking the changelog
-        if: github.event.inputs.publish == 'r' || github.event.inputs.publish == 'p'
+        if: inputs.publish != 'none'
         env:
-          TAG: ${{ github.event.inputs.tag }}
-        run: bash ./script/release_notes.sh "$TAG" > /dev/null
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          bash ./script/release_notes.sh "$VERSION" > /dev/null
+          # ghr -delete would move an existing release, e.g. the last one when the new section was forgotten.
+          sha=$(git ls-remote --tags origin "refs/tags/$VERSION" "refs/tags/$VERSION^{}" | tail -n1 | cut -f1)
+          if [ -n "$sha" ] && [ "$sha" != "$GITHUB_SHA" ]; then
+            echo "::error::Tag $VERSION already exists at $sha. Add a new section to CHANGELOG.md, or delete the $VERSION release and tag to publish it again."
+            exit 1
+          fi
   build-go:
     permissions:
       contents: read
@@ -41,7 +66,12 @@ jobs:
         include:
           - cross_os: windows
             cross_arch: amd64
-            runner: ubuntu-22.04
+            runner: macos-latest
+            go_fork: true
+          - cross_os: windows
+            cross_arch: 386
+            runner: macos-latest
+            go_fork: true
           - cross_os: windows
             cross_arch: arm64
             runner: ubuntu-22.04
@@ -54,18 +84,11 @@ jobs:
           - cross_os: darwin
             cross_arch: amd64
             runner: macos-latest
+            go_fork: true
           - cross_os: darwin
             cross_arch: arm64
             runner: macos-latest
-          - cross_os: darwinlegacy
-            cross_arch: amd64
-            runner: macos-latest
-          - cross_os: windowslegacy
-            cross_arch: amd64
-            runner: macos-latest
-          - cross_os: windowslegacy
-            cross_arch: 386
-            runner: macos-latest
+            go_fork: true
       fail-fast: false
     runs-on: ${{ matrix.runner }}
     env:
@@ -78,7 +101,7 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: artifacts.tgz
-          key: CommonCache-${{ matrix.cross_os }}-${{ matrix.cross_arch }}-${{ hashFiles('script/build_go.sh', 'script/legacy_go_windows_ip_san.patch', 'core/**') }}-${{ env.GO_VERSION }}-${{ env.CRONET_GO_REF }}
+          key: CommonCache-${{ matrix.cross_os }}-${{ matrix.cross_arch }}-${{ hashFiles('script/build_go.sh', 'core/**') }}-${{ env.GO_VERSION }}${{ matrix.go_fork && format('-fork{0}', env.GO_LEGACY_REV) || '' }}-${{ env.CRONET_GO_REF }}
       - name: Install Golang
         if: steps.cache-common.outputs.cache-hit != 'true'
         uses: actions/setup-go@v7.0.0
@@ -86,12 +109,17 @@ jobs:
           go-version: ${{ env.GO_VERSION }}
           cache-dependency-path: |
             core/go.sum
-      - name: Install Golang For Legacy OS
-        if: steps.cache-common.outputs.cache-hit != 'true' && contains( matrix.cross_os, 'legacy' )
+      # Ahead of setup-go's Go in PATH, so a failed install has to stop the job rather than build with upstream Go.
+      - name: Install the Go fork
+        if: steps.cache-common.outputs.cache-hit != 'true' && matrix.go_fork
         run: |
-          # MetaCubeX/go restores Win7 / macOS 10.15 support; stay on 1.26 since Go 1.27 drops macOS < 13
+          set -euo pipefail
           mkdir -p golang.org
-          curl -fL "https://github.com/MetaCubeX/go/releases/download/build/go1.26.$(go env GOHOSTOS)-$(go env GOHOSTARCH).tar.gz" | tar -xz -C golang.org
+          curl -fL "https://github.com/throneproj/go/releases/download/go${GO_VERSION}_legacy/go${GO_VERSION}.$(go env GOHOSTOS)-$(go env GOHOSTARCH).tar.gz" | tar -xz -C golang.org
+          golang.org/go/bin/go version
+          echo "$PWD/golang.org/go/bin" >> "$GITHUB_PATH"
+          # never let a newer go line swap the patched toolchain for an unpatched official one
+          echo "GOTOOLCHAIN=local" >> "$GITHUB_ENV"
       - name: Install Protoc
         if: steps.cache-common.outputs.cache-hit != 'true'
         run: |
@@ -189,13 +217,21 @@ jobs:
     strategy:
       matrix:
         include:
+          # Qt_6.12.1_legacy is throneproj/buildqt's fork (downloaded from there until ppouria/buildqt publishes its own) of 6.12.1, which adds Windows 7 SP1 and macOS 11 support behind
+          # run-time checks. Windows on ARM needs Windows 10 anyway and keeps buildqt's upstream 6.12.1.
           # x64/x86 stay on VS 2022 (MSVC 14.44), the toolset buildqt builds Qt with: MSVC 14.52 on windows-latest put AVX
           # instructions into SSE2 code, and the build crashed at startup on CPUs without AVX (#2175).
           - platform: windows-2022
-            qt_version: "6.12.1"
+            qt_version: "6.12.1_legacy"
             target: x64
             dest_suffix: windows-amd64
             common: windows-amd64
+            launcher: sccache
+          - platform: windows-2022
+            qt_version: "6.12.1_legacy"
+            target: x86
+            dest_suffix: windows-386
+            common: windows-386
             launcher: sccache
           - platform: windows-11-arm
             qt_version: "6.12.1"
@@ -203,56 +239,25 @@ jobs:
             dest_suffix: windows-arm64
             common: windows-arm64
             launcher: sccache
-          # The bundled-Qt linux-amd64 and linux-arm64 builds are build-cpp-manylinux's.
-          - platform: ubuntu-22.04
-            qt_version: "6.2.0"
-            target: x86_64
-            dest_suffix: linux-amd64-system-qt
-            common: linux-amd64
-            launcher: ccache
-          - platform: ubuntu-22.04-arm
-            qt_version: "6.2.0"
-            target: aarch64
-            dest_suffix: linux-arm64-system-qt
-            common: linux-arm64
-            launcher: ccache
-          - platform: macos-latest
-            qt_version: "6.12.1"
-            osx_target: "14.4"
+          # The Linux builds are build-cpp-manylinux's.
+          - platform: macos-15
+            qt_version: "6.12.1_legacy"
+            osx_target: "11.0"
             target: x86_64
             dest_suffix: darwin-amd64
             common: darwin-amd64
             launcher: ccache
-          - platform: macos-latest
-            qt_version: "6.12.1"
-            osx_target: "14.4"
+          - platform: macos-15
+            qt_version: "6.12.1_legacy"
+            osx_target: "11.0"
             target: arm64
             dest_suffix: darwin-arm64
             common: darwin-arm64
             launcher: ccache
-          - platform: macos-15
-            qt_version: "6.4.3"
-            osx_target: "10.15"
-            target: x86_64
-            dest_suffix: darwinlegacy-amd64
-            common: darwinlegacy-amd64
-            launcher: ccache
-          - platform: windows-2022
-            qt_version: "6.2.13"
-            target: x64
-            dest_suffix: windowslegacy-amd64
-            common: windowslegacy-amd64
-            launcher: sccache
-          - platform: windows-2022
-            qt_version: "6.2.13"
-            target: x86
-            dest_suffix: windowslegacy-386
-            common: windowslegacy-386
-            launcher: sccache
       fail-fast: false
     runs-on: ${{ matrix.platform }}
     env:
-      INPUT_VERSION: ${{ github.event.inputs.tag }}
+      INPUT_VERSION: ${{ needs.changelog.outputs.version }}
       DEST: ${{ github.workspace }}/deployment/${{ matrix.dest_suffix }}
       DEST_SUFFIX: ${{ matrix.dest_suffix }}
       ARCH: ${{ matrix.target }}
@@ -300,14 +305,22 @@ jobs:
           name: RebConnect-${{ github.sha }}-Common-${{ matrix.common }}
           path: download-artifact
       # ========================================================================================================= Qt Install
-      - name: Install Qt
-        uses: jurplel/install-qt-action@v4.5.0
+      - name: macOS - Cache Qt
+        id: cache-macqt
         if: contains( matrix.platform, 'macos' )
+        uses: actions/cache@v6.1.0
         with:
-          version: ${{ matrix.qt_version }}
-          setup-python: true
-          cache: true
-          cache-key-prefix: QtCache-${{ matrix.dest_suffix }}
+          path: qt.tar.xz
+          key: MacQt-${{ matrix.qt_version }}-${{ env.QT_BUILD_REV }}
+      - name: macOS - Download Qt
+        if: contains( matrix.platform, 'macos' ) && steps.cache-macqt.outputs.cache-hit != 'true'
+        run: curl -fLo qt.tar.xz https://github.com/${{ endsWith(matrix.qt_version, '_legacy') && 'throneproj' || 'ppouria' }}/buildqt/releases/download/Qt_${{ matrix.qt_version }}/Qt_${{ matrix.qt_version }}_macos.tar.xz
+      # Later steps use only this PATH entry: cmake finds Qt through it and deploy_macos.sh runs macdeployqt from it.
+      - name: macOS - Extract Qt
+        if: contains( matrix.platform, 'macos' )
+        run: |
+          tar xJf qt.tar.xz
+          echo "$PWD/Qt/bin" >> "$GITHUB_PATH"
       # ========================================================================================================= Generate MakeFile and Build
       - name: Windows - Cache Qt and OpenSSL
         id: cache-winqt
@@ -322,8 +335,8 @@ jobs:
         shell: bash
         if: contains( matrix.platform, 'windows' ) && steps.cache-winqt.outputs.cache-hit != 'true'
         run: |
-          curl -L -o qt.7z https://github.com/ppouria/buildqt/releases/download/Qt_${{ matrix.qt_version }}/Qt_${{ matrix.qt_version }}_${{ matrix.target }}.7z
-          curl -L -o openssl.7z https://github.com/ppouria/env_windows_legacy/releases/download/latest/openssl_${{ matrix.target }}.7z
+          curl -fL -o qt.7z https://github.com/${{ endsWith(matrix.qt_version, '_legacy') && 'throneproj' || 'ppouria' }}/buildqt/releases/download/Qt_${{ matrix.qt_version }}/Qt_${{ matrix.qt_version }}_${{ matrix.target }}.7z
+          curl -fL -o openssl.7z https://github.com/ppouria/env_windows_legacy/releases/download/latest/openssl_${{ matrix.target }}.7z
       - name: Windows - Generate MakeFile and Build
         shell: bash
         if: contains( matrix.platform, 'windows' )
@@ -339,19 +352,6 @@ jobs:
           ninja
           cd ..
           ./script/deploy_windows.sh
-      - name: Linux Using System Qt - Generate MakeFile and Build
-        shell: bash
-        if: contains( matrix.platform, 'ubuntu' ) && matrix.qt_version == '6.2.0'
-        run: |
-          sudo apt update
-          sudo apt install -y qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libqt6svg6-dev qt6-translations-l10n libglx-dev libgl1-mesa-dev
-          mkdir build
-          cd build
-          curl -fLso srslist.h "https://raw.githubusercontent.com/ppouria/routeprofiles/rule-set/srslist.h"
-          cmake -GNinja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_EXE_LINKER_FLAGS="-static-libgcc" $LAUNCHER_ARGS ..
-          ninja
-          cd ..
-          ./script/deploy_linux64_system_qt.sh
       - name: macOS - Generate MakeFile and Build
         shell: bash
         if: contains( matrix.platform, 'macos' )
@@ -375,7 +375,7 @@ jobs:
           name: RebConnect-${{ github.sha }}-${{ matrix.dest_suffix }}
           path: artifacts.tgz
           compression-level: 0
-  # The bundled-Qt Linux builds, in the manylinux_2_28 image (AlmaLinux 8, glibc 2.28) that ppouria/buildqt builds
+  # The Linux builds, in the manylinux_2_28 image (AlmaLinux 8, glibc 2.28) that ppouria/buildqt builds
   # their Qt in. gcc-toolset's libstdc++_nonshared links the C++ symbols newer than GCC 8 statically, so the zip and its
   # packages need no more than Debian 10, Ubuntu 20.04 and RHEL 8 ship.
   build-cpp-manylinux:
@@ -405,7 +405,7 @@ jobs:
       run:
         shell: bash
     env:
-      INPUT_VERSION: ${{ github.event.inputs.tag }}
+      INPUT_VERSION: ${{ needs.changelog.outputs.version }}
       DEST_SUFFIX: ${{ matrix.dest_suffix }}
     steps:
       - name: Checking out sources
@@ -454,6 +454,7 @@ jobs:
     name: Pack ${{ matrix.target }}
     runs-on: ${{ matrix.runner }}
     needs:
+      - changelog
       - build-cpp
       - build-cpp-manylinux
     permissions:
@@ -465,17 +466,17 @@ jobs:
             runner: windows-latest
             artifacts: "windows*"
           # symbol_limits: <deployment dir>=<GLIBC>[,<GLIBCXX>,<CXXABI>], the newest versions its ELF files may need: the
-          # glibc of the image it was built in and, for the bundled builds, GCC 8's libstdc++ (Debian 10, RHEL 8).
+          # glibc of the image it was built in and GCC 8's libstdc++ (Debian 10, RHEL 8).
           - target: linux-amd64
             runner: ubuntu-latest
             artifacts: "linux-amd64*"
             tools: rpm
-            symbol_limits: "linux-amd64=2.28,3.4.25,1.3.11 linux-amd64-system-qt=2.35"
+            symbol_limits: "linux-amd64=2.28,3.4.25,1.3.11"
           - target: linux-arm64
             runner: ubuntu-latest
             artifacts: "linux-arm64*"
             tools: rpm
-            symbol_limits: "linux-arm64=2.28,3.4.25,1.3.11 linux-arm64-system-qt=2.35"
+            symbol_limits: "linux-arm64=2.28,3.4.25,1.3.11"
           - target: macos
             runner: ubuntu-latest
             artifacts: "darwin*"
@@ -526,7 +527,7 @@ jobs:
         run: CGO_ENABLED=0 GOOS=linux GOARCH="${TARGET#linux-}" go build -trimpath -ldflags "-s -w" -o "$REBCONNECTCTL" ./cmd/rebctl
       - name: Pack
         shell: bash
-        run: bash ./script/pack_release.sh ${{ matrix.target }} "${{ github.event.inputs.tag }}"
+        run: bash ./script/pack_release.sh ${{ matrix.target }} "${{ needs.changelog.outputs.version }}"
       # Pins each build's floor over every ELF file it ships, Qt and its plugins included: a build image or dependency
       # bump that raises it fails here, not in an older system's loader.
       - name: Checking glibc and libstdc++ symbol versions
@@ -583,20 +584,21 @@ jobs:
           if-no-files-found: error
           compression-level: 0
   # Builds the headless image for linux/amd64 and linux/arm64 from the packed linux zips and runs both; pushes it to
-  # ghcr.io: the tag for p and r, plus latest for r. Runs only when publishing.
+  # ghcr.io: the version tag, plus latest for a release. Runs only when publishing.
   docker-image:
     name: Docker image
     runs-on: ubuntu-latest
     needs:
+      - changelog
       - pack
-    if: github.event.inputs.publish == 'p' || github.event.inputs.publish == 'r'
+    if: inputs.publish != 'none'
     permissions:
       contents: read
       packages: write
     timeout-minutes: 45
     env:
-      TAG: ${{ github.event.inputs.tag }}
-      PUBLISH: ${{ github.event.inputs.publish }}
+      TAG: ${{ needs.changelog.outputs.version }}
+      PUBLISH: ${{ inputs.publish }}
       CONTEXT: ${{ github.workspace }}/docker-context
     steps:
       - name: Checking out sources
@@ -637,14 +639,14 @@ jobs:
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/rebconnect"
           push=false
           tags=
-          if [ "$PUBLISH" = p ] || [ "$PUBLISH" = r ]; then
+          if [ "$PUBLISH" != none ]; then
             if [[ ! "$TAG" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$ ]]; then
               echo "::error::'$TAG' cannot be a Docker image tag"
               exit 1
             fi
             push=true
             tags="$image:$TAG"
-            if [ "$PUBLISH" = r ]; then
+            if [ "$PUBLISH" = release ]; then
               tags="$tags,$image:latest"
             fi
           fi
@@ -765,10 +767,13 @@ jobs:
     name: Publish Release
     runs-on: ubuntu-latest
     needs:
+      - changelog
       - pack
     permissions:
       contents: write
       actions: read
+    env:
+      TAG: ${{ needs.changelog.outputs.version }}
     steps:
       - name: Checking out sources
         uses: actions/checkout@v7.0.1
@@ -789,9 +794,8 @@ jobs:
           curl -fLo - https://github.com/tcnksm/ghr/releases/download/v0.18.5/ghr_v0.18.5_linux_amd64.tar.gz | tar xzv
           mv ghr*linux_amd64/ghr .
       - name: Generating release notes
-        if: github.event.inputs.publish == 'r' || github.event.inputs.publish == 'p'
+        if: inputs.publish != 'none'
         env:
-          TAG: ${{ github.event.inputs.tag }}
           REPO: ${{ github.repository }}
         run: |
           {
@@ -800,20 +804,21 @@ jobs:
             sed "s|{{TAG}}|$TAG|g; s|{{REPO}}|$REPO|g" .github/release_template.md
           } > "$RUNNER_TEMP/release.md"
       - name: PreRelease
-        if: github.event.inputs.publish == 'p'
+        if: inputs.publish == 'prerelease'
         run: |
-          ./ghr -prerelease -delete -c ${{ github.sha }} -t "${{ github.token }}" -n "${{ github.event.inputs.tag }}" -b "$(cat "$RUNNER_TEMP/release.md")" "${{ github.event.inputs.tag }}" deployment
+          ./ghr -prerelease -delete -c ${{ github.sha }} -t "${{ github.token }}" -n "$TAG" -b "$(cat "$RUNNER_TEMP/release.md")" "$TAG" deployment
       - name: Release
-        if: github.event.inputs.publish == 'r'
+        if: inputs.publish == 'release'
         run: |
-          ./ghr -delete -c ${{ github.sha }} -t "${{ github.token }}" -n "${{ github.event.inputs.tag }}" -b "$(cat "$RUNNER_TEMP/release.md")" "${{ github.event.inputs.tag }}" deployment
+          ./ghr -delete -c ${{ github.sha }} -t "${{ github.token }}" -n "$TAG" -b "$(cat "$RUNNER_TEMP/release.md")" "$TAG" deployment
   # Updates the AUR package after a stable release.
   publish-aur:
     name: Publish AUR Package
     runs-on: ubuntu-latest
     needs:
+      - changelog
       - publish
-    if: github.event.inputs.publish == 'r'
+    if: inputs.publish == 'release'
     permissions:
       contents: read
     steps:
@@ -821,9 +826,9 @@ jobs:
         uses: actions/checkout@v7.0.1
       - name: Validate version and update PKGBUILD
         run: |
-          VERSION="${{ github.event.inputs.tag }}"
+          VERSION="${{ needs.changelog.outputs.version }}"
           if ! [[ "$VERSION" =~ ^[0-9A-Za-z._+]+$ ]]; then
-            echo "::error::Cannot publish '$VERSION' to AUR: not a valid pkgver. AUR is only updated for stable releases (publish=r)."
+            echo "::error::Cannot publish '$VERSION' to AUR: not a valid pkgver. AUR is only updated for stable releases."
             exit 1
           fi
           sed -i "s/^pkgver=.*/pkgver=${VERSION}/;s/^pkgrel=.*/pkgrel=1/" dist/aur/PKGBUILD
@@ -835,7 +840,7 @@ jobs:
           updpkgsums: true
           commit_username: ppouria
           commit_email: ppouria@users.noreply.github.com
-          commit_message: Update to ${{ github.event.inputs.tag }}
+          commit_message: Update to ${{ needs.changelog.outputs.version }}
           ssh_private_key: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
   # Publishes the RPM and APT repositories to this repository's GitHub Pages,
   # served at https://rebeccapanel.github.io/RebConnect/rpm/ and
@@ -844,8 +849,9 @@ jobs:
     name: Publish RPM and APT Repositories
     runs-on: ubuntu-latest
     needs:
+      - changelog
       - publish
-    if: github.event.inputs.publish == 'r'
+    if: inputs.publish == 'release'
     permissions:
       contents: read
       pages: write
@@ -876,11 +882,11 @@ jobs:
           gpg --batch --armor --export "$SIGNING_FPR" > repo/rebconnect.asc
       - name: Build RPM repository
         env:
-          VERSION: ${{ github.event.inputs.tag }}
+          VERSION: ${{ needs.changelog.outputs.version }}
         run: |
           set -euo pipefail
-          AMD64="deployment/RebConnect-${VERSION}-fedora-amd64-system-qt.rpm"
-          ARM64="deployment/RebConnect-${VERSION}-fedora-arm64-system-qt.rpm"
+          AMD64="deployment/RebConnect-${VERSION}-fedora-amd64.rpm"
+          ARM64="deployment/RebConnect-${VERSION}-fedora-arm64.rpm"
           test -f "$AMD64" && test -f "$ARM64"
           mkdir -p repo/rpm
           cp "$AMD64" "$ARM64" repo/rpm/
@@ -894,11 +900,11 @@ jobs:
             'gpgkey=https://rebeccapanel.github.io/RebConnect/rebconnect.asc' > repo/rpm/rebconnect.repo
       - name: Build APT repository
         env:
-          VERSION: ${{ github.event.inputs.tag }}
+          VERSION: ${{ needs.changelog.outputs.version }}
         run: |
           set -euo pipefail
-          AMD64="deployment/RebConnect-${VERSION}-debian-amd64-system-qt.deb"
-          ARM64="deployment/RebConnect-${VERSION}-debian-arm64-system-qt.deb"
+          AMD64="deployment/RebConnect-${VERSION}-debian-amd64.deb"
+          ARM64="deployment/RebConnect-${VERSION}-debian-arm64.deb"
           test -f "$AMD64" && test -f "$ARM64"
           mkdir -p repo/apt/pool/main \
             repo/apt/dists/stable/main/binary-amd64 \
