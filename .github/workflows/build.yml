@@ -336,7 +336,7 @@ jobs:
         if: contains( matrix.platform, 'windows' ) && steps.cache-winqt.outputs.cache-hit != 'true'
         run: |
           curl -fL -o qt.7z https://github.com/${{ endsWith(matrix.qt_version, '_legacy') && 'throneproj' || 'ppouria' }}/buildqt/releases/download/Qt_${{ matrix.qt_version }}/Qt_${{ matrix.qt_version }}_${{ matrix.target }}.7z
-          curl -fL -o openssl.7z https://github.com/ppouria/env_windows_legacy/releases/download/latest/openssl_${{ matrix.target }}.7z
+          curl -fL -o openssl.7z https://github.com/throneproj/env_windows_legacy/releases/download/latest/openssl_${{ matrix.target }}.7z
       - name: Windows - Generate MakeFile and Build
         shell: bash
         if: contains( matrix.platform, 'windows' )
