@@ -17,7 +17,7 @@ namespace Configs_sys {
     // process itself still needs QProcess::kill(). A no-op otherwise.
     void KillChildGroup(QProcess *process);
 
-    // The RebConnectCore process; Engine::CoreSupervisor connects its handlers and owns the restart policy.
+    // The RebCore process; Engine::CoreSupervisor connects its handlers and owns the restart policy.
     class CoreProcess : public QProcess
     {
     public:
@@ -40,7 +40,7 @@ namespace Configs_sys {
         void Restart();
 
         // Any thread. The pid the core reported, when it is not this process (Windows: the elevated core behind the stub
-        // RebConnectCore). Ignored when the generation has moved on; released by the next Start(). True when newly adopted.
+        // RebCore). Ignored when the generation has moved on; released by the next Start(). True when newly adopted.
         bool AdoptElevatedPid(qint64 pid, quint64 forGeneration);
 
         // Any thread. The adopted elevated core while it runs, else processId().

@@ -16270,16 +16270,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Вспомогательный процесс запущен с неверными аргументами.</translation>
     </message>
     <message>
-        <source>Could not copy RebConnectCore into its protected folder.</source>
-        <translation>Не удалось скопировать RebConnectCore в защищённую папку.</translation>
+        <source>Could not copy RebCore into its protected folder.</source>
+        <translation>Не удалось скопировать RebCore в защищённую папку.</translation>
     </message>
     <message>
-        <source>Could not register the scheduled task that starts RebConnectCore as administrator.</source>
-        <translation>Не удалось зарегистрировать задачу планировщика, запускающую RebConnectCore от имени администратора.</translation>
+        <source>Could not register the scheduled task that starts RebCore as administrator.</source>
+        <translation>Не удалось зарегистрировать задачу планировщика, запускающую RebCore от имени администратора.</translation>
     </message>
     <message>
-        <source>Could not remove the scheduled task or the protected copy of RebConnectCore.</source>
-        <translation>Не удалось удалить задачу планировщика или защищённую копию RebConnectCore.</translation>
+        <source>Could not remove the scheduled task or the protected copy of RebCore.</source>
+        <translation>Не удалось удалить задачу планировщика или защищённую копию RebCore.</translation>
     </message>
     <message>
         <source>Could not prepare or start the updater.</source>

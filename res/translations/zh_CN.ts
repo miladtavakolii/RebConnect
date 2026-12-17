@@ -16136,16 +16136,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>该辅助程序是用无效参数启动的。</translation>
     </message>
     <message>
-        <source>Could not copy RebConnectCore into its protected folder.</source>
-        <translation>无法复制 RebConnectCore 到其保护的文件夹中。</translation>
+        <source>Could not copy RebCore into its protected folder.</source>
+        <translation>无法复制 RebCore 到其保护的文件夹中。</translation>
     </message>
     <message>
-        <source>Could not register the scheduled task that starts RebConnectCore as administrator.</source>
-        <translation>无法注册以管理员权限启动 RebConnectCore 的计划任务。</translation>
+        <source>Could not register the scheduled task that starts RebCore as administrator.</source>
+        <translation>无法注册以管理员权限启动 RebCore 的计划任务。</translation>
     </message>
     <message>
-        <source>Could not remove the scheduled task or the protected copy of RebConnectCore.</source>
-        <translation>无法删除计划任务或 RebConnectCore 的受保护副本。</translation>
+        <source>Could not remove the scheduled task or the protected copy of RebCore.</source>
+        <translation>无法删除计划任务或 RebCore 的受保护副本。</translation>
     </message>
     <message>
         <source>Could not prepare or start the updater.</source>

@@ -64,7 +64,7 @@ build() {
 }
 
 package() {
-    install -Dm755 build/RebConnect{,Core} -t "${pkgdir}/usr/lib/${pkgname}"
+    install -Dm755 build/{RebConnect,RebCore} -t "${pkgdir}/usr/lib/${pkgname}"
     install -Dm755 "${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
     install -Dm644 "${pkgname}.desktop" -t "${pkgdir}/usr/share/applications"
 

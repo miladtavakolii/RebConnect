@@ -13,5 +13,5 @@ void Windows_SetCrashDumpPath();
 // onlyIfAbsent (headless): never overwrite a key the GUI or an admin wrote; the GUI and the service share RebConnect.exe's key.
 void Windows_ConfigureWER(bool onlyIfAbsent = false);
 
-// The elevated grant helper: points the LocalDumps keys of guiExeName and RebConnectCore.exe at folder, replacing existing ones.
+// The elevated grant helper: points the LocalDumps keys of guiExeName and RebCore.exe at folder, replacing existing ones.
 bool Windows_RegisterWerDumps(const wchar_t *guiExeName, const wchar_t *folder);

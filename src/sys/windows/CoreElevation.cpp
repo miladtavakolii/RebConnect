@@ -166,7 +166,7 @@ namespace Sys::CoreElevation {
             qint64 cronetSize = -1;
             qint64 cronetMtime = -1;
             const bool cronet = coreElevationStamp(coreElevationCronetIn(QFileInfo(install.core).absolutePath()), &cronetSize, &cronetMtime);
-            const bool current = coreElevationExists(install.grantDir + "\\RebConnectCore.exe") && coreElevationStamp(install.core, &size, &mtime)
+            const bool current = coreElevationExists(install.grantDir + "\\RebCore.exe") && coreElevationStamp(install.core, &size, &mtime)
                 && record.value("size").toInteger(-1) == size && record.value("mtime").toInteger(-1) == mtime
                 && record.value("core").toString().compare(install.core, Qt::CaseInsensitive) == 0
                 && record.value("cronet_size").toInteger(-1) == cronetSize && record.value("cronet_mtime").toInteger(-1) == cronetMtime
@@ -252,7 +252,7 @@ namespace Sys::CoreElevation {
             return false;
         }
 
-        // RebConnectCore is a console program; as a GUI one, Task Scheduler starts it without a console window.
+        // RebCore is a console program; as a GUI one, Task Scheduler starts it without a console window.
         bool coreElevationPatchSubsystem(QByteArray &image) {
             if (image.size() < 0x40 || image.at(0) != 'M' || image.at(1) != 'Z') return false;
             const qint64 header = qFromLittleEndian<quint32>(image.constData() + 0x3C);
@@ -274,7 +274,7 @@ namespace Sys::CoreElevation {
             const QByteArray blob = QJsonDocument(trusted).toJson(QJsonDocument::Compact)
                                         .toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals);
             const QString author = qEnvironmentVariable("USERDOMAIN") + "\\" + qEnvironmentVariable("USERNAME");
-            const QString command = install.grantDir + "\\RebConnectCore.exe";
+            const QString command = install.grantDir + "\\RebCore.exe";
             return QString(
                 "<?xml version=\"1.0\" encoding=\"UTF-16\"?>\n"
                 "<Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">\n"
@@ -335,7 +335,7 @@ namespace Sys::CoreElevation {
             for (const QString &name : QDir(install.grantDir).entryList({"*.old", "*.tmp"}, QDir::Files | QDir::Hidden | QDir::System)) {
                 DeleteFileW(qUtf16Printable(install.grantDir + "\\" + name));
             }
-            if (!coreElevationPlace(install.grantDir + "\\RebConnectCore.exe", image)) return HelperCopyFailed;
+            if (!coreElevationPlace(install.grantDir + "\\RebCore.exe", image)) return HelperCopyFailed;
             const QString cronetTarget = coreElevationCronetIn(install.grantDir);
             if (cronetSize >= 0) {
                 if (!coreElevationPlace(cronetTarget, cronet)) return HelperCopyFailed;
@@ -567,11 +567,11 @@ namespace Sys::CoreElevation {
             case HelperBadArguments:
                 return QCoreApplication::translate("Sys::CoreElevation", "The helper was started with invalid arguments.");
             case HelperCopyFailed:
-                return QCoreApplication::translate("Sys::CoreElevation", "Could not copy RebConnectCore into its protected folder.");
+                return QCoreApplication::translate("Sys::CoreElevation", "Could not copy RebCore into its protected folder.");
             case HelperTaskFailed:
-                return QCoreApplication::translate("Sys::CoreElevation", "Could not register the scheduled task that starts RebConnectCore as administrator.");
+                return QCoreApplication::translate("Sys::CoreElevation", "Could not register the scheduled task that starts RebCore as administrator.");
             case HelperRemoveFailed:
-                return QCoreApplication::translate("Sys::CoreElevation", "Could not remove the scheduled task or the protected copy of RebConnectCore.");
+                return QCoreApplication::translate("Sys::CoreElevation", "Could not remove the scheduled task or the protected copy of RebCore.");
             case HelperUpdaterFailed:
                 return QCoreApplication::translate("Sys::CoreElevation", "Could not prepare or start the updater.");
             default:
@@ -614,7 +614,7 @@ namespace Sys::CoreElevation {
         const QString installExe = args.at(2);
         const quint64 gui = args.at(3).toULongLong(&ok);
         if (!ok || installExe.isEmpty()) return HelperBadArguments;
-        const auto install = coreElevationInstallFor(installExe, QFileInfo(installExe).absolutePath() + "/RebConnectCore.exe", sid);
+        const auto install = coreElevationInstallFor(installExe, QFileInfo(installExe).absolutePath() + "/RebCore.exe", sid);
         return coreElevationFinishUpdate(install, reinterpret_cast<HANDLE>(quintptr(gui)), args.at(4) == QLatin1String("1"));
     }
 

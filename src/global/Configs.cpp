@@ -72,10 +72,10 @@ namespace Configs {
     QString FindCoreRealPath() {
 #ifdef NKR_CORE_IN_PATH
         // Packaged installs may launch the core through a privilege wrapper on PATH (NixOS security wrappers).
-        const auto wrapped = QStandardPaths::findExecutable("RebConnectCore");
+        const auto wrapped = QStandardPaths::findExecutable("RebCore");
         if (!wrapped.isEmpty()) return wrapped;
 #endif
-        auto fn = QCoreApplication::applicationDirPath() + "/RebConnectCore";
+        auto fn = QCoreApplication::applicationDirPath() + "/RebCore";
 #ifdef Q_OS_WIN
         fn += ".exe";
 #endif

@@ -16101,16 +16101,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>برنامهٔ کمکی با آرگومان‌های نامعتبر اجرا شد.</translation>
     </message>
     <message>
-        <source>Could not copy RebConnectCore into its protected folder.</source>
-        <translation>کپی RebConnectCore در پوشهٔ محافظت‌شده ممکن نشد.</translation>
+        <source>Could not copy RebCore into its protected folder.</source>
+        <translation>کپی RebCore در پوشهٔ محافظت‌شده ممکن نشد.</translation>
     </message>
     <message>
-        <source>Could not register the scheduled task that starts RebConnectCore as administrator.</source>
-        <translation>ثبت وظیفهٔ زمان‌بندی‌شده‌ای که RebConnectCore را با دسترسی مدیر اجرا می‌کند ممکن نشد.</translation>
+        <source>Could not register the scheduled task that starts RebCore as administrator.</source>
+        <translation>ثبت وظیفهٔ زمان‌بندی‌شده‌ای که RebCore را با دسترسی مدیر اجرا می‌کند ممکن نشد.</translation>
     </message>
     <message>
-        <source>Could not remove the scheduled task or the protected copy of RebConnectCore.</source>
-        <translation>حذف وظیفهٔ زمان‌بندی‌شده یا نسخهٔ محافظت‌شدهٔ RebConnectCore ممکن نشد.</translation>
+        <source>Could not remove the scheduled task or the protected copy of RebCore.</source>
+        <translation>حذف وظیفهٔ زمان‌بندی‌شده یا نسخهٔ محافظت‌شدهٔ RebCore ممکن نشد.</translation>
     </message>
     <message>
         <source>Could not prepare or start the updater.</source>

@@ -16471,16 +16471,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>بدأ المساعد بوسائط غير صالحة.</translation>
     </message>
     <message>
-        <source>Could not copy RebConnectCore into its protected folder.</source>
-        <translation>تعذّر نسخ RebConnectCore إلى المجلد المحمي الخاص به.</translation>
+        <source>Could not copy RebCore into its protected folder.</source>
+        <translation>تعذّر نسخ RebCore إلى المجلد المحمي الخاص به.</translation>
     </message>
     <message>
-        <source>Could not register the scheduled task that starts RebConnectCore as administrator.</source>
-        <translation>تعذّر إنشاء المهمة المجدولة التي تشغّل RebConnectCore بصلاحيات المسؤول.</translation>
+        <source>Could not register the scheduled task that starts RebCore as administrator.</source>
+        <translation>تعذّر إنشاء المهمة المجدولة التي تشغّل RebCore بصلاحيات المسؤول.</translation>
     </message>
     <message>
-        <source>Could not remove the scheduled task or the protected copy of RebConnectCore.</source>
-        <translation>تعذّر حذف المهمة المجدولة أو النسخة المحمية من RebConnectCore.</translation>
+        <source>Could not remove the scheduled task or the protected copy of RebCore.</source>
+        <translation>تعذّر حذف المهمة المجدولة أو النسخة المحمية من RebCore.</translation>
     </message>
     <message>
         <source>Could not prepare or start the updater.</source>

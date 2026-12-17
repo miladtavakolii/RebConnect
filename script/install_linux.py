@@ -284,7 +284,7 @@ Keywords=proxy;vpn;network;privacy;
             install(tmpdir / "Version", APPDIR / "Version", 0o644)
 
             y = message(scr, y, f"Installing binaries to {APPDIR}")
-            for name in ("RebConnectCore", "RebConnect"):
+            for name in ("RebCore", "RebConnect"):
                 install(tmpdir / "RebConnect" / name, APPDIR / name, 0o755)
             usr_src = tmpdir / "RebConnect/usr"
             for f in usr_src.rglob("*"):

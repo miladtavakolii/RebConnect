@@ -15,7 +15,7 @@ type Result struct {
 	Detail              string `json:"detail"`
 }
 
-// Check is the line RebConnectCore --check prints.
+// Check is the line RebCore --check prints.
 type Check struct {
 	Result
 	Euid          int    `json:"euid"`
