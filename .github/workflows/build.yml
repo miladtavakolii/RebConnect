@@ -19,7 +19,7 @@ env:
   GO_LEGACY_REV: "1"
   PROTOC_VERSION: "36.2"
   # ppouria/cronet-go commit whose Chromium toolchain builds the Linux core.
-  CRONET_GO_REF: "e06f659afd6fa1dcafde3a1e15a6e88b7f4b2ede"
+  CRONET_GO_REF: "ead3978c0e101f3687a410e29bfc302c55248040"
   # rebctl's source for the Linux zips and packages and the Docker image; the commit must be pushed to
   # ppouria/rebconnect-api.
   # A REBCONNECT_API_REF repository variable overrides it.
