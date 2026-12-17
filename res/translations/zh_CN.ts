@@ -9833,6 +9833,10 @@ Close without saving?</source>
         <translation>类型: 订阅</translation>
     </message>
     <message>
+        <source>Profiles: %1</source>
+        <translation>配置档: %1</translation>
+    </message>
+    <message>
         <source>Last updated</source>
         <translation>上次更新</translation>
     </message>
