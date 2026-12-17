@@ -70,7 +70,8 @@ cmake --build build
 - ShadowTLS
 - WireGuard
 - AmneziaWG
-- MASQUE
+- MASQUE (Cloudflare WARP)
+- MASQUE IP (RFC 9484 CONNECT-IP, e.g. 3x-ui)
 - SSH
 - DNSTT / VayDNS
 - MasterDNS
