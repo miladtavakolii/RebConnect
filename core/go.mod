@@ -26,15 +26,15 @@ require (
 	google.golang.org/protobuf v1.36.12
 )
 
-replace github.com/xtls/xray-core => github.com/ppouria/Xray-core v1.251015.1-0.20261216125348-710c85168737
+replace github.com/xtls/xray-core => github.com/ppouria/Xray-core v1.251015.1-0.20261210041922-72744fb93cbd
 
-replace github.com/sagernet/sing-box => github.com/ppouria/sing-box v1.11.16-0.20261216125450-c3397ebf4e72
+replace github.com/sagernet/sing-box => github.com/ppouria/sing-box v1.11.16-0.20261217042540-21ae749b1872
 
-replace github.com/sagernet/wireguard-go => github.com/ppouria/wireguard-go v0.0.0-20261214000550-5bc9460e784f
+replace github.com/sagernet/wireguard-go => github.com/ppouria/wireguard-go v0.0.0-20261216045236-4761b007e6a6
 
-replace github.com/sagernet/sing => github.com/ppouria/sing v0.9.4-0.20261206125103-760e2b01c326
+replace github.com/sagernet/sing => github.com/ppouria/sing v0.9.4-0.20261216045219-ebb6ef6d4610
 
-replace github.com/sagernet/sing-openvpn => github.com/ppouria/sing-openvpn v0.1.1-0.20261212170648-052737a77a85
+replace github.com/sagernet/sing-openvpn => github.com/ppouria/sing-openvpn v0.1.1-0.20261216050236-625d83a3d5c1
 
 replace github.com/metacubex/utls => github.com/ppouria/utls v0.0.0-20261122110438-55d28d9fd9a0
 
@@ -228,6 +228,6 @@ require (
 )
 
 // Built by github.com/ppouria/cronet-go with parhelia512's macOS 10.15 patch; script/build_go.sh checks it against the binding's headers.
-replace github.com/sagernet/cronet-go/lib/darwin_amd64 => github.com/ppouria/cronet-go/lib/darwin_amd64 v0.0.0-20261126125156-0e8a9f8b2c2f
+replace github.com/sagernet/cronet-go/lib/darwin_amd64 => github.com/ppouria/cronet-go/lib/darwin_amd64 v0.0.0-20261216064614-1e98680990ee
 
-replace github.com/sagernet/cronet-go/lib/darwin_arm64 => github.com/ppouria/cronet-go/lib/darwin_arm64 v0.0.0-20261126125156-0e8a9f8b2c2f
+replace github.com/sagernet/cronet-go/lib/darwin_arm64 => github.com/ppouria/cronet-go/lib/darwin_arm64 v0.0.0-20261216064614-1e98680990ee
