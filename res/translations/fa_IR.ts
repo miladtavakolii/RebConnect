@@ -1352,7 +1352,11 @@ Select which parts to restore:</source>
         <translation>RebConnect API</translation>
     </message>
     <message>
-        <source>RebConnect Backup (*.thrbackup)</source>
+        <source>RebConnect Backup (*.rcbackup)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.rcbackup *.thrbackup)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

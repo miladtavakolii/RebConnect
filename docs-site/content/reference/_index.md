@@ -33,5 +33,5 @@ Task-oriented explanations live in the guides; come here when you need a precise
 Wording here follows the program itself, so what you read should line up with what is on your screen. A few conventions help:
 
 1. Anything in `code style` is literal — a field name, a filename, a port or a command — and should be typed character for character, capitals included.
-2. Names follow the current branding throughout: the binary and folders say RebConnect, links use `rebconnect://`, and variables begin with `REBCONNECT_*`. The one exception is the `.thrbackup` backup extension, which is shared with the Android client.
+2. Names follow the current branding throughout: the binary and folders say RebConnect, links use `rebconnect://`, and variables begin with `REBCONNECT_*`. Backups use the `.rcbackup` extension; the older `.thrbackup` is still read.
 3. Unfamiliar vocabulary — profile, group, routing profile, exit — is defined in a single line each in the glossary on the [overview](@/get_started/_index.md#glossary).

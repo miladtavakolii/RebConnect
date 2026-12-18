@@ -1254,8 +1254,12 @@ This backup may have been created with a newer version of the application.</sour
         <translation>地理资源下载已在进行中。</translation>
     </message>
     <message>
-        <source>RebConnect Backup (*.thrbackup)</source>
-        <translation>RebConnect 备份 (*.thrbackup)</translation>
+        <source>RebConnect Backup (*.rcbackup)</source>
+        <translation>RebConnect 备份 (*.rcbackup)</translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.rcbackup *.thrbackup)</source>
+        <translation>RebConnect 备份 (*.rcbackup *.thrbackup)</translation>
     </message>
     <message>
         <source>Created by: %1</source>

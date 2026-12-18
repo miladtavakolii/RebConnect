@@ -59,11 +59,11 @@ Yes. RebConnect is not limited to a desktop window: it has a headless mode with 
 
 That makes it usable on a server or router where nobody is sitting in front of a screen. The details are in [Headless, API and web UI](@/reference/headless.md).
 
-## Why do backups end in .thrbackup? {#backup-extension}
+## Why do backups end in .rcbackup? {#backup-extension}
 
-Backup archives use the `.thrbackup` extension. It is the format the desktop app, the headless instance and the Android client all share, so a backup made by one can be restored by the others.
+Backup archives use the `.rcbackup` extension, and the desktop app and the headless instance share the format, so a backup made by one can be restored by the other. Archives made by older builds end in `.thrbackup`; they are the same format and are still listed and restored.
 
-Only the extension is fixed; everything else, including `rebconnect://` links, `RebConnect` folders, `REBCONNECT_*` environment variables, the `RebCore` core and the `rebctl` command-line tool, carries the RebConnect name. There is nothing for you to change.
+Everything else, including `rebconnect://` links, `RebConnect` folders, `REBCONNECT_*` environment variables, the `RebCore` core and the `rebctl` command-line tool, carries the RebConnect name. There is nothing for you to change.
 
 ## How do I move to a new computer? {#move}
 
@@ -160,12 +160,12 @@ The entries live in the same database as everything else, and they travel inside
 
 ## Is my backup encrypted? {#backup-encrypted}
 
-No, it is not. A `.thrbackup` file contains your credentials and your OTP secrets in readable form, and there is no backup password you can set to protect it.
+No, it is not. A `.rcbackup` file contains your credentials and your OTP secrets in readable form, and there is no backup password you can set to protect it.
 
 So if the file is going anywhere shared or into cloud storage, encrypt it yourself first. See [Data, ports and privacy](@/reference/trust.md#backups).
 
 > [!NOTE]
-> Treat a `.thrbackup` file like the credentials inside it: whoever can read the file can read them.
+> Treat a `.rcbackup` file like the credentials inside it: whoever can read the file can read them.
 
 ## Why does closing the window not quit? {#close-tray}
 

@@ -32,7 +32,7 @@ namespace Engine::BackupArchive {
     // Main thread, before Build: makes sure the device has an id and flushes the settings when they are part of the backup.
     void Prepare(const Configs::BackupParts &parts);
 
-    // Any thread. Writes a .thrbackup archive of the parts to path; *written gets the parts it really holds (icons only
+    // Any thread. Writes a .rcbackup archive of the parts to path; *written gets the parts it really holds (icons only
     // when there was an icon file). Returns an error text, empty on success.
     QString Build(const Configs::BackupParts &parts, const QString &path, Configs::BackupParts *written = nullptr);
 

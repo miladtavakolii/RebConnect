@@ -161,7 +161,7 @@ Within the data folder, the `config/` directory holds `rebconnect.db`, `rebconne
 | GUI installed | Linux `~/.config/RebConnect`, macOS `~/Library/Preferences/RebConnect`, Windows `%LOCALAPPDATA%\RebConnect` |
 | Headless | `--data-dir` first, then `REBCONNECT_DATA_DIR`, then the systemd state directory, then Linux `/var/lib/rebconnect`, macOS `/Library/Application Support/RebConnect`, or the Windows service location `%ProgramData%\RebConnect` |
 
-Backups are the clean way to move data between the GUI and a headless instance. They use the `.thrbackup` extension, with `RebConnect-backup.thrbackup` as the default filename; see [OTP and backup](@/guides/otp_backup.md#backup). Note that restoring through the API rejects any archive containing extra-core or local-file profiles.
+Backups are the clean way to move data between the GUI and a headless instance. They use the `.rcbackup` extension, with `RebConnect-backup.rcbackup` as the default filename; see [OTP and backup](@/guides/otp_backup.md#backup). Note that restoring through the API rejects any archive containing extra-core or local-file profiles.
 
 ## Keeping the API key safe {#api-safety}
 

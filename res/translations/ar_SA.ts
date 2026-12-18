@@ -1258,8 +1258,12 @@ This backup may have been created with a newer version of the application.</sour
         <translation>عملية تنزيل ملف geo قيد التشغيل بالفعل.</translation>
     </message>
     <message>
-        <source>RebConnect Backup (*.thrbackup)</source>
-        <translation>نسخة RebConnect الاحتياطية (*.thrbackup)</translation>
+        <source>RebConnect Backup (*.rcbackup)</source>
+        <translation>نسخة RebConnect الاحتياطية (*.rcbackup)</translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.rcbackup *.thrbackup)</source>
+        <translation>نسخة RebConnect الاحتياطية (*.rcbackup *.thrbackup)</translation>
     </message>
     <message>
         <source>Created by: %1</source>

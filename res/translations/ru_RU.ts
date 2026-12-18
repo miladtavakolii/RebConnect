@@ -1215,8 +1215,12 @@ Select which parts to restore:</source>
         <translation>Профили</translation>
     </message>
     <message>
-        <source>RebConnect Backup (*.thrbackup)</source>
-        <translation>Резервная копия RebConnect (*.thrbackup)</translation>
+        <source>RebConnect Backup (*.rcbackup)</source>
+        <translation>Резервная копия RebConnect (*.rcbackup)</translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.rcbackup *.thrbackup)</source>
+        <translation>Резервная копия RebConnect (*.rcbackup *.thrbackup)</translation>
     </message>
     <message>
         <source>Backup created successfully:

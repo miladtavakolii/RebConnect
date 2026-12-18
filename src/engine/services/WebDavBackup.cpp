@@ -274,7 +274,7 @@ namespace Engine::WebDavBackup {
 
         bool WebDavSafeFileName(const QString &name) {
             return !name.isEmpty() && !name.contains(u'/') && !name.contains(u'\\') && name != QLatin1String(".") &&
-                   name != QLatin1String("..") && name.endsWith(QLatin1String(".thrbackup"), Qt::CaseInsensitive);
+                   name != QLatin1String("..") && (name.endsWith(QLatin1String(".rcbackup"), Qt::CaseInsensitive) || name.endsWith(QLatin1String(".thrbackup"), Qt::CaseInsensitive));
         }
 
         // Newest first; unknown dates sort last.
@@ -321,7 +321,7 @@ namespace Engine::WebDavBackup {
                 if (!kept) c = u'-';
             }
             const QString random = QStringLiteral("%1").arg(QRandomGenerator::global()->bounded(0x10000), 4, 16, QLatin1Char('0'));
-            return QStringLiteral("rebconnect_backup_%1_%2_%3.thrbackup").arg(version, utc.toString(QStringLiteral("yyyyMMdd_HHmmss")), random);
+            return QStringLiteral("rebconnect_backup_%1_%2_%3.rcbackup").arg(version, utc.toString(QStringLiteral("yyyyMMdd_HHmmss")), random);
         }
 
         QString WebDavTrimSlashes(QString path) {
@@ -329,7 +329,7 @@ namespace Engine::WebDavBackup {
             return path;
         }
 
-        // The folder's .thrbackup children; false when the body is not a readable multistatus.
+        // The folder's .rcbackup (and older .thrbackup) children; false when the body is not a readable multistatus.
         bool WebDavParseListing(const QByteArray &xml, const QUrl &folder, QList<WebDavListedFile> *files) {
             const QString dav = QStringLiteral("DAV:");
             const QString folderPath = WebDavTrimSlashes(folder.path(QUrl::FullyDecoded));

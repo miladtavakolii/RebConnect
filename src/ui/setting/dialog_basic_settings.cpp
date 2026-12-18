@@ -1216,8 +1216,8 @@ void DialogBasicSettings::on_backup_create_clicked() {
     QString filePath = NativeFileDialog::getSaveFileName(
         this,
         tr("Create backup"),
-        QDir::homePath() + "/RebConnect-backup.thrbackup",
-        tr("RebConnect Backup (*.thrbackup)")
+        QDir::homePath() + "/RebConnect-backup.rcbackup",
+        tr("RebConnect Backup (*.rcbackup)")
     );
     if (filePath.isEmpty()) return;
     basicSettingsRememberCheckedParts(parts);
@@ -1246,7 +1246,7 @@ void DialogBasicSettings::on_backup_restore_clicked() {
         this,
         tr("Restore backup"),
         QDir::homePath(),
-        tr("RebConnect Backup (*.thrbackup)")
+        tr("RebConnect Backup (*.rcbackup *.thrbackup)")
     );
     if (filePath.isEmpty()) return;
     restoreBackupFile(filePath, {});

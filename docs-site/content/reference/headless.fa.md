@@ -162,7 +162,7 @@ volumes:
 | رابط گرافیکی نصب‌شده | Linux در `~/.config/RebConnect`، macOS در `~/Library/Preferences/RebConnect` و Windows در `%LOCALAPPDATA%\RebConnect` |
 | بدون رابط | نخست `--data-dir`، سپس `REBCONNECT_DATA_DIR`، سپس پوشهٔ وضعیت systemd و پس از آن Linux در `/var/lib/rebconnect`، macOS در `/Library/Application Support/RebConnect` یا مکان سرویس Windows در `%ProgramData%\RebConnect` |
 
-پشتیبان‌ها راه پاکیزهٔ جابه‌جایی داده میان رابط گرافیکی و نمونهٔ بدون رابط‌اند. پسوند `.thrbackup` را دارند و نام پیش‌فرض فایلشان `RebConnect-backup.thrbackup` است؛ [OTP و پشتیبان‌گیری](@/guides/otp_backup.fa.md#backup) را ببینید. توجه کنید که بازیابی از راه API هر آرشیوی را که پروفایل هستهٔ اضافی یا فایل محلی داشته باشد رد می‌کند.
+پشتیبان‌ها راه پاکیزهٔ جابه‌جایی داده میان رابط گرافیکی و نمونهٔ بدون رابط‌اند. پسوند `.rcbackup` را دارند و نام پیش‌فرض فایلشان `RebConnect-backup.rcbackup` است؛ [OTP و پشتیبان‌گیری](@/guides/otp_backup.fa.md#backup) را ببینید. توجه کنید که بازیابی از راه API هر آرشیوی را که پروفایل هستهٔ اضافی یا فایل محلی داشته باشد رد می‌کند.
 
 ## کلید API را امن نگه دارید {#api-safety}
 

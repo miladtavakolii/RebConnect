@@ -5,7 +5,7 @@
 #include <QString>
 #include <QStringList>
 
-// Backups on a WebDAV server, shared with RebConnectForAndroid: one folder of .thrbackup files plus a rebconnect_backups.json
+// Backups on a WebDAV server, one folder of .rcbackup files (older .thrbackup ones are still listed) plus a rebconnect_backups.json
 // index. Every function but FromSettings runs synchronously on a worker thread and returns an error text, empty on
 // success.
 namespace Engine::WebDavBackup {

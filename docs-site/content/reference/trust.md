@@ -11,7 +11,7 @@ A proxy client is in a sensitive position: all of your traffic passes through it
 
 Everything RebConnect keeps lives in one data folder. Profiles, subscriptions, routing profiles, settings, and OTP entries sit in `config/rebconnect.db`; traffic history is kept separately in `config/rebconnect_stats.db`; and icons, logs, and temp files live alongside them. You can open the folder from **Settings** → **Tools** → **Open config folder**, and the location on each platform is listed in [Headless, API and web UI](@/reference/headless.md#data-folders).
 
-The names match the program: the binaries are `RebConnect` and `RebCore`, the command-line tool is `rebctl`, environment variables start with `REBCONNECT_*`, deep links use `rebconnect://`, and the folders are called `RebConnect`. Only the backup extension, `.thrbackup`, is different: it is shared with the Android client.
+The names match the program: the binaries are `RebConnect` and `RebCore`, the command-line tool is `rebctl`, environment variables start with `REBCONNECT_*`, deep links use `rebconnect://`, and the folders are called `RebConnect`. Backups use the `.rcbackup` extension; the older `.thrbackup` is still read.
 
 ### Walking the data folder {#data-walkthrough}
 
@@ -75,10 +75,10 @@ Beyond that, there is no account to sign into, no analytics, and no traffic logg
 
 ## Backups are not encrypted {#backups}
 
-A `.thrbackup` file contains your server credentials and OTP secrets in readable form, and there is no backup password to set. If a backup is going anywhere shared, encrypt the file yourself first. WebDAV credentials are handled separately: they are never written into a backup.
+A `.rcbackup` file contains your server credentials and OTP secrets in readable form, and there is no backup password to set. If a backup is going anywhere shared, encrypt the file yourself first. WebDAV credentials are handled separately: they are never written into a backup.
 
 > [!NOTE]
-> Treat a `.thrbackup` file like the data folder itself: anyone who can read it can read your credentials and OTP secrets.
+> Treat a `.rcbackup` file like the data folder itself: anyone who can read it can read your credentials and OTP secrets.
 
 ## Check it on your own machine {#check-yourself}
 

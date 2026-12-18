@@ -357,7 +357,7 @@ xattr -d com.apple.quarantine /Applications/RebConnect.app
 
 **Symptom:** a restore finishes but nothing changes until you restart, or the backup file is rejected outright.
 
-**Cause:** restored settings apply on restart by design, so the delay is expected. Rejection means the file is not a `.thrbackup` or is damaged.
+**Cause:** restored settings apply on restart by design, so the delay is expected. Rejection means the file is not a `.rcbackup` or is damaged.
 
 **Check:** check the file extension, and that the file came from a RebConnect backup rather than a subscription export.
 
