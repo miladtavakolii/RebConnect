@@ -952,7 +952,8 @@ namespace Subscription {
         }
 
         void Parser::documentBody(std::string_view text, bool needParse, int depth, const QString &overrideName) {
-            if (text.find("proxies:") != npos) {
+            // A config with only proxy-providers has no "proxies:" but still gets the provider links reported.
+            if (text.find("proxies:") != npos || text.find("proxy-providers:") != npos) {
                 clash(text);
                 return;
             }
