@@ -56,8 +56,10 @@ private:
     ServiceIconStrip* serviceStrip_ = nullptr;
     Sys::ProcessMetrics metrics_;
     std::atomic<bool> probing_{false};
-    std::atomic<bool> connBusy_{false};
-    std::atomic<bool> vpnBusy_{false};
+    // GUI thread only. Invalidation leaves each slot busy until its RPC returns.
+    quint64 pollEpoch_ = 0;
+    bool connBusy_ = false;
+    bool vpnBusy_ = false;
 
     QString lastProbedConfig_;
     qint64 lastProbeSecs_ = 0;
