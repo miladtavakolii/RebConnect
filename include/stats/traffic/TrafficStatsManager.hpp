@@ -14,6 +14,8 @@ namespace Stats {
     // Speed-test bytes bypass the clash tracker, so they are credited explicitly under this synthetic app.
     inline const QString SPEEDTEST_APP_NAME = QStringLiteral("Speedtest");
 
+    struct TrafficLooperGroup;
+
     class TrafficStatsManager {
     public:
         // Idempotent; requires the database manager to already exist.
@@ -29,6 +31,7 @@ namespace Stats {
         void SnapshotConfigMeta(int profileId, const QString& name, const QString& groupName,
                                 const QString& type, const QString& serverAddress);
         void EnsureDirectMeta();
+        void SnapshotChainMeta(const QList<TrafficLooperGroup>& groups);
 
     private:
         struct Delta { long long up = 0; long long down = 0; };

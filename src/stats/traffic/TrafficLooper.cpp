@@ -267,23 +267,7 @@ namespace Stats {
             if (auto *sink = CurrentStatsSink()) sink->onTrafficLines(newLines);
         });
 
-        trafficStatsManager->EnsureDirectMeta();
-        QSet<int> snapshotted;
-        for (const auto& g : newGroups) {
-            for (const auto& p : g.profiles) {
-                if (!p || p->id < 0) continue;
-                if (snapshotted.contains(p->id)) continue;
-                snapshotted.insert(p->id);
-                QString groupName;
-                if (const auto grp = Configs::dataManager->groupsRepo->GetGroup(p->gid)) groupName = grp->name;
-                trafficStatsManager->SnapshotConfigMeta(
-                    p->id,
-                    p->outbound ? p->outbound->DisplayName() : p->name,
-                    groupName,
-                    p->type,
-                    Configs::DisplayEffectiveAddress(p));
-            }
-        }
+        trafficStatsManager->SnapshotChainMeta(newGroups);
     }
 
 } // namespace Stats
