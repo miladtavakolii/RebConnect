@@ -1071,6 +1071,12 @@ namespace Engine {
             QHash<int, QList<int>> urlTested;
             QHash<int, QList<int>> speedTested;
             QList<int> clearable;
+            struct ServiceCandidate {
+                int id;
+                int latency;
+                qsizetype position;
+            };
+            QList<ServiceCandidate> candidates;
 
             if (plan.url) {
                 const qint64 since = QDateTime::currentSecsSinceEpoch();
@@ -1081,12 +1087,19 @@ namespace Engine {
                 const auto autoClear = stopped || plan.removeUnavailable ? QList<int>{} : testRunnerAutoClearable(urlTested);
                 const QSet<int> autoClearSet(autoClear.cbegin(), autoClear.cend());
                 QList<int> working;
-                for (const int id : passed) {
+                const bool mayNeedRanking = plan.services && passed.size() > kMaxServiceCheckProfiles;
+                for (qsizetype i = 0; i < passed.size(); ++i) {
+                    const int id = passed.at(i);
                     const auto ent = repo->GetProfile(id);
                     // A profile whose batch failed to build keeps an older verdict.
                     if (ent == nullptr || ent->latency_at < since) continue;
-                    if (ent->IsWorking()) working << id;
-                    else if (!stopped && ent->IsUnavailable() && (plan.removeUnavailable || autoClearSet.contains(id))) clearable << id;
+                    if (ent->IsWorking()) {
+                        working << id;
+                        if (mayNeedRanking) {
+                            const int latency = ent->latency > 0 ? ent->latency : std::numeric_limits<int>::max();
+                            candidates.append({id, latency, i});
+                        }
+                    } else if (!stopped && ent->IsUnavailable() && (plan.removeUnavailable || autoClearSet.contains(id))) clearable << id;
                 }
                 MW_show_log(MainWindowTr::tr("Compound test: %1 of %2 profiles passed the URL test.").arg(working.size()).arg(passed.size()));
                 passed = working;
@@ -1094,14 +1107,15 @@ namespace Engine {
 
             if (plan.services && !stopRequested_.load() && !passed.isEmpty()) {
                 if (passed.size() > kMaxServiceCheckProfiles) {
-                    const auto latencyKey = [&repo](int id) {
-                        const auto ent = repo->GetProfile(id);
-                        return ent != nullptr && ent->latency > 0 ? ent->latency : std::numeric_limits<int>::max();
-                    };
-                    std::stable_sort(passed.begin(), passed.end(), [&latencyKey](int a, int b) { return latencyKey(a) < latencyKey(b); });
+                    // Original positions make the selected prefix identical to a stable latency sort, even at the cutoff.
+                    std::partial_sort(candidates.begin(), candidates.begin() + kMaxServiceCheckProfiles, candidates.end(),
+                                      [](const ServiceCandidate& a, const ServiceCandidate& b) {
+                                          return a.latency != b.latency ? a.latency < b.latency : a.position < b.position;
+                                      });
                     MW_show_log(MainWindowTr::tr("Compound test: only the %1 fastest of %2 profiles go on to the service check.")
                                     .arg(kMaxServiceCheckProfiles).arg(passed.size()));
-                    passed = passed.mid(0, kMaxServiceCheckProfiles);
+                    passed.resize(kMaxServiceCheckProfiles);
+                    for (int i = 0; i < kMaxServiceCheckProfiles; ++i) passed[i] = candidates.at(i).id;
                 }
                 observer_->testPanelSeeded(TestKind::Service, passed.size(), passed);
                 observer_->testViewChanged(true);
