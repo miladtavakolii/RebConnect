@@ -1,6 +1,7 @@
 #include "include/ui/profile/edit_autoselector.h"
 
 #include "include/configs/AutoSelectorPlan.h"
+#include "include/configs/sub/SubscriptionReconcile.hpp"
 #include "include/database/DatabaseManager.h"
 #include "include/database/GroupsRepo.h"
 #include "include/database/ProfilesRepo.h"
@@ -61,19 +62,23 @@ EditAutoSelector::EditAutoSelector(QWidget *parent) : QWidget(parent), ui(new Ui
 
     // Unlike the rest of this form, releasing the pin is written immediately, not in onEnd().
     connect(ui->pinned_clear, &QPushButton::clicked, this, [this] {
-        m_pinnedID = -1;
+        if (!ent || !ent->AutoSelector()) return;
+        const auto view = Stats::autoSelectorMonitor->Snapshot();
+        const bool running = view.valid && view.profileID == ent->id;
+        if (running && view.actionPending) return;
+
+        ent->AutoSelector()->pinnedID = -1;
+        Configs::dataManager->profilesRepo->Save(ent);
         refreshPinnedRow();
-        if (ent != nullptr) {
-            if (auto outbound = ent->AutoSelector(); outbound != nullptr) {
-                outbound->pinnedID = -1;
-                Configs::dataManager->profilesRepo->Save(ent);
-            }
-        }
-        // The running core holds its own copy of the pin.
-        if (Stats::autoSelectorMonitor->Active()) {
-            (void) Stats::autoSelectorMonitor->RequestSelect({});
-        }
+        if (running) Stats::autoSelectorMonitor->RequestAction(view.session, Stats::AutoSelectorMonitor::Action::Select);
     });
+    connect(Stats::autoSelectorMonitor, &Stats::AutoSelectorMonitor::actionStateChanged, this, &EditAutoSelector::refreshPinnedRow);
+    connect(Stats::autoSelectorMonitor, &Stats::AutoSelectorMonitor::actionFinished, this,
+            [this](int id, bool recheck, const QString &error) {
+                if (!ent || id != ent->id || recheck || error.isEmpty()) return;
+                ui->pinned_name->setText(tr("Could not change the profile: %1").arg(error));
+                ui->pinned_name->show();
+            });
 
     connect(ui->balance, &QCheckBox::toggled, this, [this] { updateBalanceEnabled(); });
 
@@ -220,7 +225,6 @@ void EditAutoSelector::onStart(std::shared_ptr<Configs::Profile> _ent) {
     ui->test_url->setText(outbound->testURL);
     ui->connectivity_url->setText(outbound->connectivityURL);
     ui->interval->setValue(outbound->intervalSec);
-    m_pinnedID = outbound->pinnedID;
     refreshPinnedRow();
     ui->tolerance->setValue(outbound->toleranceMs);
     ui->max_rtt->setValue(outbound->maxRTTms);
@@ -269,7 +273,6 @@ bool EditAutoSelector::onEnd() {
     outbound->testURL = ui->test_url->text().trimmed();
     outbound->connectivityURL = ui->connectivity_url->text().trimmed();
     outbound->intervalSec = ui->interval->value();
-    outbound->pinnedID = m_pinnedID;
     outbound->toleranceMs = ui->tolerance->value();
     outbound->maxRTTms = ui->max_rtt->value();
     outbound->interruptOnSwitch = ui->interrupt_on_switch->isChecked();
@@ -457,16 +460,26 @@ QString EditAutoSelector::tierIssue() const {
 
 void EditAutoSelector::refreshPinnedRow() const
 {
-    const bool pinned = m_pinnedID >= 0;
-    ui->pinned_l->setVisible(pinned);
-    ui->pinned_name->setVisible(pinned);
+    if (!ent || !ent->AutoSelector()) return;
+    const auto pinnedID = ent->AutoSelector()->pinnedID;
+    const bool pinned = pinnedID >= 0;
+    const auto view = Stats::autoSelectorMonitor->Snapshot();
+    const bool pending = view.actionPending && view.profileID == ent->id;
+    ui->pinned_clear->setEnabled(!pending);
+    ui->pinned_l->setVisible(pinned || pending);
+    ui->pinned_name->setVisible(pinned || pending);
     ui->pinned_clear->setVisible(pinned);
+    if (pending) {
+        ui->pinned_name->setText(tr("Waiting for the core..."));
+        return;
+    }
     if (!pinned) return;
 
-    auto member = Configs::dataManager->profilesRepo->GetProfile(m_pinnedID);
-    const auto name = member != nullptr && member->outbound != nullptr
-                          ? member->outbound->DisplayName()
-                          : QObject::tr("a profile that no longer exists");
+    const auto member = Configs::dataManager->profilesRepo->GetProfile(pinnedID);
+    QMutexLocker lock(&Subscription::memberReplacementMutex);
+    const auto name = member && member->outbound ? member->outbound->DisplayName()
+                                                 : QObject::tr("a profile that no longer exists");
+    lock.unlock();
     ui->pinned_name->setText(tr("%1 — chosen by you, so the selector stays on it while it works").arg(name));
 }
 

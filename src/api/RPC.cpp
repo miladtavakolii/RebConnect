@@ -3,7 +3,9 @@
 
 #include "include/global/Configs.hpp"
 
+#include <QCoreApplication>
 #include <QLocalSocket>
+#include <QTimer>
 #include <QDataStream>
 #include <QAtomicInt>
 #include <QMap>
@@ -25,12 +27,34 @@ namespace API {
     // PendingCall is shared_ptr-owned by both Call() and `pending`, so a timed-out Call() cannot destroy it while io_thread notifies.
     class Client::LocalSocketChannel {
 
+        // A reply already queued on main can outlive its connection or the client.
+        struct Connection {};
+        using Reply = std::function<void(bool, QByteArray)>;
+
         struct PendingCall {
+            Reply callback;
+            std::weak_ptr<Connection> origin;
             std::mutex          mu;
             std::condition_variable cv;
             bool                done   = false;
             quint8              status = 1;
             QByteArray          data;
+
+            void finish(quint8 code, QByteArray result) {
+                if (callback) {
+                    // Always queue, including on disconnect under pending_mu.
+                    QMetaObject::invokeMethod(QCoreApplication::instance(),
+                        [origin = origin, done = std::move(callback), code, data = std::move(result)] {
+                            done(code == 0 && !origin.expired(), data);
+                        }, Qt::QueuedConnection);
+                    return;
+                }
+                std::lock_guard<std::mutex> lock(mu);
+                status = code;
+                data = std::move(result);
+                done = true;
+                cv.notify_one();
+            }
         };
 
         QThread      *io_thread;
@@ -43,6 +67,7 @@ namespace API {
         QMap<quint32, std::shared_ptr<PendingCall>> pending;
 
         std::atomic<bool> connected_{false};
+        std::shared_ptr<Connection> connection; // under pending_mu
 
         static constexpr int kIOTimeoutMs = 30000;
 
@@ -59,13 +84,10 @@ namespace API {
         }
 
         void wakeAllWithError() {
-            connected_.store(false, std::memory_order_release);
             std::lock_guard<std::mutex> lock(pending_mu);
-            for (auto &call : pending) {
-                std::lock_guard<std::mutex> cg(call->mu);
-                call->done = true;
-                call->cv.notify_one();
-            }
+            connected_.store(false, std::memory_order_release);
+            connection.reset();
+            for (auto &call : pending) call->finish(1, {});
             pending.clear();
         }
 
@@ -92,14 +114,7 @@ namespace API {
                     call = pending.value(reqId, nullptr);
                     if (call) pending.remove(reqId);
                 }
-                if (call) {
-                    // Hold call->mu across the notify: a waking Call() must not destroy the cv mid-notification.
-                    std::lock_guard<std::mutex> cg(call->mu);
-                    call->status = status;
-                    call->data   = std::move(data);
-                    call->done   = true;
-                    call->cv.notify_one();
-                }
+                if (call) call->finish(status, std::move(data));
             }
         }
 
@@ -151,6 +166,8 @@ namespace API {
                 if (sock->bytesAvailable() > 0) onReadyRead();
             }, Qt::QueuedConnection);
 
+            std::lock_guard<std::mutex> lock(pending_mu);
+            connection = std::make_shared<Connection>();
             connected_.store(true, std::memory_order_release);
         }
 
@@ -158,12 +175,8 @@ namespace API {
             return connected_.load(std::memory_order_acquire);
         }
 
-        int Call(const QString &methodName, const std::string &req,
-                 std::vector<uint8_t> &rsp, int timeout_ms = 0) {
-            if (!connected_.load(std::memory_order_acquire)) return CallNotConnected;
-
-            const int ms = (timeout_ms > 0) ? timeout_ms : kIOTimeoutMs;
-
+    private:
+        quint32 dispatch(const QString &methodName, const std::string &req, const std::shared_ptr<PendingCall> &call) {
             quint32 reqId = static_cast<quint32>(next_id.fetchAndAddOrdered(1));
 
             auto methodBytes = methodName.toUtf8();
@@ -181,15 +194,48 @@ namespace API {
             }
 
             // Must be registered before the write is dispatched, or the response can beat us to `pending`.
-            auto call = std::make_shared<PendingCall>();
             {
                 std::lock_guard<std::mutex> lock(pending_mu);
+                if (call->callback) {
+                    if (!connection) {
+                        call->finish(1, {});
+                        return reqId;
+                    }
+                    call->origin = connection;
+                }
                 pending[reqId] = call;
             }
 
             QMetaObject::invokeMethod(io_anchor, [this, frame]() {
                 if (sock) sock->write(frame);
             }, Qt::QueuedConnection);
+            return reqId;
+        }
+
+    public:
+        // Like Reconnect, submitted on main. The socket and timeout stay on the I/O thread.
+        void CallAsync(const QString &methodName, const std::string &req, Reply done) {
+            auto call = std::make_shared<PendingCall>();
+            call->callback = std::move(done);
+            const auto reqId = dispatch(methodName, req, call);
+            // Only the path that takes the pending entry can complete it.
+            QTimer::singleShot(kIOTimeoutMs, Qt::PreciseTimer, io_anchor, [this, reqId] {
+                std::shared_ptr<PendingCall> expired;
+                {
+                    std::lock_guard<std::mutex> lock(pending_mu);
+                    expired = pending.take(reqId);
+                }
+                if (expired) expired->finish(1, {});
+            });
+        }
+
+        int Call(const QString &methodName, const std::string &req,
+                 std::vector<uint8_t> &rsp, int timeout_ms = 0) {
+            if (!connected_.load(std::memory_order_acquire)) return CallNotConnected;
+
+            const int ms = (timeout_ms > 0) ? timeout_ms : kIOTimeoutMs;
+            auto call = std::make_shared<PendingCall>();
+            const auto reqId = dispatch(methodName, req, call);
 
             std::unique_lock<std::mutex> lock(call->mu);
             bool ok = call->cv.wait_for(lock,
@@ -459,15 +505,29 @@ namespace API {
         }
     }
 
-    QString Client::AutoSelectorAction(bool *rpcOK, const QString &tag, const QString &action,
-                                       const QString &member) const {
+    static std::string selectorRequest(const QString &tag, const QString &action, const QString &member) {
         libcore::AutoSelectorActionRequest request;
         request.tag = tag.toStdString();
         request.action = action.toStdString();
         request.member = member.toStdString();
+        return spb::pb::serialize<std::string>(request);
+    }
+
+    void Client::AutoSelectorActionAsync(const QString &tag, const QString &action, const QString &member,
+                                         std::function<void(bool, QString)> done) const {
+        channel->CallAsync("AutoSelectorAction", selectorRequest(tag, action, member),
+            [done = std::move(done)](bool ok, const QByteArray &data) {
+                libcore::ErrorResp reply;
+                const bool valid = ok && tryDeserialize({data.begin(), data.end()}, reply);
+                done(valid, valid ? QString::fromStdString(reply.error.value()) : QString{});
+            });
+    }
+
+    QString Client::AutoSelectorAction(bool *rpcOK, const QString &tag, const QString &action,
+                                       const QString &member) const {
         libcore::ErrorResp reply;
         std::vector<uint8_t> resp;
-        auto status = channel->Call("AutoSelectorAction", spb::pb::serialize<std::string>(request), resp);
+        auto status = channel->Call("AutoSelectorAction", selectorRequest(tag, action, member), resp);
 
         if (status == LocalSocketChannel::CallOK && tryDeserialize(resp, reply)) {
             *rpcOK = true;

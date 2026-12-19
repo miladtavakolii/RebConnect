@@ -42,6 +42,8 @@ private:
     QCheckBox *m_onlyProblems = nullptr;
 
     QString m_pinnedTag;
+    quint64 m_session = 0;
+    bool m_pending = false;
 
     int m_sortColumn = 0;
     Qt::SortOrder m_sortOrder = Qt::AscendingOrder;

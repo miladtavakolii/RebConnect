@@ -5,11 +5,14 @@
 #include "include/database/GroupsRepo.h"
 #include "include/database/ProfilesRepo.h"
 #include "include/configs/outbounds/autoselector.h"
+#include "include/configs/sub/SubscriptionReconcile.hpp"
 #include "include/database/entities/Profile.h"
 #include "include/stats/StatsSink.hpp"
 
 #include <QDateTime>
 #include <QThread>
+#include <optional>
+#include <tuple>
 
 namespace Stats
 {
@@ -18,6 +21,18 @@ namespace Stats
     namespace
     {
         constexpr int kPollIntervalMs = 2000;
+
+        // The profile editor can change either outbound in place. Compare the inputs to
+        // membership, leaving background ranking, health and usage history out of the check.
+        auto membershipSettings(const Configs::autoSelector &selector)
+        {
+            return std::make_tuple(selector.gids, selector.nameFilter, selector.countryFilter, selector.buildLimit);
+        }
+
+        auto memberSettings(const Configs::Profile &profile)
+        {
+            return std::make_tuple(profile.gid, profile.endpoint, profile.outbound->ExportToJson());
+        }
 
         QString elapsedText(qint64 sinceMs)
         {
@@ -108,10 +123,12 @@ namespace Stats
         }
 
         QMutexLocker lock(&mutex);
-        tagToProfile.clear();
+        builtMembers.clear();
         tagToName.clear();
         tierLabels = labels;
+        if (view.actionPending) QMetaObject::invokeMethod(this, &AutoSelectorMonitor::actionStateChanged, Qt::QueuedConnection);
         view = AutoSelectorView{};
+        view.session = ++revision;
         exhaustedSince = 0;
         groupTag.clear();
         profileID = -1;
@@ -124,9 +141,10 @@ namespace Stats
         groupTag = info.groupTag;
         profileID = info.profile ? info.profile->id : -1;
         upstream = info.upstream;
+        QMutexLocker replacement(&Subscription::memberReplacementMutex);
         for (const auto &[tag, member] : info.members) {
             if (member == nullptr) continue;
-            tagToProfile.insert(tag, member->id);
+            builtMembers.insert(tag, BuiltMember{member, member->outbound});
             tagToName.insert(tag, member->outbound ? member->outbound->DisplayName() : member->name);
         }
         view.valid = true;
@@ -186,16 +204,7 @@ namespace Stats
     void AutoSelectorMonitor::Clear()
     {
         PersistHealth();
-        QMutexLocker lock(&mutex);
-        active = false;
-        view = AutoSelectorView{};
-        tagToProfile.clear();
-        tagToName.clear();
-        tierLabels.clear();
-        exhaustedSince = 0;
-        groupTag.clear();
-        profileID = -1;
-        upstream = false;
+        SetBuild({});
     }
 
     bool AutoSelectorMonitor::Active() const
@@ -210,46 +219,102 @@ namespace Stats
         return view;
     }
 
-    void AutoSelectorMonitor::RequestRecheck() const
+    void AutoSelectorMonitor::InvalidateMembers(int selectorID, const QSet<int> &ids)
     {
-        QString tag;
-        {
-            QMutexLocker lock(&mutex);
-            if (!active) return;
-            tag = groupTag;
+        QMutexLocker lock(&mutex);
+        if (!active || profileID != selectorID) return;
+        // The controller can spend time ranking before the next build takes over.
+        ++revision;
+        builtMembers.removeIf([&ids](auto it) { return ids.contains(it.value().profile->id); });
+        for (auto &row : view.members) {
+            if (ids.contains(row.profileID)) row.profileID = -1;
         }
-        bool ok = false;
-        API::defaultClient->AutoSelectorAction(&ok, tag, "recheck");
+        lock.unlock();
+        emit actionStateChanged();
     }
 
-    QString AutoSelectorMonitor::RequestSelect(const QString &member)
+    int AutoSelectorMonitor::currentMemberID(const QString &tag) const
     {
-        QString tag;
-        int selectorID = -1;
-        int memberID = -1;
-        {
-            QMutexLocker lock(&mutex);
-            if (!active) return QObject::tr("No auto selector is running.");
-            tag = groupTag;
-            selectorID = profileID;
-            if (!member.isEmpty()) {
-                memberID = tagToProfile.value(member, -1);
-                if (memberID < 0) return QObject::tr("That profile is not in the running pool.");
-            }
-        }
-        bool ok = false;
-        const auto error = API::defaultClient->AutoSelectorAction(&ok, tag, "select", member);
-        if (!ok) return QObject::tr("Could not reach the core.");
-        if (!error.isEmpty()) return error;
+        const auto it = builtMembers.constFind(tag);
+        if (it == builtMembers.cend()) return -1;
+        // Reconciliation writes the replacement before announcing the group change.
+        const auto &profile = it->profile;
+        if (!profile->outbound || profile->outbound != it->outbound.lock()) return -1;
+        return profile->id;
+    }
 
-        // Stored as a profile id, not a tag: tags are positional within one build and mean nothing to the next.
-        if (auto selector = Configs::dataManager->profilesRepo->GetProfile(selectorID); selector != nullptr) {
-            if (auto bean = selector->AutoSelector(); bean != nullptr && bean->pinnedID != memberID) {
-                bean->pinnedID = memberID;
-                Configs::dataManager->profilesRepo->Save(selector);
-            }
+    void AutoSelectorMonitor::RequestAction(quint64 session, Action action, const QString &member)
+    {
+        const bool recheck = action == Action::Recheck;
+        QMutexLocker lock(&mutex);
+        if (!active || view.session != session) {
+            lock.unlock();
+            emit actionStateChanged();
+            return;
         }
-        return {};
+        if (view.actionPending) return;
+
+        const auto group = groupTag;
+        const int selectorID = profileID;
+        QMutexLocker replacement(&Subscription::memberReplacementMutex);
+        const int memberID = member.isEmpty() ? -1 : currentMemberID(member);
+        const auto target = memberID < 0 ? nullptr : Configs::dataManager->profilesRepo->GetProfile(memberID);
+        if (!member.isEmpty() && (!target || target != builtMembers.value(member).profile)) {
+            replacement.unlock();
+            lock.unlock();
+            emit actionFinished(selectorID, recheck, QObject::tr("That profile is not in the running pool."));
+            return;
+        }
+        const auto selector = Configs::dataManager->profilesRepo->GetProfile(selectorID);
+        if (!selector || !selector->AutoSelector()) {
+            replacement.unlock();
+            lock.unlock();
+            emit actionFinished(selectorID, recheck, QObject::tr("No auto selector is running."));
+            return;
+        }
+        // Applying new settings swaps the outbound inside the same repository profile,
+        // even when the new settings happen to have the same pin.
+        const auto selectorOutbound = selector->outbound;
+        const int previousPin = selector->AutoSelector()->pinnedID;
+        const auto membership = membershipSettings(*selector->AutoSelector());
+        const auto settings = target ? std::optional{memberSettings(*target)} : std::nullopt;
+        view.actionPending = true;
+
+        // Dispatch before a stop can retire this build. The channel only queues the write;
+        // the process-wide monitor owns completion even if the initiating window goes away.
+        API::defaultClient->AutoSelectorActionAsync(group, recheck ? "recheck" : "select", member,
+            [=, this](bool ok, const QString &error) {
+                QMutexLocker guard(&mutex);
+                if (!active || view.session != session) return;
+                view.actionPending = false;
+                const auto repo = Configs::dataManager->profilesRepo.get();
+                QMutexLocker memberGuard(&Subscription::memberReplacementMutex);
+                auto *bean = selector->AutoSelector();
+                const bool current = profileID == selectorID && groupTag == group &&
+                                     repo->GetProfile(selectorID) == selector && selector->outbound == selectorOutbound &&
+                                     bean && bean->pinnedID == previousPin && membershipSettings(*bean) == membership &&
+                                     (!target || (currentMemberID(member) == memberID && repo->GetProfile(memberID) == target &&
+                                                  memberSettings(*target) == *settings));
+                if (current && !recheck && ok && error.isEmpty()) {
+                    // Keep the build stable through the write. Only profile IDs survive a rebuild.
+                    if (previousPin != memberID) {
+                        bean->pinnedID = memberID;
+                        repo->Save(selector);
+                    }
+                    // A poll issued before the acknowledgement may still report the old pin.
+                    ++revision;
+                    view.pinnedTag = member;
+                    view.pinnedName = tagToName.value(member);
+                    for (auto &row : view.members) row.pinned = !member.isEmpty() && row.tag == member;
+                }
+                memberGuard.unlock();
+                guard.unlock();
+                emit actionStateChanged();
+                if (current) emit actionFinished(selectorID, recheck, ok ? error : QObject::tr("Could not reach the core."));
+            });
+        replacement.unlock();
+        lock.unlock();
+        emit actionStateChanged();
     }
 
     void AutoSelectorMonitor::Loop()
@@ -263,16 +328,18 @@ namespace Stats
 
     void AutoSelectorMonitor::poll()
     {
-        bool ok = false;
-        const auto resp = API::defaultClient->QueryAutoSelectors(&ok);
-        if (!ok) return;
-
         QString wantedTag;
+        quint64 requestedRevision;
         {
             QMutexLocker lock(&mutex);
             if (!active) return;
             wantedTag = groupTag;
+            requestedRevision = revision;
         }
+
+        bool ok = false;
+        const auto resp = API::defaultClient->QueryAutoSelectors(&ok);
+        if (!ok) return;
 
         const libcore::AutoSelectorStatus *status = nullptr;
         for (const auto &group : resp.groups) {
@@ -314,13 +381,15 @@ namespace Stats
         int usable = 0;
         {
             QMutexLocker lock(&mutex);
+            if (!active || requestedRevision != revision) return;
             next.profileID = profileID;
             next.upstream = upstream;
             next.tierLabels = tierLabels;
+            QMutexLocker replacement(&Subscription::memberReplacementMutex);
             for (const auto &member : status->members) {
                 AutoSelectorMemberView entry;
                 entry.tag = QString::fromStdString(member.tag.value());
-                entry.profileID = tagToProfile.value(entry.tag, -1);
+                entry.profileID = currentMemberID(entry.tag);
                 entry.name = tagToName.value(entry.tag);
                 entry.rank = member.rank.value();
                 entry.state = QString::fromStdString(member.state.value());
@@ -367,7 +436,9 @@ namespace Stats
 
         {
             QMutexLocker lock(&mutex);
-            if (!active) return;
+            if (!active || requestedRevision != revision) return;
+            next.session = view.session;
+            next.actionPending = view.actionPending;
 
             // A suspended core (dropped wifi) must never count as an exhausted pool.
             const bool everythingDead = usable == 0 && next.membersProbed > 0 && !next.suspended

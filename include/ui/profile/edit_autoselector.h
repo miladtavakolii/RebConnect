@@ -79,8 +79,6 @@ private:
 
     void refreshPinnedRow() const;
 
-    int m_pinnedID = -1;
-
     void mirrorTooltipsToLabels() const;
 
     void resizeDialogToContent();

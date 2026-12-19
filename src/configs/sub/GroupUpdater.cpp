@@ -1455,10 +1455,13 @@ namespace Subscription {
                 auto oldEnt = profilesRepo->GetProfile(oldId);
                 const auto newEnt = profilesRepo->GetProfile(newId);
                 if (oldEnt != nullptr && newEnt != nullptr) {
-                    oldEnt->outbound = newEnt->outbound;
-                    // Still stamped with the temporary row's id; VPN credential overrides are keyed by it.
-                    oldEnt->outbound->profile_id = oldId;
-                    oldEnt->name = oldEnt->outbound->name;
+                    {
+                        QMutexLocker lock(&memberReplacementMutex);
+                        oldEnt->outbound = newEnt->outbound;
+                        // Still stamped with the temporary row's id; VPN credential overrides are keyed by it.
+                        oldEnt->outbound->profile_id = oldId;
+                        oldEnt->name = oldEnt->outbound->name;
+                    }
                     // Possibly another server: tested like the arrival, not by the old results.
                     if (byName) {
                         oldEnt->type = newEnt->type;
