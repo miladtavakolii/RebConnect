@@ -288,6 +288,13 @@ namespace Configs {
 
     ScopedOfflineValidation::~ScopedOfflineValidation() { offlineValidationDepth--; }
 
+    ProfileValidity CheckProfileValidity(const std::shared_ptr<Profile> &ent)
+    {
+        bool coreUnreachable = false;
+        if (IsValid(ent, &coreUnreachable)) return ProfileValidity::Valid;
+        return coreUnreachable ? ProfileValidity::Indeterminate : ProfileValidity::Invalid;
+    }
+
     bool IsValid(const std::shared_ptr<Profile>& ent, bool *coreUnreachable)
     {
         const ScopedOtpSuppression otpSuppression;

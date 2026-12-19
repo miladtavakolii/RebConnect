@@ -102,6 +102,10 @@ namespace Configs
     // Consumes no OTP code. coreUnreachable is set when a false came from a failed core call rather than from the config.
     bool IsValid(const std::shared_ptr<Profile> &ent, bool *coreUnreachable = nullptr);
 
+    // Only Invalid is evidence for removal. Indeterminate cancels the entire validity filter.
+    enum class ProfileValidity { Valid, Invalid, Indeterminate };
+    ProfileValidity CheckProfileValidity(const std::shared_ptr<Profile> &ent);
+
     // While alive, IsValid() on this thread runs only its local checks and counts the core's CheckConfig as passed.
     class ScopedOfflineValidation {
     public:

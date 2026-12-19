@@ -556,13 +556,12 @@ namespace Subscription {
             for (const auto &ent : profiles) {
                 pool.start([&, ent] {
                     if (unreachable.load()) return;
-                    bool failed = false;
-                    const bool valid = Configs::IsValid(ent, &failed);
-                    if (failed) {
+                    const auto validity = Configs::CheckProfileValidity(ent);
+                    if (validity == Configs::ProfileValidity::Indeterminate) {
                         unreachable.store(true);
                         return;
                     }
-                    if (valid) return;
+                    if (validity != Configs::ProfileValidity::Invalid) return;
                     QMutexLocker locker(&invalidMutex);
                     invalid.insert(ent->id);
                 });
