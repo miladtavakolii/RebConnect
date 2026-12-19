@@ -1024,3 +1024,33 @@ target_link_libraries(RebConnect PRIVATE
 )
 
 qt_finalize_executable(RebConnect)
+
+# Parser tests. Opt-in, because they compile the application sources a second time (the parsers reach most of them).
+# Put srslist.h (see the Makefile) in the build directory first, as for the application itself.
+#   cmake -S . -B build-tests -DREBCONNECT_BUILD_TESTS=ON && cmake --build build-tests --target RebConnect_tests
+#   ctest --test-dir build-tests --output-on-failure
+option(REBCONNECT_BUILD_TESTS "Build the parser tests" OFF)
+if (REBCONNECT_BUILD_TESTS)
+    enable_testing()
+    find_package(Qt6 REQUIRED COMPONENTS Test)
+    set(REBCONNECT_TEST_SOURCES ${PROJECT_SOURCES})
+    list(REMOVE_ITEM REBCONNECT_TEST_SOURCES src/main.cpp)
+    qt_add_executable(RebConnect_tests tests/ParserTests.cpp ${REBCONNECT_TEST_SOURCES})
+    set_property(TARGET RebConnect_tests PROPERTY AUTOUIC ON)
+    set_property(TARGET RebConnect_tests PROPERTY AUTOMOC ON)
+    set_property(TARGET RebConnect_tests PROPERTY AUTORCC ON)
+    get_target_property(REBCONNECT_DEFINITIONS RebConnect COMPILE_DEFINITIONS)
+    target_compile_definitions(RebConnect_tests PRIVATE ${REBCONNECT_DEFINITIONS})
+    target_include_directories(RebConnect_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    if (WIN32 AND MSVC)
+        set_target_properties(RebConnect_tests PROPERTIES UNITY_BUILD ON)
+    endif ()
+    target_link_libraries(RebConnect_tests PRIVATE
+            Qt6::Widgets Qt6::Network Qt6::Svg Qt6::Test ${QT_DBUS_LIBRARY}
+            Threads::Threads
+            ${NKR_EXTERNAL_TARGETS}
+            ${PLATFORM_LIBRARIES}
+    )
+    # The application's log handler swallows stdout, so the results go to a file in the build directory.
+    add_test(NAME parsers COMMAND RebConnect_tests -o ${CMAKE_BINARY_DIR}/parser_tests.txt,txt)
+endif ()

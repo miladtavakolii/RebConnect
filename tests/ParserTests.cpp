@@ -1,0 +1,416 @@
+// Tests for the two import parsers: subscription documents and links (SubscriptionParser), and VPN config files (vpnFileImport).
+// Built only with -DREBCONNECT_BUILD_TESTS=ON; see CMakeLists.txt.
+
+#include <QtTest>
+
+#include "include/configs/outbounds/openconnect.h"
+#include "include/configs/outbounds/openvpn.h"
+#include "include/configs/sub/SubscriptionParser.hpp"
+#include "include/configs/sub/vpnFileImport.hpp"
+#include "include/global/Configs.hpp"
+
+namespace {
+    struct Parsed {
+        QList<std::shared_ptr<Configs::Profile>> profiles;
+        QList<Subscription::ParseReport> reports;
+
+        [[nodiscard]] int failed() const {
+            int n = 0;
+            for (const auto &r : reports) {
+                if (!r.document && !r.imported) n++;
+            }
+            return n;
+        }
+
+        [[nodiscard]] bool documentProblem() const {
+            for (const auto &r : reports) {
+                if (r.document) return true;
+            }
+            return false;
+        }
+    };
+
+    Parsed parseDocument(const QByteArray &body, const QString &fileName = {}) {
+        Parsed out;
+        Subscription::ParseSink sink;
+        sink.profile = [&out](std::shared_ptr<Configs::Profile> p) { out.profiles << p; };
+        sink.report = [&out](const Subscription::ParseReport &r) { out.reports << r; };
+        Subscription::ParseDocument(body, sink, fileName);
+        return out;
+    }
+
+    Parsed parseText(const QString &text) {
+        Parsed out;
+        Subscription::ParseSink sink;
+        sink.profile = [&out](std::shared_ptr<Configs::Profile> p) { out.profiles << p; };
+        sink.report = [&out](const Subscription::ParseReport &r) { out.reports << r; };
+        Subscription::ParseText(text, sink);
+        return out;
+    }
+
+    QString outboundType(const std::shared_ptr<Configs::Profile> &p) {
+        return p->type;
+    }
+}
+
+class ParserTests : public QObject {
+    Q_OBJECT
+
+    // The parsers read a few settings (such as the Xray VLESS preference), so they need a database; this one lives in a temp folder.
+    QTemporaryDir dataDir;
+
+private slots:
+    void initTestCase() {
+        QVERIFY(dataDir.isValid());
+        Configs::initDB(dataDir.filePath(QStringLiteral("test.db")).toStdString());
+        QVERIFY(Configs::dataManager != nullptr);
+    }
+
+    // ---- vpnFileImport: OpenVPN --------------------------------------------------------------------------------------
+
+    void ovpn_minimalClient() {
+        const QString body = QStringLiteral(
+            "client\n"
+            "dev tun\n"
+            "proto udp\n"
+            "remote vpn.example.com 1194\n"
+            "cipher AES-256-CBC\n"
+            "<ca>\n-----BEGIN CERTIFICATE-----\nMIIBfake\n-----END CERTIFICATE-----\n</ca>\n");
+        Configs::openvpn out;
+        QStringList problems;
+        QVERIFY2(Configs::ParseOvpnConfig(body, out, &problems), qPrintable(problems.join('\n')));
+        QCOMPARE(out.server, QStringLiteral("vpn.example.com"));
+        QCOMPARE(out.server_port, 1194);
+        QVERIFY(!out.tls->certificate.isEmpty());
+    }
+
+    void ovpn_emptyIsRejected() {
+        Configs::openvpn out;
+        QStringList problems;
+        QVERIFY(!Configs::ParseOvpnConfig(QString(), out, &problems));
+        QVERIFY(!problems.isEmpty());
+    }
+
+    void ovpn_withoutRemoteIsRejected() {
+        Configs::openvpn out;
+        QStringList problems;
+        QVERIFY(!Configs::ParseOvpnConfig(QStringLiteral("client\ndev tun\nproto udp\n"), out, &problems));
+        QVERIFY(!problems.isEmpty());
+    }
+
+    void ovpn_serverConfigIsRejected() {
+        Configs::openvpn out;
+        QStringList problems;
+        const QString body = QStringLiteral("mode server\nport 1194\nproto udp\ndev tun\nserver 10.8.0.0 255.255.255.0\n");
+        QVERIFY(!Configs::ParseOvpnConfig(body, out, &problems));
+        QVERIFY(!problems.isEmpty());
+    }
+
+    void ovpn_tapIsRejected() {
+        Configs::openvpn out;
+        QStringList problems;
+        const QString body = QStringLiteral("client\ndev tap\nproto udp\nremote vpn.example.com 1194\n");
+        QVERIFY(!Configs::ParseOvpnConfig(body, out, &problems));
+        QVERIFY(!problems.isEmpty());
+    }
+
+    void ovpn_unknownDirectiveIsNotFatal() {
+        Configs::openvpn out;
+        QStringList problems;
+        const QString body = QStringLiteral("client\ndev tun\nproto tcp\nremote vpn.example.com 443\nthis-is-not-a-directive 1\n");
+        QVERIFY(Configs::ParseOvpnConfig(body, out, &problems));
+        QCOMPARE(out.server_port, 443);
+        QVERIFY(!problems.isEmpty());
+    }
+
+    void ovpn_credentialsFileIsNotRead() {
+        Configs::openvpn out;
+        QStringList problems;
+        const QString body = QStringLiteral("client\ndev tun\nremote vpn.example.com 1194\nauth-user-pass /etc/openvpn/pass.txt\n");
+        QVERIFY(Configs::ParseOvpnConfig(body, out, &problems));
+        QVERIFY(out.username.isEmpty());
+        QVERIFY(out.password.isEmpty());
+    }
+
+    // ---- vpnFileImport: OpenConnect / AnyConnect -----------------------------------------------------------------------
+
+    void anyconnect_twoHosts() {
+        const QString xml = QStringLiteral(
+            "<?xml version=\"1.0\"?>\n"
+            "<AnyConnectProfile><ServerList>"
+            "<HostEntry><HostName>Office</HostName><HostAddress>vpn.example.com</HostAddress></HostEntry>"
+            "<HostEntry><HostName>Lab</HostName><HostAddress>lab.example.com</HostAddress><UserGroup>staff</UserGroup></HostEntry>"
+            "</ServerList></AnyConnectProfile>");
+        QList<std::shared_ptr<Configs::openconnect>> hosts;
+        QStringList problems;
+        QVERIFY2(Configs::ParseAnyConnectXml(xml, hosts, &problems), qPrintable(problems.join('\n')));
+        QCOMPARE(hosts.size(), 2);
+        QCOMPARE(hosts[0]->name, QStringLiteral("Office"));
+        QCOMPARE(hosts[0]->server, QStringLiteral("vpn.example.com"));
+        QCOMPARE(hosts[1]->name, QStringLiteral("Lab"));
+        QCOMPARE(hosts[1]->server_path, QStringLiteral("staff"));
+    }
+
+    void anyconnect_dtdIsRefused() {
+        const QString xml = QStringLiteral(
+            "<?xml version=\"1.0\"?>\n"
+            "<!DOCTYPE AnyConnectProfile [<!ENTITY x \"boom\">]>\n"
+            "<AnyConnectProfile><ServerList><HostEntry><HostName>&x;</HostName><HostAddress>vpn.example.com</HostAddress>"
+            "</HostEntry></ServerList></AnyConnectProfile>");
+        QList<std::shared_ptr<Configs::openconnect>> hosts;
+        QStringList problems;
+        QVERIFY(!Configs::ParseAnyConnectXml(xml, hosts, &problems));
+        QVERIFY(hosts.isEmpty());
+        QVERIFY(!problems.isEmpty());
+    }
+
+    void anyconnect_malformedXml() {
+        QList<std::shared_ptr<Configs::openconnect>> hosts;
+        QStringList problems;
+        QVERIFY(!Configs::ParseAnyConnectXml(QStringLiteral("<AnyConnectProfile><ServerList><HostEntry>"), hosts, &problems));
+        QVERIFY(hosts.isEmpty());
+    }
+
+    void anyconnect_ipsecHostIsSkipped() {
+        const QString xml = QStringLiteral(
+            "<AnyConnectProfile><ServerList>"
+            "<HostEntry><HostName>Sec</HostName><HostAddress>ipsec.example.com</HostAddress><PrimaryProtocol>IPsec</PrimaryProtocol></HostEntry>"
+            "<HostEntry><HostName>Ssl</HostName><HostAddress>ssl.example.com</HostAddress></HostEntry>"
+            "</ServerList></AnyConnectProfile>");
+        QList<std::shared_ptr<Configs::openconnect>> hosts;
+        QStringList problems;
+        QVERIFY(Configs::ParseAnyConnectXml(xml, hosts, &problems));
+        QCOMPARE(hosts.size(), 1);
+        QCOMPARE(hosts[0]->server, QStringLiteral("ssl.example.com"));
+        QVERIFY(!problems.isEmpty());
+    }
+
+    void openconnect_configFile() {
+        Configs::openconnect out;
+        QStringList problems;
+        const QString body = QStringLiteral("protocol=gp\nserver=vpn.example.com\nuser=alice\n");
+        QVERIFY2(Configs::ParseOpenConnectProfile(body, out, &problems), qPrintable(problems.join('\n')));
+        QCOMPARE(out.server, QStringLiteral("vpn.example.com"));
+        QCOMPARE(out.username, QStringLiteral("alice"));
+        QCOMPARE(out.flavor, QStringLiteral("gp"));
+    }
+
+    void openconnect_commandLine() {
+        Configs::openconnect out;
+        QStringList problems;
+        const QString body = QStringLiteral("openconnect --protocol=nc --user=bob https://vpn.example.com:8443/realm\n");
+        QVERIFY2(Configs::ParseOpenConnectProfile(body, out, &problems), qPrintable(problems.join('\n')));
+        QCOMPARE(out.server, QStringLiteral("vpn.example.com"));
+        QCOMPARE(out.server_port, 8443);
+        QCOMPARE(out.username, QStringLiteral("bob"));
+    }
+
+    void openconnect_emptyIsRejected() {
+        Configs::openconnect out;
+        QStringList problems;
+        QVERIFY(!Configs::ParseOpenConnectProfile(QStringLiteral("  \n"), out, &problems));
+        QVERIFY(!problems.isEmpty());
+    }
+
+    void openconnect_withoutServerIsRejected() {
+        Configs::openconnect out;
+        QStringList problems;
+        QVERIFY(!Configs::ParseOpenConnectProfile(QStringLiteral("protocol=gp\nuser=alice\n"), out, &problems));
+        QVERIFY(!problems.isEmpty());
+    }
+
+    // ---- SubscriptionParser: links -----------------------------------------------------------------------------------
+
+    void links_vlessWithTls() {
+        const auto parsed = parseText(QStringLiteral(
+            "vless://11111111-2222-3333-4444-555555555555@example.com:443?security=tls&sni=example.com&type=ws&path=%2Fws#My%20Node"));
+        QCOMPARE(parsed.profiles.size(), 1);
+        QVERIFY(parsed.profiles[0]->outbound != nullptr);
+        QCOMPARE(parsed.profiles[0]->outbound->server, QStringLiteral("example.com"));
+        QCOMPARE(parsed.profiles[0]->outbound->server_port, 443);
+        QCOMPARE(parsed.profiles[0]->outbound->name, QStringLiteral("My Node"));
+    }
+
+    void links_shadowsocksSip002() {
+        // method:password = aes-256-gcm:secret
+        const auto parsed = parseText(QStringLiteral("ss://YWVzLTI1Ni1nY206c2VjcmV0@ss.example.com:8388#SS"));
+        QCOMPARE(parsed.profiles.size(), 1);
+        QCOMPARE(parsed.profiles[0]->outbound->server, QStringLiteral("ss.example.com"));
+        QCOMPARE(parsed.profiles[0]->outbound->server_port, 8388);
+    }
+
+    void links_trojan() {
+        const auto parsed = parseText(QStringLiteral("trojan://password@trojan.example.com:443?sni=trojan.example.com#T"));
+        QCOMPARE(parsed.profiles.size(), 1);
+        QCOMPARE(parsed.profiles[0]->outbound->server, QStringLiteral("trojan.example.com"));
+    }
+
+    void links_oneProfilePerLineInOrder() {
+        const auto parsed = parseText(QStringLiteral(
+            "trojan://p@a.example.com:443#A\n"
+            "trojan://p@b.example.com:443#B\n"
+            "trojan://p@c.example.com:443#C\n"));
+        QCOMPARE(parsed.profiles.size(), 3);
+        QCOMPARE(parsed.profiles[0]->outbound->server, QStringLiteral("a.example.com"));
+        QCOMPARE(parsed.profiles[1]->outbound->server, QStringLiteral("b.example.com"));
+        QCOMPARE(parsed.profiles[2]->outbound->server, QStringLiteral("c.example.com"));
+    }
+
+    void links_garbageProducesNoProfile() {
+        const auto parsed = parseText(QStringLiteral("this is not a link at all"));
+        QVERIFY(parsed.profiles.isEmpty());
+    }
+
+    void links_reportNeverCarriesTheRawLink() {
+        const QString secret = QStringLiteral("SuperSecretPassword123");
+        const auto parsed = parseText(QStringLiteral("vless://%1@:0?security=bogus#broken").arg(secret));
+        for (const auto &r : parsed.reports) {
+            QVERIFY2(!r.source.contains(secret), "a report's source must never hold the raw link");
+        }
+    }
+
+    // ---- SubscriptionParser: documents ---------------------------------------------------------------------------------
+
+    void document_base64Body() {
+        const QByteArray plain =
+            "trojan://p@a.example.com:443#A\n"
+            "trojan://p@b.example.com:443#B\n";
+        const auto parsed = parseDocument(plain.toBase64());
+        QCOMPARE(parsed.profiles.size(), 2);
+    }
+
+    void document_plainBody() {
+        const auto parsed = parseDocument(QByteArray("trojan://p@a.example.com:443#A\n"));
+        QCOMPARE(parsed.profiles.size(), 1);
+    }
+
+    void document_emptyBody() {
+        const auto parsed = parseDocument(QByteArray());
+        QVERIFY(parsed.profiles.isEmpty());
+    }
+
+    void document_wireguardConfig() {
+        const QByteArray conf =
+            "[Interface]\n"
+            "PrivateKey = YEocP0Zl0t2QZ7ryaPaq7N7Lf2HYy4Z5r1uXn3Ow2Gs=\n"
+            "Address = 10.0.0.2/32\n"
+            "[Peer]\n"
+            "PublicKey = xTIBA5rboUvnH4htodjb6e697QjLERt1NAB4mZqp8Dg=\n"
+            "Endpoint = wg.example.com:51820\n"
+            "AllowedIPs = 0.0.0.0/0\n";
+        const auto parsed = parseDocument(conf, QStringLiteral("home.conf"));
+        QCOMPARE(parsed.profiles.size(), 1);
+        QCOMPARE(parsed.profiles[0]->outbound->server, QStringLiteral("wg.example.com"));
+        QCOMPARE(parsed.profiles[0]->outbound->server_port, 51820);
+    }
+
+    void document_wireguardWithoutPeerKeyIsRefused() {
+        const QByteArray conf =
+            "[Interface]\n"
+            "PrivateKey = YEocP0Zl0t2QZ7ryaPaq7N7Lf2HYy4Z5r1uXn3Ow2Gs=\n"
+            "Address = 10.0.0.2/32\n"
+            "[Peer]\n"
+            "Endpoint = wg.example.com:51820\n";
+        const auto parsed = parseDocument(conf, QStringLiteral("broken.conf"));
+        QVERIFY(parsed.profiles.isEmpty());
+        QVERIFY(!parsed.reports.isEmpty());
+    }
+
+    void document_openvpnFileBecomesOneProfile() {
+        const QByteArray ovpn =
+            "client\ndev tun\nproto udp\nremote vpn.example.com 1194\n"
+            "<ca>\n-----BEGIN CERTIFICATE-----\nMIIBfake\n-----END CERTIFICATE-----\n</ca>\n";
+        const auto parsed = parseDocument(ovpn, QStringLiteral("work.ovpn"));
+        QCOMPARE(parsed.profiles.size(), 1);
+        QCOMPARE(parsed.profiles[0]->outbound->server, QStringLiteral("vpn.example.com"));
+    }
+
+    void document_singBoxOutbounds() {
+        const QByteArray json = R"({"outbounds":[{"type":"socks","tag":"s","server":"socks.example.com","server_port":1080}]})";
+        const auto parsed = parseDocument(json);
+        QCOMPARE(parsed.profiles.size(), 1);
+        QCOMPARE(parsed.profiles[0]->outbound->server, QStringLiteral("socks.example.com"));
+        QCOMPARE(parsed.profiles[0]->outbound->server_port, 1080);
+    }
+
+    void document_brokenJsonIsReportedNotCrashed() {
+        const auto parsed = parseDocument(QByteArray("{\"outbounds\": [ {\"type\": "));
+        QVERIFY(parsed.profiles.isEmpty());
+        QVERIFY(parsed.documentProblem());
+    }
+
+    void document_clashProxies() {
+        const QByteArray yaml =
+            "proxies:\n"
+            "  - name: hk\n"
+            "    type: ss\n"
+            "    server: hk.example.com\n"
+            "    port: 8388\n"
+            "    cipher: aes-256-gcm\n"
+            "    password: secret\n"
+            "  - name: jp\n"
+            "    type: trojan\n"
+            "    server: jp.example.com\n"
+            "    port: 443\n"
+            "    password: secret\n";
+        const auto parsed = parseDocument(yaml);
+        QCOMPARE(parsed.profiles.size(), 2);
+        QCOMPARE(parsed.profiles[0]->outbound->server, QStringLiteral("hk.example.com"));
+        QCOMPARE(parsed.profiles[1]->outbound->server, QStringLiteral("jp.example.com"));
+    }
+
+    void document_clashWithoutProxiesIsADocumentProblem() {
+        const auto parsed = parseDocument(QByteArray("mixed-port: 7890\nmode: rule\nproxies: []\n"));
+        QVERIFY(parsed.profiles.isEmpty());
+        QVERIFY(parsed.documentProblem());
+    }
+
+    void document_clashProviderIsLinkedNotFetched() {
+        const QByteArray yaml =
+            "proxy-providers:\n"
+            "  p1:\n"
+            "    type: http\n"
+            "    url: https://provider.example.com/sub\n"
+            "    interval: 3600\n";
+        const auto parsed = parseDocument(yaml);
+        QVERIFY(parsed.profiles.isEmpty());
+        bool linked = false;
+        for (const auto &r : parsed.reports) {
+            for (const auto &s : r.subscriptions) {
+                if (s.url == QStringLiteral("https://provider.example.com/sub")) linked = true;
+            }
+        }
+        QVERIFY(linked);
+    }
+
+    // ---- SubscriptionParser: wrapper links ---------------------------------------------------------------------------
+
+    void unwrap_plainUrlIsNotAWrapper() {
+        QVERIFY(Subscription::UnwrapSubscriptionLink(QStringLiteral("https://example.com/sub")).none());
+    }
+
+    void unwrap_singBoxImportRemoteProfile() {
+        const auto w = Subscription::UnwrapSubscriptionLink(
+            QStringLiteral("sing-box://import-remote-profile?url=https%3A%2F%2Fexample.com%2Fsub#My%20Sub"));
+        QCOMPARE(w.url, QStringLiteral("https://example.com/sub"));
+        QCOMPARE(w.name, QStringLiteral("My Sub"));
+    }
+
+    void unwrap_installConfig() {
+        const auto w = Subscription::UnwrapSubscriptionLink(QStringLiteral("clash://install-config?url=https%3A%2F%2Fexample.com%2Fc"));
+        QCOMPARE(w.url, QStringLiteral("https://example.com/c"));
+    }
+
+    void unwrap_nonHttpUrlIsRefused() {
+        const auto w = Subscription::UnwrapSubscriptionLink(QStringLiteral("clash://install-config?url=file%3A%2F%2F%2Fetc%2Fpasswd"));
+        QVERIFY(w.url.isEmpty());
+        QVERIFY(!w.refusal.isEmpty());
+    }
+
+    void shippedRoutingLink_absentInAPlainList() {
+        QVERIFY(Subscription::ShippedRoutingLink(QByteArray("trojan://p@a.example.com:443#A\n")).isEmpty());
+    }
+};
+
+QTEST_GUILESS_MAIN(ParserTests)
+#include "ParserTests.moc"
