@@ -19,9 +19,9 @@
       {% set src_end = src ~ "|" %}
       <footer class="docs-article-footer">
         {% if page.language == "en" %}
-        <a class="edit-link" href="https://github.com/rebeccapanel/RebConnect/edit/dev/docs-site/content{{ src_end | replace("/|", "/_index.md") }}" target="_blank" rel="noopener noreferrer">
+        <a class="edit-link" href="https://github.com/rebeccapanel/RebConnect/edit/main/docs-site/content{{ src_end | replace("/|", "/_index.md") }}" target="_blank" rel="noopener noreferrer">
         {% else %}
-        <a class="edit-link" href="https://github.com/rebeccapanel/RebConnect/edit/dev/docs-site/content{{ src_end | replace("/|", "/_index." ~ page.language ~ ".md") }}" target="_blank" rel="noopener noreferrer">
+        <a class="edit-link" href="https://github.com/rebeccapanel/RebConnect/edit/main/docs-site/content{{ src_end | replace("/|", "/_index." ~ page.language ~ ".md") }}" target="_blank" rel="noopener noreferrer">
         {% endif %}
           <svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>
           {{ "ui.edit_page" | t }}
