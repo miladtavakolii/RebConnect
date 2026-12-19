@@ -352,6 +352,17 @@ namespace Configs {
         return profile;
     }
 
+    QList<std::shared_ptr<Profile>> ProfilesRepo::GetLiveProfiles(const QList<int>& ids) const {
+        QList<std::shared_ptr<Profile>> live;
+        live.reserve(ids.size());
+        QMutexLocker locker(&mutex);
+        for (const int id : ids) {
+            const auto it = identityMap.find(id);
+            live.append(it == identityMap.end() ? nullptr : it->second.lock());
+        }
+        return live;
+    }
+
     std::optional<QSet<int>> ProfilesRepo::MissingIds(const QSet<int>& ids) const {
         QSet<int> missing;
         QMutexLocker locker(&mutex);

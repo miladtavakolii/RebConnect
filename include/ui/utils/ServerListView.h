@@ -42,7 +42,7 @@ public:
     void reloadGroups();
     // Re-reads every group's member list and repaints. Cheap when nothing moved.
     void syncAll();
-    // Shows only the configs whose name, address or type contains the text; empty shows all.
+    // Matches name, displayed address, type and exit IP, or an exact country code. Empty shows all.
     void setFilter(const QString &text);
 
     QModelIndex indexOfGroup(int gid) const;
@@ -52,6 +52,11 @@ public:
     static bool isGroup(const QModelIndex &index) { return index.isValid() && index.internalId() == 0; }
 
 private:
+    struct SearchKey {
+        QString name, address, type, exitIp, country;
+        bool matches(const QString &text) const;
+    };
+
     const QList<int> &idsOf(int gid) const;
     QList<int> displayedOf(int gid) const;
     std::shared_ptr<Configs::Profile> profileOf(int id) const;
@@ -60,6 +65,8 @@ private:
     QString m_filter;
     mutable QHash<int, QList<int>> m_ids;
     mutable QHash<int, std::shared_ptr<Configs::Profile>> m_cache;
+    mutable QHash<int, SearchKey> m_searchKeys;
+    mutable quint64 m_profilesRevision = 0, m_groupsRevision = 0, m_settingsRevision = 0;
 };
 
 class ServerItemDelegate : public QStyledItemDelegate {
