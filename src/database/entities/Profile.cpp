@@ -22,16 +22,18 @@ namespace Configs
         test_country.clear();
         ip_out.clear();
         service_checks.clear();
-        latency = 0;
-        latency_at = 0;
+        SetLatency(0);
         dl_speed.clear();
         ul_speed.clear();
     }
 
-    void Profile::SetLatency(int ms) {
+    void Profile::SetLatency(int ms, quint64 urlRun) {
+        // A follow-up test can change latency on a worker while URL cleanup is queued.
+        latencyRun.storeRelease(0);
         latency = ms;
         // 0 means "never measured", so a reset must clear the stamp rather than record now.
         latency_at = ms == 0 ? 0 : QDateTime::currentSecsSinceEpoch();
+        if (urlRun != 0) latencyRun.storeRelease(urlRun);
     }
 
     QString Profile::DisplayLatency() const {

@@ -21,6 +21,10 @@
 #include "include/database/entities/Profile.h"
 #include "include/engine/tests/ServiceChecks.h"
 
+namespace Subscription {
+    struct UrlTestResults;
+}
+
 namespace Engine {
     class EnginePolicy;
     class TestObserver;
@@ -62,7 +66,8 @@ namespace Engine {
                          const ResultHook& onResult = {});
 
         // Waits out a running session instead of refusing it; returns at once and is safe from any thread.
-        void queueUrlTests(const QList<int>& profileIDs, const std::function<void()>& onFinished, bool interactive = true);
+        void queueUrlTests(const QList<int>& profileIDs, const std::function<void()>& onFinished, bool interactive = true,
+                           const std::shared_ptr<Subscription::UrlTestResults>& subscription = {});
 
         bool runIpTests(const QList<int>& profileIDs, const std::function<void()>& onFinished = {}, bool interactive = true);
 
@@ -106,6 +111,7 @@ namespace Engine {
 
     private:
         enum class LatencyKind { Url, Ip };
+        struct UrlRun;
 
         struct Target {
             QString coreConfig;
@@ -119,14 +125,16 @@ namespace Engine {
             bool useDefaultOutbound = false;
             bool testCurrent = false;
             ResultHook onResult;
+            quint64 urlRun = 0;
         };
 
         bool runLatencyGroup(LatencyKind kind, const QList<int>& requestedIDs,
                              const std::function<void()>& onFinished, bool waitForSession = false, bool interactive = true,
-                             const ResultHook& onResult = {});
+                             const ResultHook& onResult = {}, const std::shared_ptr<Subscription::UrlTestResults>& subscription = {});
 
         // The passes run on a session's own thread with the session held; they return the tested ids by group.
-        QHash<int, QList<int>> latencyPass(LatencyKind kind, const QList<int>& profileIDs, const ResultHook& onResult);
+        QHash<int, QList<int>> latencyPass(LatencyKind kind, const QList<int>& profileIDs, const ResultHook& onResult,
+                                           UrlRun* run);
 
         void servicePass(const QList<int>& profileIDs, const std::shared_ptr<const ServiceChecks::Definitions>& definitions,
                          const QStringList& only);
@@ -171,6 +179,8 @@ namespace Engine {
         QMutex session_;
         // A poll thread is not joined, so a late tick must not drain the next batch.
         std::atomic<quint64> sessionGen_ = 0;
+        // A follow-up IP test and later Compound steps must not invalidate queued URL cleanup.
+        std::shared_ptr<std::atomic<quint64>> currentUrlRun_ = std::make_shared<std::atomic<quint64>>(0);
         std::atomic<bool> stopRequested_ = false;
         std::atomic<bool> testingCurrent_ = false;
         // The running session's flag: an unattended session never prompts for geo assets.

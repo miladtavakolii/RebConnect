@@ -632,18 +632,19 @@ namespace Subscription {
         }
 
         QList<int> removeUnavailableAndSort(const std::shared_ptr<Configs::Group> &group, const Configs::SubscriptionOptions &options,
-                                            qint64 testedSince, QString &report) {
+                                            const std::shared_ptr<UrlTestResults> &results, QString &report) {
             QList<int> deleted;
-            if (options.remove_unavailable) {
+            if (options.remove_unavailable && results && results->failed) {
                 QList<int> doomed;
                 QStringList names;
                 forEachProfile(withoutSelectors(group->Profiles()), [&](const std::shared_ptr<Configs::Profile> &ent) {
-                    // Only this test's failures: an aborted test leaves the earlier result in place.
-                    if (!ent->IsUnavailable() || ent->latency_at < testedSince) return;
+                    if (!results->failed(ent->id)) return;
                     doomed << ent->id;
                     names << ent->outbound->DisplayTypeAndName();
                 });
-                if (!doomed.isEmpty()) {
+                // Scanning a large group can outlive the run or a change to its policy.
+                if (!doomed.isEmpty() && !group->archive && group->sub_options.url_test && group->sub_options.remove_unavailable &&
+                    std::all_of(doomed.cbegin(), doomed.cend(), results->failed)) {
                     const auto outcome = deleteProfiles(doomed);
                     if (!outcome.ok) {
                         reportDeleteFailure();
@@ -773,7 +774,7 @@ namespace Subscription {
         urlTester = std::move(tester);
     }
 
-    void GroupUpdater::SetCountryTester(UrlTester tester) {
+    void GroupUpdater::SetCountryTester(CountryTester tester) {
         QMutexLocker locker(&mutex);
         countryTester = std::move(tester);
     }
@@ -1561,7 +1562,7 @@ namespace Subscription {
 
         // Country rules judge by an IP test: members with a known country are settled here, the rest once tested.
         QList<int> untested;
-        UrlTester countryTest;
+        CountryTester countryTest;
         bool countryFailed = false;
         if (countryRules) {
             {
@@ -1629,9 +1630,14 @@ namespace Subscription {
             tester = urlTester;
         }
         if (tester == nullptr) return;
-        const qint64 testedSince = QDateTime::currentSecsSinceEpoch();
+        const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
+        if (!group || group->archive || !group->sub_options.url_test) return;
+        std::shared_ptr<UrlTestResults> results;
+        if (group->sub_options.remove_unavailable) results = std::make_shared<UrlTestResults>(UrlTestResults{gid, {}});
         // Back through the queue, so the follow-up never races another job over the group.
-        tester(profileIDs, interactive, [=, this] { enqueue({-1, false, [=, this] { afterUrlTest(gid, testedSince); }, nullptr}); });
+        tester(profileIDs, interactive, [=, this] {
+            enqueue({-1, false, [=, this] { afterUrlTest(gid, results); }, nullptr});
+        }, results);
     }
 
     void GroupUpdater::afterCountryTest(int gid, bool interactive) {
@@ -1653,14 +1659,14 @@ namespace Subscription {
         if (options.url_test) startUrlTest(gid, withoutSelectors(group->Profiles()), interactive);
     }
 
-    void GroupUpdater::afterUrlTest(int gid, qint64 testedSince) {
+    void GroupUpdater::afterUrlTest(int gid, const std::shared_ptr<UrlTestResults> &results) {
         const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
         if (group == nullptr || group->archive) return;
         const auto options = group->sub_options;
         if (!options.url_test || (!options.remove_unavailable && !options.sort_by_latency)) return;
 
         QString report;
-        const auto deleted = removeUnavailableAndSort(group, options, testedSince, report);
+        const auto deleted = removeUnavailableAndSort(group, options, results, report);
         if (!report.isEmpty()) MW_show_log("<<<<<<<< " + QObject::tr("After the URL test of %1:").arg(group->name) + report);
 
         Engine::EngineEvents::SubscriptionGroupChanged(gid, deleted);

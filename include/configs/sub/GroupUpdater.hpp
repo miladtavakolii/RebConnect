@@ -85,6 +85,13 @@ namespace Subscription {
         QString name;
     };
 
+    // Supplied only when the subscription requests removal. The runner sets the
+    // check before calling done, and the worker uses it when the follow-up runs.
+    struct UrlTestResults {
+        int gid;
+        std::function<bool(int)> failed;
+    };
+
     // Jobs run one at a time on a background worker, in FIFO order.
     class GroupUpdater : public QObject {
         Q_OBJECT
@@ -95,7 +102,9 @@ namespace Subscription {
         using OutcomeFinish = std::function<void(const UpdateOutcome &)>;
         // Must return at once; done may fire on any thread.
         // interactive: the update was started by the user in the window (Surface Diff or Report).
-        using UrlTester = std::function<void(const QList<int> &profileIDs, bool interactive, const Finish &done)>;
+        using UrlTester = std::function<void(const QList<int> &profileIDs, bool interactive, const Finish &done,
+                                             const std::shared_ptr<UrlTestResults> &results)>;
+        using CountryTester = std::function<void(const QList<int> &profileIDs, bool interactive, const Finish &done)>;
 
         // Where an update's problems go: the log only (automatic), the diff popup (manual refresh), or a report box (a new subscription's first update).
         enum class Surface { Log, Diff, Report };
@@ -130,7 +139,7 @@ namespace Subscription {
         void SetUrlTester(UrlTester tester);
 
         // Runs the IP test that the country filter judges by; same contract as UrlTester.
-        void SetCountryTester(UrlTester tester);
+        void SetCountryTester(CountryTester tester);
 
         // A refresh of gid that reports its outcome; while gid is already queued or running, done shares that job's outcome.
         void RefreshWithOutcome(int gid, Surface surface, const OutcomeFinish &done);
@@ -167,8 +176,7 @@ namespace Subscription {
         UpdateOutcome refresh(int gid, Surface surface);
         void applyRefresh(const std::shared_ptr<Configs::Group> &group, const QString &url, QByteArray body,
                           const Configs::SubUserInfo &subInfo, Surface surface, UpdateOutcome &result);
-        // testedSince: only a profile whose latency is at least this new failed this test.
-        void afterUrlTest(int gid, qint64 testedSince);
+        void afterUrlTest(int gid, const std::shared_ptr<UrlTestResults> &results);
         void afterCountryTest(int gid, bool interactive);
         // The post-update URL test, when the group asks for one.
         void startUrlTest(int gid, const QList<int> &profileIDs, bool interactive);
@@ -192,7 +200,7 @@ namespace Subscription {
         int pendingBatch = 0;
         bool running = false;
         UrlTester urlTester;
-        UrlTester countryTester;
+        CountryTester countryTester;
     };
 
     struct AutoUpdatePlan {
