@@ -21,7 +21,8 @@ namespace Configs {
             core_box_api_secret = QUuid::createUuid().toString(QUuid::WithoutBraces).remove('-');
         }
         // Rewrites rows missing or spelled otherwise ("1" for true, migrated values); no setting changed, so revision stays.
-        saveAllSettings();
+        QStringList initial;
+        saveAllSettings(initial);
     }
 
     void SettingsRepo::createTables() const {
@@ -109,9 +110,8 @@ namespace Configs {
         return keyValues;
     }
 
-    QStringList SettingsRepo::saveAllSettings() {
+    bool SettingsRepo::saveAllSettings(QStringList &changedKeys) {
         std::lock_guard lock(saveMutex);
-        QStringList changedKeys;
         std::vector<std::pair<std::string, std::string>> writes;
         for (auto& [key, value] : serializeAll()) {
             const auto it = stored.constFind(key);
@@ -122,13 +122,13 @@ namespace Configs {
             stored[key] = std::move(value);
         }
         // Under noSave the snapshot still moves, so the next Save() does not report the same change again.
-        if (noSave || writes.empty()) return changedKeys;
-        if (db.execBatchSettingsReplace(writes)) {
-            unsaved.clear();
-        } else {
+        if (writes.empty()) return !noSave;
+        if (noSave || !db.execBatchSettingsReplace(writes)) {
             for (const auto& [key, value] : writes) unsaved.insert(QString::fromStdString(key));
+            return false;
         }
-        return changedKeys;
+        unsaved.clear();
+        return true;
     }
 
     static QStringView SubStrBefore(QStringView str, QStringView sub) {
@@ -148,11 +148,25 @@ namespace Configs {
     }
 
     bool SettingsRepo::Save(QStringList *changedKeys) {
-        QStringList changed = saveAllSettings();
+        QStringList changed;
+        (void)Flush(&changed);
         const bool any = !changed.isEmpty();
-        if (any) ++revision;
         if (changedKeys != nullptr) *changedKeys = std::move(changed);
         return any;
+    }
+
+    bool SettingsRepo::Flush(QStringList *changedKeys) {
+        QStringList changed;
+        const bool persisted = saveAllSettings(changed);
+        if (!changed.isEmpty()) ++revision;
+        if (changedKeys != nullptr) *changedKeys = std::move(changed);
+        return persisted;
+    }
+
+    bool SettingsRepo::DeviceIdSaved() {
+        std::lock_guard lock(saveMutex);
+        const auto key = QStringLiteral("device_id");
+        return !unsaved.contains(key) && stored.value(key) == device_id.toStdString();
     }
 
     QStringList SettingsRepo::GetExtraCorePaths() const {

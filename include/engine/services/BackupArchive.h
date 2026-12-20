@@ -30,7 +30,11 @@ namespace Engine::BackupArchive {
     const QStringList &DeviceLocalSettingKeys();
 
     // Main thread, before Build: makes sure the device has an id and flushes the settings when they are part of the backup.
-    void Prepare(const Configs::BackupParts &parts);
+    // On error, do not start Build.
+    [[nodiscard]] QString Prepare(const Configs::BackupParts &parts);
+
+    // Main thread. Check before stopping a running profile. Apply checks again after the stop.
+    [[nodiscard]] QString PrepareRestore(const Configs::BackupParts &parts);
 
     // Any thread. Writes a .rcbackup archive of the parts to path; *written gets the parts it really holds (icons only
     // when there was an icon file). Returns an error text, empty on success.

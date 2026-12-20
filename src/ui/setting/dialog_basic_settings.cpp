@@ -110,6 +110,7 @@ namespace {
 
     // BackupArchive answers in English with these texts; the dialog shows their translations.
     const char *const kBasicSettingsBackupErrors[] = {
+        QT_TRANSLATE_NOOP("DialogBasicSettings", "Failed to save settings."),
         QT_TRANSLATE_NOOP("DialogBasicSettings", "Failed to create database snapshot: %1"),
         QT_TRANSLATE_NOOP("DialogBasicSettings", "Failed to read database snapshot."),
         QT_TRANSLATE_NOOP("DialogBasicSettings", "Cannot write to: %1"),
@@ -1211,8 +1212,6 @@ void DialogBasicSettings::on_backup_create_clicked() {
         return;
     }
 
-    Engine::BackupArchive::Prepare(parts);
-
     QString filePath = NativeFileDialog::getSaveFileName(
         this,
         tr("Create backup"),
@@ -1222,6 +1221,10 @@ void DialogBasicSettings::on_backup_create_clicked() {
     if (filePath.isEmpty()) return;
     basicSettingsRememberCheckedParts(parts);
 
+    if (const auto error = Engine::BackupArchive::Prepare(parts); !error.isEmpty()) {
+        QMessageBox::critical(this, tr("Backup failed"), basicSettingsBackupError(error));
+        return;
+    }
     if (const auto error = Engine::BackupArchive::Build(parts, filePath); !error.isEmpty()) {
         QMessageBox::critical(this, tr("Backup failed"), basicSettingsBackupError(error));
         return;
@@ -1454,7 +1457,10 @@ void DialogBasicSettings::on_webdav_upload_clicked() {
     }
     basicSettingsRememberCheckedParts(parts);
 
-    Engine::BackupArchive::Prepare(parts);
+    if (const auto error = Engine::BackupArchive::Prepare(parts); !error.isEmpty()) {
+        basicSettingsWebDavMessage(this, QMessageBox::Critical, title, basicSettingsBackupError(error));
+        return;
+    }
     const auto config = Engine::WebDavBackup::FromSettings();
     const QString tempPath = Engine::BackupArchive::TempPath(QStringLiteral("webdav-"));
     webDavBusy = true;
