@@ -19,6 +19,7 @@
 #include "include/ui/utils/ConnectionsFilterHeader.h"
 #include "include/ui/utils/ConnectionsTreeFilterProxyModel.h"
 #include "include/ui/utils/ConnectionsTreeModel.h"
+#include "include/ui/utils/SiteIcon.h"
 #include "include/ui/utils/ThemedIcon.hpp"
 
 #include <algorithm>
@@ -216,6 +217,8 @@ void MainWindow::setupConnectionList()
     connectionsFilterModel = new ConnectionsTreeFilterProxyModel(this);
     connectionsFilterModel->setSourceModel(connectionsModel);
     ui->connections->setModel(connectionsFilterModel);
+    connect(&SiteIcon::instance(), &SiteIcon::retryVisibleIcons,
+            ui->connections->viewport(), qOverload<>(&QWidget::update));
 
     // Order matters: setModel() after this would re-init the sections and drop the resize modes below.
     connectionFilterHeader = new ConnectionsFilterHeader(ui->connections);
