@@ -95,8 +95,6 @@ namespace Configs {
 
         void execDeleteByIdInChunk(const std::string& table, const std::string& idColumn, const std::vector<int>& ids);
         bool execBatchSettingsReplaceChunk(const std::vector<std::pair<std::string, std::string>>& keyValues);
-        void execBatchInsertIntPairsChunk(const std::string& table, const std::string& colA, const std::string& colB,
-                                         const std::vector<int>& pairs);
         void execBatchInsertProfilesChunk(const std::vector<ProfileInsertRow>& rows);
     public:
         explicit Database(const std::string& path, bool incrementalVacuum = false)
@@ -179,23 +177,6 @@ namespace Configs {
                 if (!execBatchSettingsReplaceChunk(chunk)) return false;
             }
             return true;
-        }
-
-        void execBatchInsertIntPairs0(const std::string& table, const std::string& colA, const std::string& colB,
-                                     const std::vector<int>& pairs) {
-            if (pairs.size() < 2 || pairs.size() % 2 != 0) return;
-            const size_t chunkPairs = BATCH_LIMIT_WRITE / 2;
-            for (size_t off = 0; off < pairs.size() / 2; off += chunkPairs) {
-                size_t pairCount = std::min(chunkPairs, pairs.size() / 2 - off);
-                std::vector<int> chunk;
-                chunk.reserve(pairCount * 2);
-                for (size_t i = 0; i < pairCount; ++i) {
-                    size_t idx = (off + i) * 2;
-                    chunk.push_back(pairs[idx]);
-                    chunk.push_back(pairs[idx + 1]);
-                }
-                execBatchInsertIntPairsChunk(table, colA, colB, chunk);
-            }
         }
 
         // 15 bind params per row.
@@ -281,14 +262,9 @@ namespace Configs {
             }
         }
 
-        void execBatchInsertIntPairs(const std::string& table, const std::string& colA, const std::string& colB,
-                                     const std::vector<int>& pairs) {
-            try {
-                execBatchInsertIntPairs0(table, colA, colB, pairs);
-            } catch (std::exception& e) {
-                NotifyError("execBatchInsertIntPairs for " + table, e);
-            }
-        }
+        // Throws on any incomplete chunk so the enclosing transaction can roll back.
+        void execBatchInsertIntPairsThrow(const std::string& table, const std::string& colA, const std::string& colB,
+                                          const std::vector<int>& pairs);
 
         void execBatchInsertProfiles(const std::vector<ProfileInsertRow>& rows) {
             try {

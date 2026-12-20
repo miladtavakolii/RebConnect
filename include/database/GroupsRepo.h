@@ -66,8 +66,8 @@ namespace Configs {
         
         QList<int> GetGroupsTabOrder() const;
         
-        // Deleted groups are left out.
-        void SetGroupsTabOrder(const QList<int>& order);
+        // Requires every live group (including archived groups) exactly once. False leaves the order unchanged.
+        [[nodiscard]] bool SetGroupsTabOrder(const QList<int>& order);
         
         // No-op unless id >= 0; false for a deleted id, which is not written back.
         bool Save(const std::shared_ptr<Group>& group);

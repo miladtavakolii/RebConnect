@@ -427,13 +427,25 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     });
     ui->toolButton_startstop->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(ui->toolButton_startstop, &QWidget::customContextMenuRequested, this, [this] { show_startstop_menu(); });
-    connect(ui->tabWidget->tabBar(), &QTabBar::tabMoved, this, [=,this](int from, int to) {
+    connect(ui->tabWidget->tabBar(), &QTabBar::tabMoved, this, [this](int from, int to) {
+        auto *bar = ui->tabWidget->tabBar();
         QList<int> tabOrder;
-        for (int i = 0; i < ui->tabWidget->tabBar()->count(); i++) {
-            tabOrder += ui->tabWidget->tabBar()->tabData(i).toInt();
+        for (int i = 0; i < bar->count(); ++i) tabOrder.append(bar->tabData(i).toInt());
+        if (Configs::dataManager->groupsRepo->SetGroupsTabOrder(tabOrder)) {
+            on_tabWidget_currentChanged(bar->currentIndex());
+            return;
         }
-        Configs::dataManager->groupsRepo->SetGroupsTabOrder(tabOrder);
-        on_tabWidget_currentChanged(ui->tabWidget->tabBar()->currentIndex());
+
+        // Qt already moved the page. Blocking tabMoved also blocks QTabWidget's page sync,
+        // so undo both moves without triggering another save or rebuilding the profile view.
+        const QSignalBlocker blockBar(bar);
+        bar->moveTab(to, from);
+        auto *page = ui->tabWidget->widget(to);
+        auto *stack = qobject_cast<QStackedWidget *>(page->parentWidget());
+        const QSignalBlocker blockStack(stack);
+        stack->removeWidget(page);
+        stack->insertWidget(from, page);
+        stack->setCurrentIndex(bar->currentIndex());
     });
     // Carries profile names and the exit lookup service's answer; as AutoText a tag on the first line renders it all as HTML.
     ui->label_running->setTextFormat(Qt::PlainText);
