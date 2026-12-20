@@ -29,6 +29,8 @@ namespace Subscription {
     struct ParseSink {
         std::function<void(std::shared_ptr<Configs::Profile>)> profile;
         std::function<void(const ParseReport &)> report;
+        // Optional for probes. Stop normally after delivering a profile, leaving later items unread.
+        std::function<bool()> stopRequested;
     };
 
     // Profiles are handed to the sink in document order; the body is consumed in place.

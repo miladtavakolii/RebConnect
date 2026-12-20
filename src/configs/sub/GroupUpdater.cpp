@@ -266,7 +266,8 @@ namespace Subscription {
             int kept = 0;
         };
 
-        // A dry run, as the real parse inserts as it goes. Its diagnostics only matter when it finds nothing: otherwise the real parse repeats them.
+        // A single admitted profile allows the real parse, which repeats all diagnostics.
+        // Otherwise finish the dry run for the exact filtered count or empty-document report.
         ProbeCount probeDocument(const QByteArray &body, ImportReport &diagnostics, const ImportFilter &filter,
                                  const QHash<QByteArray, QString> &verdicts) {
             ProbeCount count;
@@ -276,6 +277,7 @@ namespace Subscription {
                 if (!filter.active() || admitted(filter, verdicts, *ent, verdicts.isEmpty() ? QByteArray() : contentKeyOf(*ent))) ++count.kept;
             };
             probe.report = [&diagnostics](const ParseReport &item) { diagnostics.add(item); };
+            probe.stopRequested = [&count] { return count.kept != 0; };
             ParseDocument(body, probe);
             return count;
         }
