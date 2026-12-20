@@ -179,8 +179,12 @@ namespace Engine {
         QMutex session_;
         // A poll thread is not joined, so a late tick must not drain the next batch.
         std::atomic<quint64> sessionGen_ = 0;
-        // A follow-up IP test and later Compound steps must not invalidate queued URL cleanup.
-        std::shared_ptr<std::atomic<quint64>> currentUrlRun_ = std::make_shared<std::atomic<quint64>>(0);
+        // Shared with queued cleanup, which can outlive the session.
+        struct UrlRuns {
+            QMutex mutex;
+            QHash<int, quint64> latest;
+        };
+        std::shared_ptr<UrlRuns> urlRuns_ = std::make_shared<UrlRuns>();
         std::atomic<bool> stopRequested_ = false;
         std::atomic<bool> testingCurrent_ = false;
         // The running session's flag: an unattended session never prompts for geo assets.

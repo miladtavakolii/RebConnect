@@ -312,7 +312,7 @@ namespace Engine {
         }
     } // namespace
 
-    struct TestRunner::UrlRun {
+    struct TestRunner::UrlRun : std::enable_shared_from_this<UrlRun> {
         // Keep the tested object alive: the repo's identity map is weak, and an edit can replace it.
         struct Subject {
             std::shared_ptr<Configs::Profile> profile;
@@ -330,13 +330,46 @@ namespace Engine {
             }
         };
 
-        explicit UrlRun(const std::shared_ptr<std::atomic<quint64>>& current, const CompoundPlan* plan = nullptr)
-            : current(current), compound(plan != nullptr), removeUnavailable(plan && plan->removeUnavailable) {
+        UrlRun(TestRunner& runner, const QList<int>& ids, const CompoundPlan* plan = nullptr)
+            : runs(runner.urlRuns_), requested(ids), compound(plan != nullptr), removeUnavailable(plan && plan->removeUnavailable) {
             // Reserve distinct tokens for success and failure. A later write of -1 must
             // never turn a successful URL measurement into permission to delete.
             static std::atomic<quint64> next = 1;
             id = next.fetch_add(2);
-            current->store(id);
+            // Supersede at admission, even for ranking, skipped batches and missing replies.
+            QMutexLocker lock(&runs->mutex);
+            if (runner.stopRequested_.load()) return;
+            for (int profileId : ids) runs->latest.insert(profileId, id);
+        }
+
+        ~UrlRun() {
+            QMutexLocker lock(&runs->mutex);
+            for (int profileId : std::as_const(requested)) {
+                if (runs->latest.value(profileId) == id) runs->latest.remove(profileId);
+            }
+        }
+
+        bool current(int profileId) const {
+            QMutexLocker lock(&runs->mutex);
+            return runs->latest.value(profileId) == id && !Configs::dataManager->settingsRepo->prepare_exit;
+        }
+
+        // Linearize the entire batch against stop() and new URL sessions. Never hold
+        // the registry mutex across database calls, notifications or lifecycle hooks.
+        void claim(QList<int>& ids) const {
+            // On the UI thread, also handle reentrancy that changes the batch
+            // during validation. Each retry strictly reduces the selection.
+            while (!ids.isEmpty()) {
+                if (!ids.removeIf([this](int profileId) { return !failed(profileId); })) break;
+            }
+            QMutexLocker lock(&runs->mutex);
+            ids.removeIf([&](int profileId) {
+                if (runs->latest.value(profileId) != id) return true;
+                runs->latest.remove(profileId);
+                const auto it = subjects.constFind(profileId);
+                return it == subjects.cend() || it->profile->latencyRun.loadAcquire() != failureToken(id);
+            });
+            if (Configs::dataManager->settingsRepo->prepare_exit) ids.clear();
         }
 
         static quint64 failureToken(quint64 run) { return run == 0 ? 0 : run + 1; }
@@ -345,9 +378,9 @@ namespace Engine {
             if (subjects.contains(profile->id)) return;
             const auto group = Configs::dataManager->groupsRepo->GetGroup(profile->gid);
             if (!group || !profile->outbound) return;
-            const bool clearable = subscriptionGid >= 0
+            const bool clearable = !group->archive && (subscriptionGid >= 0
                 ? profile->gid == subscriptionGid && group->sub_options.url_test && group->sub_options.remove_unavailable
-                : removeUnavailable || group->auto_clear_unavailable;
+                : removeUnavailable || group->auto_clear_unavailable);
             // Compound also needs the in-memory results to choose its next step.
             if (!clearable && !compound) return;
             subjects.insert(profile->id, {profile, profile->gid, profile->type, profile->name, profile->endpoint,
@@ -356,7 +389,7 @@ namespace Engine {
 
         bool failed(int profileId) const {
             const auto it = subjects.constFind(profileId);
-            if (it == subjects.cend() || !it->clearable || current->load() != id) return false;
+            if (it == subjects.cend() || !it->clearable || !current(profileId)) return false;
             const auto& profile = it->profile;
             if (IsBeingEdited(EditTarget::Profile, profileId) || Lifecycle::RunningProfileId() == profileId ||
                 !it->matches(profileId)) return false;
@@ -364,11 +397,11 @@ namespace Engine {
             if (!group) return false;
             // A move removes the source listing before changing the profile's gid.
             QMutexLocker lock(&group->mutex);
-            if (!group->HasProfile(profileId)) return false;
+            if (group->archive || !group->HasProfile(profileId)) return false;
             if (subscriptionGid >= 0) {
-                if (group->archive || !group->sub_options.url_test || !group->sub_options.remove_unavailable) return false;
+                if (!group->sub_options.url_test || !group->sub_options.remove_unavailable) return false;
             } else if (!removeUnavailable && !group->auto_clear_unavailable) return false;
-            return current->load() == id && profile->latencyRun.loadAcquire() == failureToken(id) && profile->IsUnavailable();
+            return current(profileId) && profile->latencyRun.loadAcquire() == failureToken(id) && profile->IsUnavailable();
         }
 
         void retainFailures() {
@@ -379,21 +412,22 @@ namespace Engine {
         }
 
         void clearUnavailable() const {
-            if (subjects.isEmpty() || current->load() != id) return;
-            runOnUiThread([run = *this] {
-                if (run.current->load() != run.id) return;
+            if (subjects.isEmpty()) return;
+            runOnUiThread([run = shared_from_this()] {
                 QList<int> ids;
-                for (auto it = run.subjects.cbegin(); it != run.subjects.cend(); ++it) {
-                    if (run.failed(it.key())) ids << it.key();
+                for (auto it = run->subjects.cbegin(); it != run->subjects.cend(); ++it) {
+                    if (run->failed(it.key())) ids << it.key();
                 }
                 // RemoveUnavailable reads an empty selection as the entire current group.
                 if (ids.isEmpty()) return;
                 MW_show_log("URL test finished, clearing unavailable profiles...");
-                if (run.current->load() == run.id) ProfileService::RemoveUnavailable(ids);
+                run->claim(ids);
+                if (!ids.isEmpty()) ProfileService::RemoveUnavailable(ids);
             });
         }
 
-        std::shared_ptr<std::atomic<quint64>> current;
+        std::shared_ptr<UrlRuns> runs;
+        QList<int> requested;
         bool compound;
         bool removeUnavailable;
         int subscriptionGid = -1;
@@ -416,7 +450,10 @@ namespace Engine {
 
     void TestRunner::stop() {
         stopRequested_.store(true);
-        currentUrlRun_->store(0);
+        {
+            QMutexLocker lock(&urlRuns_->mutex);
+            urlRuns_->latest.clear();
+        }
         bool ok;
         API::defaultClient->StopTests(&ok);
 
@@ -820,7 +857,7 @@ namespace Engine {
         interactive_.store(interactive);
 
         // Ranking starts a new URL run too, but never removes members.
-        auto run = isUrl ? std::make_shared<UrlRun>(currentUrlRun_) : nullptr;
+        auto run = isUrl ? std::make_shared<UrlRun>(*this, profileIDs) : nullptr;
         if (subscription) run->subscriptionGid = subscription->gid;
         runOnNewThread([this, kind, profileIDs, isUrl, finish, onResult, run, subscription]() {
             const auto tested = latencyPass(kind, profileIDs, onResult, onResult ? nullptr : run.get());
@@ -835,7 +872,10 @@ namespace Engine {
             observer_->testViewChanged(true);
             session_.unlock();
             // A subscription that requested removal owns the deletion and its change report.
-            if (subscription && applied) subscription->failed = [run](int id) { return run->failed(id); };
+            if (subscription && applied) {
+                subscription->failed = [run](int id) { return run->failed(id); };
+                subscription->claim = [run](QList<int>& ids) { run->claim(ids); };
+            }
             finish();
 
             if (run && applied && !subscription) run->clearUnavailable();
@@ -1151,7 +1191,7 @@ namespace Engine {
         stopRequested_.store(false);
         interactive_.store(interactive);
 
-        auto run = plan.url ? std::make_shared<UrlRun>(currentUrlRun_, &plan) : nullptr;
+        auto run = plan.url ? std::make_shared<UrlRun>(*this, profileIDs, &plan) : nullptr;
         runOnNewThread([this, profileIDs, plan, finish, run] {
             const auto& repo = Configs::dataManager->profilesRepo;
             QList<int> passed = profileIDs;

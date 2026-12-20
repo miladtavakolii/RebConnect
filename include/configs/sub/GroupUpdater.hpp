@@ -90,6 +90,8 @@ namespace Subscription {
     struct UrlTestResults {
         int gid;
         std::function<bool(int)> failed;
+        // Claim the still-current failures together after the final eligibility scan.
+        std::function<void(QList<int> &)> claim;
     };
 
     // Jobs run one at a time on a background worker, in FIFO order.

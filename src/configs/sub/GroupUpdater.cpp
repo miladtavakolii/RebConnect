@@ -28,6 +28,9 @@
 
 #include <algorithm>
 #include <atomic>
+#include <chrono>
+#include <future>
+#include <optional>
 
 namespace Subscription {
     namespace {
@@ -631,28 +634,55 @@ namespace Subscription {
             return outcome;
         }
 
+        // Serialize the final check and deletion with edits, moves and result application.
+        // Keep the subscription queue ordered, but cancel a task the UI never picks up
+        // during shutdown. Once started, its actual outcome is needed for the report.
+        std::optional<DeleteOutcome> deleteUrlFailures(const std::shared_ptr<Configs::Group> &group,
+                                                       const std::shared_ptr<UrlTestResults> &results, QList<int> ids) {
+            if (ids.isEmpty()) return std::nullopt;
+            using Task = std::packaged_task<std::optional<DeleteOutcome>()>;
+            const auto task = std::make_shared<Task>([group, results, ids = std::move(ids)]() mutable -> std::optional<DeleteOutcome> {
+                results->claim(ids);
+                if (ids.isEmpty() || group->archive || !group->sub_options.url_test || !group->sub_options.remove_unavailable)
+                    return std::nullopt;
+                return deleteProfiles(std::move(ids));
+            });
+            auto outcome = task->get_future();
+            const auto pending = std::make_shared<std::atomic_bool>(true);
+            runOnUiThread([task, pending] {
+                if (pending->exchange(false)) (*task)();
+            });
+            if (outcome.wait_for(std::chrono::seconds(15)) == std::future_status::timeout && pending->exchange(false))
+                return std::nullopt;
+            return outcome.get();
+        }
+
         QList<int> removeUnavailableAndSort(const std::shared_ptr<Configs::Group> &group, const Configs::SubscriptionOptions &options,
                                             const std::shared_ptr<UrlTestResults> &results, QString &report) {
             QList<int> deleted;
-            if (options.remove_unavailable && results && results->failed) {
+            if (options.remove_unavailable && results && results->failed && results->claim) {
                 QList<int> doomed;
-                QStringList names;
+                QHash<int, QString> names;
                 forEachProfile(withoutSelectors(group->Profiles()), [&](const std::shared_ptr<Configs::Profile> &ent) {
                     if (!results->failed(ent->id)) return;
                     doomed << ent->id;
-                    names << ent->outbound->DisplayTypeAndName();
+                    names.insert(ent->id, ent->outbound->DisplayTypeAndName());
                 });
-                // Scanning a large group can outlive the run or a change to its policy.
-                if (!doomed.isEmpty() && !group->archive && group->sub_options.url_test && group->sub_options.remove_unavailable &&
-                    std::all_of(doomed.cbegin(), doomed.cend(), results->failed)) {
-                    const auto outcome = deleteProfiles(doomed);
-                    if (!outcome.ok) {
+                // A change during the scan only disqualifies the affected profiles.
+                doomed.removeIf([&](int id) { return !results->failed(id); });
+                if (const auto outcome = deleteUrlFailures(group, results, std::move(doomed))) {
+                    if (!outcome->ok) {
                         reportDeleteFailure();
+                    } else {
+                        deleted = outcome->deleted;
+                        QStringList removed;
+                        for (int id : outcome->deleted) removed << names.value(id);
+                        if (!removed.isEmpty()) {
+                            report += "\n" + QObject::tr("Removed %1 unavailable profiles:").arg(removed.size()) + "\n" + notice(removed, "[-]", "removed");
+                        }
+                        if (!outcome->kept.isEmpty()) report += "\n" + QObject::tr("The running profile was kept.");
+                        report += hopNotice(outcome->clearedHops);
                     }
-                    deleted = outcome.deleted;
-                    report += "\n" + QObject::tr("Removed %1 unavailable profiles:").arg(names.size()) + "\n" + notice(names, "[-]", "removed");
-                    if (!outcome.kept.isEmpty()) report += "\n" + QObject::tr("The running profile was kept.");
-                    report += hopNotice(outcome.clearedHops);
                 }
             }
             if (options.sort_by_latency) {
@@ -1633,7 +1663,7 @@ namespace Subscription {
         const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
         if (!group || group->archive || !group->sub_options.url_test) return;
         std::shared_ptr<UrlTestResults> results;
-        if (group->sub_options.remove_unavailable) results = std::make_shared<UrlTestResults>(UrlTestResults{gid, {}});
+        if (group->sub_options.remove_unavailable) results = std::make_shared<UrlTestResults>(UrlTestResults{gid, {}, {}});
         // Back through the queue, so the follow-up never races another job over the group.
         tester(profileIDs, interactive, [=, this] {
             enqueue({-1, false, [=, this] { afterUrlTest(gid, results); }, nullptr});
