@@ -7,6 +7,7 @@
 #include <QItemSelectionModel>
 #include <QMenu>
 #include <QVBoxLayout>
+#include <utility>
 
 #include "include/database/GroupsRepo.h"
 #include "include/global/RunningProfiles.hpp"
@@ -34,10 +35,10 @@ void MainWindow::setupServerList() {
     m_serverSyncTimer->setSingleShot(true);
     m_serverSyncTimer->setInterval(60);
     connect(m_serverSyncTimer, &QTimer::timeout, this, [this] {
-        if (m_serverStructural) {
-            m_serverStructural = false;
+        const auto pending = std::exchange(m_serverSync, ServerSync::None);
+        if (pending == ServerSync::Groups) {
             serverModel->reloadGroups();
-        } else {
+        } else if (pending == ServerSync::Rows) {
             serverModel->syncAll();
         }
         // A reset collapses everything; the current group is always open so the active config is visible.
@@ -115,7 +116,8 @@ void MainWindow::applyHomeView() {
 
 void MainWindow::scheduleServerListSync(bool structural) {
     if (serverModel == nullptr || m_serverSyncTimer == nullptr) return;
-    if (structural) m_serverStructural = true;
+    if (structural) m_serverSync = ServerSync::Groups;
+    else if (m_serverSync == ServerSync::None) m_serverSync = ServerSync::Rows;
     m_serverSyncTimer->start();
 }
 

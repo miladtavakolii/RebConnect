@@ -119,7 +119,8 @@ public:
     QAction *m_killSwitchAction = nullptr;
     QSet<int> m_serverExpanded;
     QTimer *m_serverSyncTimer = nullptr;
-    bool m_serverStructural = false;
+    enum class ServerSync { None, Rows, Groups };
+    ServerSync m_serverSync = ServerSync::None;
     int m_serverLastGroup = -1; // the group the server list last synced, to open it only when it changes
     bool m_syncingServerSelection = false;
     // Settings, dialogs and the connect card live inside the window: see mainwindow_shell.cpp.
