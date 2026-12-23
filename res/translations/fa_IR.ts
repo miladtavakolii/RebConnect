@@ -1623,6 +1623,10 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <source>Refined</source>
         <translation>پیراسته</translation>
     </message>
+    <message>
+        <source>Failed to save settings.</source>
+        <translation>ذخیرهٔ تنظیمات ناموفق بود.</translation>
+    </message>
 </context>
 <context>
     <name>DialogCompoundTest</name>
@@ -6177,6 +6181,14 @@ Close without saving?</source>
     <message>
         <source>Advanced ▴</source>
         <translation>پیشرفته ▴</translation>
+    </message>
+    <message>
+        <source>Could not change the profile: %1</source>
+        <translation>پروفایل تغییر نکرد: %1</translation>
+    </message>
+    <message>
+        <source>Waiting for the core...</source>
+        <translation>در انتظار هسته...</translation>
     </message>
 </context>
 <context>
@@ -11483,6 +11495,10 @@ Error: %2</source>
     <message>
         <source>Exit through</source>
         <translation>خروج از طریق</translation>
+    </message>
+    <message>
+        <source>A profile could not be checked. No profiles were removed.</source>
+        <translation>یک پروفایل بررسی نشد. هیچ پروفایلی حذف نشد.</translation>
     </message>
 </context>
 <context>
