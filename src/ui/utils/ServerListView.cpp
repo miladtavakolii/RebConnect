@@ -261,22 +261,66 @@ QVariant ServerListModel::data(const QModelIndex &index, int role) const {
     }
 }
 
+bool ServerListModel::SearchKey::matches(const QString &text) const {
+    return name.contains(text) || address.contains(text) || type.contains(text) || exitIp.contains(text) || country == text;
+}
+
 QList<int> ServerListModel::displayedOf(int gid) const {
     const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
     if (!group) return {};
     QList<int> ids = group->DisplayedProfiles();
     if (m_filter.isEmpty()) return ids;
-    QList<int> kept;
-    for (const int id : std::as_const(ids)) {
-        const auto profile = Configs::dataManager->profilesRepo->GetProfile(id);
-        if (!profile || !profile->outbound) continue;
-        const auto &o = profile->outbound;
-        if (o->name.toLower().contains(m_filter) || o->DisplayAddress().toLower().contains(m_filter) ||
-            o->DisplayType().toLower().contains(m_filter) || profile->DisplayExitIP().toLower().contains(m_filter) ||
-            profile->test_country.toLower() == m_filter)
-            kept << id;
+
+    const auto &repo = Configs::dataManager->profilesRepo;
+    const auto &settings = Configs::dataManager->settingsRepo;
+    // Cap both the retained projection and the number of full profiles held during a cold search.
+    constexpr int maxKeys = 8192;
+    constexpr int batchSize = 256;
+    QSet<int> hits;
+    for (qsizetype off = 0; off < ids.size(); off += batchSize) {
+        const auto batch = ids.mid(off, batchSize);
+        // Pin live values before checking the revision: a queued write can commit and drop
+        // its last reference between batches. Auto selectors also display group names.
+        const auto live = repo->GetLiveProfiles(batch);
+        const auto profilesRevision = repo->Revision();
+        const auto groupsRevision = Configs::dataManager->groupsRepo->Revision();
+        const auto settingsRevision = settings->Revision();
+        // A restore replaces rows outside the repos and disables saves until restart.
+        if (m_profilesRevision != profilesRevision || m_groupsRevision != groupsRevision ||
+            m_settingsRevision != settingsRevision || settings->noSave) {
+            m_searchKeys.clear();
+            m_profilesRevision = profilesRevision;
+            m_groupsRevision = groupsRevision;
+            m_settingsRevision = settingsRevision;
+        }
+
+        QList<int> missing;
+        for (qsizetype i = 0; i < batch.size(); ++i) {
+            const int id = batch[i];
+            // Live edits and queued test results can precede a revision change. Never cache those values.
+            if (const auto &profile = live[i]) {
+                const auto &o = profile->outbound;
+                if (o && (o->name.toLower().contains(m_filter) || o->DisplayAddress().toLower().contains(m_filter) ||
+                          o->DisplayType().toLower().contains(m_filter) || profile->DisplayExitIP().toLower().contains(m_filter) ||
+                          profile->test_country.toLower() == m_filter))
+                    hits.insert(id);
+            } else if (const auto it = m_searchKeys.constFind(id); it != m_searchKeys.constEnd()) {
+                if (it->matches(m_filter)) hits.insert(id);
+            } else {
+                missing.append(id);
+            }
+        }
+        for (const auto &profile : repo->GetProfileBatch(missing)) {
+            if (!profile || !profile->outbound) continue;
+            const auto &o = profile->outbound;
+            SearchKey key{o->name.toLower(), o->DisplayAddress().toLower(), o->DisplayType().toLower(),
+                          profile->DisplayExitIP().toLower(), profile->test_country.toLower()};
+            if (key.matches(m_filter)) hits.insert(profile->id);
+            if (m_searchKeys.size() < maxKeys) m_searchKeys.insert(profile->id, std::move(key));
+        }
     }
-    return kept;
+    ids.removeIf([&hits](int id) { return !hits.contains(id); });
+    return ids;
 }
 
 void ServerListModel::setFilter(const QString &text) {

@@ -81,6 +81,9 @@ namespace Configs {
         
         std::shared_ptr<Profile> GetProfile(int id) const;
 
+        // One entry per id, null when not live. Never loads from disk.
+        QList<std::shared_ptr<Profile>> GetLiveProfiles(const QList<int>& ids) const;
+
         // The ids GetProfile would not find, without loading the others; nullopt after a reported database error.
         std::optional<QSet<int>> MissingIds(const QSet<int>& ids) const;
 
