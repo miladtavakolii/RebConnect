@@ -233,34 +233,35 @@ namespace Stats
             if (seedApi) apiSeeded_ = true;
         }
         const qint64 nowMs = QDateTime::currentMSecsSinceEpoch();
-        const QString localLabel = QObject::tr("Local");
+        const bool needRows = pushToUi || pushToApi;
+        QList<ConnectionMetadata> rows;
+        QString localLabel;
         QHash<QString, QString> outboundNames;
+        if (needRows)
         {
+            rows.reserve(static_cast<qsizetype>(resp.active.size()));
+            localLabel = QObject::tr("Local");
             QMutexLocker lk(&namesMu_);
             outboundNames = outboundNames_;
         }
 
-        QList<ConnectionMetadata> rows;
-        rows.reserve(static_cast<qsizetype>(resp.active.size()));
+        // Keep sampling off-view so the first visible poll has the same rate baseline.
         QHash<QString, SpeedSample> newSamples;
         newSamples.reserve(static_cast<qsizetype>(resp.active.size()));
-
-        for (const auto& conn : resp.active)
+        auto sampleSpeed = [&](const QString& id, qint64 upload, qint64 download)
         {
-            auto c = metaFromProto(conn, localLabel, outboundNames);
-
             SpeedSample s;
-            if (const auto it = speedSamples_.constFind(c.id); it != speedSamples_.constEnd())
+            if (const auto it = speedSamples_.constFind(id); it != speedSamples_.constEnd())
             {
                 const qint64 dt = nowMs - it->sampledAtMs;
                 if (dt >= kSpeedSampleMinMs)
                 {
-                    qint64 dUp = c.upload - it->upload;
-                    qint64 dDown = c.download - it->download;
+                    qint64 dUp = upload - it->upload;
+                    qint64 dDown = download - it->download;
                     if (dUp < 0) dUp = 0; // counters only grow; guard against any reset
                     if (dDown < 0) dDown = 0;
-                    s.upload = c.upload;
-                    s.download = c.download;
+                    s.upload = upload;
+                    s.download = download;
                     s.sampledAtMs = nowMs;
                     s.upSpeed = dUp * 1000 / dt;
                     s.downSpeed = dDown * 1000 / dt;
@@ -272,17 +273,25 @@ namespace Stats
             }
             else
             {
-                s.upload = c.upload; // first sighting: seed baseline, no rate yet
-                s.download = c.download;
+                s.upload = upload; // first sighting: seed baseline, no rate yet
+                s.download = download;
                 s.sampledAtMs = nowMs;
             }
-            newSamples.insert(c.id, s);
-            c.uploadSpeed = s.upSpeed;
-            c.downloadSpeed = s.downSpeed;
+            newSamples.insert(id, s);
+            return s;
+        };
 
-            rows.append(std::move(c));
+        if (needRows)
+        {
+            for (const auto& conn : resp.active)
+            {
+                auto c = metaFromProto(conn, localLabel, outboundNames);
+                const auto speed = sampleSpeed(c.id, c.upload, c.download);
+                c.uploadSpeed = speed.upSpeed;
+                c.downloadSpeed = speed.downSpeed;
+                rows.append(std::move(c));
+            }
         }
-        speedSamples_ = newSamples; // drop ids for connections that have closed
 
         // Credits the live set plus the newly closed (deduped by id), so a connection that opened and closed between polls still counts.
         auto credit = [&](const libcore::ConnectionMetaData& cm, const QString& id, qint64 curUp, qint64 curDown)
@@ -308,9 +317,11 @@ namespace Stats
             const QString id = QString::fromStdString(cm.id.value());
             const qint64 up = cm.upload.value();
             const qint64 down = cm.download.value();
+            if (!needRows) sampleSpeed(id, up, down);
             credit(cm, id, up, down);
             lastBytes_.insert(id, {up, down, nowMs});
         }
+        speedSamples_ = newSamples; // drop ids for connections that have closed
         for (const auto& cm : resp.closed)
         {
             const QString id = QString::fromStdString(cm.id.value());

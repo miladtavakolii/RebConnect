@@ -97,7 +97,7 @@ namespace Stats
         void SetOutboundNames(const QHash<QString, QString>& names);
 
     private:
-        // Off-view polls still sample the traffic stats; only the sort and the pushes are skipped.
+        // Polls without a UI or API consumer still sample speeds and account for traffic.
         void update(bool pushToUi, bool pushToApi);
 
         // Rebuilt from the active set on every poll, so it self-prunes.
