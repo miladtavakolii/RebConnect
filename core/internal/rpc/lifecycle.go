@@ -192,7 +192,7 @@ func (s *server) Stop(ctx context.Context, in *gen.EmptyReq) (out *gen.ErrorResp
 	return
 }
 
-func (s *server) CheckConfig(ctx context.Context, in *gen.LoadConfigReq) (out *gen.ErrorResp, _ error) {
+func (s *server) CheckConfig(ctx context.Context, in *gen.LoadConfigReq) (out *gen.ErrorResp, rpcErr error) {
 	out = &gen.ErrorResp{}
 	// boxmain.Check can panic on malformed configs; unrecovered it reaches main()'s os.Exit(0) and kills the core.
 	defer func() {
@@ -200,7 +200,8 @@ func (s *server) CheckConfig(ctx context.Context, in *gen.LoadConfigReq) (out *g
 			buf := make([]byte, 4096)
 			n := runtime.Stack(buf, false)
 			log.Printf("CheckConfig panic: %v\n%s", r, buf[:n])
-			out.Error = To(fmt.Sprintf("CheckConfig panic: %v", r))
+			// A failed validator cannot give a verdict. Reserve ErrorResp for config diagnostics.
+			rpcErr = fmt.Errorf("CheckConfig panic: %v", r)
 		}
 	}()
 	if in.GetNeedXray() {

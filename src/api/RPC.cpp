@@ -638,8 +638,10 @@ namespace API {
 
         if (status == LocalSocketChannel::CallOK && tryDeserialize(resp, reply))
         {
-            *rpcOK = true;
-            return QString::fromStdString(reply.error.value());
+            // Older cores reported recovered validator panics in a successful ErrorResp.
+            const auto &error = reply.error.value();
+            *rpcOK = !error.starts_with("CheckConfig panic: ");
+            return QString::fromStdString(error);
         } else
         {
             NOT_OK
