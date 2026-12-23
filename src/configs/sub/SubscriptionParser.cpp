@@ -836,6 +836,13 @@ namespace Subscription {
             ProfilePtr held;
             int produced = 0;
             int reported = 0;
+            bool stopped = false;
+
+            void deliver(ProfilePtr ent) {
+                if (!sink.profile) return;
+                sink.profile(std::move(ent));
+                if (sink.stopRequested) stopped = sink.stopRequested();
+            }
 
             void produce(ProfilePtr ent) {
                 if (ent == nullptr) return;
@@ -845,12 +852,11 @@ namespace Subscription {
                     return;
                 }
                 release();
-                if (sink.profile) sink.profile(std::move(ent));
+                if (!stopped) deliver(std::move(ent));
             }
 
             void release() {
-                if (held != nullptr && sink.profile) sink.profile(std::move(held));
-                held.reset();
+                if (held != nullptr) deliver(std::move(held));
             }
 
             // `source` is a callable: labels are only built for items that have something to report.
@@ -975,7 +981,10 @@ namespace Subscription {
             }
 
             if (needParse && text.find('\n') != npos) {
-                scan::forEachItem(text, [&](std::string_view item) { document(item, true, false, depth + 1, overrideName); });
+                scan::forEachItem(text, [&](std::string_view item) {
+                    document(item, true, false, depth + 1, overrideName);
+                    return !stopped;
+                });
                 return;
             }
 
@@ -1070,9 +1079,15 @@ namespace Subscription {
                 accept(ent, parsed, std::move(issues), source);
             };
             int index = 0;
-            for (const auto &outbound : outbounds) handle(outbound, false, ++index);
+            for (const auto &outbound : outbounds) {
+                handle(outbound, false, ++index);
+                if (stopped) return;
+            }
             index = 0;
-            for (const auto &endpoint : endpoints) handle(endpoint, true, ++index);
+            for (const auto &endpoint : endpoints) {
+                handle(endpoint, true, ++index);
+                if (stopped) return;
+            }
         }
 
         void Parser::xray(const QJsonDocument &doc, XraySubType type) {
@@ -1094,6 +1109,7 @@ namespace Subscription {
                     const auto remarks = cfg["remarks"].toString();
                     if (!remarks.isEmpty()) ent->Custom()->name = remarks;
                     accept(ent, true, {}, [&] { return xrayConfigSource(remarks, index); });
+                    if (stopped) return;
                 }
                 return;
             }
@@ -1121,6 +1137,7 @@ namespace Subscription {
                 if (!tag.isEmpty() && !byTag.contains(tag)) byTag.insert(tag, i);
             }
             for (qsizetype i = 0; i < outbounds.size(); ++i) {
+                if (stopped) return;
                 const int index = static_cast<int>(i) + 1;
                 const auto out = outbounds[i].toObject();
                 const auto tag = out["tag"].toString();
@@ -1213,6 +1230,7 @@ namespace Subscription {
                 Validation::Issues issues;
                 const bool parsed = scoped([&] { return ent->ShadowSocks()->ParseFromSIP008(out); }, issues);
                 accept(ent, parsed, std::move(issues), source);
+                if (stopped) return;
             }
         }
 
@@ -1256,6 +1274,7 @@ namespace Subscription {
                     try {
                         merged = merges.entry(node);
                         clashProxy(merged ? *merged : node, index);
+                        if (stopped) return;
                         continue;
                     } catch (const std::exception &ex) {
                         reason = QCoreApplication::translate("Validation", "Could not be read: %1").arg(QString::fromUtf8(ex.what()));
@@ -1362,6 +1381,7 @@ namespace Subscription {
                     auto ent = Configs::ProfilesRepo::NewProfile("openconnect");
                     ent->outbound = host;
                     accept(ent, true, {}, [&] { return namedFileSource(kind(), host->name); });
+                    if (stopped) return;
                 }
                 return;
             }
@@ -1576,6 +1596,7 @@ namespace Subscription {
                         name += " (" + e.containerType + ")";
                     }
                     document(scan::view(e.bytes), false, true, depth + 1, name);
+                    if (stopped) return;
                 }
             } else {
                 document(scan::view(dataBytes), false, true, depth + 1, fragmentName);
