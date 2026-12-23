@@ -13,6 +13,7 @@
 #include <mutex>
 #include <optional>
 #include <set>
+#include <stdexcept>
 #include <thread>
 #include <unordered_map>
 
@@ -258,24 +259,24 @@ namespace Configs {
         }
     }
 
-    void Database::execBatchInsertIntPairsChunk(const std::string& table, const std::string& colA, const std::string& colB,
-                                                 const std::vector<int>& pairs) {
-        if (pairs.size() < 2 || pairs.size() % 2 != 0) return;
-        std::string sql = "INSERT INTO " + table + " (" + colA + "," + colB + ") VALUES ";
-        const size_t n = pairs.size() / 2;
-        for (size_t i = 0; i < n; ++i) {
-            if (i > 0) sql += ",";
-            sql += "(?,?)";
-        }
-        try {
-            SQLite::Statement stmt(db, sql);
-            for (size_t i = 0; i < pairs.size(); ++i) {
-                stmt.bind(static_cast<int>(i + 1), pairs[i]);
+    void Database::execBatchInsertIntPairsThrow(const std::string& table, const std::string& colA, const std::string& colB,
+                                                const std::vector<int>& pairs) {
+        if (pairs.size() % 2 != 0) throw std::invalid_argument("Incomplete integer pair");
+        constexpr size_t chunkSize = (BATCH_LIMIT_WRITE / 2) * 2;
+        for (size_t off = 0; off < pairs.size(); off += chunkSize) {
+            const size_t count = std::min(chunkSize, pairs.size() - off);
+            std::string sql = "INSERT INTO " + table + " (" + colA + "," + colB + ") VALUES ";
+            for (size_t i = 0; i < count; i += 2) {
+                if (i > 0) sql += ",";
+                sql += "(?,?)";
             }
-            stmt.exec();
-            maybeCheckpoint(pairs.size() / 2);
-        } catch (std::exception& e) {
-            NotifyError("execBatchInsertIntPairs for " + table, e);
+            SQLite::Statement stmt(db, sql);
+            for (size_t i = 0; i < count; ++i) {
+                stmt.bind(static_cast<int>(i + 1), pairs[off + i]);
+            }
+            const int rows = static_cast<int>(count / 2);
+            if (stmt.exec() != rows) throw std::runtime_error("Incomplete pair insert into " + table);
+            maybeCheckpoint(rows);
         }
     }
 

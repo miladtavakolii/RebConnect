@@ -5,6 +5,7 @@
 #include <QJsonArray>
 #include <QMutexLocker>
 #include <QSet>
+#include <stdexcept>
 
 #include "include/database/ProfilesRepo.h"
 #include "include/engine/EngineEvents.h"
@@ -452,6 +453,7 @@ namespace Configs {
     }
 
     QList<int> GroupsRepo::GetGroupsTabOrder() const {
+        std::lock_guard lock(db.WriteMutex());
         QList<int> order;
         auto query = db.query("SELECT group_id FROM groups_order ORDER BY display_order");
         if (query) {
@@ -462,19 +464,31 @@ namespace Configs {
         return order;
     }
 
-    void GroupsRepo::SetGroupsTabOrder(const QList<int>& order) {
+    bool GroupsRepo::SetGroupsTabOrder(const QList<int>& order) {
         QMutexLocker locker(&mutex);
-        db.exec("DELETE FROM groups_order");
-        std::vector<int> pairs;
-        pairs.reserve(order.size() * 2);
-        int position = 0;
-        for (const int id : order) {
-            if (tombstones.contains(id)) continue;
-            pairs.push_back(id);
-            pairs.push_back(position++);
-        }
-        if (!pairs.empty()) db.execBatchInsertIntPairs("groups_order", "group_id", "display_order", pairs);
-        ++revision;
+        const bool committed = db.transaction("GroupsRepo::SetGroupsTabOrder", [&] {
+            // refresh_groups displays archived groups too. Reject a stale drag if membership changed.
+            QSet<int> remaining;
+            auto groups = db.queryThrow("SELECT id FROM groups");
+            while (groups->executeStep()) remaining.insert(groups->getColumn(0).getInt());
+
+            std::vector<int> pairs;
+            pairs.reserve(order.size() * 2);
+            int position = 0;
+            for (const int id : order) {
+                if (tombstones.contains(id) || !remaining.remove(id))
+                    throw std::invalid_argument("Invalid or deleted group in tab order");
+                pairs.push_back(id);
+                pairs.push_back(position++);
+            }
+            if (!remaining.isEmpty()) throw std::invalid_argument("Missing group in tab order");
+
+            db.execThrow("DELETE FROM groups_order");
+            db.execBatchInsertIntPairsThrow("groups_order", "group_id", "display_order", pairs);
+            return true;
+        });
+        if (committed) ++revision;
+        return committed;
     }
 
     bool GroupsRepo::Save(const std::shared_ptr<Group>& group) {
