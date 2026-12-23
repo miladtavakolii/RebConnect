@@ -35,10 +35,12 @@
 #include <QStringList>
 #include <QPushButton>
 #include <QTableWidget>
+#include <QThreadPool>
 #include <QTimer>
 
 #include <algorithm>
 #include <limits>
+#include <utility>
 
 #ifdef Q_OS_WIN
 #include "include/sys/windows/guihelper.h"
@@ -49,6 +51,18 @@
 namespace {
     const QColor kRuntimeRebConnectColor = Stats::kStatsAccentColor;
     const QColor kRuntimeCoreColor = Stats::kStatsHealthyColor;
+
+    // Only the two blocking polls use this pool. Socket I/O runs on the client's own thread.
+    // The application owns it so closing the panel never waits for a stalled call.
+    QThreadPool *pollPool() {
+        static auto *pool = [] {
+            auto *workers = new QThreadPool(QCoreApplication::instance());
+            workers->setMaxThreadCount(2);
+            workers->setExpiryTimeout(-1);
+            return workers;
+        }();
+        return pool;
+    }
 
     QString runtimeProcessName(const QColor &color, const QString &name, const QString &privilege) {
         const QString text = privilege.isEmpty() ? name : QStringLiteral("%1 (%2)").arg(name, privilege);
@@ -166,6 +180,15 @@ RuntimeStatsWidget::RuntimeStatsWidget(QWidget* parent) : QWidget(parent), ui(ne
     connect(endpoints, &QTableWidget::itemDoubleClicked, this,
             [this](QTableWidgetItem*) { openEndpointDetails(selectedEndpointTag()); });
 
+    if (auto *engine = Engine::host()) {
+        const auto invalidate = [this] { ++pollEpoch_; };
+        connect(engine->connection(), &Engine::ConnectionManager::connectionStateChanged, this, invalidate);
+        // A restart can stay Connecting across the stop and reuse the same profile.
+        connect(engine->connection(), &Engine::ConnectionManager::stopFinished, this, invalidate);
+        connect(engine->supervisor(), &Engine::CoreSupervisor::stateChanged, this, invalidate);
+        connect(engine->supervisor(), &Engine::CoreSupervisor::rpcConnected, this, invalidate);
+    }
+
     timer_ = new QTimer(this);
     timer_->setInterval(1000);
     connect(timer_, &QTimer::timeout, this, [this]() { refreshLive(); });
@@ -193,6 +216,7 @@ void RuntimeStatsWidget::showEvent(QShowEvent *event) {
 void RuntimeStatsWidget::hideEvent(QHideEvent *event) {
     QWidget::hideEvent(event);
     timer_->stop();
+    ++pollEpoch_;
     // Nothing refreshes it while the panel is away, and it would sit there showing a frozen endpoint.
     if (details_) details_->close();
 }
@@ -252,7 +276,10 @@ void RuntimeStatsWidget::refreshServices() {
 }
 
 void RuntimeStatsWidget::refreshLive() {
-    if (!panelActive()) return;
+    if (!panelActive()) {
+        ++pollEpoch_;
+        return;
+    }
     auto *engine = Engine::host();
 
     const auto selfSample = metrics_.sample(QCoreApplication::applicationPid());
@@ -365,25 +392,36 @@ void RuntimeStatsWidget::refreshLive() {
 
     refreshServices();
 
-    if (!connBusy_.exchange(true)) {
-        QPointer<RuntimeStatsWidget> self(this);
-        runOnNewThread([self]() {
+    if (settings->prepare_exit || (connBusy_ && vpnBusy_)) return;
+
+    // A switch can replace the running profile while the engine is still Connecting.
+    const auto running = engine ? engine->connection()->runningSnapshot() : nullptr;
+    const auto current = [epoch = pollEpoch_, engine, running](RuntimeStatsWidget *panel) {
+        return panel->pollEpoch_ == epoch && panel->panelActive() && !Configs::dataManager->settingsRepo->prepare_exit
+            && (!engine || engine->connection()->runningSnapshot() == running);
+    };
+    QPointer<RuntimeStatsWidget> self(this);
+    auto *pool = pollPool();
+    if (!connBusy_) {
+        connBusy_ = true;
+        pool->start([pool, self, current]() {
             bool ok = false;
             const auto count = API::defaultClient->QueryConnectionCount(&ok);
             const int tcp = count.tcp.value_or(0);
             const int udp = count.udp.value_or(0);
-            runOnUiThread([self, tcp, udp]() {
+            QMetaObject::invokeMethod(pool, [self, current, tcp, udp]() {
                 if (!self) return;
+                self->connBusy_ = false;
+                if (!current(self)) return;
                 self->ui->vConns->setText(
                     RuntimeStatsWidget::tr("%1 active   ·   %2 TCP   ·   %3 UDP").arg(tcp + udp).arg(tcp).arg(udp));
-                self->connBusy_.store(false);
-            });
+            }, Qt::QueuedConnection);
         });
     }
 
-    if (!vpnBusy_.exchange(true)) {
-        QPointer<RuntimeStatsWidget> self(this);
-        runOnNewThread([self]() {
+    if (!vpnBusy_) {
+        vpnBusy_ = true;
+        pool->start([pool, self, current]() {
             bool ok = false;
             // Empty tag list = every live endpoint; 0 ms = current state, never wait.
             const auto status = API::defaultClient->QueryVPNStatus(&ok, {}, 0);
@@ -392,11 +430,12 @@ void RuntimeStatsWidget::refreshLive() {
                 views.reserve(static_cast<qsizetype>(status.results.size()));
                 for (const auto& result : status.results) views << Stats::MakeVpnEndpointView(result);
             }
-            runOnUiThread([self, views]() {
+            QMetaObject::invokeMethod(pool, [self, current, views = std::move(views)]() {
                 if (!self) return;
+                self->vpnBusy_ = false;
+                if (!current(self)) return;
                 self->applyEndpoints(views);
-                self->vpnBusy_.store(false);
-            });
+            }, Qt::QueuedConnection);
         });
     }
 }
