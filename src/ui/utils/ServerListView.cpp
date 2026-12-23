@@ -323,11 +323,12 @@ QList<int> ServerListModel::displayedOf(int gid) const {
     return ids;
 }
 
-void ServerListModel::setFilter(const QString &text) {
+bool ServerListModel::setFilter(const QString &text) {
     const QString lowered = text.trimmed().toLower();
-    if (lowered == m_filter) return;
+    if (lowered == m_filter) return false;
     m_filter = lowered;
     reloadGroups();
+    return true;
 }
 
 void ServerListModel::reloadGroups() {

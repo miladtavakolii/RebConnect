@@ -253,7 +253,12 @@ void MainWindow::setupShell() {
             title->show();
         };
         connect(homeSearch, &QLineEdit::textChanged, this, [this](const QString &text) {
-            serverModel->setFilter(text);
+            // Take the pending reload before reset signals can queue more work.
+            // Keep the timer running to handle current-group changes and expansion.
+            const bool pendingReload = m_serverSync == ServerSync::Groups;
+            if (pendingReload) m_serverSync = ServerSync::None;
+            const bool reloaded = serverModel->setFilter(text);
+            if (pendingReload && !reloaded) m_serverSync = ServerSync::Groups;
             for (const int gid : std::as_const(m_serverExpanded)) serverList->expandGroup(gid);
         });
         {

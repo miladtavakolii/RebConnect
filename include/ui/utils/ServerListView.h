@@ -43,7 +43,8 @@ public:
     // Re-reads every group's member list and repaints. Cheap when nothing moved.
     void syncAll();
     // Matches name, displayed address, type and exit IP, or an exact country code. Empty shows all.
-    void setFilter(const QString &text);
+    // Returns true only when the normalized filter changed and the groups were reloaded.
+    bool setFilter(const QString &text);
 
     QModelIndex indexOfGroup(int gid) const;
     QModelIndex indexOfProfile(int gid, int profileId) const;
