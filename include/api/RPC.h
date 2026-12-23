@@ -3,6 +3,7 @@
 #ifndef Q_MOC_RUN
 #include <core/gen/libcore.pb.h>
 #endif
+#include <functional>
 #include <optional>
 
 #include <QByteArray>
@@ -110,6 +111,10 @@ namespace API {
         // action: "recheck" (sweep now) | "select" (pin to member); an empty tag targets every group.
         QString AutoSelectorAction(bool *rpcOK, const QString &tag, const QString &action,
                                    const QString &member = {}) const;
+
+        // Queues the reply on the main thread, with the same channel timeout as AutoSelectorAction.
+        void AutoSelectorActionAsync(const QString &tag, const QString &action, const QString &member,
+                                     std::function<void(bool, QString)> done) const;
 
         // Running instance only; a test box reports through Test itself (TestResp::vpn_status).
         [[nodiscard]] libcore::VPNStatusResponse QueryVPNStatus(bool *rpcOK, const QStringList &endpointTags,

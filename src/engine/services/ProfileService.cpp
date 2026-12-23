@@ -9,6 +9,7 @@
 #include "include/configs/common/Protocols.h"
 #include "include/configs/common/utils.h"
 #include "include/configs/sub/GroupUpdater.hpp"
+#include "include/configs/sub/SubscriptionReconcile.hpp"
 #include "include/database/DatabaseManager.h"
 #include "include/database/GroupsRepo.h"
 #include "include/database/ProfilesRepo.h"
@@ -398,8 +399,11 @@ namespace Engine::ProfileService {
         if (!errors.isEmpty()) return profileServiceInvalid(QStringLiteral("The profile is not valid"), errors);
 
         outbound->profile_id = profile->id;
-        profile->outbound = outbound;
-        profile->name = outbound->name;
+        {
+            QMutexLocker lock(&Subscription::memberReplacementMutex);
+            profile->outbound = outbound;
+            profile->name = outbound->name;
+        }
         if (auto refusal = Save({profile})) return refusal;
         if (applied != nullptr) applied->warnings = warnings;
         return std::nullopt;

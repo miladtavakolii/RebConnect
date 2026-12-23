@@ -272,7 +272,10 @@ namespace Engine {
                 rebuild = true;
                 break;
             }
-            if (rebuild) restartID = running->id;
+            if (rebuild) {
+                Stats::autoSelectorMonitor->InvalidateMembers(ent->id, disturbedSet | missing.value_or(QSet<int>{}));
+                restartID = running->id;
+            }
         }
 
         if (restartID < 0) return;

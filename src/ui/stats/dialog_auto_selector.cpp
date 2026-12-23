@@ -187,8 +187,7 @@ DialogAutoSelector::DialogAutoSelector(QWidget *parent) : QDialog(parent)
     m_recheck = new QPushButton(tr("Check all now"), this);
     m_recheck->setToolTip(tr("Re-measure every running profile now."));
     connect(m_recheck, &QPushButton::clicked, this, [this] {
-        Stats::autoSelectorMonitor->RequestRecheck();
-        m_footer->setText(tr("Re-checking every profile..."));
+        Stats::autoSelectorMonitor->RequestAction(m_session, Stats::AutoSelectorMonitor::Action::Recheck);
     });
     controls->addWidget(m_recheck);
     layout->addLayout(controls);
@@ -214,10 +213,10 @@ DialogAutoSelector::DialogAutoSelector(QWidget *parent) : QDialog(parent)
     header->setSectionResizeMode(QHeaderView::Interactive);
     header->setStretchLastSection(true);
     connect(m_table, &QTableWidget::itemSelectionChanged, this, [this] {
-        m_pin->setEnabled(!highlightedTag().isEmpty() && highlightedTag() != m_pinnedTag);
+        m_pin->setEnabled(!m_pending && !highlightedTag().isEmpty() && highlightedTag() != m_pinnedTag);
     });
     connect(m_table, &QTableWidget::itemDoubleClicked, this, [this](QTableWidgetItem *) {
-        applySelection(highlightedTag());
+        if (m_pin->isEnabled()) applySelection(highlightedTag());
     });
     layout->addWidget(m_table, 1);
 
@@ -225,6 +224,18 @@ DialogAutoSelector::DialogAutoSelector(QWidget *parent) : QDialog(parent)
     m_footer->setWordWrap(true);
     layout->addWidget(m_footer);
 
+    connect(Stats::autoSelectorMonitor, &Stats::AutoSelectorMonitor::actionStateChanged, this, &DialogAutoSelector::refresh);
+    connect(Stats::autoSelectorMonitor, &Stats::AutoSelectorMonitor::actionFinished, this,
+            [this](int, bool recheck, const QString &error) {
+                if (!error.isEmpty()) {
+                    m_footer->setText(recheck ? error : tr("Could not change the profile: %1").arg(error));
+                } else if (recheck) {
+                    m_footer->setText(tr("Re-checking every profile..."));
+                } else {
+                    m_footer->setText(m_pinnedTag.isEmpty() ? tr("Back to automatic — the selector will choose again.")
+                                                            : tr("Now using your chosen profile."));
+                }
+            });
     refresh();
     fitToColumns();
 }
@@ -253,22 +264,15 @@ QString DialogAutoSelector::highlightedTag() const
 void DialogAutoSelector::applySelection(const QString &tag)
 {
     if (tag.isEmpty() && m_pinnedTag.isEmpty()) return;
-    const auto error = Stats::autoSelectorMonitor->RequestSelect(tag);
-    if (!error.isEmpty()) {
-        m_footer->setText(tr("Could not change the profile: %1").arg(error));
-        return;
-    }
-    // The core applies this at once, but the table only catches up on the next poll.
-    m_pinnedTag = tag;
-    m_footer->setText(tag.isEmpty() ? tr("Back to automatic — the selector will choose again.")
-                                    : tr("Now using your chosen profile."));
-    m_pin->setEnabled(false);
-    m_release->setEnabled(!tag.isEmpty());
+    Stats::autoSelectorMonitor->RequestAction(m_session, Stats::AutoSelectorMonitor::Action::Select, tag);
 }
 
 void DialogAutoSelector::refresh()
 {
     const auto view = Stats::autoSelectorMonitor->Snapshot();
+    m_session = view.session;
+    m_pending = view.actionPending;
+    m_pinnedTag = view.pinnedTag;
     if (!view.valid) {
         m_headline->setText(tr("No auto selector is running."));
         m_detail->clear();
@@ -279,10 +283,8 @@ void DialogAutoSelector::refresh()
         m_release->setEnabled(false);
         return;
     }
-    m_recheck->setEnabled(true);
-    m_pinnedTag = view.pinnedTag;
-    m_pin->setEnabled(!highlightedTag().isEmpty() && highlightedTag() != m_pinnedTag);
-    m_release->setEnabled(!m_pinnedTag.isEmpty());
+    m_recheck->setEnabled(!m_pending);
+    m_release->setEnabled(!m_pending && !m_pinnedTag.isEmpty());
     m_headline->setText(view.summary());
     m_detail->setText(view.detail());
 
@@ -330,6 +332,7 @@ void DialogAutoSelector::refresh()
     if (m_table->isColumnHidden(ColTier) == view.prioritized()) m_table->setColumnHidden(ColTier, !view.prioritized());
     if (m_table->isColumnHidden(ColTraffic) == view.passive) m_table->setColumnHidden(ColTraffic, !view.passive);
     buildRows(view);
+    m_pin->setEnabled(!m_pending && !highlightedTag().isEmpty() && highlightedTag() != m_pinnedTag);
 }
 
 void DialogAutoSelector::sortRows(QList<Stats::AutoSelectorMemberView> &rows, const Stats::AutoSelectorView &view) const
@@ -451,7 +454,7 @@ void DialogAutoSelector::buildRows(const Stats::AutoSelectorView &view)
         setCell(row, ColNote, noteText(member, failback));
 
         auto *nameItem = m_table->item(row, ColName);
-        nameItem->setData(Qt::UserRole, member.tag);
+        nameItem->setData(Qt::UserRole, member.profileID < 0 ? QString{} : member.tag);
         auto font = nameItem->font();
         if (font.bold() != member.selected || font.italic() != member.pinned) {
             font.setBold(member.selected);
