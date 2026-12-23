@@ -44,7 +44,7 @@ namespace Configs {
         // Runtime state and flags below are never persisted.
         QString core_socket_name = "";
         bool core_running = false;
-        bool prepare_exit = false;
+        std::atomic_bool prepare_exit = false;
         bool spmode_vpn = false;
         bool spmode_system_proxy = false;
         QString appdataDir = "";

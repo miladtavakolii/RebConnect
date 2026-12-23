@@ -1,5 +1,7 @@
 #pragma once
 
+#include <QAtomicInteger>
+
 #include <include/configs/outbounds/tailscale.h>
 #include <include/configs/outbounds/wireguard.h>
 
@@ -52,6 +54,8 @@ namespace Configs {
         int latency = 0;
         // Unix seconds when `latency` was measured; 0 = never.
         qint64 latency_at = 0;
+        // In memory only. Only a definitive URL result belongs to a test run.
+        QAtomicInteger<quint64> latencyRun = 0;
         QString dl_speed;
         QString ul_speed;
         QString test_country;
@@ -75,7 +79,7 @@ namespace Configs {
         void ClearTestResults();
 
         // Always set latency through here: it also stamps latency_at.
-        void SetLatency(int ms);
+        void SetLatency(int ms, quint64 urlRun = 0);
 
         // Untested profiles are neither; a kLatencyConnectOnly tunnel counts as working.
         [[nodiscard]] bool IsWorking() const { return latency > 0 || latency == kLatencyConnectOnly; }

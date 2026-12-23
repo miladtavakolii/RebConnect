@@ -1,12 +1,15 @@
 #include "include/engine/EditLocks.h"
 
 #include <QHash>
+#include <QMutex>
 #include <QPair>
 
 #include "include/engine/ThreadCheck.h"
 
 namespace Engine {
     namespace {
+        QMutex editLockMutex;
+
         QHash<QPair<int, int>, int> &editLockCounts() {
             static QHash<QPair<int, int>, int> counts;
             return counts;
@@ -19,17 +22,19 @@ namespace Engine {
 
     EditLock::EditLock(EditTarget target, int id) : target_(target), id_(id) {
         ENGINE_CHECK_MAIN_THREAD();
+        QMutexLocker lock(&editLockMutex);
         ++editLockCounts()[editLockKey(target_, id_)];
     }
 
     EditLock::~EditLock() {
+        QMutexLocker lock(&editLockMutex);
         auto &counts = editLockCounts();
         const auto key = editLockKey(target_, id_);
         if (--counts[key] <= 0) counts.remove(key);
     }
 
     bool IsBeingEdited(EditTarget target, int id) {
-        ENGINE_CHECK_MAIN_THREAD();
+        QMutexLocker lock(&editLockMutex);
         const auto &counts = editLockCounts();
         if (counts.contains(editLockKey(target, -1))) return true;
         if (id >= 0) return counts.contains(editLockKey(target, id));
@@ -41,6 +46,7 @@ namespace Engine {
 
     bool AnyEditorOpen() {
         ENGINE_CHECK_MAIN_THREAD();
+        QMutexLocker lock(&editLockMutex);
         return !editLockCounts().isEmpty();
     }
 } // namespace Engine

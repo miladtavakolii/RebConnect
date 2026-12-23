@@ -1,7 +1,7 @@
 #pragma once
 
 namespace Engine {
-    // What an open editor in the window saves back on OK; the API refuses to change it meanwhile. Main thread only.
+    // What an open editor in the window saves back on OK; the API refuses to change it meanwhile.
     enum class EditTarget {
         Settings,
         Routes,
@@ -9,6 +9,7 @@ namespace Engine {
         Profile,
     };
 
+    // Only the main thread opens and closes editors.
     class EditLock {
     public:
         // id -1 covers every id of the target.
@@ -23,6 +24,7 @@ namespace Engine {
         int id_;
     };
 
+    // Also queried by the subscription worker before removing a failed profile.
     bool IsBeingEdited(EditTarget target, int id = -1);
 
     bool AnyEditorOpen();

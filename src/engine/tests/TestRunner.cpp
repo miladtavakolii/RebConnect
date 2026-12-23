@@ -4,10 +4,13 @@
 #include "include/configs/common/DnsTunnel.h"
 #include "include/configs/common/Protocols.h"
 #include "include/configs/generate.h"
+#include "include/configs/sub/GroupUpdater.hpp"
 #include "include/database/GroupsRepo.h"
 #include "include/database/ProfilesRepo.h"
+#include "include/engine/EditLocks.h"
 #include "include/engine/EnginePolicy.h"
 #include "include/engine/EngineTr.h"
+#include "include/engine/Lifecycle.h"
 #include "include/engine/services/AssetUpdates.h"
 #include "include/engine/services/ProfileService.h"
 #include "include/engine/tests/TestObserver.h"
@@ -139,34 +142,14 @@ namespace Engine {
 
         // Returns once the results queued to the main thread before the call are set and saved; bounded, as a main thread
         // that is shutting down never gets to them.
-        void testRunnerAwaitResults() {
+        bool testRunnerAwaitResults() {
             auto* app = QCoreApplication::instance();
-            if (app == nullptr || QThread::currentThread() == app->thread()) return;
+            if (app == nullptr || QThread::currentThread() == app->thread()) return false;
             const auto reached = std::make_shared<QSemaphore>();
             runOnUiThread([reached] { reached->release(); });
-            if (!reached->tryAcquire(1, kTestRunnerResultsWaitMs)) return;
+            if (!reached->tryAcquire(1, kTestRunnerResultsWaitMs)) return false;
             // What runs after a test may load a profile from the database instead of the identity map.
-            Configs::dataManager->profilesRepo->WaitForWrites(kTestRunnerResultsWaitMs);
-        }
-
-        // The tested ids in groups that drop their unavailable profiles after a URL test.
-        QList<int> testRunnerAutoClearable(const QHash<int, QList<int>>& tested) {
-            QList<int> clearable;
-            for (auto it = tested.cbegin(); it != tested.cend(); ++it) {
-                const auto group = Configs::dataManager->groupsRepo->GetGroup(it.key());
-                if (group == nullptr || !group->auto_clear_unavailable) continue;
-                clearable << it.value();
-            }
-            return clearable;
-        }
-
-        void testRunnerClearUnavailable(const QList<int>& clearable) {
-            // Never with an empty list, which RemoveUnavailable reads as the whole current group.
-            if (clearable.isEmpty()) return;
-            MW_show_log("URL test finished, clearing unavailable profiles...");
-            runOnUiThread([clearable] {
-                ProfileService::RemoveUnavailable(clearable);
-            });
+            return Configs::dataManager->profilesRepo->WaitForWrites(kTestRunnerResultsWaitMs);
         }
 
         void testRunnerLogInconclusive(int inconclusive) {
@@ -329,6 +312,129 @@ namespace Engine {
         }
     } // namespace
 
+    struct TestRunner::UrlRun : std::enable_shared_from_this<UrlRun> {
+        // Keep the tested object alive: the repo's identity map is weak, and an edit can replace it.
+        struct Subject {
+            std::shared_ptr<Configs::Profile> profile;
+            int gid;
+            QString type;
+            QString name;
+            Configs::EndpointSource endpoint;
+            QJsonObject outbound;
+            bool clearable;
+
+            bool matches(int id) const {
+                return profile->id == id && profile->gid == gid && profile->type == type && profile->name == name &&
+                       Configs::dataManager->profilesRepo->GetProfile(id) == profile && profile->endpoint == endpoint &&
+                       profile->outbound && profile->outbound->ExportToJson() == outbound;
+            }
+        };
+
+        UrlRun(TestRunner& runner, const QList<int>& ids, const CompoundPlan* plan = nullptr)
+            : runs(runner.urlRuns_), requested(ids), compound(plan != nullptr), removeUnavailable(plan && plan->removeUnavailable) {
+            // Reserve distinct tokens for success and failure. A later write of -1 must
+            // never turn a successful URL measurement into permission to delete.
+            static std::atomic<quint64> next = 1;
+            id = next.fetch_add(2);
+            // Supersede at admission, even for ranking, skipped batches and missing replies.
+            QMutexLocker lock(&runs->mutex);
+            if (runner.stopRequested_.load()) return;
+            for (int profileId : ids) runs->latest.insert(profileId, id);
+        }
+
+        ~UrlRun() {
+            QMutexLocker lock(&runs->mutex);
+            for (int profileId : std::as_const(requested)) {
+                if (runs->latest.value(profileId) == id) runs->latest.remove(profileId);
+            }
+        }
+
+        bool current(int profileId) const {
+            QMutexLocker lock(&runs->mutex);
+            return runs->latest.value(profileId) == id && !Configs::dataManager->settingsRepo->prepare_exit;
+        }
+
+        // Linearize the entire batch against stop() and new URL sessions. Never hold
+        // the registry mutex across database calls, notifications or lifecycle hooks.
+        void claim(QList<int>& ids) const {
+            // On the UI thread, also handle reentrancy that changes the batch
+            // during validation. Each retry strictly reduces the selection.
+            while (!ids.isEmpty()) {
+                if (!ids.removeIf([this](int profileId) { return !failed(profileId); })) break;
+            }
+            QMutexLocker lock(&runs->mutex);
+            ids.removeIf([&](int profileId) {
+                if (runs->latest.value(profileId) != id) return true;
+                runs->latest.remove(profileId);
+                const auto it = subjects.constFind(profileId);
+                return it == subjects.cend() || it->profile->latencyRun.loadAcquire() != failureToken(id);
+            });
+            if (Configs::dataManager->settingsRepo->prepare_exit) ids.clear();
+        }
+
+        static quint64 failureToken(quint64 run) { return run == 0 ? 0 : run + 1; }
+
+        void remember(const std::shared_ptr<Configs::Profile>& profile) {
+            if (subjects.contains(profile->id)) return;
+            const auto group = Configs::dataManager->groupsRepo->GetGroup(profile->gid);
+            if (!group || !profile->outbound) return;
+            const bool clearable = !group->archive && (subscriptionGid >= 0
+                ? profile->gid == subscriptionGid && group->sub_options.url_test && group->sub_options.remove_unavailable
+                : removeUnavailable || group->auto_clear_unavailable);
+            // Compound also needs the in-memory results to choose its next step.
+            if (!clearable && !compound) return;
+            subjects.insert(profile->id, {profile, profile->gid, profile->type, profile->name, profile->endpoint,
+                                          clearable ? profile->outbound->ExportToJson() : QJsonObject{}, clearable});
+        }
+
+        bool failed(int profileId) const {
+            const auto it = subjects.constFind(profileId);
+            if (it == subjects.cend() || !it->clearable || !current(profileId)) return false;
+            const auto& profile = it->profile;
+            if (IsBeingEdited(EditTarget::Profile, profileId) || Lifecycle::RunningProfileId() == profileId ||
+                !it->matches(profileId)) return false;
+            const auto group = Configs::dataManager->groupsRepo->GetGroup(it->gid);
+            if (!group) return false;
+            // A move removes the source listing before changing the profile's gid.
+            QMutexLocker lock(&group->mutex);
+            if (group->archive || !group->HasProfile(profileId)) return false;
+            if (subscriptionGid >= 0) {
+                if (!group->sub_options.url_test || !group->sub_options.remove_unavailable) return false;
+            } else if (!removeUnavailable && !group->auto_clear_unavailable) return false;
+            return current(profileId) && profile->latencyRun.loadAcquire() == failureToken(id) && profile->IsUnavailable();
+        }
+
+        void retainFailures() {
+            // In particular, don't keep a builder-only -1 alive for a follow-up sort or test.
+            subjects.removeIf([this](auto it) {
+                return !it->clearable || it->profile->latencyRun.loadAcquire() != failureToken(id);
+            });
+        }
+
+        void clearUnavailable() const {
+            if (subjects.isEmpty()) return;
+            runOnUiThread([run = shared_from_this()] {
+                QList<int> ids;
+                for (auto it = run->subjects.cbegin(); it != run->subjects.cend(); ++it) {
+                    if (run->failed(it.key())) ids << it.key();
+                }
+                // RemoveUnavailable reads an empty selection as the entire current group.
+                if (ids.isEmpty()) return;
+                MW_show_log("URL test finished, clearing unavailable profiles...");
+                run->claim(ids);
+                if (!ids.isEmpty()) ProfileService::RemoveUnavailable(ids);
+            });
+        }
+
+        std::shared_ptr<UrlRuns> runs;
+        QList<int> requested;
+        bool compound;
+        bool removeUnavailable;
+        int subscriptionGid = -1;
+        quint64 id;
+        QHash<int, Subject> subjects;
+    };
+
     TestRunner::TestRunner(EnginePolicy* policy, TestObserver* observer, RunningSnapshot runningSnapshot)
         : policy_(policy),
           observer_(observer != nullptr ? observer : testRunnerNullObserver()),
@@ -344,6 +450,10 @@ namespace Engine {
 
     void TestRunner::stop() {
         stopRequested_.store(true);
+        {
+            QMutexLocker lock(&urlRuns_->mutex);
+            urlRuns_->latest.clear();
+        }
         bool ok;
         API::defaultClient->StopTests(&ok);
 
@@ -401,7 +511,8 @@ namespace Engine {
         QString coreError;
         libcore::TestResp result;
         {
-            TestRunnerResultPoller poller([this, gen = sessionGen_.load(), tag2entID = target.tag2entID, onResult = target.onResult, claimed] {
+            TestRunnerResultPoller poller([this, gen = sessionGen_.load(), tag2entID = target.tag2entID, onResult = target.onResult,
+                                           run = target.urlRun, claimed] {
                 if (staleGen(gen)) return;
                 bool ok = false;
                 const auto resp = API::defaultClient->QueryURLTest(&ok);
@@ -420,7 +531,7 @@ namespace Engine {
                     if (entid == -1) continue;
                     auto ent = Configs::dataManager->profilesRepo->GetProfile(entid);
                     if (ent == nullptr || !claimed->claim(QString::fromStdString(res.outbound_tag.value()))) continue;
-                    updates.append({ent, [ms = res.latency_ms.value()](Configs::Profile& p) { p.SetLatency(ms); }});
+                    updates.append({ent, [ms = res.latency_ms.value(), run](Configs::Profile& p) { p.SetLatency(ms, ms > 0 ? run : 0); }});
                 }
                 if (updates.isEmpty()) return;
                 observer_->testViewChanged(true);
@@ -459,8 +570,10 @@ namespace Engine {
             const auto error = QString::fromStdString(res.error.value());
             if (testRunnerIsTestAborted(error) || !claimed->claim(tag)) continue;
             int latency = -1;
+            quint64 verdict = target.urlRun;
             if (error.isEmpty()) {
                 latency = res.latency_ms.value();
+                if (latency <= 0) verdict = 0;
                 MW_show_log(MainWindowTr::tr("[%1] URL test: %2 ms").arg(ent->outbound->DisplayTypeAndName()).arg(latency));
             } else if (testRunnerIsVpnProfile(ent) && vpnConnected.value(tag, false)) {
                 latency = Configs::kLatencyConnectOnly;
@@ -469,9 +582,10 @@ namespace Engine {
                 inconclusive.append({ent, [](Configs::Profile& p) { p.SetLatency(Configs::kLatencyInconclusive); }});
                 continue;
             } else {
+                verdict = UrlRun::failureToken(target.urlRun);
                 testRunnerLogError(policy_, interactive_.load(), *claimed, MainWindowTr::tr("[%1] test error: %2"), ent, error);
             }
-            updates.append({ent, [latency](Configs::Profile& p) { p.SetLatency(latency); }});
+            updates.append({ent, [latency, verdict](Configs::Profile& p) { p.SetLatency(latency, verdict); }});
         }
         inconclusive_.fetch_add(static_cast<int>(inconclusive.size()));
         // Without the hook: a ranking sweep must not count a no-network result as measured.
@@ -633,8 +747,9 @@ namespace Engine {
         return runLatencyGroup(LatencyKind::Url, profileIDs, onFinished, false, interactive, onResult);
     }
 
-    void TestRunner::queueUrlTests(const QList<int>& profileIDs, const std::function<void()>& onFinished, bool interactive) {
-        runOnNewThread([=, this] { runLatencyGroup(LatencyKind::Url, profileIDs, onFinished, true, interactive); });
+    void TestRunner::queueUrlTests(const QList<int>& profileIDs, const std::function<void()>& onFinished, bool interactive,
+                                   const std::shared_ptr<Subscription::UrlTestResults>& subscription) {
+        runOnNewThread([=, this] { runLatencyGroup(LatencyKind::Url, profileIDs, onFinished, true, interactive, {}, subscription); });
     }
 
     bool TestRunner::runIpTests(const QList<int>& profileIDs, const std::function<void()>& onFinished, bool interactive) {
@@ -719,7 +834,7 @@ namespace Engine {
 
     bool TestRunner::runLatencyGroup(LatencyKind kind, const QList<int>& requestedIDs,
                                      const std::function<void()>& onFinished, bool waitForSession, bool interactive,
-                                     const ResultHook& onResult) {
+                                     const ResultHook& onResult, const std::shared_ptr<Subscription::UrlTestResults>& subscription) {
         const bool isUrl = kind == LatencyKind::Url;
         // Must fire on every exit path — a caller may be blocked on it.
         const auto finish = [onFinished] { if (onFinished) onFinished(); };
@@ -741,36 +856,42 @@ namespace Engine {
         stopRequested_.store(false);
         interactive_.store(interactive);
 
-        runOnNewThread([this, kind, profileIDs, isUrl, finish, onResult]() {
-            const auto tested = latencyPass(kind, profileIDs, onResult);
-            // Results are set on the main thread, and everything below reads them.
-            testRunnerAwaitResults();
+        // Ranking starts a new URL run too, but never removes members.
+        auto run = isUrl ? std::make_shared<UrlRun>(*this, profileIDs) : nullptr;
+        if (subscription) run->subscriptionGid = subscription->gid;
+        runOnNewThread([this, kind, profileIDs, isUrl, finish, onResult, run, subscription]() {
+            const auto tested = latencyPass(kind, profileIDs, onResult, onResult ? nullptr : run.get());
+            const bool applied = testRunnerAwaitResults();
+            if (run) run->retainFailures();
             // Once the run is over, so rows do not jump while results stream in.
             Configs::RepositionLater(tested, Configs::SortInput::TestResult);
 
             const int inconclusive = inconclusive_.exchange(0);
 
-            // Read before unlocking: the next session resets stopRequested_. A hook means ranking, which never deletes members.
-            const auto clearable = isUrl && !onResult && !stopRequested_.load() ? testRunnerAutoClearable(tested) : QList<int>{};
-
             observer_->testPanelsCleared(interactive_.load());
             observer_->testViewChanged(true);
             session_.unlock();
+            // A subscription that requested removal owns the deletion and its change report.
+            if (subscription && applied) {
+                subscription->failed = [run](int id) { return run->failed(id); };
+                subscription->claim = [run](QList<int>& ids) { run->claim(ids); };
+            }
             finish();
 
-            testRunnerClearUnavailable(clearable);
+            if (run && applied && !subscription) run->clearUnavailable();
             testRunnerLogInconclusive(inconclusive);
             MW_show_log(isUrl ? MainWindowTr::tr("URL test finished!") : MainWindowTr::tr("Exit IP test finished!"));
         });
         return true;
     }
 
-    QHash<int, QList<int>> TestRunner::latencyPass(LatencyKind kind, const QList<int>& profileIDs, const ResultHook& onResult) {
+    QHash<int, QList<int>> TestRunner::latencyPass(LatencyKind kind, const QList<int>& profileIDs, const ResultHook& onResult,
+                                                       UrlRun* run) {
         const bool isUrl = kind == LatencyKind::Url;
         observer_->testPanelSeeded(isUrl ? TestKind::Latency : TestKind::Ip, profileIDs.size(), profileIDs);
         observer_->testViewChanged(true);
 
-        auto runBatch = [this, isUrl, &onResult](const QList<std::shared_ptr<Configs::Profile>>& profileSlice, const QList<int>& ids) {
+        auto runBatch = [this, isUrl, &onResult, run](const QList<std::shared_ptr<Configs::Profile>>& profileSlice, const QList<int>& ids) {
             // Per batch, not per probe: a batch's probes drain each other's results, and tags restart each batch.
             sessionGen_.fetch_add(1);
             auto buildObject = Configs::BuildTestConfig(profileSlice);
@@ -797,6 +918,7 @@ namespace Engine {
                 target.useDefaultOutbound = true;
                 target.entID = entID;
                 target.onResult = onResult;
+                target.urlRun = run ? run->id : 0;
                 probe(target);
             }
             if (!buildObject->outboundTags.empty()) {
@@ -808,6 +930,7 @@ namespace Engine {
                 target.tag2entID = buildObject->tag2entID;
                 target.xrayDnsStrategy = buildObject->xrayDnsStrategy;
                 target.onResult = onResult;
+                target.urlRun = run ? run->id : 0;
                 probe(target);
             }
             batchDone.acquire(testCount);
@@ -823,7 +946,10 @@ namespace Engine {
             if (stopRequested_.load()) break;
             const auto profileIDsSlice = profileIDs.mid(i, kTestRunnerBatchSize);
             auto profiles = Configs::dataManager->profilesRepo->GetProfileBatch(profileIDsSlice);
-            for (const auto& profile : profiles) tested[profile->gid] << profile->id;
+            for (const auto& profile : profiles) {
+                tested[profile->gid] << profile->id;
+                if (run) run->remember(profile);
+            }
             runBatch(profiles, profileIDsSlice);
         }
         return tested;
@@ -1065,29 +1191,23 @@ namespace Engine {
         stopRequested_.store(false);
         interactive_.store(interactive);
 
-        runOnNewThread([this, profileIDs, plan, finish] {
+        auto run = plan.url ? std::make_shared<UrlRun>(*this, profileIDs, &plan) : nullptr;
+        runOnNewThread([this, profileIDs, plan, finish, run] {
             const auto& repo = Configs::dataManager->profilesRepo;
             QList<int> passed = profileIDs;
             QHash<int, QList<int>> urlTested;
             QHash<int, QList<int>> speedTested;
-            QList<int> clearable;
+            bool applied = false;
 
             if (plan.url) {
-                const qint64 since = QDateTime::currentSecsSinceEpoch();
-                urlTested = latencyPass(LatencyKind::Url, passed, {});
-                // The steps below pick their profiles from the results set on the main thread.
-                testRunnerAwaitResults();
-                const bool stopped = stopRequested_.load();
-                const auto autoClear = stopped || plan.removeUnavailable ? QList<int>{} : testRunnerAutoClearable(urlTested);
-                const QSet<int> autoClearSet(autoClear.cbegin(), autoClear.cend());
+                urlTested = latencyPass(LatencyKind::Url, passed, {}, run.get());
+                applied = testRunnerAwaitResults();
                 QList<int> working;
                 for (const int id : passed) {
                     const auto ent = repo->GetProfile(id);
-                    // A profile whose batch failed to build keeps an older verdict.
-                    if (ent == nullptr || ent->latency_at < since) continue;
-                    if (ent->IsWorking()) working << id;
-                    else if (!stopped && ent->IsUnavailable() && (plan.removeUnavailable || autoClearSet.contains(id))) clearable << id;
+                    if (applied && ent && ent->latencyRun.loadAcquire() == run->id && ent->IsWorking()) working << id;
                 }
+                run->retainFailures();
                 MW_show_log(MainWindowTr::tr("Compound test: %1 of %2 profiles passed the URL test.").arg(working.size()).arg(passed.size()));
                 passed = working;
             }
@@ -1146,7 +1266,7 @@ namespace Engine {
             session_.unlock();
             finish();
 
-            testRunnerClearUnavailable(clearable);
+            if (run && applied) run->clearUnavailable();
             testRunnerLogInconclusive(inconclusive);
             runOnUiThread([this, passed, speedRan = !speedTested.isEmpty()] {
                 if (speedRan) observer_->testedProfilesChanged(passed);
