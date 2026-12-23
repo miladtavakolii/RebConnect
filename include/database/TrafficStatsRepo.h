@@ -70,6 +70,7 @@ namespace Configs {
         void UpsertAppMinuteBatch(const QList<AppTrafficRow>& rows);
 
         void UpsertConfigMeta(const ConfigMetaRow& meta);
+        void UpsertConfigMetaBatch(const QList<ConfigMetaRow>& rows);
         void UpsertAppMeta(const QString& processName, const QString& lastPath, long long nowSecs);
 
         // Atomic per call, so a crash never double-counts.

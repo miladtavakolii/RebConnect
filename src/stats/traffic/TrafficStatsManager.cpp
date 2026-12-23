@@ -1,7 +1,9 @@
 #include "include/stats/traffic/TrafficStatsManager.hpp"
 
 #include "include/database/DatabaseManager.h"
+#include "include/database/GroupsRepo.h"
 #include "include/global/Utils.hpp"
+#include "include/stats/traffic/TrafficLooper.hpp"
 
 #include <QDateTime>
 #include <QThread>
@@ -16,6 +18,12 @@ namespace Stats {
         constexpr unsigned long kRollupIntervalMs = 10UL * 60UL * 1000UL;
 
         long long alignMinute(long long secs) { return (secs / 60) * 60; }
+
+        Configs::ConfigMetaRow configMetaRow(int id, const QString& name, const QString& groupName,
+                                             const QString& type, const QString& serverAddress) {
+            const auto now = QDateTime::currentSecsSinceEpoch();
+            return {id, name, groupName, type, serverAddress, now, now};
+        }
     }
 
     bool TrafficStatsManager::aggregationDisabled() {
@@ -126,20 +134,37 @@ namespace Stats {
         if (aggregationDisabled()) return;
         if (!Configs::dataManager || !Configs::dataManager->trafficStatsRepo) return;
         if (profileId < 0 && profileId != DIRECT_STAT_PROFILE_ID) return;
-        const long long now = QDateTime::currentSecsSinceEpoch();
-        Configs::ConfigMetaRow m;
-        m.profile_id = profileId;
-        m.name = name;
-        m.group_name = groupName;
-        m.type = type;
-        m.server_address = serverAddress;
-        m.first_seen = now;
-        m.last_seen = now;
-        Configs::dataManager->trafficStatsRepo->UpsertConfigMeta(m);
+        Configs::dataManager->trafficStatsRepo->UpsertConfigMeta(
+            configMetaRow(profileId, name, groupName, type, serverAddress));
     }
 
     void TrafficStatsManager::EnsureDirectMeta() {
-        SnapshotConfigMeta(DIRECT_STAT_PROFILE_ID, "Direct", "", "direct", "");
+        SnapshotChainMeta({});
+    }
+
+    void TrafficStatsManager::SnapshotChainMeta(const QList<TrafficLooperGroup>& groups) {
+        if (aggregationDisabled()) return;
+        if (!Configs::dataManager || !Configs::dataManager->trafficStatsRepo) return;
+
+        QList<Configs::ConfigMetaRow> rows{configMetaRow(DIRECT_STAT_PROFILE_ID, "Direct", "", "direct", "")};
+        // Keep the first occurrence in chain order, resolving names and addresses before taking the stats lock.
+        QSet<int> snapshotted;
+        for (const auto& g : groups) {
+            for (const auto& p : g.profiles) {
+                if (!p || p->id < 0) continue;
+                if (snapshotted.contains(p->id)) continue;
+                snapshotted.insert(p->id);
+                QString groupName;
+                if (const auto grp = Configs::dataManager->groupsRepo->GetGroup(p->gid)) groupName = grp->name;
+                rows.append(configMetaRow(
+                    p->id,
+                    p->outbound ? p->outbound->DisplayName() : p->name,
+                    groupName,
+                    p->type,
+                    Configs::DisplayEffectiveAddress(p)));
+            }
+        }
+        Configs::dataManager->trafficStatsRepo->UpsertConfigMetaBatch(rows);
     }
 
     void TrafficStatsManager::runRollupOnce() {

@@ -107,17 +107,32 @@ namespace Configs {
     }
 
     void TrafficStatsRepo::UpsertConfigMeta(const ConfigMetaRow& m) {
+        UpsertConfigMetaBatch({m});
+    }
+
+    void TrafficStatsRepo::UpsertConfigMetaBatch(const QList<ConfigMetaRow>& rows) {
+        if (rows.isEmpty()) return;
         // On conflict last_seen and the mutable fields refresh, but the original first_seen is deliberately kept.
         write("UpsertConfigMeta", [&] {
-            db.execThrow(
+            auto stmt = db.queryThrow(
                 "INSERT INTO config_meta "
                 "(profile_id, name, group_name, type, server_address, first_seen, last_seen) "
                 "VALUES (?, ?, ?, ?, ?, ?, ?) "
                 "ON CONFLICT(profile_id) DO UPDATE SET "
                 "name = excluded.name, group_name = excluded.group_name, type = excluded.type, "
-                "server_address = excluded.server_address, last_seen = excluded.last_seen",
-                m.profile_id, m.name.toStdString(), m.group_name.toStdString(), m.type.toStdString(),
-                m.server_address.toStdString(), m.first_seen, m.last_seen);
+                "server_address = excluded.server_address, last_seen = excluded.last_seen");
+            for (const auto& m : rows) {
+                stmt->reset();
+                stmt->bind(1, m.profile_id);
+                stmt->bind(2, m.name.toStdString());
+                stmt->bind(3, m.group_name.toStdString());
+                stmt->bind(4, m.type.toStdString());
+                stmt->bind(5, m.server_address.toStdString());
+                stmt->bind(6, static_cast<int64_t>(m.first_seen));
+                stmt->bind(7, static_cast<int64_t>(m.last_seen));
+                stmt->exec();
+                db.countWrites(1);
+            }
         });
     }
 
