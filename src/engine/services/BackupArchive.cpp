@@ -31,6 +31,17 @@
 // Error texts are English and equal to the settings dialog's tr() sources, which translates them for display.
 namespace Engine::BackupArchive {
     namespace {
+        bool EnsureDeviceId(Configs::SettingsRepo &settings) {
+            if (!settings.device_id.isEmpty()) return false;
+            settings.device_id = QUuid::createUuid().toString(QUuid::WithoutBraces);
+            return true;
+        }
+
+        QString FlushSettings() {
+            if (!Configs::dataManager->settingsRepo->Flush()) return QStringLiteral("Failed to save settings.");
+            return {};
+        }
+
         // v1 archives carry no "parts" metadata and are read back as full snapshots.
         constexpr quint32 BACKUP_FORMAT_VERSION = 2;
         constexpr int BACKUP_CONTENT_VERSION = 2;
@@ -220,10 +231,7 @@ namespace Engine::BackupArchive {
     Device ThisDevice() {
         ENGINE_CHECK_MAIN_THREAD();
         auto &settings = *Configs::dataManager->settingsRepo;
-        if (settings.device_id.isEmpty()) {
-            settings.device_id = QUuid::createUuid().toString(QUuid::WithoutBraces);
-            settings.Save();
-        }
+        if (EnsureDeviceId(settings)) settings.Save();
         return {settings.device_id, BackupDeviceName(settings.device_name)};
     }
 
@@ -232,10 +240,19 @@ namespace Engine::BackupArchive {
         return keys;
     }
 
-    void Prepare(const Configs::BackupParts &parts) {
+    QString Prepare(const Configs::BackupParts &parts) {
         ENGINE_CHECK_MAIN_THREAD();
-        ThisDevice();
-        if (parts.settings) Configs::dataManager->settingsRepo->Save();
+        auto &settings = *Configs::dataManager->settingsRepo;
+        EnsureDeviceId(settings);
+        // A previous attempt (including the WebDAV chooser) may have generated an id but failed to save it.
+        if (parts.settings || !settings.DeviceIdSaved()) return FlushSettings();
+        return {};
+    }
+
+    QString PrepareRestore(const Configs::BackupParts &parts) {
+        ENGINE_CHECK_MAIN_THREAD();
+        // Every database restore disables saving until restart, even when settings are not selected.
+        return parts.anyDb() ? FlushSettings() : QString{};
     }
 
     QString Build(const Configs::BackupParts &parts, const QString &path, Configs::BackupParts *written) {
@@ -405,7 +422,7 @@ namespace Engine::BackupArchive {
 
             auto &settings = *Configs::dataManager->settingsRepo;
             // Preserved keys keep the database's values, so the live ones must reach it first.
-            settings.Save();
+            if (const auto error = PrepareRestore(parts); !error.isEmpty()) return error;
             // A running scan would otherwise keep writing its progress and results over the restored rows.
             Scanner::ScanManager::instance()->StopAll(false);
             auto &db = Configs::dataManager->getDatabase();

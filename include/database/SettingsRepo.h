@@ -17,7 +17,7 @@ namespace Configs {
     private:
         Database& db;
 
-        // Each key's serialized value as last read from or written to the database.
+        // Last logical snapshot, including values still awaiting a successful write.
         QHash<QString, std::string> stored;
         // Keys whose last write failed; rewritten by the next save without being reported as changed again.
         QSet<QString> unsaved;
@@ -28,7 +28,7 @@ namespace Configs {
         void createTables() const;
         void loadAllSettings();
         [[nodiscard]] std::vector<std::pair<QString, std::string>> serializeAll() const;
-        QStringList saveAllSettings();
+        bool saveAllSettings(QStringList &changedKeys);
 
     public:
         bool noSave = false;
@@ -38,6 +38,10 @@ namespace Configs {
         // Writes only the keys whose value changed since the last Save(); false when none did. changedKeys gets their DB names.
         bool Save(QStringList *changedKeys = nullptr);
         
+        // Like Save, but reports persistence. An unchanged snapshot succeeds unless writes are disabled.
+        [[nodiscard]] bool Flush(QStringList *changedKeys = nullptr);
+        [[nodiscard]] bool DeviceIdSaved();
+
         // Any thread; moves with every Save() that changes a value, bookkeeping ones such as the traffic graph's state included.
         quint64 Revision() const { return revision.load(); }
 

@@ -209,7 +209,10 @@ namespace RemoteApi {
             return;
         }
 
-        Engine::BackupArchive::Prepare(parts);
+        if (const auto failure = Engine::BackupArchive::Prepare(parts); !failure.isEmpty()) {
+            respond(RouterBackupImpl::internal(failure));
+            return;
+        }
         auto transfer = std::make_shared<Transfer>();
         transfer->id = ++lastTransferId_;
         transfer->path = Engine::BackupArchive::TempPath(QStringLiteral("api-backup"));
@@ -625,7 +628,7 @@ namespace RemoteApi {
         runOnNewThread([self, id, parts, waiter, apply, path = transfer->path] {
             bool refused = false;
             const auto problem = Engine::BackupArchive::CheckUntrusted(path, parts, &refused);
-            runOnUiThread([self, id, waiter, apply, problem, refused] {
+            runOnUiThread([self, id, parts, waiter, apply, problem, refused] {
                 if (self == nullptr) return;
                 const auto entry = Transfer::find(self->restores_, id);
                 if (entry == nullptr) return;
@@ -635,6 +638,10 @@ namespace RemoteApi {
                 if (!problem.isEmpty()) {
                     self->fail(waiter, refused ? Response::Error(422, QStringLiteral("invalid_archive"), problem)
                                                : RouterBackupImpl::internal(problem));
+                    return;
+                }
+                if (const auto failure = Engine::BackupArchive::PrepareRestore(parts); !failure.isEmpty()) {
+                    self->fail(waiter, RouterBackupImpl::internal(failure));
                     return;
                 }
                 if (const auto busyNow = self->afterStop(self->engine_->runningSnapshot() != nullptr, apply)) self->fail(waiter, *busyNow);
