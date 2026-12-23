@@ -1634,6 +1634,10 @@ RebConnect will restart to complete the restore.</source>
         <source>TLS engine</source>
         <translation>محرك TLS</translation>
     </message>
+    <message>
+        <source>Failed to save settings.</source>
+        <translation>تعذّر حفظ الإعدادات.</translation>
+    </message>
 </context>
 <context>
     <name>DialogCompoundTest</name>
@@ -6319,6 +6323,14 @@ Close without saving?</source>
     <message>
         <source>Missing group</source>
         <translation>مجموعة مفقودة</translation>
+    </message>
+    <message>
+        <source>Could not change the profile: %1</source>
+        <translation>تعذّر تغيير ملف التعريف: %1</translation>
+    </message>
+    <message>
+        <source>Waiting for the core...</source>
+        <translation>بانتظار النواة...</translation>
     </message>
 </context>
 <context>
@@ -11661,6 +11673,10 @@ Error: %2</source>
     <message>
         <source>Exit through</source>
         <translation type="unfinished">الخروج عبر</translation>
+    </message>
+    <message>
+        <source>A profile could not be checked. No profiles were removed.</source>
+        <translation>تعذّر فحص أحد ملفات التعريف. لم تتم إزالة أي ملف تعريف.</translation>
     </message>
 </context>
 <context>

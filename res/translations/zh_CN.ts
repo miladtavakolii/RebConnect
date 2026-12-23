@@ -1624,6 +1624,10 @@ RebConnect will restart to complete the restore.</source>
         <source>TLS engine</source>
         <translation>TLS 引擎</translation>
     </message>
+    <message>
+        <source>Failed to save settings.</source>
+        <translation>保存设置失败。</translation>
+    </message>
 </context>
 <context>
     <name>DialogCompoundTest</name>
@@ -6184,6 +6188,14 @@ Close without saving?</source>
     <message>
         <source>Missing group</source>
         <translation>缺失分组</translation>
+    </message>
+    <message>
+        <source>Could not change the profile: %1</source>
+        <translation>无法更改该配置档: %1</translation>
+    </message>
+    <message>
+        <source>Waiting for the core...</source>
+        <translation>正在等待核心...</translation>
     </message>
 </context>
 <context>
@@ -11496,6 +11508,10 @@ Error: %2</source>
     <message>
         <source>Exit through</source>
         <translation type="unfinished">出口通过</translation>
+    </message>
+    <message>
+        <source>A profile could not be checked. No profiles were removed.</source>
+        <translation>有一个配置档无法检查。未删除任何配置档。</translation>
     </message>
 </context>
 <context>

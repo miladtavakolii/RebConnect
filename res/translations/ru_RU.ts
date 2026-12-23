@@ -1628,6 +1628,10 @@ RebConnect will restart to complete the restore.</source>
         <source>TLS engine</source>
         <translation>Движок TLS</translation>
     </message>
+    <message>
+        <source>Failed to save settings.</source>
+        <translation>Не удалось сохранить настройки.</translation>
+    </message>
 </context>
 <context>
     <name>DialogCompoundTest</name>
@@ -6238,6 +6242,14 @@ Close without saving?</source>
     <message>
         <source>Missing group</source>
         <translation>группа отсутствует</translation>
+    </message>
+    <message>
+        <source>Could not change the profile: %1</source>
+        <translation>Не удалось изменить профиль: %1</translation>
+    </message>
+    <message>
+        <source>Waiting for the core...</source>
+        <translation>Ожидание ядра...</translation>
     </message>
 </context>
 <context>
@@ -11562,6 +11574,10 @@ Error: %2</source>
     <message>
         <source>Exit through</source>
         <translation type="unfinished">Выход через</translation>
+    </message>
+    <message>
+        <source>A profile could not be checked. No profiles were removed.</source>
+        <translation>Не удалось проверить один из профилей. Профили не удалены.</translation>
     </message>
 </context>
 <context>
