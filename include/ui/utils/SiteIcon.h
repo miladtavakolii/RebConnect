@@ -21,6 +21,8 @@ public:
 
 signals:
     void iconReady(const QString &host);
+    // After queue saturation, let the view request just the icons it still needs.
+    void retryVisibleIcons();
 
 private:
     SiteIcon();
