@@ -78,6 +78,7 @@ void MainWindow::setupServerList() {
         ui->actionEdit_Group->trigger();
     });
     connect(serverList, &ServerListView::profileInfoClicked, this, [this](int, int) { ui->menu_edit->trigger(); });
+    connect(serverList, &ServerListView::profileTestClicked, this, [this](int, int profileId) { runUrlTestsWithExit({profileId}); });
     connect(serverList, &ServerListView::profileActivated, this, [this](int, int profileId) {
         if (select_mode) {
             finish_select_mode(profileId);

@@ -502,11 +502,14 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
 
     const int textLeft = badge.right() + 12;
     const QRect infoR = ServerItemDelegate::infoButtonRect(r);
+    const bool picking = option.widget != nullptr && option.widget->property("picker").toBool();
     const QString latency = index.data(ServerListModel::LatencyTextRole).toString();
     QFont lat = base;
     lat.setPixelSize(12);
     const int latW = latency.isEmpty() ? 0 : QFontMetrics(lat).horizontalAdvance(latency) + 8;
-    const int textRight = infoR.left() - latW - 4;
+    // A list that is not a picker tests from its own button, left of the details one.
+    const int buttonsLeft = picking ? infoR.left() : ServerItemDelegate::refreshButtonRect(r).left();
+    const int textRight = buttonsLeft - latW - 4;
 
     drawTitleAndSubtitle(p, base, textLeft, textRight, r.top() + 8, r.top() + 27, text, muted,
                          index.data(Qt::DisplayRole).toString(), index.data(ServerListModel::SubtitleRole).toString());
@@ -522,9 +525,9 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
         }
         p->setFont(lat);
         p->setPen(lc);
-        p->drawText(QRect(infoR.left() - latW - 2, r.top(), latW, r.height()), Qt::AlignRight | Qt::AlignVCenter, latency);
+        p->drawText(QRect(buttonsLeft - latW - 2, r.top(), latW, r.height()), Qt::AlignRight | Qt::AlignVCenter, latency);
     }
-    const bool picking = option.widget != nullptr && option.widget->property("picker").toBool();
+    if (!picking) drawLucide(p, QStringLiteral("zap"), ServerItemDelegate::refreshButtonRect(r), muted, 15);
     drawLucide(p, picking ? QStringLiteral("zap") : QStringLiteral("info"), infoR, muted, 15);
 
     if (!last) {
@@ -634,6 +637,11 @@ void ServerListView::mousePressEvent(QMouseEvent *event) {
         emit groupToggled(gid, isExpanded(idx));
         return;
     }
+    // Testing a config must not select it, so the press stops here.
+    if (!property("picker").toBool() && ServerItemDelegate::refreshButtonRect(rect).contains(event->pos())) {
+        emit profileTestClicked(gid, idx.data(ServerListModel::ProfileIdRole).toInt());
+        return;
+    }
     QTreeView::mousePressEvent(event);
     if (ServerItemDelegate::infoButtonRect(rect).contains(event->pos())) {
         emit profileInfoClicked(gid, idx.data(ServerListModel::ProfileIdRole).toInt());
@@ -668,6 +676,11 @@ void ServerListView::leaveEvent(QEvent *event) {
 void ServerListView::mouseDoubleClickEvent(QMouseEvent *event) {
     const QModelIndex idx = indexAt(event->pos());
     if (idx.isValid() && !ServerListModel::isGroup(idx) && event->button() == Qt::LeftButton) {
+        // A quick second press on a row button is not a request to connect.
+        const QRect rect = visualRect(idx);
+        if (ServerItemDelegate::infoButtonRect(rect).contains(event->pos()) ||
+            ServerItemDelegate::refreshButtonRect(rect).contains(event->pos()))
+            return;
         auto *m = qobject_cast<ServerListModel *>(model());
         emit profileActivated(m->groupIdAt(idx), idx.data(ServerListModel::ProfileIdRole).toInt());
         return;
