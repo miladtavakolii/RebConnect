@@ -22,6 +22,13 @@ func (e *Env[B]) Close() {
 
 // Measures the running box, through "proxy" when it has one, and owns nothing.
 func Current[B probe.Box](box B, tags []string, useDefaultOutbound bool) *Env[B] {
+	// Outbounds the running box has are tested as asked; anything else means the connection as a whole.
+	if len(tags) > 0 && !useDefaultOutbound && !slices.ContainsFunc(tags, func(tag string) bool {
+		_, exists := box.Outbound().Outbound(tag)
+		return !exists
+	}) {
+		return &Env[B]{Box: box, Tags: tags, close: func() {}}
+	}
 	outTags := tags
 	if _, exists := box.Outbound().Outbound("proxy"); exists {
 		outTags = []string{"proxy"}

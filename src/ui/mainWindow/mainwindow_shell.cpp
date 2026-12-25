@@ -461,7 +461,7 @@ void MainWindow::setupShell() {
             if (!profile || !profile->outbound) return info;
             info.name = profile->outbound->DisplayName();
             info.pinnable = profile->type != "autoselector" && profile->type != "custom" && !profile->outbound->IsEndpoint() &&
-                            !profile->outbound->IsXray();
+                            !profile->outbound->IsXray() && !profile->outbound->IsExtraCore();
             return info;
         },
         ui->pages);
