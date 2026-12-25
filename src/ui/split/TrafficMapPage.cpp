@@ -72,7 +72,8 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
     m_notice->setStyleSheet(QStringLiteral("#trafficNotice{border:1px solid #c99a2e;border-radius:8px;padding:6px 10px;}"));
     root->addWidget(m_notice);
 
-    auto *body = new QHBoxLayout;
+    m_body = new QBoxLayout(QBoxLayout::LeftToRight);
+    auto *body = m_body;
     body->setSpacing(10);
     auto *scroll = new QScrollArea(this);
     scroll->setWidgetResizable(true);
@@ -81,9 +82,10 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
     scroll->setWidget(m_view);
     body->addWidget(scroll, 1);
 
-    auto *side = new QFrame(this);
-    side->setFrameShape(QFrame::StyledPanel);
-    side->setFixedWidth(280);
+    m_side = new QScrollArea(this);
+    m_side->setWidgetResizable(true);
+    m_side->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    auto *side = new QWidget(m_side);
     auto *sideLayout = new QVBoxLayout(side);
 
     m_emptyPanel = new QLabel(tr("Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.\n\n"
@@ -149,7 +151,8 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
     actions->addWidget(remove);
     form->addLayout(actions);
     sideLayout->addWidget(m_panel, 1);
-    body->addWidget(side);
+    m_side->setWidget(side);
+    body->addWidget(m_side);
     root->addLayout(body, 1);
 
     m_poll = new QTimer(this);
@@ -272,6 +275,28 @@ void TrafficMapPage::hideEvent(QHideEvent *event) {
     m_poll->stop();
 }
 
+void TrafficMapPage::resizeEvent(QResizeEvent *event) {
+    QWidget::resizeEvent(event);
+    placeInspector();
+}
+
+// Beside the map when there is room; under it, and only while a card is open, when there is not.
+void TrafficMapPage::placeInspector() {
+    m_narrow = width() < 900;
+    m_body->setDirection(m_narrow ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight);
+    if (m_narrow) {
+        m_side->setMinimumWidth(0);
+        m_side->setMaximumWidth(QWIDGETSIZE_MAX);
+        m_side->setFixedHeight(qMax(220, height() * 45 / 100));
+        m_side->setVisible(current() != nullptr);
+    } else {
+        m_side->setMinimumHeight(0);
+        m_side->setMaximumHeight(QWIDGETSIZE_MAX);
+        m_side->setFixedWidth(width() < 1200 ? 270 : 320);
+        m_side->setVisible(true);
+    }
+}
+
 Rule *TrafficMapPage::current() {
     return m_current >= 0 && m_current < m_rules.size() ? &m_rules[m_current] : nullptr;
 }
@@ -336,6 +361,7 @@ void TrafficMapPage::refreshInspector() {
     auto *rule = current();
     m_panel->setVisible(rule != nullptr);
     m_emptyPanel->setVisible(rule == nullptr);
+    placeInspector();
     if (!rule) return;
     m_loading = true;
     const bool apps = rule->match == Match::Apps;

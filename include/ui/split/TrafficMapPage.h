@@ -6,7 +6,9 @@
 
 #include "include/ui/split/TrafficMapView.h"
 
+class QBoxLayout;
 class QButtonGroup;
+class QScrollArea;
 class QCheckBox;
 class QComboBox;
 class QLabel;
@@ -38,6 +40,7 @@ signals:
 protected:
     void showEvent(QShowEvent *event) override;
     void hideEvent(QHideEvent *event) override;
+    void resizeEvent(QResizeEvent *event) override;
 
 private:
     void addRule(Configs::Split::Rule rule);
@@ -45,6 +48,7 @@ private:
     void commit();
     void refresh();
     void refreshInspector();
+    void placeInspector();
     [[nodiscard]] Configs::Split::Rule *current();
     static QList<TrafficAdapter> systemAdapters();
 
@@ -56,6 +60,9 @@ private:
     bool m_loading = false;
 
     TrafficMapView *m_view;
+    QBoxLayout *m_body;
+    QScrollArea *m_side;
+    bool m_narrow = false;
     QCheckBox *m_enabled;
     QPushButton *m_apply;
     QLabel *m_notice;

@@ -7,6 +7,7 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
+#include <QtMath>
 
 using Configs::Split::Match;
 using Configs::Split::Path;
@@ -14,9 +15,16 @@ using Configs::Split::Rule;
 
 namespace {
     constexpr qreal kMargin = 18, kHeader = 26, kGap = 14;
-    constexpr qreal kRuleW = 232, kLaneW = 184, kAdapterW = 204;
     constexpr qreal kRuleH = 66, kLaneH = 56, kAdapterH = 66;
-    constexpr qreal kColumnGap = 104;
+    // Column widths and the gap between columns stretch between these as the window allows.
+    constexpr qreal kRuleMin = 168, kRuleMax = 290;
+    constexpr qreal kLaneMin = 146, kLaneMax = 220;
+    constexpr qreal kAdapterMin = 158, kAdapterMax = 260;
+    constexpr qreal kGapMin = 32, kGapMax = 130;
+    constexpr qreal kContentMin = kRuleMin + kLaneMin + kAdapterMin + 2 * kGapMin;
+    constexpr qreal kContentMax = kRuleMax + kLaneMax + kAdapterMax + 2 * kGapMax;
+    // Past this width everything is also drawn a little larger.
+    constexpr qreal kZoomFrom = 1100, kZoomMax = 1.3;
 
     QColor pathColor(Path path) {
         if (path == Path::Vpn) return QColor(0x3B, 0x9E, 0xFF);
@@ -55,6 +63,8 @@ namespace {
 TrafficMapView::TrafficMapView(QWidget *parent) : QWidget(parent) {
     setMouseTracking(true);
     setLayoutDirection(Qt::LeftToRight);
+    // Narrower than this scrolls sideways: text is never shrunk to fit.
+    setMinimumWidth(qCeil(kContentMin + 2 * kMargin));
     relayout();
 }
 
@@ -73,11 +83,17 @@ void TrafficMapView::select(int index) {
 }
 
 void TrafficMapView::relayout() {
-    const qreal x1 = kMargin, x2 = x1 + kRuleW + kColumnGap, x3 = x2 + kLaneW + kColumnGap;
+    const qreal available = qMax(width() / zoom() - 2 * kMargin, kContentMin);
+    const qreal t = qBound<qreal>(0, (available - kContentMin) / (kContentMax - kContentMin), 1);
+    const auto stretch = [t](qreal low, qreal high) { return low + (high - low) * t; };
+    const qreal ruleW = stretch(kRuleMin, kRuleMax), laneW = stretch(kLaneMin, kLaneMax),
+                adapterW = stretch(kAdapterMin, kAdapterMax), gap = stretch(kGapMin, kGapMax);
+    const qreal used = ruleW + laneW + adapterW + 2 * gap;
+    const qreal x1 = kMargin + qMax<qreal>(0, available - used) / 2, x2 = x1 + ruleW + gap, x3 = x2 + laneW + gap;
     m_ruleBoxes.clear();
     qreal y = kMargin + kHeader;
-    for (int i = 0; i < m_rules.size(); ++i, y += kRuleH + kGap) m_ruleBoxes << QRectF(x1, y, kRuleW, kRuleH);
-    m_restBox = QRectF(x1, y, kRuleW, kRuleH);
+    for (int i = 0; i < m_rules.size(); ++i, y += kRuleH + kGap) m_ruleBoxes << QRectF(x1, y, ruleW, kRuleH);
+    m_restBox = QRectF(x1, y, ruleW, kRuleH);
 
     m_lanes.clear();
     for (const auto &rule : std::as_const(m_rules)) {
@@ -94,31 +110,31 @@ void TrafficMapView::relayout() {
     std::stable_sort(m_lanes.begin(), m_lanes.end(), [](const Lane &a, const Lane &b) { return int(a.path) < int(b.path); });
     qreal laneY = kMargin + kHeader;
     for (auto &lane : m_lanes) {
-        lane.box = QRectF(x2, laneY, kLaneW, kLaneH);
+        lane.box = QRectF(x2, laneY, laneW, kLaneH);
         laneY += kLaneH + kGap;
     }
 
     m_adapterBoxes.clear();
     qreal adapterY = kMargin + kHeader;
-    for (int i = 0; i <= m_adapters.size(); ++i, adapterY += kAdapterH + kGap) m_adapterBoxes << QRectF(x3, adapterY, kAdapterW, kAdapterH);
+    for (int i = 0; i <= m_adapters.size(); ++i, adapterY += kAdapterH + kGap) m_adapterBoxes << QRectF(x3, adapterY, adapterW, kAdapterH);
 
-    m_size = QSizeF(x3 + kAdapterW + kMargin, std::max({m_restBox.bottom(), laneY, adapterY}) + kMargin);
+    m_size = QSizeF(x3 + adapterW + kMargin, std::max({m_restBox.bottom(), laneY, adapterY}) + kMargin);
     updateGeometry();
     setMinimumHeight(qRound(m_size.height() * zoom()));
     update();
 }
 
 qreal TrafficMapView::zoom() const {
-    return qBound<qreal>(0.55, width() / m_size.width(), 1.15);
+    return qBound<qreal>(1, width() / kZoomFrom, kZoomMax);
 }
 
 QSize TrafficMapView::sizeHint() const {
-    return m_size.toSize();
+    return {qCeil(kContentMin + 2 * kMargin), qCeil(m_size.height())};
 }
 
 void TrafficMapView::resizeEvent(QResizeEvent *event) {
     QWidget::resizeEvent(event);
-    setMinimumHeight(qRound(m_size.height() * zoom()));
+    relayout();
 }
 
 QPointF TrafficMapView::logical(const QPointF &pos) const {
@@ -148,9 +164,9 @@ void TrafficMapView::paintEvent(QPaintEvent *) {
     }
     p.scale(zoom(), zoom());
 
-    text(p, {kMargin, kMargin - 6, kRuleW, 22}, tr("Traffic"), c.muted, 12, true);
-    text(p, {m_lanes.first().box.left(), kMargin - 6, kLaneW, 22}, tr("How it travels"), c.muted, 12, true);
-    text(p, {m_adapterBoxes.first().left(), kMargin - 6, kAdapterW, 22}, tr("Leaves through"), c.muted, 12, true);
+    text(p, {m_restBox.left(), kMargin - 6, m_restBox.width(), 22}, tr("Traffic"), c.muted, 12, true);
+    text(p, {m_lanes.first().box.left(), kMargin - 6, m_lanes.first().box.width(), 22}, tr("How it travels"), c.muted, 12, true);
+    text(p, {m_adapterBoxes.first().left(), kMargin - 6, m_adapterBoxes.first().width(), 22}, tr("Leaves through"), c.muted, 12, true);
 
     const auto laneOf = [this](const Rule &rule) {
         const auto adapter = rule.path == Path::Block ? QString() : rule.adapter;
@@ -206,8 +222,8 @@ void TrafficMapView::paintEvent(QPaintEvent *) {
 
     card(p, m_restBox, c.window, c.border);
     icon(p, "layers", c.muted, m_restBox.topLeft() + QPointF(12, 14));
-    text(p, {m_restBox.left() + 40, m_restBox.top() + 10, kRuleW - 52, 22}, tr("Everything else"), c.text, 14, true);
-    text(p, {m_restBox.left() + 40, m_restBox.top() + 34, kRuleW - 52, 20}, tr("Follows the Routing page"), c.muted, 12);
+    text(p, {m_restBox.left() + 40, m_restBox.top() + 10, m_restBox.width() - 52, 22}, tr("Everything else"), c.text, 14, true);
+    text(p, {m_restBox.left() + 40, m_restBox.top() + 34, m_restBox.width() - 52, 20}, tr("Follows the Routing page"), c.muted, 12);
 
     for (const auto &lane : std::as_const(m_lanes)) {
         const auto color = pathColor(lane.path);
@@ -218,8 +234,8 @@ void TrafficMapView::paintEvent(QPaintEvent *) {
                             : lane.path == Path::Vpn ? (m_vpnName.isEmpty() ? tr("the running profile") : m_vpnName)
                             : lane.path == Path::Direct ? tr("no VPN") : tr("never leaves");
         icon(p, lane.path == Path::Vpn ? "shield-check" : lane.path == Path::Direct ? "zap" : "ban", color, lane.box.topLeft() + QPointF(12, 18));
-        text(p, {lane.box.left() + 40, lane.box.top() + 7, kLaneW - 50, 22}, title, c.text, 14, true);
-        text(p, {lane.box.left() + 40, lane.box.top() + 29, kLaneW - 50, 20}, detail, c.muted, 12);
+        text(p, {lane.box.left() + 40, lane.box.top() + 7, lane.box.width() - 50, 22}, title, c.text, 14, true);
+        text(p, {lane.box.left() + 40, lane.box.top() + 29, lane.box.width() - 50, 20}, detail, c.muted, 12);
     }
 
     for (int i = 0; i <= m_adapters.size(); ++i) {
@@ -229,11 +245,11 @@ void TrafficMapView::paintEvent(QPaintEvent *) {
         card(p, box, c.surface, connected ? c.border : pathColor(Path::Block));
         icon(p, automatic ? "route" : m_adapters[i].wireless ? "wifi" : "network", connected ? c.text : pathColor(Path::Block),
              box.topLeft() + QPointF(12, 14));
-        text(p, {box.left() + 40, box.top() + 10, kAdapterW - 50, 22}, automatic ? tr("Automatic") : m_adapters[i].name, c.text, 14, true);
+        text(p, {box.left() + 40, box.top() + 10, box.width() - 50, 22}, automatic ? tr("Automatic") : m_adapters[i].name, c.text, 14, true);
         const auto detail = automatic ? tr("whatever Windows prefers")
                             : connected ? QStringLiteral("%1 · %2").arg(m_adapters[i].kind, m_adapters[i].address)
                                         : tr("Not connected");
-        text(p, {box.left() + 40, box.top() + 34, kAdapterW - 50, 20}, detail, c.muted, 12);
+        text(p, {box.left() + 40, box.top() + 34, box.width() - 50, 20}, detail, c.muted, 12);
     }
 
     if (m_dragging) {
