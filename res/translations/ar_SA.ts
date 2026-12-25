@@ -11686,6 +11686,18 @@ Error: %2</source>
         <source>Traffic Map</source>
         <translation>خريطة الحركة</translation>
     </message>
+    <message>
+        <source>Add app %1...</source>
+        <translation>إضافة التطبيق %1…</translation>
+    </message>
+    <message>
+        <source>Add site %1...</source>
+        <translation>إضافة الموقع %1…</translation>
+    </message>
+    <message>
+        <source>Added to Traffic Map</source>
+        <translation>تمت الإضافة إلى خريطة حركة البيانات</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -20260,6 +20272,54 @@ Add a card, or click one to change it. You can also drag its dot onto a way or a
         <source>Virtual</source>
         <translation>افتراضي</translation>
     </message>
+    <message>
+        <source>Undo</source>
+        <translation>تراجع</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Click a card to change it, right-click for everything else. Drag a card up or down to reorder it, or onto a way or an adapter to rewire it.</source>
+        <translation>مرّر المواقع أو التطبيقات المختارة عبر VPN أو خارجه، واختر محوّل الشبكة لكل منها.
+
+انقر على البطاقة لتعديلها، وبالزر الأيمن لبقية الخيارات. اسحب البطاقة لأعلى أو لأسفل لإعادة ترتيبها، أو إلى مسار أو محوّل لإعادة توصيلها.</translation>
+    </message>
+    <message>
+        <source>From list...</source>
+        <translation>من القائمة…</translation>
+    </message>
+    <message>
+        <source>Add apps to this card...</source>
+        <translation>إضافة تطبيقات إلى هذه البطاقة…</translation>
+    </message>
+    <message>
+        <source>Add sites to this card...</source>
+        <translation>إضافة مواقع إلى هذه البطاقة…</translation>
+    </message>
+    <message>
+        <source>Move to</source>
+        <translation>نقل إلى</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>بطاقة جديدة</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>إزالة</translation>
+    </message>
+    <message>
+        <source>Turn off</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Turn on</source>
+        <translation>تشغيل</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>نقل لأعلى</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20330,6 +20390,109 @@ Add a card, or click one to change it. You can also drag its dot onto a way or a
     <message>
         <source>Not connected</source>
         <translation>غير متصل</translation>
+    </message>
+    <message>
+        <source>Add apps or sites</source>
+        <translation>إضافة تطبيقات أو مواقع</translation>
+    </message>
+    <message>
+        <source>whatever the system prefers</source>
+        <translation>ما يفضّله النظام</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficAddDialog</name>
+    <message>
+        <source>Add to Traffic Map</source>
+        <translation>إضافة إلى خريطة حركة البيانات</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>التطبيقات</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>المواقع</translation>
+    </message>
+    <message>
+        <source>Add typed</source>
+        <translation>إضافة المكتوب</translation>
+    </message>
+    <message>
+        <source>Choose file...</source>
+        <translation>اختيار ملف…</translation>
+    </message>
+    <message>
+        <source>Add to:</source>
+        <translation>إضافة إلى:</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>مباشر</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>حظر</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>فعّل وضع Tun: تتجاهل تطبيقات مثل الألعاب وكيل النظام، لذا لا تعمل بطاقاتها إلا مع Tun.</translation>
+    </message>
+    <message>
+        <source>Apply now (reconnects)</source>
+        <translation>التطبيق الآن (يعيد الاتصال)</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>إضافة</translation>
+    </message>
+    <message>
+        <source>Search, or type a program name and press Enter</source>
+        <translation>ابحث، أو اكتب اسم البرنامج واضغط Enter</translation>
+    </message>
+    <message>
+        <source>Search, or type a site and press Enter</source>
+        <translation>ابحث، أو اكتب موقعاً واضغط Enter</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>بطاقة جديدة</translation>
+    </message>
+    <message>
+        <source>on card &quot;%1&quot;</source>
+        <translation>على البطاقة «%1»</translation>
+    </message>
+    <message>
+        <source>used by %1</source>
+        <translation>يستخدمه %1</translation>
+    </message>
+    <message>
+        <source>Connected now</source>
+        <translation>متصل الآن</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*)</source>
+        <translation>البرامج (*.exe);;كل الملفات (*)</translation>
+    </message>
+    <message>
+        <source>Applications (*.app);;All files (*)</source>
+        <translation>التطبيقات (*.app);;كل الملفات (*)</translation>
+    </message>
+    <message>
+        <source>Choose a program</source>
+        <translation>اختر برنامجاً</translation>
+    </message>
+    <message>
+        <source>Add (%1)</source>
+        <translation>إضافة (%1)</translation>
     </message>
 </context>
 </TS>

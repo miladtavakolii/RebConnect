@@ -11587,6 +11587,18 @@ Error: %2</source>
         <source>Traffic Map</source>
         <translation>Карта трафика</translation>
     </message>
+    <message>
+        <source>Add app %1...</source>
+        <translation>Добавить приложение %1…</translation>
+    </message>
+    <message>
+        <source>Add site %1...</source>
+        <translation>Добавить сайт %1…</translation>
+    </message>
+    <message>
+        <source>Added to Traffic Map</source>
+        <translation>Добавлено на карту трафика</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -20023,6 +20035,54 @@ Add a card, or click one to change it. You can also drag its dot onto a way or a
         <source>Virtual</source>
         <translation>Виртуальный</translation>
     </message>
+    <message>
+        <source>Undo</source>
+        <translation>Отменить</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Click a card to change it, right-click for everything else. Drag a card up or down to reorder it, or onto a way or an adapter to rewire it.</source>
+        <translation>Направляйте выбранные сайты и приложения через VPN или в обход и выбирайте для каждого сетевой адаптер.
+
+Нажмите на карточку, чтобы изменить её; остальное — по правой кнопке. Перетаскивайте карточку вверх или вниз, чтобы поменять порядок, или на путь или адаптер, чтобы переподключить.</translation>
+    </message>
+    <message>
+        <source>From list...</source>
+        <translation>Из списка…</translation>
+    </message>
+    <message>
+        <source>Add apps to this card...</source>
+        <translation>Добавить приложения на эту карточку…</translation>
+    </message>
+    <message>
+        <source>Add sites to this card...</source>
+        <translation>Добавить сайты на эту карточку…</translation>
+    </message>
+    <message>
+        <source>Move to</source>
+        <translation>Переместить в</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>Новая карточка</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Убрать</translation>
+    </message>
+    <message>
+        <source>Turn off</source>
+        <translation>Выключить</translation>
+    </message>
+    <message>
+        <source>Turn on</source>
+        <translation>Включить</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Вверх</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20093,6 +20153,109 @@ Add a card, or click one to change it. You can also drag its dot onto a way or a
     <message>
         <source>Not connected</source>
         <translation>Не подключён</translation>
+    </message>
+    <message>
+        <source>Add apps or sites</source>
+        <translation>Добавить приложения или сайты</translation>
+    </message>
+    <message>
+        <source>whatever the system prefers</source>
+        <translation>на выбор системы</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficAddDialog</name>
+    <message>
+        <source>Add to Traffic Map</source>
+        <translation>Добавить на карту трафика</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>Приложения</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>Сайты</translation>
+    </message>
+    <message>
+        <source>Add typed</source>
+        <translation>Добавить введённое</translation>
+    </message>
+    <message>
+        <source>Choose file...</source>
+        <translation>Выбрать файл…</translation>
+    </message>
+    <message>
+        <source>Add to:</source>
+        <translation>Добавить в:</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>Напрямую</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Блокировать</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Автоматически</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>Включите режим Tun: игры и подобные приложения игнорируют системный прокси, поэтому их карточки работают только с Tun.</translation>
+    </message>
+    <message>
+        <source>Apply now (reconnects)</source>
+        <translation>Применить сейчас (переподключение)</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>Search, or type a program name and press Enter</source>
+        <translation>Найдите или введите имя программы и нажмите Enter</translation>
+    </message>
+    <message>
+        <source>Search, or type a site and press Enter</source>
+        <translation>Найдите или введите сайт и нажмите Enter</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>Новая карточка</translation>
+    </message>
+    <message>
+        <source>on card &quot;%1&quot;</source>
+        <translation>на карточке «%1»</translation>
+    </message>
+    <message>
+        <source>used by %1</source>
+        <translation>использует %1</translation>
+    </message>
+    <message>
+        <source>Connected now</source>
+        <translation>Подключено сейчас</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*)</source>
+        <translation>Программы (*.exe);;Все файлы (*)</translation>
+    </message>
+    <message>
+        <source>Applications (*.app);;All files (*)</source>
+        <translation>Приложения (*.app);;Все файлы (*)</translation>
+    </message>
+    <message>
+        <source>Choose a program</source>
+        <translation>Выберите программу</translation>
+    </message>
+    <message>
+        <source>Add (%1)</source>
+        <translation>Добавить (%1)</translation>
     </message>
 </context>
 </TS>

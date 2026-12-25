@@ -11508,6 +11508,18 @@ Error: %2</source>
         <source>Traffic Map</source>
         <translation>نقشهٔ ترافیک</translation>
     </message>
+    <message>
+        <source>Add app %1...</source>
+        <translation>افزودن برنامهٔ %1…</translation>
+    </message>
+    <message>
+        <source>Add site %1...</source>
+        <translation>افزودن سایت %1…</translation>
+    </message>
+    <message>
+        <source>Added to Traffic Map</source>
+        <translation>به نقشهٔ ترافیک اضافه شد</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -19834,6 +19846,54 @@ Add a card, or click one to change it. You can also drag its dot onto a way or a
         <source>Virtual</source>
         <translation>مجازی</translation>
     </message>
+    <message>
+        <source>Undo</source>
+        <translation>برگرداندن</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Click a card to change it, right-click for everything else. Drag a card up or down to reorder it, or onto a way or an adapter to rewire it.</source>
+        <translation>سایت‌ها یا برنامه‌های دلخواه را از وی‌پی‌ان یا بیرون از آن رد کنید و کارت‌شبکهٔ هرکدام را انتخاب کنید.
+
+برای تغییر کارت روی آن کلیک کنید و برای بقیهٔ کارها راست‌کلیک کنید. کارت را بالا و پایین بکشید تا ترتیبش عوض شود، یا روی یک مسیر یا کارت‌شبکه رها کنید.</translation>
+    </message>
+    <message>
+        <source>From list...</source>
+        <translation>از فهرست…</translation>
+    </message>
+    <message>
+        <source>Add apps to this card...</source>
+        <translation>افزودن برنامه به این کارت…</translation>
+    </message>
+    <message>
+        <source>Add sites to this card...</source>
+        <translation>افزودن سایت به این کارت…</translation>
+    </message>
+    <message>
+        <source>Move to</source>
+        <translation>انتقال به</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>کارت تازه</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Turn off</source>
+        <translation>خاموش کردن</translation>
+    </message>
+    <message>
+        <source>Turn on</source>
+        <translation>روشن کردن</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>بالا بردن</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -19904,6 +19964,109 @@ Add a card, or click one to change it. You can also drag its dot onto a way or a
     <message>
         <source>Not connected</source>
         <translation>متصل نیست</translation>
+    </message>
+    <message>
+        <source>Add apps or sites</source>
+        <translation>افزودن برنامه یا سایت</translation>
+    </message>
+    <message>
+        <source>whatever the system prefers</source>
+        <translation>هرچه سیستم ترجیح دهد</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficAddDialog</name>
+    <message>
+        <source>Add to Traffic Map</source>
+        <translation>افزودن به نقشهٔ ترافیک</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>سایت‌ها</translation>
+    </message>
+    <message>
+        <source>Add typed</source>
+        <translation>افزودن نوشته</translation>
+    </message>
+    <message>
+        <source>Choose file...</source>
+        <translation>انتخاب فایل…</translation>
+    </message>
+    <message>
+        <source>Add to:</source>
+        <translation>افزودن به:</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>وی‌پی‌ان</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>مستقیم</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>مسدود</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>خودکار</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>حالت Tun را روشن کنید: برنامه‌هایی مثل بازی‌ها پراکسی سیستم را نادیده می‌گیرند و کارتشان فقط با Tun کار می‌کند.</translation>
+    </message>
+    <message>
+        <source>Apply now (reconnects)</source>
+        <translation>همین حالا اعمال شود (اتصال دوباره)</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Search, or type a program name and press Enter</source>
+        <translation>جست‌وجو کنید، یا نام برنامه را بنویسید و Enter بزنید</translation>
+    </message>
+    <message>
+        <source>Search, or type a site and press Enter</source>
+        <translation>جست‌وجو کنید، یا نشانی سایت را بنویسید و Enter بزنید</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>کارت تازه</translation>
+    </message>
+    <message>
+        <source>on card &quot;%1&quot;</source>
+        <translation>روی کارت «%1»</translation>
+    </message>
+    <message>
+        <source>used by %1</source>
+        <translation>استفاده‌شده توسط %1</translation>
+    </message>
+    <message>
+        <source>Connected now</source>
+        <translation>الان متصل</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*)</source>
+        <translation>برنامه‌ها (*.exe);;همهٔ فایل‌ها (*)</translation>
+    </message>
+    <message>
+        <source>Applications (*.app);;All files (*)</source>
+        <translation>برنامه‌ها (*.app);;همهٔ فایل‌ها (*)</translation>
+    </message>
+    <message>
+        <source>Choose a program</source>
+        <translation>انتخاب برنامه</translation>
+    </message>
+    <message>
+        <source>Add (%1)</source>
+        <translation>افزودن (%1)</translation>
     </message>
 </context>
 </TS>

@@ -1,6 +1,8 @@
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include "include/ui/mainwindow.h"
+#include "include/ui/split/TrafficAddDialog.h"
+#include "include/ui/split/TrafficMapPage.h"
 #include "include/api/RPC.h"
 #include "include/configs/outbounds/chain.h"
 #include "include/configs/outbounds/custom.h"
@@ -24,6 +26,7 @@
 
 #include <algorithm>
 #include <array>
+#include <optional>
 
 #include <QHostAddress>
 
@@ -905,6 +908,25 @@ void MainWindow::onConnectionContextMenu(const QPoint& pos)
 
     menu.setToolTipsVisible(true);
 
+    // Like the route targets: the menu only notes the choice, the dialog opens once it has closed.
+    std::optional<std::pair<Configs::Split::Match, QString>> mapped;
+    auto addMapActions = [&](const QString& host, const QString& program, const QString& path) {
+        if (!pageTraffic || (host.isEmpty() && program.isEmpty())) return;
+        auto* map = menu.addMenu(tr("Traffic Map"));
+        const auto offer = [&](const QString& label, Configs::Split::Match kind, const QString& value) {
+            connect(map->addAction(label), &QAction::triggered, this, [&mapped, kind, value] { mapped = {kind, value}; });
+        };
+        if (!program.isEmpty())
+            offer(tr("Add app %1...").arg(program), Configs::Split::Match::Apps, TrafficAddDialog::ProgramValue(program, path));
+        const QString site = Configs::Split::NormalizeSite(host);
+        if (!site.isEmpty())
+        {
+            const QString base = Configs::Split::BaseDomain(site);
+            offer(tr("Add site %1...").arg(base), Configs::Split::Match::Sites, base);
+            if (base != site) offer(tr("Add site %1...").arg(site), Configs::Split::Match::Sites, site);
+        }
+    };
+
     const QString process = connectionsModel->processNameAt(sourceIndex);
     const QStringList ids = connectionsModel->connectionIdsAt(sourceIndex);
     if (const auto* meta = connectionsModel->metaAt(sourceIndex))
@@ -944,6 +966,7 @@ void MainWindow::onConnectionContextMenu(const QPoint& pos)
 
         if (!host.isEmpty()) addCopyAction(tr("Copy destination (%1)").arg(host), host);
         if (!process.isEmpty()) addCopyAction(tr("Copy process name (%1)").arg(process), process);
+        addMapActions(host, process, meta->processPath);
 
         menu.addSeparator();
         if (!ids.isEmpty())
@@ -956,6 +979,8 @@ void MainWindow::onConnectionContextMenu(const QPoint& pos)
             targets << RouteTarget{ tr("Process %1").arg(process), "processName:" + process };
             addRouteSection();
             addCopyAction(tr("Copy process name"), process);
+            const auto* group = connectionsModel->groupAt(sourceIndex.row());
+            addMapActions({}, process, group != nullptr ? group->processPath : QString());
         }
 
         menu.addSeparator();
@@ -971,4 +996,9 @@ void MainWindow::onConnectionContextMenu(const QPoint& pos)
     menu.exec(globalPos);
     if (pickedAction) showTargetsDialog(pickedAction);
     else if (pickedServer) showTargetsDialog(nullptr);
+    else if (mapped)
+    {
+        auto* map = static_cast<TrafficMapPage*>(pageTraffic);
+        if (map->openAdd(mapped->first, {mapped->second})) showTip(tr("Added to Traffic Map"));
+    }
 }

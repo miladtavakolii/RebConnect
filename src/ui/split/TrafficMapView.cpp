@@ -4,6 +4,8 @@
 #include "include/ui/utils/ShellColors.h"
 
 #include <QApplication>
+#include <QContextMenuEvent>
+#include <QKeyEvent>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
@@ -15,7 +17,7 @@ using Configs::Split::Rule;
 
 namespace {
     constexpr qreal kMargin = 18, kHeader = 26, kGap = 14;
-    constexpr qreal kRuleH = 66, kLaneH = 56, kAdapterH = 66;
+    constexpr qreal kRuleH = 66, kLaneH = 56, kAdapterH = 66, kAddH = 40;
     // Column widths and the gap between columns stretch between these as the window allows.
     constexpr qreal kRuleMin = 168, kRuleMax = 290;
     constexpr qreal kLaneMin = 146, kLaneMax = 220;
@@ -62,6 +64,7 @@ namespace {
 
 TrafficMapView::TrafficMapView(QWidget *parent) : QWidget(parent) {
     setMouseTracking(true);
+    setFocusPolicy(Qt::ClickFocus);
     setLayoutDirection(Qt::LeftToRight);
     // Narrower than this scrolls sideways: text is never shrunk to fit.
     setMinimumWidth(qCeil(kContentMin + 2 * kMargin));
@@ -93,6 +96,8 @@ void TrafficMapView::relayout() {
     m_ruleBoxes.clear();
     qreal y = kMargin + kHeader;
     for (int i = 0; i < m_rules.size(); ++i, y += kRuleH + kGap) m_ruleBoxes << QRectF(x1, y, ruleW, kRuleH);
+    m_addBox = QRectF(x1, y, ruleW, kAddH);
+    y += kAddH + kGap;
     m_restBox = QRectF(x1, y, ruleW, kRuleH);
 
     m_lanes.clear();
@@ -213,12 +218,20 @@ void TrafficMapView::paintEvent(QPaintEvent *) {
         card(p, box, c.surface, i == m_selected ? c.text : ShellColors::mix(c.border, color, 0.45), i == m_selected ? 2 : 1);
         icon(p, rule.match == Match::Apps ? "layout-dashboard" : "globe", color, box.topLeft() + QPointF(12, 14));
         text(p, {box.left() + 40, box.top() + 10, box.width() - 52, 22}, rule.name, live ? c.text : c.muted, 14, true);
-        const auto summary = rule.values.isEmpty() ? tr("Nothing added yet") : rule.values.join(QStringLiteral(", "));
+        QStringList shown;
+        for (const auto &value : rule.values) shown << Configs::Split::DisplayValue(value);
+        const auto summary = shown.isEmpty() ? tr("Nothing added yet") : shown.join(QStringLiteral(", "));
         text(p, {box.left() + 40, box.top() + 34, box.width() - 52, 20}, rule.enabled ? summary : tr("Off · %1").arg(summary), c.muted, 12);
         p.setPen(QPen(c.window, 2));
         p.setBrush(color);
         p.drawEllipse(port(box, true), 6, 6);
     }
+
+    p.setPen(QPen(c.border, 1.5, Qt::DashLine));
+    p.setBrush(c.window);
+    p.drawRoundedRect(m_addBox, 10, 10);
+    icon(p, "plus", c.muted, m_addBox.topLeft() + QPointF(12, 11));
+    text(p, {m_addBox.left() + 40, m_addBox.top(), m_addBox.width() - 48, kAddH}, tr("Add apps or sites"), c.muted, 13, true);
 
     card(p, m_restBox, c.window, c.border);
     icon(p, "layers", c.muted, m_restBox.topLeft() + QPointF(12, 14));
@@ -246,22 +259,46 @@ void TrafficMapView::paintEvent(QPaintEvent *) {
         icon(p, automatic ? "route" : m_adapters[i].wireless ? "wifi" : "network", connected ? c.text : pathColor(Path::Block),
              box.topLeft() + QPointF(12, 14));
         text(p, {box.left() + 40, box.top() + 10, box.width() - 50, 22}, automatic ? tr("Automatic") : m_adapters[i].name, c.text, 14, true);
-        const auto detail = automatic ? tr("whatever Windows prefers")
+        const auto detail = automatic ? tr("whatever the system prefers")
                             : connected ? QStringLiteral("%1 · %2").arg(m_adapters[i].kind, m_adapters[i].address)
                                         : tr("Not connected");
         text(p, {box.left() + 40, box.top() + 34, box.width() - 50, 20}, detail, c.muted, 12);
     }
 
-    if (m_dragging) {
+    if (m_dragging && reordering()) {
+        const int to = dropIndex();
+        const qreal lineY = (to < m_ruleBoxes.size() ? m_ruleBoxes[to].top() : m_addBox.top()) - kGap / 2;
+        p.setPen(QPen(c.accent, 3));
+        p.drawLine(QPointF(m_restBox.left(), lineY), QPointF(m_restBox.right(), lineY));
+        auto ghost = m_ruleBoxes[m_pressed].translated(0, m_dragTo.y() - logical(m_pressAt).y());
+        card(p, ghost, ShellColors::mix(c.surface, c.accent, 0.18), c.accent, 1.5);
+        text(p, {ghost.left() + 40, ghost.top(), ghost.width() - 52, ghost.height()}, m_rules[m_pressed].name, c.text, 14, true);
+    } else if (m_dragging) {
         p.setPen(QPen(c.accent, 2.5, Qt::DashLine));
         p.setBrush(Qt::NoBrush);
         p.drawPath(wire(port(m_ruleBoxes[m_pressed], true), m_dragTo));
     }
 }
 
+bool TrafficMapView::reordering() const {
+    return m_dragTo.x() <= m_restBox.right() + 12;
+}
+
+// The place the dragged card takes, counted before it is taken out.
+int TrafficMapView::dropIndex() const {
+    int to = 0;
+    while (to < m_ruleBoxes.size() && m_ruleBoxes[to].center().y() < m_dragTo.y()) ++to;
+    return to;
+}
+
 void TrafficMapView::mousePressEvent(QMouseEvent *event) {
     if (event->button() != Qt::LeftButton) return;
     m_pressAt = event->position();
+    if (m_addBox.contains(logical(m_pressAt))) {
+        m_pressed = -1;
+        emit menuRequested(-1, event->globalPosition().toPoint());
+        return;
+    }
     m_pressed = ruleAt(logical(m_pressAt));
     m_selected = m_pressed;
     update();
@@ -273,20 +310,30 @@ void TrafficMapView::mouseMoveEvent(QMouseEvent *event) {
         if (!m_dragging && (event->position() - m_pressAt).manhattanLength() < QApplication::startDragDistance()) return;
         m_dragging = true;
         m_dragTo = logical(event->position());
+        setCursor(Qt::ClosedHandCursor);
         update();
         return;
     }
-    setCursor(ruleAt(logical(event->position())) >= 0 ? Qt::PointingHandCursor : Qt::ArrowCursor);
+    const auto at = logical(event->position());
+    setCursor(ruleAt(at) >= 0 ? Qt::OpenHandCursor : m_addBox.contains(at) ? Qt::PointingHandCursor : Qt::ArrowCursor);
 }
 
 void TrafficMapView::mouseReleaseEvent(QMouseEvent *event) {
     const int index = m_pressed;
     const bool dragged = m_dragging;
+    m_dragTo = logical(event->position());
     m_pressed = -1;
     m_dragging = false;
+    setCursor(Qt::ArrowCursor);
     update();
     if (!dragged || index < 0 || index >= m_rules.size()) return;
-    const auto at = logical(event->position());
+    if (reordering()) {
+        int to = dropIndex();
+        if (to > index) --to;
+        if (to != index) emit ruleMoved(index, to);
+        return;
+    }
+    const auto at = m_dragTo;
     for (const auto &lane : std::as_const(m_lanes)) {
         if (lane.box.contains(at)) {
             emit ruleRewired(index, lane.path, lane.adapter);
@@ -299,4 +346,30 @@ void TrafficMapView::mouseReleaseEvent(QMouseEvent *event) {
         emit ruleRewired(index, path, i < m_adapters.size() ? m_adapters[i].name : QString());
         return;
     }
+}
+
+void TrafficMapView::mouseDoubleClickEvent(QMouseEvent *event) {
+    if (event->button() != Qt::LeftButton) return;
+    if (const int index = ruleAt(logical(event->position())); index >= 0) {
+        m_pressed = -1;
+        emit ruleActivated(index);
+    }
+}
+
+void TrafficMapView::contextMenuEvent(QContextMenuEvent *event) {
+    const int index = ruleAt(logical(event->pos()));
+    if (index >= 0) {
+        m_selected = index;
+        update();
+        emit ruleClicked(index);
+    }
+    emit menuRequested(index, event->globalPos());
+}
+
+void TrafficMapView::keyPressEvent(QKeyEvent *event) {
+    if ((event->key() == Qt::Key_Delete || event->key() == Qt::Key_Backspace) && m_selected >= 0) {
+        emit ruleRemoveRequested(m_selected);
+        return;
+    }
+    QWidget::keyPressEvent(event);
 }

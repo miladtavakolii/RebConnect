@@ -22,6 +22,16 @@ public:
     // Name: process_name. Path: process_path. Folder: a process_path_regex covering the app's install folder.
     enum class Match { Name, Path, Folder };
 
+    struct Running {
+        QString name;
+        QString path;
+        QString status;
+        bool connectedNow = false;
+    };
+
+    // The programs the dialog would list, without system ones. Blocks on the core: call off the UI thread.
+    static QList<Running> RunningPrograms();
+
     // allowed: the kinds the caller takes, the first one preselected.
     ProcessPicker(QWidget* parent, const QList<Match>& allowed);
 

@@ -27,6 +27,11 @@ public:
 
 signals:
     void ruleClicked(int index);
+    void ruleActivated(int index);
+    void ruleMoved(int from, int to);
+    void ruleRemoveRequested(int index);
+    // index -1: asked on the empty canvas or the "add" card.
+    void menuRequested(int index, const QPoint &globalPos);
     // The user dragged a rule's wire onto a lane or an adapter.
     void ruleRewired(int index, Configs::Split::Path path, const QString &adapter);
 
@@ -36,6 +41,9 @@ protected:
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
+    void mouseDoubleClickEvent(QMouseEvent *event) override;
+    void contextMenuEvent(QContextMenuEvent *event) override;
+    void keyPressEvent(QKeyEvent *event) override;
 
 private:
     struct Lane {
@@ -49,6 +57,9 @@ private:
     [[nodiscard]] QPointF logical(const QPointF &pos) const;
     [[nodiscard]] QPointF port(const QRectF &box, bool right) const;
     [[nodiscard]] int ruleAt(const QPointF &point) const;
+    // While a card is dragged inside its own column it changes place; anywhere else it is being wired.
+    [[nodiscard]] bool reordering() const;
+    [[nodiscard]] int dropIndex() const;
 
     QList<Configs::Split::Rule> m_rules;
     QList<TrafficAdapter> m_adapters;
@@ -57,6 +68,7 @@ private:
 
     QList<QRectF> m_ruleBoxes;
     QRectF m_restBox;
+    QRectF m_addBox;
     QList<Lane> m_lanes;
     // Same order as m_adapters, then "automatic" last.
     QList<QRectF> m_adapterBoxes;

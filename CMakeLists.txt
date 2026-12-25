@@ -701,6 +701,8 @@ set(PROJECT_SOURCES
         src/configs/generate_route.cpp
         src/configs/SplitRouting.cpp
         include/configs/SplitRouting.h
+        src/ui/split/TrafficAddDialog.cpp
+        include/ui/split/TrafficAddDialog.h
         src/ui/split/TrafficMapPage.cpp
         include/ui/split/TrafficMapPage.h
         src/ui/split/TrafficMapView.cpp

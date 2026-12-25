@@ -1,7 +1,7 @@
 #include "include/ui/split/TrafficMapPage.h"
 
 #include "include/global/Configs.hpp"
-#include "include/ui/setting/ProcessPicker.h"
+#include "include/ui/split/TrafficAddDialog.h"
 #include "include/ui/utils/LucideIcon.h"
 #include "include/ui/utils/ShellColors.h"
 
@@ -30,7 +30,7 @@ using Configs::Split::Path;
 using Configs::Split::Rule;
 
 #ifdef Q_OS_WIN
-#define EXAMPLE_PROGRAM "game.exe"
+#define EXAMPLE_PROGRAM "chrome.exe"
 #else
 #define EXAMPLE_PROGRAM "firefox"
 #endif
@@ -84,9 +84,13 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
     m_enabled = new QCheckBox(tr("Enabled"), this);
     header->addWidget(m_enabled);
     header->addStretch(1);
+    m_undo = button(tr("Undo"), "history", this);
+    m_undo->setShortcut(QKeySequence::Undo);
+    m_undo->setEnabled(false);
     auto *addSites = button(tr("Add sites"), "globe", this);
     auto *addApps = button(tr("Add apps"), "layout-dashboard", this);
     m_apply = button(tr("Apply"), "check", this);
+    header->addWidget(m_undo);
     header->addWidget(addSites);
     header->addWidget(addApps);
     header->addWidget(m_apply);
@@ -115,7 +119,7 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
     auto *sideLayout = new QVBoxLayout(side);
 
     m_emptyPanel = new QLabel(tr("Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.\n\n"
-                                 "Add a card, or click one to change it. You can also drag its dot onto a way or an adapter."),
+                                 "Click a card to change it, right-click for everything else. Drag a card up or down to reorder it, or onto a way or an adapter to rewire it."),
                               side);
     static_cast<QLabel *>(m_emptyPanel)->setWordWrap(true);
     static_cast<QLabel *>(m_emptyPanel)->setAlignment(Qt::AlignTop);
@@ -139,7 +143,7 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
     m_valueInput = new QLineEdit(m_panel);
     form->addWidget(m_valueInput);
     auto *valueButtons = new QHBoxLayout;
-    m_pick = button(tr("Choose apps..."), "list", m_panel);
+    m_pick = button(tr("From list..."), "list", m_panel);
     auto *removeValue = button(tr("Remove selected"), "x", m_panel);
     valueButtons->addWidget(m_pick);
     valueButtons->addWidget(removeValue);
@@ -202,28 +206,18 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
         Configs::dataManager->settingsRepo->netsplit_enabled = on;
         commit();
     });
-    connect(m_apply, &QPushButton::clicked, this, [this] {
-        m_dirty = false;
-        refresh();
-        emit applyRequested();
-    });
-    connect(addSites, &QPushButton::clicked, this, [this] { addRule({tr("Sites"), true, Match::Sites, {}, Path::Vpn, {}}); });
-    connect(addApps, &QPushButton::clicked, this, [this, addApps] {
-        QMenu menu(this);
-        menu.addAction(tr("Empty card"), this, [this] { addRule({tr("Apps"), true, Match::Apps, {}, Path::Direct, {}}); });
-#ifdef Q_OS_WIN
-        menu.addAction(QStringLiteral("Valorant"), this, [this] {
-            addRule({QStringLiteral("Valorant"), true, Match::Apps,
-                     {QStringLiteral("VALORANT-Win64-Shipping.exe"), QStringLiteral("VALORANT.exe"), QStringLiteral("RiotClientServices.exe")},
-                     Path::Direct, {}});
-        });
-#endif
-        menu.exec(addApps->mapToGlobal(QPoint(0, addApps->height())));
-    });
+    connect(m_apply, &QPushButton::clicked, this, &TrafficMapPage::apply);
+    connect(m_undo, &QPushButton::clicked, this, &TrafficMapPage::undo);
+    connect(addSites, &QPushButton::clicked, this, [this] { openAdd(Match::Sites); });
+    connect(addApps, &QPushButton::clicked, this, [this] { openAdd(Match::Apps); });
+    connect(m_view, &TrafficMapView::menuRequested, this, &TrafficMapPage::showMenu);
+    connect(m_view, &TrafficMapView::ruleMoved, this, &TrafficMapPage::moveRule);
+    connect(m_view, &TrafficMapView::ruleRemoveRequested, this, &TrafficMapPage::removeRule);
+    connect(m_view, &TrafficMapView::ruleActivated, this, [this](int index) { openAdd(m_rules[index].match, {}, index); });
     connect(m_name, &QLineEdit::textEdited, this, [this](const QString &text) {
         if (auto *rule = current()) {
             rule->name = text;
-            commit();
+            commit(false);
         }
     });
     connect(m_ruleEnabled, &QCheckBox::toggled, this, [this](bool on) {
@@ -237,14 +231,12 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
         m_valueInput->clear();
     });
     connect(m_pick, &QPushButton::clicked, this, [this] {
-        const int index = m_current;
-        const auto picked = ProcessPicker::Pick(this, {ProcessPicker::Match::Name, ProcessPicker::Match::Path, ProcessPicker::Match::Folder});
-        if (index == m_current) addValues(picked);
+        if (auto *rule = current()) openAdd(rule->match, {}, m_current);
     });
     connect(removeValue, &QPushButton::clicked, this, [this] {
         auto *rule = current();
         if (!rule) return;
-        for (auto *item : m_values->selectedItems()) rule->values.removeAll(item->text());
+        for (auto *item : m_values->selectedItems()) rule->values.removeAll(item->data(Qt::UserRole).toString());
         commit();
     });
     connect(m_path, &QButtonGroup::idClicked, this, [this](int id) {
@@ -259,21 +251,9 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
             commit();
         }
     });
-    const auto move = [this](int step) {
-        const int to = m_current + step;
-        if (!current() || to < 0 || to >= m_rules.size()) return;
-        m_rules.swapItemsAt(m_current, to);
-        m_current = to;
-        commit();
-    };
-    connect(up, &QPushButton::clicked, this, [move] { move(-1); });
-    connect(down, &QPushButton::clicked, this, [move] { move(1); });
-    connect(remove, &QPushButton::clicked, this, [this] {
-        if (!current()) return;
-        m_rules.removeAt(m_current);
-        m_current = -1;
-        commit();
-    });
+    connect(up, &QPushButton::clicked, this, [this] { moveRule(m_current, m_current - 1); });
+    connect(down, &QPushButton::clicked, this, [this] { moveRule(m_current, m_current + 1); });
+    connect(remove, &QPushButton::clicked, this, [this] { removeRule(m_current); });
 
     reload();
 }
@@ -329,30 +309,140 @@ Rule *TrafficMapPage::current() {
     return m_current >= 0 && m_current < m_rules.size() ? &m_rules[m_current] : nullptr;
 }
 
-void TrafficMapPage::addRule(Rule rule) {
-    auto &settings = *Configs::dataManager->settingsRepo;
-    // The first card turns the map on, or adding it would change nothing.
-    if (m_rules.isEmpty()) settings.netsplit_enabled = true;
-    m_rules.append(std::move(rule));
-    m_current = m_rules.size() - 1;
+bool TrafficMapPage::openAdd(Match kind, const QStringList &preset, int card) {
+    reload();
+    const auto &settings = *Configs::dataManager->settingsRepo;
+    TrafficAddDialog dialog({kind, preset, card, m_vpnInfo().running, settings.spmode_vpn}, m_rules, m_adapters, window());
+    if (dialog.exec() != QDialog::Accepted) return false;
+    const auto addition = dialog.addition();
+    const bool applyNow = dialog.applyNow();
+    const int changed = Configs::Split::Add(m_rules, addition);
+    if (changed < 0) return false;
+    m_current = changed;
+    // Adding something to a map that is off would change nothing.
+    Configs::dataManager->settingsRepo->netsplit_enabled = true;
     commit();
-    m_valueInput->setFocus();
+    if (applyNow) apply();
+    return true;
 }
 
 void TrafficMapPage::addValues(const QStringList &values) {
-    auto *rule = current();
+    const auto *rule = current();
     if (!rule) return;
-    for (const auto &raw : values) {
-        const auto value = rule->match == Match::Sites ? Configs::Split::NormalizeSite(raw) : raw.trimmed();
-        if (!value.isEmpty() && !rule->values.contains(value)) rule->values << value;
-    }
+    const int changed = Configs::Split::Add(m_rules, {rule->match, values, m_current, {}, rule->path, rule->adapter});
+    if (changed < 0) return;
+    m_current = changed;
     commit();
 }
 
-void TrafficMapPage::commit() {
+void TrafficMapPage::moveRule(int from, int to) {
+    if (from < 0 || from >= m_rules.size() || to < 0 || to >= m_rules.size()) return;
+    m_rules.move(from, to);
+    m_current = to;
+    commit();
+}
+
+void TrafficMapPage::removeRule(int index) {
+    if (index < 0 || index >= m_rules.size()) return;
+    m_rules.removeAt(index);
+    m_current = -1;
+    commit();
+}
+
+void TrafficMapPage::undo() {
+    if (m_history.isEmpty()) return;
+    m_rules = Configs::Split::Parse(m_history.takeLast());
+    if (m_current >= m_rules.size()) m_current = -1;
+    commit(false);
+}
+
+void TrafficMapPage::apply() {
+    m_dirty = false;
+    refresh();
+    emit applyRequested();
+}
+
+// Everything a card can do, without leaving the map.
+void TrafficMapPage::showMenu(int index, const QPoint &globalPos) {
+    QMenu menu(this);
+    if (index < 0 || index >= m_rules.size()) {
+        menu.addAction(tr("Add apps"), this, [this] { openAdd(Match::Apps); });
+        menu.addAction(tr("Add sites"), this, [this] { openAdd(Match::Sites); });
+        menu.exec(globalPos);
+        return;
+    }
+    const Rule rule = m_rules[index];
+    const bool apps = rule.match == Match::Apps;
+    menu.addAction(apps ? tr("Add apps to this card...") : tr("Add sites to this card..."), this,
+                   [this, index, rule] { openAdd(rule.match, {}, index); });
+
+    auto *travel = menu.addMenu(tr("How it travels"));
+    const std::pair<Path, QString> choices[] = {{Path::Vpn, tr("VPN")}, {Path::Direct, tr("Direct")}, {Path::Block, tr("Block")}};
+    for (const auto &[path, text] : choices) {
+        auto *action = travel->addAction(text, this, [this, index, path = path] {
+            m_rules[index].path = path;
+            commit();
+        });
+        action->setCheckable(true);
+        action->setChecked(rule.path == path);
+    }
+
+    auto *leaves = menu.addMenu(tr("Leaves through"));
+    leaves->setEnabled(rule.path != Path::Block);
+    const auto adapterAction = [&](const QString &label, const QString &name) {
+        auto *action = leaves->addAction(label, this, [this, index, name] {
+            m_rules[index].adapter = name;
+            commit();
+        });
+        action->setCheckable(true);
+        action->setChecked(rule.adapter == name);
+    };
+    adapterAction(tr("Automatic"), {});
+    for (const auto &adapter : std::as_const(m_adapters)) adapterAction(QStringLiteral("%1 (%2)").arg(adapter.name, adapter.kind), adapter.name);
+
+    if (!rule.values.isEmpty()) {
+        auto *items = menu.addMenu(apps ? tr("Apps") : tr("Sites and IP ranges"));
+        for (const auto &value : rule.values) {
+            auto *item = items->addMenu(Configs::Split::DisplayValue(value).replace(u'&', QLatin1String("&&")));
+            auto *moveTo = item->addMenu(tr("Move to"));
+            const auto moveValue = [this, rule, value](int target) {
+                const int changed = Configs::Split::Add(m_rules, {rule.match, {value}, target, {}, rule.path, rule.adapter});
+                if (changed >= 0) m_current = changed;
+                commit();
+            };
+            for (int i = 0; i < m_rules.size(); ++i) {
+                if (i != index && m_rules[i].match == rule.match)
+                    moveTo->addAction(m_rules[i].name, this, [moveValue, i] { moveValue(i); });
+            }
+            moveTo->addAction(tr("A new card"), this, [moveValue] { moveValue(-1); })->setEnabled(rule.values.size() > 1);
+            item->addAction(tr("Remove"), this, [this, index, value] {
+                m_rules[index].values.removeAll(value);
+                commit();
+            });
+        }
+    }
+
+    menu.addSeparator();
+    menu.addAction(rule.enabled ? tr("Turn off") : tr("Turn on"), this, [this, index] {
+        m_rules[index].enabled = !m_rules[index].enabled;
+        commit();
+    });
+    menu.addAction(tr("Move up"), this, [this, index] { moveRule(index, index - 1); })->setEnabled(index > 0);
+    menu.addAction(tr("Move down"), this, [this, index] { moveRule(index, index + 1); })->setEnabled(index + 1 < m_rules.size());
+    menu.addAction(tr("Delete card"), this, [this, index] { removeRule(index); });
+    menu.exec(globalPos);
+}
+
+void TrafficMapPage::commit(bool remember) {
     auto &settings = *Configs::dataManager->settingsRepo;
-    settings.netsplit_rules = Configs::Split::Serialize(m_rules);
+    const auto next = Configs::Split::Serialize(m_rules);
+    if (remember && next != settings.netsplit_rules) {
+        m_history << settings.netsplit_rules;
+        if (m_history.size() > 30) m_history.removeFirst();
+    }
+    settings.netsplit_rules = next;
     m_dirty = settings.Save() || m_dirty;
+    m_undo->setEnabled(!m_history.isEmpty());
     refresh();
 }
 
@@ -398,7 +488,11 @@ void TrafficMapPage::refreshInspector() {
     m_valuesTitle->setText(apps ? tr("Apps") : tr("Sites and IP ranges"));
     m_valueInput->setPlaceholderText(apps ? tr("%1, then Enter").arg(QStringLiteral(EXAMPLE_PROGRAM)) : tr("youtube.com, then Enter"));
     m_values->clear();
-    m_values->addItems(rule->values);
+    for (const auto &value : std::as_const(rule->values)) {
+        auto *item = new QListWidgetItem(Configs::Split::DisplayValue(value), m_values);
+        item->setData(Qt::UserRole, value);
+        item->setToolTip(value);
+    }
     m_pick->setVisible(apps);
     if (auto *b = m_path->button(int(rule->path))) b->setChecked(true);
     m_adapter->clear();

@@ -103,6 +103,57 @@ namespace Configs::Split {
         return host;
     }
 
+    int Add(QList<Rule> &rules, const Addition &addition) {
+        QStringList values;
+        for (const auto &raw : addition.values) {
+            const auto value = addition.match == Match::Sites ? NormalizeSite(raw) : raw.trimmed();
+            if (!value.isEmpty() && !values.contains(value, Qt::CaseInsensitive)) values << value;
+        }
+        if (values.isEmpty()) return -1;
+
+        int card = addition.card >= 0 && addition.card < rules.size() && rules[addition.card].match == addition.match ? addition.card : -1;
+        for (int i = int(rules.size()) - 1; i >= 0; --i) {
+            if (i == card || rules[i].match != addition.match) continue;
+            const auto moved = rules[i].values.removeIf([&](const QString &v) { return values.contains(v, Qt::CaseInsensitive); });
+            if (moved > 0 && rules[i].values.isEmpty()) {
+                rules.removeAt(i);
+                if (card > i) --card;
+            }
+        }
+
+        if (card < 0) {
+            auto name = addition.name.trimmed();
+            if (name.isEmpty()) {
+                name = DisplayValue(values.first());
+                if (values.size() > 1) name += QStringLiteral(" +%1").arg(values.size() - 1);
+            }
+            rules.append({name, true, addition.match, values, addition.path, addition.adapter});
+            return int(rules.size()) - 1;
+        }
+        for (const auto &value : std::as_const(values)) {
+            if (!rules[card].values.contains(value, Qt::CaseInsensitive)) rules[card].values << value;
+        }
+        return card;
+    }
+
+    QString BaseDomain(const QString &host) {
+        const auto lower = host.toLower();
+        if (!QHostAddress(lower).isNull()) return lower;
+        const auto labels = lower.split(u'.', Qt::SkipEmptyParts);
+        // "co.uk", "com.au", "ac.ir": a short label before a country code is part of the suffix.
+        const qsizetype n = labels.size();
+        const qsizetype keep = n > 2 && labels[n - 1].size() == 2 && labels[n - 2].size() <= 3 ? 3 : 2;
+        return n <= keep ? lower : QStringList(labels.mid(n - keep)).join(u'.');
+    }
+
+    QString DisplayValue(const QString &value) {
+        if (!value.startsWith(u'^')) return value;
+        auto folder = value.mid(1);
+        folder.remove(u'\\');
+        while (folder.endsWith(u'/')) folder.chop(1);
+        return folder.section(u'/', -1);
+    }
+
     Plan Build(const QList<Rule> &rules, const QJsonArray &outbounds, const QString &vpnTag) {
         Plan plan;
         QHash<QString, QString> directByAdapter;

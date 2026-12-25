@@ -442,6 +442,25 @@ private slots:
         QVERIFY(plan.rules[2].toObject().contains("ip_cidr") && plan.rules[2].toObject().contains("domain_suffix"));
     }
 
+    void split_addMovesValuesBetweenCards() {
+        using namespace Configs::Split;
+        QList<Rule> rules{{"old", true, Match::Sites, {"a.com"}, Path::Block, {}}, {"keep", true, Match::Sites, {"b.com"}, Path::Vpn, {}}};
+        QCOMPARE(Add(rules, {Match::Sites, {"https://A.com/x", "c.com"}, 1, {}, Path::Direct, {}}), 0);
+        QCOMPARE(rules.size(), 1);
+        QCOMPARE(rules[0].values, (QStringList{"b.com", "a.com", "c.com"}));
+        QCOMPARE(Add(rules, {Match::Apps, {"x.exe", "y.exe"}, -1, {}, Path::Direct, "Wi-Fi"}), 1);
+        QCOMPARE(rules[1].name, QStringLiteral("x.exe +1"));
+        QCOMPARE(Add(rules, {Match::Sites, {"  "}, -1, {}, Path::Direct, {}}), -1);
+    }
+
+    void split_namesAreShortened() {
+        using namespace Configs::Split;
+        QCOMPARE(BaseDomain("api.GitHub.com"), QStringLiteral("github.com"));
+        QCOMPARE(BaseDomain("news.bbc.co.uk"), QStringLiteral("bbc.co.uk"));
+        QCOMPARE(BaseDomain("10.1.2.3"), QStringLiteral("10.1.2.3"));
+        QCOMPARE(DisplayValue("^/Applications/Google Chrome\\.app/"), QStringLiteral("Google Chrome.app"));
+    }
+
     void split_appKindsGetARuleEach() {
         using namespace Configs::Split;
         const auto plan = Build({{"a", true, Match::Apps, {"firefox", "/usr/bin/curl", "^/Applications/Google Chrome\\.app/"}, Path::Block, {}}},

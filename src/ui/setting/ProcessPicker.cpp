@@ -319,6 +319,15 @@ private:
     QString needle;
 };
 
+QList<ProcessPicker::Running> ProcessPicker::RunningPrograms() {
+    QList<Running> out;
+    for (const auto& program : processPickerCollect().programs) {
+        if (program.systemOnly()) continue;
+        out.append({program.name, program.path, processPickerStatus(program), program.connectedNow});
+    }
+    return out;
+}
+
 ProcessPicker::ProcessPicker(QWidget* parent, const QList<Match>& allowed) : ProcessPicker(parent, allowed, false) {}
 
 ProcessPicker::ProcessPicker(QWidget* parent, const QList<Match>& allowed, bool oneProgram) : QDialog(parent), chooseOne(oneProgram) {

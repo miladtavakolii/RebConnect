@@ -32,6 +32,8 @@ public:
 
     void reload();
     void selectRule(int index);
+    // The add dialog; card -1 makes a new one unless the user picks another there.
+    bool openAdd(Configs::Split::Match kind, const QStringList &preset = {}, int card = -1);
 
 signals:
     // Restart the running profile so the map takes effect.
@@ -43,9 +45,14 @@ protected:
     void resizeEvent(QResizeEvent *event) override;
 
 private:
-    void addRule(Configs::Split::Rule rule);
     void addValues(const QStringList &values);
-    void commit();
+    void showMenu(int index, const QPoint &globalPos);
+    void moveRule(int from, int to);
+    void removeRule(int index);
+    void undo();
+    void apply();
+    // remember: false for keystrokes, so undo steps over a whole rename.
+    void commit(bool remember = true);
     void refresh();
     void refreshInspector();
     void placeInspector();
@@ -58,6 +65,8 @@ private:
     int m_current = -1;
     bool m_dirty = false;
     bool m_loading = false;
+    QStringList m_history;
+    QPushButton *m_undo;
 
     TrafficMapView *m_view;
     QBoxLayout *m_body;

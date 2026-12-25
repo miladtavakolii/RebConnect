@@ -11521,6 +11521,18 @@ Error: %2</source>
         <source>Traffic Map</source>
         <translation>流量地图</translation>
     </message>
+    <message>
+        <source>Add app %1...</source>
+        <translation>添加应用 %1…</translation>
+    </message>
+    <message>
+        <source>Add site %1...</source>
+        <translation>添加网站 %1…</translation>
+    </message>
+    <message>
+        <source>Added to Traffic Map</source>
+        <translation>已添加到流量地图</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -19865,6 +19877,54 @@ Add a card, or click one to change it. You can also drag its dot onto a way or a
         <source>Virtual</source>
         <translation>虚拟</translation>
     </message>
+    <message>
+        <source>Undo</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Click a card to change it, right-click for everything else. Drag a card up or down to reorder it, or onto a way or an adapter to rewire it.</source>
+        <translation>让选定的网站或应用走 VPN 或绕过 VPN，并为每一项选择网络适配器。
+
+单击卡片进行修改，右键查看更多操作。上下拖动卡片可调整顺序，拖到某条路径或适配器上可重新连线。</translation>
+    </message>
+    <message>
+        <source>From list...</source>
+        <translation>从列表中…</translation>
+    </message>
+    <message>
+        <source>Add apps to this card...</source>
+        <translation>向此卡片添加应用…</translation>
+    </message>
+    <message>
+        <source>Add sites to this card...</source>
+        <translation>向此卡片添加网站…</translation>
+    </message>
+    <message>
+        <source>Move to</source>
+        <translation>移动到</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>新卡片</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Turn off</source>
+        <translation>停用</translation>
+    </message>
+    <message>
+        <source>Turn on</source>
+        <translation>启用</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>上移</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -19935,6 +19995,109 @@ Add a card, or click one to change it. You can also drag its dot onto a way or a
     <message>
         <source>Not connected</source>
         <translation>未连接</translation>
+    </message>
+    <message>
+        <source>Add apps or sites</source>
+        <translation>添加应用或网站</translation>
+    </message>
+    <message>
+        <source>whatever the system prefers</source>
+        <translation>由系统决定</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficAddDialog</name>
+    <message>
+        <source>Add to Traffic Map</source>
+        <translation>添加到流量地图</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>网站</translation>
+    </message>
+    <message>
+        <source>Add typed</source>
+        <translation>添加输入内容</translation>
+    </message>
+    <message>
+        <source>Choose file...</source>
+        <translation>选择文件…</translation>
+    </message>
+    <message>
+        <source>Add to:</source>
+        <translation>添加到：</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>直连</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>阻止</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>请开启 Tun 模式：游戏等应用会忽略系统代理，它们的卡片只有在 Tun 下才生效。</translation>
+    </message>
+    <message>
+        <source>Apply now (reconnects)</source>
+        <translation>立即应用（会重新连接）</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Search, or type a program name and press Enter</source>
+        <translation>搜索，或输入程序名后按回车</translation>
+    </message>
+    <message>
+        <source>Search, or type a site and press Enter</source>
+        <translation>搜索，或输入网站后按回车</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>新卡片</translation>
+    </message>
+    <message>
+        <source>on card &quot;%1&quot;</source>
+        <translation>在卡片“%1”上</translation>
+    </message>
+    <message>
+        <source>used by %1</source>
+        <translation>使用者：%1</translation>
+    </message>
+    <message>
+        <source>Connected now</source>
+        <translation>当前已连接</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*)</source>
+        <translation>程序 (*.exe);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Applications (*.app);;All files (*)</source>
+        <translation>应用程序 (*.app);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Choose a program</source>
+        <translation>选择程序</translation>
+    </message>
+    <message>
+        <source>Add (%1)</source>
+        <translation>添加 (%1)</translation>
     </message>
 </context>
 </TS>
