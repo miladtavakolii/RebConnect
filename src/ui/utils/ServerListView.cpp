@@ -383,6 +383,10 @@ QRect ServerItemDelegate::refreshButtonRect(const QRect &content) {
     return QRect(content.right() - 58, content.center().y() - 12, 24, 24);
 }
 
+QRect ServerItemDelegate::updateButtonRect(const QRect &content) {
+    return QRect(content.right() - 84, content.center().y() - 12, 24, 24);
+}
+
 QRect ServerItemDelegate::infoButtonRect(const QRect &content) {
     return QRect(content.right() - 32, content.center().y() - 12, 24, 24);
 }
@@ -421,7 +425,9 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
         const int textLeft = r.left() + 34;
         const bool picker = option.widget != nullptr && option.widget->property("picker").toBool();
         const bool isSubscription = !picker && index.data(ServerListModel::IsSubscriptionRole).toBool();
-        const int textRight = (isSubscription ? refreshButtonRect(r) : infoButtonRect(r)).left() - 6;
+        // Headers: update (subscriptions only), test every config, details. A picker has just its test button.
+        const QRect firstButton = picker ? infoButtonRect(r) : isSubscription ? updateButtonRect(r) : refreshButtonRect(r);
+        const int textRight = firstButton.left() - 6;
         drawTitleAndSubtitle(p, base, textLeft, textRight, r.top() + 9, r.top() + 29,
                              index.data(ServerListModel::ExpiredRole).toBool() ? pal.color(QPalette::BrightText) : text, muted,
                              index.data(Qt::DisplayRole).toString(), index.data(ServerListModel::SubtitleRole).toString());
@@ -432,7 +438,7 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
             // A plain group (Default, or one made by hand) has nothing to update from.
         } else if (listView != nullptr && listView->updatingAngle(index, &angle)) {
             // Updating: the icon turns and takes the accent colour so it is clear something is happening.
-            const QRect box = refreshButtonRect(r);
+            const QRect box = updateButtonRect(r);
             p->save();
             p->translate(box.center().x() + 1, box.center().y() + 1);
             p->rotate(angle);
@@ -440,8 +446,9 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
             drawLucide(p, QStringLiteral("refresh-cw"), box, QColor(0x0A, 0x84, 0xFF), 15);
             p->restore();
         } else {
-            drawLucide(p, QStringLiteral("refresh-cw"), refreshButtonRect(r), muted, 15);
+            drawLucide(p, QStringLiteral("refresh-cw"), updateButtonRect(r), muted, 15);
         }
+        if (!picker) drawLucide(p, QStringLiteral("zap"), refreshButtonRect(r), muted, 15);
         const bool announcement = !picker && index.data(ServerListModel::AnnouncementUnseenRole).toBool();
         const QRect infoBox = infoButtonRect(r);
         drawLucide(p, picker ? QStringLiteral("zap") : QStringLiteral("info"), infoBox, announcement ? QColor(0x0A, 0x84, 0xFF) : muted, 15);
@@ -620,8 +627,12 @@ void ServerListView::mousePressEvent(QMouseEvent *event) {
     if (ServerListModel::isGroup(idx)) {
         const QRect content = rect.adjusted(0, kGroupGap, 0, 0);
         if (!property("picker").toBool() && idx.data(ServerListModel::IsSubscriptionRole).toBool() &&
-            ServerItemDelegate::refreshButtonRect(content).contains(event->pos())) {
+            ServerItemDelegate::updateButtonRect(content).contains(event->pos())) {
             emit groupRefreshClicked(gid);
+            return;
+        }
+        if (!property("picker").toBool() && ServerItemDelegate::refreshButtonRect(content).contains(event->pos())) {
+            emit groupTestClicked(gid);
             return;
         }
         if (ServerItemDelegate::infoButtonRect(content).contains(event->pos())) {

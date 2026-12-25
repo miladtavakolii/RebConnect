@@ -66,6 +66,13 @@ void MainWindow::setupServerList() {
         const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
         if (group && !group->url.isEmpty()) ui->menu_update_subscription->trigger();
     });
+    connect(serverList, &ServerListView::groupTestClicked, this, [this](int gid) {
+        // Every config of the group, also those a search is hiding.
+        const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
+        if (!group) return;
+        const auto ids = group->Profiles();
+        if (!ids.isEmpty()) runUrlTestsWithExit(ids);
+    });
     connect(serverList, &ServerListView::groupInfoClicked, this, [this](int gid) {
         selectGroupInList(gid);
         const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);

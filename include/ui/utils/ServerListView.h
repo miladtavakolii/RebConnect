@@ -80,6 +80,8 @@ public:
 
     // Hit areas inside a row's rect.
     static QRect refreshButtonRect(const QRect &row);
+    // Left of the test button, on subscription headers.
+    static QRect updateButtonRect(const QRect &row);
     static QRect infoButtonRect(const QRect &row);
 };
 
@@ -99,6 +101,7 @@ public:
 
 signals:
     void groupRefreshClicked(int gid);
+    void groupTestClicked(int gid);
     void groupInfoClicked(int gid);
     void groupToggled(int gid, bool expanded);
     void profileInfoClicked(int gid, int profileId);
