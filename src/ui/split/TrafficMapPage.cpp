@@ -1,6 +1,8 @@
 #include "include/ui/split/TrafficMapPage.h"
 
 #include "include/global/Configs.hpp"
+#include "include/api/RPC.h"
+#include "include/stats/connections/connectionLister.hpp"
 #include "include/ui/split/TrafficAddDialog.h"
 #include "include/ui/utils/LucideIcon.h"
 #include "include/ui/utils/ShellColors.h"
@@ -9,6 +11,7 @@
 #include <QButtonGroup>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QDateTime>
 #include <QFrame>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -16,6 +19,7 @@
 #include <QListWidget>
 #include <QMenu>
 #include <QNetworkInterface>
+#include <QPointer>
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QScrollArea>
@@ -83,6 +87,12 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
     header->addSpacing(12);
     m_enabled = new QCheckBox(tr("Enabled"), this);
     header->addWidget(m_enabled);
+    header->addSpacing(8);
+    m_balance = new QCheckBox(tr("Load balance"), this);
+    m_balance->setToolTip(tr("Connections take turns over the chosen adapters, in Tun and system proxy mode. One connection stays on one adapter, so the speeds add up when there are several: browsing, downloads in parts, torrents."));
+    header->addWidget(m_balance);
+    m_balancePick = button(tr("Adapters..."), "network", this);
+    header->addWidget(m_balancePick);
     header->addStretch(1);
     m_undo = button(tr("Undo"), "history", this);
     m_undo->setShortcut(QKeySequence::Undo);
@@ -194,6 +204,35 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
         }
     });
 
+    m_live = new QTimer(this);
+    m_live->setInterval(1500);
+    connect(m_live, &QTimer::timeout, this, &TrafficMapPage::pollFlows);
+    connect(m_balance, &QCheckBox::toggled, this, [this](bool on) {
+        if (m_loading) return;
+        auto &settings = *Configs::dataManager->settingsRepo;
+        settings.netsplit_balance = on;
+        // First time: the real network cards, leaving out what virtual machines and VPN clients add.
+        if (on && balanceAdapters().isEmpty()) {
+            QStringList physical;
+            const QRegularExpression virtualName(QStringLiteral("vmware|virtualbox|loopback|bluetooth|tap|virtual|warp|wireguard"),
+                                                 QRegularExpression::CaseInsensitiveOption);
+            for (const auto &adapter : std::as_const(m_adapters)) {
+                if (adapter.kind != tr("Virtual") && !adapter.name.contains(virtualName)) physical << adapter.name;
+            }
+            settings.netsplit_balance_adapters = physical.join(u'\n');
+        }
+        m_dirty = settings.Save() || m_dirty;
+        refresh();
+    });
+    connect(m_balancePick, &QPushButton::clicked, this, &TrafficMapPage::showBalanceMenu);
+    connect(m_view, &TrafficMapView::programClicked, this, [this](const QString &program, const QString &path, const QPoint &at) {
+        if (program.isEmpty()) return;
+        QMenu menu(this);
+        menu.addAction(tr("Add %1 to a card...").arg(program), this, [this, program, path] {
+            openAdd(Match::Apps, {TrafficAddDialog::ProgramValue(program, path)});
+        });
+        menu.exec(at);
+    });
     connect(m_view, &TrafficMapView::ruleClicked, this, &TrafficMapPage::selectRule);
     connect(m_view, &TrafficMapView::ruleRewired, this, [this](int index, Path path, const QString &adapter) {
         m_rules[index].path = path;
@@ -276,11 +315,14 @@ void TrafficMapPage::showEvent(QShowEvent *event) {
     QWidget::showEvent(event);
     reload();
     m_poll->start();
+    m_live->start();
+    pollFlows();
 }
 
 void TrafficMapPage::hideEvent(QHideEvent *event) {
     QWidget::hideEvent(event);
     m_poll->stop();
+    m_live->stop();
 }
 
 void TrafficMapPage::resizeEvent(QResizeEvent *event) {
@@ -461,7 +503,13 @@ void TrafficMapPage::refresh() {
         const bool known = std::any_of(adapters.cbegin(), adapters.cend(), [&](const TrafficAdapter &a) { return a.name == rule.adapter; });
         if (!rule.adapter.isEmpty() && !known) adapters.append({rule.adapter, {}, {}, false, false});
     }
-    m_view->setData(m_rules, adapters, vpn.name, settings.netsplit_enabled);
+    const auto shared = balanceAdapters();
+    m_loading = true;
+    m_balance->setChecked(settings.netsplit_balance);
+    m_loading = false;
+    m_balancePick->setVisible(settings.netsplit_balance);
+    m_view->setData({m_rules, adapters, vpn.name, settings.netsplit_enabled, vpn.running,
+                     settings.netsplit_balance && shared.size() > 1 ? shared : QStringList()});
     m_view->select(m_current);
 
     QStringList notices;
@@ -470,8 +518,15 @@ void TrafficMapPage::refresh() {
         notices << tr("Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.");
     if (!vpn.pinnable && used([](const Rule &r) { return r.path == Path::Vpn && !r.adapter.isEmpty(); }))
         notices << tr("This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.");
+    if (settings.netsplit_balance) {
+        const auto up = std::count_if(shared.cbegin(), shared.cend(), [this](const QString &name) {
+            return std::any_of(m_adapters.cbegin(), m_adapters.cend(), [&](const TrafficAdapter &a) { return a.name == name; });
+        });
+        if (up < 2) notices << tr("Load balancing needs two connected adapters. Choose them with the Adapters button.");
+        else if (!vpn.pinnable) notices << tr("This profile cannot use two adapters at once: only direct traffic is shared.");
+    }
     m_notice->setText(notices.join(u'\n'));
-    m_notice->setVisible(!notices.isEmpty() && settings.netsplit_enabled);
+    m_notice->setVisible(!notices.isEmpty() && (settings.netsplit_enabled || settings.netsplit_balance));
     refreshInspector();
 }
 
@@ -504,6 +559,89 @@ void TrafficMapPage::refreshInspector() {
     m_adapter->setCurrentIndex(m_adapter->findData(rule->adapter));
     m_adapter->setEnabled(rule->path != Path::Block);
     m_loading = false;
+}
+
+QStringList TrafficMapPage::balanceAdapters() {
+    return Configs::dataManager->settingsRepo->netsplit_balance_adapters.split(u'\n', Qt::SkipEmptyParts);
+}
+
+void TrafficMapPage::showBalanceMenu() {
+    QMenu menu(this);
+    auto chosen = balanceAdapters();
+    QStringList names = chosen;
+    for (const auto &adapter : std::as_const(m_adapters)) {
+        if (!names.contains(adapter.name)) names << adapter.name;
+    }
+    for (const auto &name : std::as_const(names)) {
+        auto *action = menu.addAction(name);
+        action->setCheckable(true);
+        action->setChecked(chosen.contains(name));
+        connect(action, &QAction::toggled, this, [this, name](bool on) {
+            auto next = balanceAdapters();
+            next.removeAll(name);
+            if (on) next << name;
+            auto &settings = *Configs::dataManager->settingsRepo;
+            settings.netsplit_balance_adapters = next.join(u'\n');
+            m_dirty = settings.Save() || m_dirty;
+            refresh();
+        });
+    }
+    menu.exec(m_balancePick->mapToGlobal(QPoint(0, m_balancePick->height())));
+}
+
+void TrafficMapPage::pollFlows() {
+    if (m_polling) return;
+    if (!m_vpnInfo().running || API::defaultClient == nullptr || !API::defaultClient->IsConnected()) {
+        m_bytes.clear();
+        m_view->setFlows({});
+        return;
+    }
+    m_polling = true;
+    const QPointer<TrafficMapPage> self(this);
+    runOnNewThread([self] {
+        const auto reply = API::defaultClient->QueryConnections();
+        runOnUiThread([self, reply] {
+            if (!self) return;
+            self->m_polling = false;
+            const auto now = QDateTime::currentMSecsSinceEpoch();
+            const auto elapsed = self->m_polledAt > 0 ? now - self->m_polledAt : 0;
+            self->m_polledAt = now;
+            const auto &settings = *Configs::dataManager->settingsRepo;
+            QHash<QString, qint64> bytes;
+            QHash<QString, TrafficFlow> flows;
+            for (const auto &conn : reply.active) {
+                if (conn.protocol.value_or("") == "dns") continue;
+                // The end of the chain is what really carried it: a load-balanced group hands over to one member.
+                const auto tag = QString::fromStdString(conn.chain.empty() ? conn.outbound.value_or("") : conn.chain.front());
+                const auto base = Configs::Split::TagBase(tag);
+                const auto id = QString::fromStdString(conn.id.value_or(""));
+                const qint64 total = conn.upload.value_or(0) + conn.download.value_or(0);
+                bytes.insert(id, total);
+
+                TrafficFlow flow;
+                flow.path = base == QLatin1String("direct") ? Path::Direct : base == QLatin1String("block") ? Path::Block : Path::Vpn;
+                flow.adapter = Configs::Split::TagAdapter(tag);
+                flow.program = QString::fromStdString(conn.process.value_or(""));
+                flow.programPath = QString::fromStdString(conn.process_path.value_or(""));
+                auto host = QString::fromStdString(conn.domain.value_or(""));
+                if (host.isEmpty()) host = Stats::EndpointHost(QString::fromStdString(conn.dest.value_or("")));
+                if (settings.netsplit_enabled) flow.card = Configs::Split::MatchCard(self->m_rules, flow.program, flow.programPath, host);
+
+                const auto key = QStringLiteral("%1|%2|%3|%4").arg(flow.card).arg(flow.program).arg(int(flow.path)).arg(flow.adapter);
+                auto &sum = flows[key];
+                flow.connections = sum.connections + 1;
+                flow.speed = sum.speed;
+                if (elapsed > 0 && self->m_bytes.contains(id)) flow.speed += qMax<qint64>(0, total - self->m_bytes.value(id)) * 1000 / elapsed;
+                sum = flow;
+            }
+            self->m_bytes = bytes;
+            auto keys = flows.keys();
+            keys.sort();
+            QList<TrafficFlow> list;
+            for (const auto &key : std::as_const(keys)) list << flows.value(key);
+            self->m_view->setFlows(list);
+        });
+    });
 }
 
 QList<TrafficAdapter> TrafficMapPage::systemAdapters() {

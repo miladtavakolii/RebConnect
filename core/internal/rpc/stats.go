@@ -3,6 +3,7 @@ package rpc
 import (
 	"context"
 	"log"
+	"strings"
 
 	"RebCore/gen"
 
@@ -43,5 +44,16 @@ func (s *server) QueryStats(ctx context.Context, in *gen.EmptyReq) (out *gen.Que
 			}
 		}
 	}
+	foldAdapters(out.Ups)
+	foldAdapters(out.Downs)
 	return
+}
+
+// The copies of an outbound that each leave through one adapter are tagged "base@adapter"; their traffic is the base's.
+func foldAdapters(totals map[string]int64) {
+	for tag, bytes := range totals {
+		if base, _, found := strings.Cut(tag, "@"); found {
+			totals[base] += bytes
+		}
+	}
 }

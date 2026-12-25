@@ -14017,6 +14017,10 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <source>Traffic map: &quot;%1&quot; uses the VPN, but this kind of profile cannot be tied to one adapter.</source>
         <translation>خريطة الحركة: «%1» تستخدم VPN، لكن لا يمكن ربط هذا النوع من ملفات التعريف بمحوّل واحد.</translation>
     </message>
+    <message>
+        <source>Load balancing: this kind of profile cannot use two adapters at once, so only direct traffic is shared.</source>
+        <translation>موازنة الحمل: لا يمكن لهذا النوع من الملفات استخدام محوّلين معاً، لذا تُوزَّع الحركة المباشرة فقط.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -20320,6 +20324,30 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Move up</source>
         <translation>نقل لأعلى</translation>
     </message>
+    <message>
+        <source>Load balance</source>
+        <translation>موازنة الحمل</translation>
+    </message>
+    <message>
+        <source>Connections take turns over the chosen adapters, in Tun and system proxy mode. One connection stays on one adapter, so the speeds add up when there are several: browsing, downloads in parts, torrents.</source>
+        <translation>تتوزع الاتصالات بالتناوب على المحوّلات المختارة في وضعي Tun ووكيل النظام. يبقى الاتصال الواحد على محوّل واحد، لذا تُجمع السرعات عند وجود عدة اتصالات: التصفح والتنزيل المجزّأ والتورنت.</translation>
+    </message>
+    <message>
+        <source>Adapters...</source>
+        <translation>المحوّلات…</translation>
+    </message>
+    <message>
+        <source>Add %1 to a card...</source>
+        <translation>إضافة %1 إلى بطاقة…</translation>
+    </message>
+    <message>
+        <source>Load balancing needs two connected adapters. Choose them with the Adapters button.</source>
+        <translation>تحتاج موازنة الحمل إلى محوّلين متصلين. اخترهما بزر المحوّلات.</translation>
+    </message>
+    <message>
+        <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
+        <translation>لا يمكن لهذا الملف استخدام محوّلين معاً: تُوزَّع الحركة المباشرة فقط.</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20398,6 +20426,26 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>whatever the system prefers</source>
         <translation>ما يفضّله النظام</translation>
+    </message>
+    <message>
+        <source>Happening now</source>
+        <translation>يحدث الآن</translation>
+    </message>
+    <message>
+        <source>No open connections</source>
+        <translation>لا توجد اتصالات مفتوحة</translation>
+    </message>
+    <message>
+        <source>All of it is on your cards</source>
+        <translation>كلها ضمن بطاقاتك</translation>
+    </message>
+    <message>
+        <source>Unknown program</source>
+        <translation>برنامج غير معروف</translation>
+    </message>
+    <message>
+        <source>%1 · connections: %2</source>
+        <translation>%1 · الاتصالات: %2</translation>
     </message>
 </context>
 <context>

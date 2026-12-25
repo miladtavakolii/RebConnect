@@ -14,14 +14,38 @@ struct TrafficAdapter {
     bool operator==(const TrafficAdapter &) const = default;
 };
 
-// The graph: rules on the left, the way they travel in the middle, the adapter they leave by on the right.
+// Traffic the core is carrying right now: one program, one way, one adapter.
+struct TrafficFlow {
+    // The card that claims it, or -1.
+    int card = -1;
+    QString program; // empty when the core could not tell
+    QString programPath;
+    Configs::Split::Path path = Configs::Split::Path::Direct;
+    QString adapter; // empty when the system chose it
+    int connections = 0;
+    qint64 speed = 0; // bytes per second, both directions
+};
+
+// The graph: what sends traffic on the left, the way it travels in the middle, the adapter it leaves by on the right.
+// Only what is configured or actually happening is drawn.
 class TrafficMapView : public QWidget {
     Q_OBJECT
 
 public:
+    struct State {
+        QList<Configs::Split::Rule> rules;
+        QList<TrafficAdapter> adapters;
+        QString vpnName;
+        bool enabled = true;
+        bool running = false;
+        // Adapters taking turns; empty when load balancing is off.
+        QStringList balanced;
+    };
+
     explicit TrafficMapView(QWidget *parent = nullptr);
 
-    void setData(const QList<Configs::Split::Rule> &rules, const QList<TrafficAdapter> &adapters, const QString &vpnName, bool enabled);
+    void setData(const State &state);
+    void setFlows(const QList<TrafficFlow> &flows);
     void select(int index);
     [[nodiscard]] QSize sizeHint() const override;
 
@@ -32,6 +56,7 @@ signals:
     void ruleRemoveRequested(int index);
     // index -1: asked on the empty canvas or the "add" card.
     void menuRequested(int index, const QPoint &globalPos);
+    void programClicked(const QString &program, const QString &programPath, const QPoint &globalPos);
     // The user dragged a rule's wire onto a lane or an adapter.
     void ruleRewired(int index, Configs::Split::Path path, const QString &adapter);
 
@@ -50,6 +75,20 @@ private:
         Configs::Split::Path path;
         QString adapter;
         QRectF box;
+        qint64 speed = 0;
+    };
+    struct Program {
+        QString name;
+        QString path;
+        int connections = 0;
+        qint64 speed = 0;
+        QList<TrafficFlow> flows;
+        QRectF box;
+    };
+    struct Exit {
+        QString name; // empty: the system's choice
+        QRectF box;
+        qint64 speed = 0;
     };
 
     void relayout();
@@ -57,21 +96,25 @@ private:
     [[nodiscard]] QPointF logical(const QPointF &pos) const;
     [[nodiscard]] QPointF port(const QRectF &box, bool right) const;
     [[nodiscard]] int ruleAt(const QPointF &point) const;
+    [[nodiscard]] int programAt(const QPointF &point) const;
+    [[nodiscard]] int laneIndex(Configs::Split::Path path, const QString &adapter) const;
+    [[nodiscard]] int exitIndex(const QString &adapter) const;
+    // What the system picks is known when there is only one adapter to pick.
+    [[nodiscard]] QString resolved(const QString &adapter) const;
     // While a card is dragged inside its own column it changes place; anywhere else it is being wired.
     [[nodiscard]] bool reordering() const;
     [[nodiscard]] int dropIndex() const;
 
-    QList<Configs::Split::Rule> m_rules;
-    QList<TrafficAdapter> m_adapters;
-    QString m_vpnName;
-    bool m_enabled = true;
+    State m_state;
+    QList<TrafficFlow> m_flows;
 
     QList<QRectF> m_ruleBoxes;
-    QRectF m_restBox;
     QRectF m_addBox;
+    QList<Program> m_programs;
+    qreal m_nowY = 0;
+    qreal m_columnRight = 0;
     QList<Lane> m_lanes;
-    // Same order as m_adapters, then "automatic" last.
-    QList<QRectF> m_adapterBoxes;
+    QList<Exit> m_exits;
     QSizeF m_size;
 
     int m_selected = -1;

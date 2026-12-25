@@ -347,6 +347,9 @@ namespace Configs {
         // Traffic Map: Configs::Split rules as JSON. Adapter names only mean something on this machine.
         bool netsplit_enabled = false;
         QString netsplit_rules = "";
+        // Load balancing over several adapters; the names are one per line.
+        bool netsplit_balance = false;
+        QString netsplit_balance_adapters = "";
         QStringList dial_inet4_bind_address_history = {};
         QStringList dial_inet6_bind_address_history = {};
     };

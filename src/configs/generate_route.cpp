@@ -484,10 +484,26 @@ namespace Configs {
 
             // The Traffic Map outranks the routing profile; only a real run has adapters worth binding.
             Split::Plan split;
-            if (ctx.policy.listeners && ctx.policy.fullRouting && settings.netsplit_enabled) {
+            QJsonArray routedRules = profileRules;
+            QString routedFinal = !routeChain->isRaw ? finalTag
+                                  : rawRouteObj.contains("final") ? rawRouteObj.value("final").toString() : QString(tags::proxy);
+            if (ctx.policy.listeners && ctx.policy.fullRouting && (settings.netsplit_enabled || settings.netsplit_balance)) {
                 auto outbounds = ctx.result->coreConfig["outbounds"].toArray();
-                split = Split::Build(Split::Parse(settings.netsplit_rules), outbounds, tags::proxy);
-                for (const auto &outbound : std::as_const(split.outbounds)) outbounds.append(outbound);
+                if (settings.netsplit_enabled) {
+                    split = Split::Build(Split::Parse(settings.netsplit_rules), outbounds, tags::proxy);
+                    for (const auto &outbound : std::as_const(split.outbounds)) outbounds.append(outbound);
+                }
+                if (settings.netsplit_balance) {
+                    // Cards first, then the profile's own rules, shared out in one go so the group is made once.
+                    QJsonArray all = split.rules;
+                    for (const auto &r : std::as_const(profileRules)) all.append(r);
+                    Split::Balance(settings.netsplit_balance_adapters.split(u'\n', Qt::SkipEmptyParts), tags::proxy,
+                                   outbounds, all, routedFinal, split.warnings);
+                    const auto cards = split.rules.size();
+                    split.rules = {};
+                    routedRules = {};
+                    for (qsizetype i = 0; i < all.size(); ++i) (i < cards ? split.rules : routedRules).append(all[i]);
+                }
                 ctx.result->coreConfig["outbounds"] = outbounds;
                 for (const auto &warning : std::as_const(split.warnings)) MW_show_log(warning);
             }
@@ -509,8 +525,10 @@ namespace Configs {
             appendIfSet(injected.dnsInReject, Kind::DnsInboundReject);
             for (const auto& r : std::as_const(split.rules)) append(r, Kind::SplitRule);
             const bool originsKnown = profileOrigins.size() == profileRules.size();
-            for (const auto& r : profileRules) routeRules.append(r);
+            // A rule Balance appended (keeps local networks off the turns) has no profile origin of its own.
+            for (qsizetype i = 0; i < profileRules.size(); ++i) routeRules.append(routedRules[i]);
             origins.append(profileOrigins);
+            for (qsizetype i = profileRules.size(); i < routedRules.size(); ++i) append(routedRules[i], Kind::SplitRule);
             for (const auto& r : vpnAuxRules) append(r, Kind::EndpointGate, r.toObject().value("outbound").toString());
             for (const auto& r : l3BridgeFinalRules) append(r, Kind::L3Bridge);
             // final still names the tunnel, but nothing may reach it unmatched.
@@ -523,11 +541,7 @@ namespace Configs {
             QJsonObject route = routeChain->isRaw ? rawRouteObj : QJsonObject{};
             route["rules"] = routeRules;
             route["rule_set"] = ruleSetArray;
-            if (routeChain->isRaw) {
-                if (!route.contains("final")) route["final"] = tags::proxy;
-            } else {
-                route["final"] = finalTag;
-            }
+            route["final"] = routedFinal;
             if (settings.enable_stats && !route.contains("find_process"))  route["find_process"] = true;
             if (split.needsProcessLookup) route["find_process"] = true;
             if (!route.contains("default_domain_resolver"))

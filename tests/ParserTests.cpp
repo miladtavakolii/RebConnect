@@ -461,6 +461,46 @@ private slots:
         QCOMPARE(DisplayValue("^/Applications/Google Chrome\\.app/"), QStringLiteral("Google Chrome.app"));
     }
 
+    void split_balanceSharesDirectAndProxy() {
+        using namespace Configs::Split;
+        QJsonArray outbounds{QJsonObject{{"tag", "proxy"}, {"type", "vmess"}, {"server", "a.com"}},
+                             QJsonObject{{"tag", "direct"}, {"type", "direct"}}};
+        QJsonArray rules{QJsonObject{{"ip_is_private", true}, {"action", "route"}, {"outbound", "direct"}},
+                         QJsonObject{{"domain", "b.ir"}, {"action", "route"}, {"outbound", "direct"}}};
+        QString final = "proxy";
+        QStringList warnings;
+        Balance({"Wi-Fi", "Ethernet"}, "proxy", outbounds, rules, final, warnings);
+        QCOMPARE(final, QStringLiteral("balance-vpn"));
+        QCOMPARE(rules[0].toObject()["outbound"].toString(), QStringLiteral("direct"));
+        QCOMPARE(rules[1].toObject()["outbound"].toString(), QStringLiteral("balance-direct"));
+        QCOMPARE(outbounds.size(), 2 + 2 + 2 + 2);
+        QVERIFY(warnings.isEmpty());
+        QCOMPARE(TagAdapter("proxy@Wi-Fi"), QStringLiteral("Wi-Fi"));
+        QCOMPARE(TagBase("proxy@Wi-Fi"), QStringLiteral("proxy"));
+
+        final = "direct";
+        rules = {};
+        QJsonArray plain{QJsonObject{{"tag", "proxy"}, {"type", "selector"}, {"outbounds", QJsonArray{"x"}}}};
+        Balance({"Wi-Fi", "Ethernet"}, "proxy", plain, rules, final, warnings);
+        QCOMPARE(final, QStringLiteral("balance-direct"));
+        QCOMPARE(rules.size(), 1);
+        final = "proxy";
+        Balance({"Wi-Fi", "Ethernet"}, "proxy", plain, rules, final, warnings);
+        QCOMPARE(final, QStringLiteral("proxy"));
+        QCOMPARE(warnings.size(), 1);
+    }
+
+    void split_connectionsFindTheirCard() {
+        using namespace Configs::Split;
+        const QList<Rule> rules{{"off", false, Match::Sites, {"a.com"}, Path::Vpn, {}},
+                                {"s", true, Match::Sites, {"a.com", "10.0.0.0/8"}, Path::Vpn, {}},
+                                {"p", true, Match::Apps, {"x.exe"}, Path::Direct, {}}};
+        QCOMPARE(MatchCard(rules, "y.exe", {}, "api.A.com"), 1);
+        QCOMPARE(MatchCard(rules, "y.exe", {}, "10.2.3.4"), 1);
+        QCOMPARE(MatchCard(rules, "X.exe", {}, "b.com"), 2);
+        QCOMPARE(MatchCard(rules, "y.exe", {}, "nota.com"), -1);
+    }
+
     void split_appKindsGetARuleEach() {
         using namespace Configs::Split;
         const auto plan = Build({{"a", true, Match::Apps, {"firefox", "/usr/bin/curl", "^/Applications/Google Chrome\\.app/"}, Path::Block, {}}},

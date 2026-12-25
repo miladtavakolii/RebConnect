@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QHash>
 #include <QWidget>
 
 #include <functional>
@@ -58,12 +59,23 @@ private:
     void placeInspector();
     [[nodiscard]] Configs::Split::Rule *current();
     static QList<TrafficAdapter> systemAdapters();
+    // Reads the core's open connections off the UI thread, then draws them.
+    void pollFlows();
+    void showBalanceMenu();
+    [[nodiscard]] static QStringList balanceAdapters();
 
     std::function<VpnInfo()> m_vpnInfo;
     QList<Configs::Split::Rule> m_rules;
     QList<TrafficAdapter> m_adapters;
     int m_current = -1;
     bool m_dirty = false;
+    bool m_polling = false;
+    // Bytes each connection had carried at the last poll, for its speed.
+    QHash<QString, qint64> m_bytes;
+    qint64 m_polledAt = 0;
+    QTimer *m_live;
+    QCheckBox *m_balance;
+    QPushButton *m_balancePick;
     bool m_loading = false;
     QStringList m_history;
     QPushButton *m_undo;

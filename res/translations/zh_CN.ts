@@ -13807,6 +13807,10 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <source>Traffic map: &quot;%1&quot; uses the VPN, but this kind of profile cannot be tied to one adapter.</source>
         <translation>流量地图：“%1”使用 VPN，但此类配置档无法绑定到单个网卡。</translation>
     </message>
+    <message>
+        <source>Load balancing: this kind of profile cannot use two adapters at once, so only direct traffic is shared.</source>
+        <translation>负载均衡：此类配置无法同时使用两个适配器，因此仅分担直连流量。</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -19925,6 +19929,30 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Move up</source>
         <translation>上移</translation>
     </message>
+    <message>
+        <source>Load balance</source>
+        <translation>负载均衡</translation>
+    </message>
+    <message>
+        <source>Connections take turns over the chosen adapters, in Tun and system proxy mode. One connection stays on one adapter, so the speeds add up when there are several: browsing, downloads in parts, torrents.</source>
+        <translation>在 Tun 和系统代理模式下，各个连接轮流使用所选适配器。单个连接固定在一个适配器上，因此只有存在多个连接时速度才会叠加：网页浏览、分段下载、BT。</translation>
+    </message>
+    <message>
+        <source>Adapters...</source>
+        <translation>适配器…</translation>
+    </message>
+    <message>
+        <source>Add %1 to a card...</source>
+        <translation>将 %1 添加到卡片…</translation>
+    </message>
+    <message>
+        <source>Load balancing needs two connected adapters. Choose them with the Adapters button.</source>
+        <translation>负载均衡需要两个已连接的适配器。请用“适配器”按钮选择。</translation>
+    </message>
+    <message>
+        <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
+        <translation>此配置无法同时使用两个适配器：仅直连流量会分担。</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20003,6 +20031,26 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>whatever the system prefers</source>
         <translation>由系统决定</translation>
+    </message>
+    <message>
+        <source>Happening now</source>
+        <translation>当前活动</translation>
+    </message>
+    <message>
+        <source>No open connections</source>
+        <translation>没有打开的连接</translation>
+    </message>
+    <message>
+        <source>All of it is on your cards</source>
+        <translation>全部都在您的卡片上</translation>
+    </message>
+    <message>
+        <source>Unknown program</source>
+        <translation>未知程序</translation>
+    </message>
+    <message>
+        <source>%1 · connections: %2</source>
+        <translation>%1 · 连接数：%2</translation>
     </message>
 </context>
 <context>

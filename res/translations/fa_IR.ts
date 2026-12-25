@@ -13792,6 +13792,10 @@ Deleted %5 Profiles:
         <source>Traffic map: &quot;%1&quot; uses the VPN, but this kind of profile cannot be tied to one adapter.</source>
         <translation>نقشهٔ ترافیک: «%1» از VPN استفاده می‌کند، ولی این نوع پروفایل را نمی‌توان به یک کارت شبکه محدود کرد.</translation>
     </message>
+    <message>
+        <source>Load balancing: this kind of profile cannot use two adapters at once, so only direct traffic is shared.</source>
+        <translation>لودبالانس: این نوع پروفایل نمی‌تواند هم‌زمان از دو کارت‌شبکه استفاده کند، پس فقط ترافیک مستقیم تقسیم می‌شود.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -19894,6 +19898,30 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Move up</source>
         <translation>بالا بردن</translation>
     </message>
+    <message>
+        <source>Load balance</source>
+        <translation>لودبالانس</translation>
+    </message>
+    <message>
+        <source>Connections take turns over the chosen adapters, in Tun and system proxy mode. One connection stays on one adapter, so the speeds add up when there are several: browsing, downloads in parts, torrents.</source>
+        <translation>اتصال‌ها در حالت Tun و پروکسی سیستم نوبتی بین کارت‌شبکه‌های انتخابی تقسیم می‌شوند. هر اتصال روی یک کارت می‌ماند، پس سرعت‌ها وقتی جمع می‌شوند که چند اتصال باز باشد: وب‌گردی، دانلود چندتکه، تورنت.</translation>
+    </message>
+    <message>
+        <source>Adapters...</source>
+        <translation>کارت‌شبکه‌ها…</translation>
+    </message>
+    <message>
+        <source>Add %1 to a card...</source>
+        <translation>افزودن %1 به کارت…</translation>
+    </message>
+    <message>
+        <source>Load balancing needs two connected adapters. Choose them with the Adapters button.</source>
+        <translation>لودبالانس به دو کارت‌شبکهٔ متصل نیاز دارد. با دکمهٔ «کارت‌شبکه‌ها» انتخابشان کنید.</translation>
+    </message>
+    <message>
+        <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
+        <translation>این پروفایل نمی‌تواند هم‌زمان از دو کارت‌شبکه استفاده کند: فقط ترافیک مستقیم تقسیم می‌شود.</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -19972,6 +20000,26 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>whatever the system prefers</source>
         <translation>هرچه سیستم ترجیح دهد</translation>
+    </message>
+    <message>
+        <source>Happening now</source>
+        <translation>همین حالا</translation>
+    </message>
+    <message>
+        <source>No open connections</source>
+        <translation>اتصال بازی نیست</translation>
+    </message>
+    <message>
+        <source>All of it is on your cards</source>
+        <translation>همه‌اش روی کارت‌های شماست</translation>
+    </message>
+    <message>
+        <source>Unknown program</source>
+        <translation>برنامهٔ ناشناس</translation>
+    </message>
+    <message>
+        <source>%1 · connections: %2</source>
+        <translation>%1 · اتصال‌ها: %2</translation>
     </message>
 </context>
 <context>

@@ -4,6 +4,7 @@
 #include <QHostAddress>
 #include <core/gen/libcore.pb.h>
 #include <include/api/RPC.h>
+#include "include/configs/SplitRouting.h"
 #include "include/database/DatabaseManager.h"
 #include "include/global/Utils.hpp"
 #include "include/stats/StatsSink.hpp"
@@ -125,7 +126,12 @@ namespace Stats
         c.network = QString::fromStdString(conn.network.value());
         c.outbound = QString::fromStdString(conn.outbound.value());
         c.outboundName = outboundNames.value(c.outbound);
-        if (c.outboundName.isEmpty()) c.outboundName = c.outbound;
+        if (c.outboundName.isEmpty()) {
+            // "proxy@Wi-Fi" is the profile behind "proxy", leaving through that adapter.
+            const auto adapter = Configs::Split::TagAdapter(c.outbound);
+            const auto base = Configs::Split::TagBase(c.outbound);
+            c.outboundName = adapter.isEmpty() ? c.outbound : QStringLiteral("%1 · %2").arg(outboundNames.value(base, base), adapter);
+        }
         c.process = QString::fromStdString(conn.process.value());
         c.processPath = QString::fromStdString(conn.process_path.value());
         c.protocol = QString::fromStdString(conn.protocol.value());

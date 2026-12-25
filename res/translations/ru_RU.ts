@@ -13891,6 +13891,10 @@ RebConnect продолжает попытки в фоне; перезапуск
         <source>Traffic map: &quot;%1&quot; uses the VPN, but this kind of profile cannot be tied to one adapter.</source>
         <translation>Карта трафика: «%1» использует VPN, но профиль этого типа нельзя привязать к одному адаптеру.</translation>
     </message>
+    <message>
+        <source>Load balancing: this kind of profile cannot use two adapters at once, so only direct traffic is shared.</source>
+        <translation>Балансировка: такой профиль не может использовать два адаптера сразу, поэтому распределяется только прямой трафик.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -20083,6 +20087,30 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Move up</source>
         <translation>Вверх</translation>
     </message>
+    <message>
+        <source>Load balance</source>
+        <translation>Балансировка</translation>
+    </message>
+    <message>
+        <source>Connections take turns over the chosen adapters, in Tun and system proxy mode. One connection stays on one adapter, so the speeds add up when there are several: browsing, downloads in parts, torrents.</source>
+        <translation>Соединения по очереди распределяются по выбранным адаптерам в режимах Tun и системного прокси. Одно соединение остаётся на одном адаптере, поэтому скорости складываются, когда соединений несколько: сайты, загрузка по частям, торренты.</translation>
+    </message>
+    <message>
+        <source>Adapters...</source>
+        <translation>Адаптеры…</translation>
+    </message>
+    <message>
+        <source>Add %1 to a card...</source>
+        <translation>Добавить %1 на карточку…</translation>
+    </message>
+    <message>
+        <source>Load balancing needs two connected adapters. Choose them with the Adapters button.</source>
+        <translation>Для балансировки нужны два подключённых адаптера. Выберите их кнопкой «Адаптеры».</translation>
+    </message>
+    <message>
+        <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
+        <translation>Этот профиль не может использовать два адаптера сразу: распределяется только прямой трафик.</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20161,6 +20189,26 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>whatever the system prefers</source>
         <translation>на выбор системы</translation>
+    </message>
+    <message>
+        <source>Happening now</source>
+        <translation>Прямо сейчас</translation>
+    </message>
+    <message>
+        <source>No open connections</source>
+        <translation>Нет открытых соединений</translation>
+    </message>
+    <message>
+        <source>All of it is on your cards</source>
+        <translation>Всё это на ваших карточках</translation>
+    </message>
+    <message>
+        <source>Unknown program</source>
+        <translation>Неизвестная программа</translation>
+    </message>
+    <message>
+        <source>%1 · connections: %2</source>
+        <translation>%1 · соединений: %2</translation>
     </message>
 </context>
 <context>
