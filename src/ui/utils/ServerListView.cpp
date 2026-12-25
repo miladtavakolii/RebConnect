@@ -419,7 +419,8 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
         drawLucide(p, open ? QStringLiteral("chevron-down") : QStringLiteral("chevron-right"), QRect(r.left() + 8, r.top(), 20, r.height()), muted);
 
         const int textLeft = r.left() + 34;
-        const bool isSubscription = index.data(ServerListModel::IsSubscriptionRole).toBool();
+        const bool picker = option.widget != nullptr && option.widget->property("picker").toBool();
+        const bool isSubscription = !picker && index.data(ServerListModel::IsSubscriptionRole).toBool();
         const int textRight = (isSubscription ? refreshButtonRect(r) : infoButtonRect(r)).left() - 6;
         drawTitleAndSubtitle(p, base, textLeft, textRight, r.top() + 9, r.top() + 29,
                              index.data(ServerListModel::ExpiredRole).toBool() ? pal.color(QPalette::BrightText) : text, muted,
@@ -441,9 +442,9 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
         } else {
             drawLucide(p, QStringLiteral("refresh-cw"), refreshButtonRect(r), muted, 15);
         }
-        const bool announcement = index.data(ServerListModel::AnnouncementUnseenRole).toBool();
+        const bool announcement = !picker && index.data(ServerListModel::AnnouncementUnseenRole).toBool();
         const QRect infoBox = infoButtonRect(r);
-        drawLucide(p, QStringLiteral("info"), infoBox, announcement ? QColor(0x0A, 0x84, 0xFF) : muted, 15);
+        drawLucide(p, picker ? QStringLiteral("zap") : QStringLiteral("info"), infoBox, announcement ? QColor(0x0A, 0x84, 0xFF) : muted, 15);
         if (announcement) {
             // A new announcement from the provider: a dot on the info button until the details are opened.
             p->setRenderHint(QPainter::Antialiasing, true);
@@ -523,7 +524,8 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
         p->setPen(lc);
         p->drawText(QRect(infoR.left() - latW - 2, r.top(), latW, r.height()), Qt::AlignRight | Qt::AlignVCenter, latency);
     }
-    drawLucide(p, QStringLiteral("info"), infoR, muted, 15);
+    const bool picking = option.widget != nullptr && option.widget->property("picker").toBool();
+    drawLucide(p, picking ? QStringLiteral("zap") : QStringLiteral("info"), infoR, muted, 15);
 
     if (!last) {
         p->setPen(QPen(line, 1));
@@ -614,7 +616,8 @@ void ServerListView::mousePressEvent(QMouseEvent *event) {
     const int gid = m->groupIdAt(idx);
     if (ServerListModel::isGroup(idx)) {
         const QRect content = rect.adjusted(0, kGroupGap, 0, 0);
-        if (idx.data(ServerListModel::IsSubscriptionRole).toBool() && ServerItemDelegate::refreshButtonRect(content).contains(event->pos())) {
+        if (!property("picker").toBool() && idx.data(ServerListModel::IsSubscriptionRole).toBool() &&
+            ServerItemDelegate::refreshButtonRect(content).contains(event->pos())) {
             emit groupRefreshClicked(gid);
             return;
         }

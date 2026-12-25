@@ -131,5 +131,6 @@ private:
     QPushButton *m_pick;
     QButtonGroup *m_path;
     QComboBox *m_adapter;
+    QLabel *m_leaves;
     QTimer *m_poll;
 };

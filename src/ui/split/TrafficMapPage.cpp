@@ -9,6 +9,11 @@
 #include "include/ui/utils/ShellColors.h"
 
 #include "include/database/ProfilesRepo.h"
+#include "include/database/GroupsRepo.h"
+#include "include/database/entities/Group.h"
+#include "include/engine/EngineHost.h"
+#include "include/ui/utils/ServerListView.h"
+#include <QItemSelectionModel>
 #include <QDialogButtonBox>
 #include <QDialog>
 #include <QApplication>
@@ -144,68 +149,123 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
     auto *side = new QWidget(m_side);
     auto *sideLayout = new QVBoxLayout(side);
 
-    m_emptyPanel = new QLabel(tr("Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.\n\n"
-                                 "Click a card to change it, right-click for everything else. Drag a card up or down to reorder it, or onto a way or an adapter to rewire it."),
-                              side);
-    static_cast<QLabel *>(m_emptyPanel)->setWordWrap(true);
-    static_cast<QLabel *>(m_emptyPanel)->setAlignment(Qt::AlignTop);
+    const auto colors = ShellColors::from(qApp->palette());
+    const auto muted = [&](const QString &text, QWidget *parent) {
+        auto *label = new QLabel(text, parent);
+        label->setWordWrap(true);
+        label->setStyleSheet(QStringLiteral("color:%1;").arg(ShellColors::mix(colors.window, colors.text, 0.66).name()));
+        return label;
+    };
+    const auto heading = [](const QString &text, QWidget *parent) {
+        auto *label = new QLabel(text, parent);
+        label->setStyleSheet(QStringLiteral("font-size:15px;font-weight:600;"));
+        label->setWordWrap(true);
+        return label;
+    };
+    const auto section = [&](QWidget *parent, QVBoxLayout *into, int stretch = 0) {
+        auto *frame = new QFrame(parent);
+        frame->setObjectName(QStringLiteral("trafficSection"));
+        frame->setStyleSheet(QStringLiteral("#trafficSection{background:%1;border:1px solid %2;border-radius:10px;}")
+                                 .arg(colors.surface.name(), colors.border.name()));
+        auto *inside = new QVBoxLayout(frame);
+        inside->setContentsMargins(10, 10, 10, 10);
+        inside->setSpacing(8);
+        into->addWidget(frame, stretch);
+        return inside;
+    };
+
+    // Nothing picked: what can be done from here.
+    m_emptyPanel = new QWidget(side);
+    auto *start = new QVBoxLayout(m_emptyPanel);
+    start->setContentsMargins(0, 0, 0, 0);
+    start->setSpacing(10);
+    start->addWidget(heading(tr("Quick start"), m_emptyPanel));
+    auto *quick = section(m_emptyPanel, start);
+    auto *startSites = button(tr("Send a site another way"), "globe", m_emptyPanel);
+    auto *startApps = button(tr("Send an app another way"), "layout-dashboard", m_emptyPanel);
+    auto *startLocation = button(tr("Add a second location"), "network", m_emptyPanel);
+    for (auto *b : {startSites, startApps, startLocation}) {
+        b->setMinimumHeight(36);
+        b->setStyleSheet(QStringLiteral("text-align:left;padding-left:10px;"));
+        quick->addWidget(b);
+    }
+    auto *how = section(m_emptyPanel, start);
+    how->addWidget(muted(tr("1. Click a program to see its connections."), m_emptyPanel));
+    how->addWidget(muted(tr("2. Drag a program or one connection onto a way, or press VPN, Direct or Block."), m_emptyPanel));
+    how->addWidget(muted(tr("3. Press Restart core when you are done."), m_emptyPanel));
+    start->addStretch(1);
     sideLayout->addWidget(m_emptyPanel, 1);
+    connect(startLocation, &QPushButton::clicked, this, &TrafficMapPage::addLocation);
+    connect(startSites, &QPushButton::clicked, this, [this] { openAdd(Match::Sites); });
+    connect(startApps, &QPushButton::clicked, this, [this] { openAdd(Match::Apps); });
 
     m_panel = new QWidget(side);
     auto *form = new QVBoxLayout(m_panel);
     form->setContentsMargins(0, 0, 0, 0);
-    form->addWidget(caption(tr("Name"), m_panel));
+    form->setSpacing(10);
+    auto *head = new QHBoxLayout;
+    head->addWidget(heading(tr("Card settings"), m_panel), 1);
+    auto *close = button({}, "x", m_panel);
+    close->setFlat(true);
+    close->setToolTip(tr("Close"));
+    connect(close, &QPushButton::clicked, this, [this] { selectRule(-1); });
+    head->addWidget(close);
+    form->addLayout(head);
+
+    auto *about = section(m_panel, form);
     m_name = new QLineEdit(m_panel);
-    form->addWidget(m_name);
+    m_name->setPlaceholderText(tr("Name"));
+    about->addWidget(m_name);
+    auto *state = new QHBoxLayout;
     m_ruleEnabled = new QCheckBox(tr("Use this card"), m_panel);
-    form->addWidget(m_ruleEnabled);
-
-    m_valuesTitle = caption({}, m_panel);
-    form->addWidget(m_valuesTitle);
-    m_values = new QListWidget(m_panel);
-    m_values->setSelectionMode(QAbstractItemView::ExtendedSelection);
-    m_values->setMinimumHeight(90);
-    form->addWidget(m_values, 1);
-    m_valueInput = new QLineEdit(m_panel);
-    form->addWidget(m_valueInput);
-    auto *valueButtons = new QHBoxLayout;
-    m_pick = button(tr("From list..."), "list", m_panel);
-    auto *removeValue = button(tr("Remove selected"), "x", m_panel);
-    valueButtons->addWidget(m_pick);
-    valueButtons->addWidget(removeValue);
-    form->addLayout(valueButtons);
-
-    form->addWidget(caption(tr("How it travels"), m_panel));
-    auto *paths = new QHBoxLayout;
-    paths->setSpacing(4);
-    m_path = new QButtonGroup(this);
-    const std::pair<Path, QString> choices[] = {{Path::Vpn, tr("VPN")}, {Path::Direct, tr("Direct")}, {Path::Block, tr("Block")}};
-    for (const auto &[path, text] : choices) {
-        auto *b = button(text, {}, m_panel);
-        b->setCheckable(true);
-        const auto c = ShellColors::from(qApp->palette());
-        b->setStyleSheet(QStringLiteral("QPushButton:checked{background:%1;color:white;border:1px solid %1;border-radius:6px;}")
-                             .arg(c.accent.darker(130).name()));
-        m_path->addButton(b, int(path));
-        paths->addWidget(b);
-    }
-    form->addLayout(paths);
-
-    form->addWidget(caption(tr("Leaves through"), m_panel));
-    m_adapter = new QComboBox(m_panel);
-    form->addWidget(m_adapter);
-
-    auto *actions = new QHBoxLayout;
+    state->addWidget(m_ruleEnabled, 1);
     auto *up = button(QStringLiteral("\u25B2"), {}, m_panel);
     up->setToolTip(tr("Move up: the upper card wins when two match"));
     auto *down = button(QStringLiteral("\u25BC"), {}, m_panel);
     down->setToolTip(tr("Move down"));
+    state->addWidget(up);
+    state->addWidget(down);
+    about->addLayout(state);
+
+    auto *what = section(m_panel, form, 1);
+    m_valuesTitle = caption({}, m_panel);
+    what->addWidget(m_valuesTitle);
+    m_values = new QListWidget(m_panel);
+    m_values->setSelectionMode(QAbstractItemView::NoSelection);
+    m_values->setMinimumHeight(90);
+    what->addWidget(m_values, 1);
+    m_valueInput = new QLineEdit(m_panel);
+    what->addWidget(m_valueInput);
+    m_pick = button(tr("From list..."), "list", m_panel);
+    what->addWidget(m_pick);
+
+    auto *way = section(m_panel, form);
+    way->addWidget(caption(tr("How it travels"), m_panel));
+    auto *paths = new QHBoxLayout;
+    paths->setSpacing(4);
+    m_path = new QButtonGroup(this);
+    // The map's own colours, so the panel and the wires say the same thing.
+    const std::tuple<Path, QString, const char *> choices[] = {
+        {Path::Vpn, tr("VPN"), "#3B82F6"}, {Path::Direct, tr("Direct"), "#22C55E"}, {Path::Block, tr("Block"), "#EF4444"}};
+    for (const auto &[path, text, color] : choices) {
+        auto *b = button(text, {}, m_panel);
+        b->setCheckable(true);
+        b->setMinimumHeight(34);
+        b->setStyleSheet(QStringLiteral("QPushButton{border:1px solid %2;border-radius:8px;}"
+                                        "QPushButton:checked{background:%1;color:white;border:1px solid %1;font-weight:600;}")
+                             .arg(QLatin1String(color), colors.border.name()));
+        m_path->addButton(b, int(path));
+        paths->addWidget(b);
+    }
+    way->addLayout(paths);
+    m_leaves = caption(tr("Leaves through"), m_panel);
+    way->addWidget(m_leaves);
+    m_adapter = new QComboBox(m_panel);
+    way->addWidget(m_adapter);
+
     auto *remove = button(tr("Delete card"), "trash-2", m_panel);
-    actions->addWidget(up);
-    actions->addWidget(down);
-    actions->addStretch(1);
-    actions->addWidget(remove);
-    form->addLayout(actions);
+    remove->setStyleSheet(QStringLiteral("QPushButton{color:#EF4444;border:1px solid #EF4444;border-radius:8px;padding:6px;}"));
+    form->addWidget(remove);
     sideLayout->addWidget(m_panel, 1);
     m_side->setWidget(side);
     body->addWidget(m_side);
@@ -304,12 +364,6 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
     connect(m_pick, &QPushButton::clicked, this, [this] {
         if (auto *rule = current()) openAdd(rule->match, {}, m_current);
     });
-    connect(removeValue, &QPushButton::clicked, this, [this] {
-        auto *rule = current();
-        if (!rule) return;
-        for (auto *item : m_values->selectedItems()) rule->values.removeAll(item->data(Qt::UserRole).toString());
-        commit();
-    });
     connect(m_path, &QButtonGroup::idClicked, this, [this](int id) {
         if (auto *rule = current()) {
             rule->path = Path(id);
@@ -375,7 +429,7 @@ void TrafficMapPage::placeInspector() {
     } else {
         m_side->setMinimumHeight(0);
         m_side->setMaximumHeight(QWIDGETSIZE_MAX);
-        m_side->setFixedWidth(width() < 1200 ? 270 : 320);
+        m_side->setFixedWidth(width() < 1200 ? 290 : 340);
         m_side->setVisible(true);
     }
 }
@@ -541,39 +595,98 @@ void TrafficMapPage::addLocation() {
     QDialog dialog(window());
     dialog.setWindowTitle(tr("Add location"));
     auto *layout = new QVBoxLayout(&dialog);
+    layout->setSpacing(8);
+
+    auto *top = new QHBoxLayout;
     auto *search = new QLineEdit(&dialog);
     search->setPlaceholderText(tr("Search your configs"));
-    auto *list = new QListWidget(&dialog);
-    for (const auto &[id, name] : Configs::dataManager->profilesRepo->GetAllProfileIDNameMapped()) {
-        auto *item = new QListWidgetItem(name, list);
-        item->setData(Qt::UserRole, id);
-    }
-    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
-    layout->addWidget(search);
-    layout->addWidget(list);
+    search->setClearButtonEnabled(true);
+    auto *pingAll = button(tr("Ping all"), "zap", &dialog);
+    top->addWidget(search, 1);
+    top->addWidget(pingAll);
+    layout->addLayout(top);
+
+    // The Home page's own list, so groups and configs look and read the same here.
+    auto *model = new ServerListModel(&dialog);
+    auto *list = new ServerListView;
+    list->setProperty("picker", true);
+    list->setModel(model);
+    list->setSelectionMode(QAbstractItemView::SingleSelection);
+    auto *scroll = new QScrollArea(&dialog);
+    scroll->setWidgetResizable(true);
+    scroll->setFrameShape(QFrame::NoFrame);
+    auto *holder = new QWidget(scroll);
+    auto *holderLayout = new QVBoxLayout(holder);
+    holderLayout->setContentsMargins(0, 0, 0, 0);
+    holderLayout->addWidget(list);
+    holderLayout->addStretch(1);
+    scroll->setWidget(holder);
+    layout->addWidget(scroll, 1);
+
+    auto *hint = new QLabel(tr("Press the lightning on a group or a config to measure its ping."), &dialog);
+    hint->setWordWrap(true);
+    hint->setEnabled(false);
+    layout->addWidget(hint);
+    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Cancel, &dialog);
+    auto *add = buttons->addButton(tr("Add location"), QDialogButtonBox::AcceptRole);
+    add->setEnabled(false);
     layout->addWidget(buttons);
-    connect(search, &QLineEdit::textChanged, list, [list](const QString &text) {
-        bool picked = false;
-        for (int i = 0; i < list->count(); ++i) {
-            auto *item = list->item(i);
-            const bool shown = item->text().contains(text.trimmed(), Qt::CaseInsensitive);
-            item->setHidden(!shown);
-            if (shown && !picked) {
-                list->setCurrentItem(item);
-                picked = true;
-            }
-        }
-        if (!picked) list->setCurrentItem(nullptr);
+
+    int chosen = -1;
+    QSet<int> open{Configs::dataManager->settingsRepo->current_group};
+    const auto reopen = [&] {
+        for (const int gid : std::as_const(open)) list->expandGroup(gid);
+    };
+    const auto ping = [](const QList<int> &ids) {
+        if (!ids.isEmpty()) Engine::host()->queueUrlTests(ids, {});
+    };
+    const auto groupIds = [](int gid) {
+        const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
+        return group ? group->Profiles() : QList<int>();
+    };
+    connect(list->selectionModel(), &QItemSelectionModel::selectionChanged, &dialog, [&] {
+        const auto rows = list->selectionModel()->selectedRows();
+        if (!rows.isEmpty() && !ServerListModel::isGroup(rows.first()))
+            chosen = rows.first().data(ServerListModel::ProfileIdRole).toInt();
+        add->setEnabled(chosen >= 0);
     });
-    connect(list, &QListWidget::itemActivated, &dialog, &QDialog::accept);
+    connect(list, &ServerListView::groupToggled, &dialog, [&](int gid, bool expanded) {
+        if (expanded) open.insert(gid);
+        else open.remove(gid);
+    });
+    connect(list, &ServerListView::groupInfoClicked, &dialog, [&](int gid) {
+        open.insert(gid);
+        list->expandGroup(gid);
+        ping(groupIds(gid));
+    });
+    connect(list, &ServerListView::profileInfoClicked, &dialog, [&](int, int id) { ping({id}); });
+    connect(list, &ServerListView::profileActivated, &dialog, [&](int, int id) {
+        chosen = id;
+        dialog.accept();
+    });
+    connect(pingAll, &QPushButton::clicked, &dialog, [&] {
+        QList<int> ids;
+        for (const int gid : Configs::dataManager->groupsRepo->GetGroupsTabOrder()) ids << groupIds(gid);
+        ping(ids);
+    });
+    connect(search, &QLineEdit::textChanged, &dialog, [&](const QString &text) {
+        if (!model->setFilter(text)) return;
+        if (text.trimmed().isEmpty()) reopen();
+        else list->expandAll();
+    });
+    // Results land one by one while the tests run.
+    QTimer results;
+    connect(&results, &QTimer::timeout, &dialog, [&] { model->syncAll(); });
+    results.start(700);
     connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
-    dialog.resize(360, 440);
+    reopen();
+    dialog.resize(460, 620);
     search->setFocus();
-    if (dialog.exec() != QDialog::Accepted || !list->currentItem()) return;
+    if (dialog.exec() != QDialog::Accepted || chosen < 0) return;
 
     auto next = ways();
-    next.append({Path::Vpn, Configs::Split::LocationKey(list->currentItem()->data(Qt::UserRole).toInt())});
+    next.append({Path::Vpn, Configs::Split::LocationKey(chosen)});
     setWays(next);
     Configs::dataManager->settingsRepo->netsplit_enabled = true;
     commit();
@@ -838,9 +951,30 @@ void TrafficMapPage::refreshInspector() {
     m_valueInput->setPlaceholderText(apps ? tr("%1, then Enter").arg(QStringLiteral(EXAMPLE_PROGRAM)) : tr("youtube.com, then Enter"));
     m_values->clear();
     for (const auto &value : std::as_const(rule->values)) {
-        auto *item = new QListWidgetItem(Configs::Split::DisplayValue(value), m_values);
-        item->setData(Qt::UserRole, value);
-        item->setToolTip(value);
+        auto *item = new QListWidgetItem(m_values);
+        auto *row = new QWidget(m_values);
+        auto *line = new QHBoxLayout(row);
+        line->setContentsMargins(8, 2, 4, 2);
+        auto *label = new QLabel(Configs::Split::DisplayValue(value), row);
+        label->setTextFormat(Qt::PlainText);
+        label->setToolTip(value);
+        line->addWidget(label, 1);
+        auto *drop = button({}, "x", row);
+        drop->setFlat(true);
+        drop->setFixedSize(26, 26);
+        drop->setToolTip(tr("Remove"));
+        connect(drop, &QPushButton::clicked, this, [this, value] {
+            // After this click is done: the row holding the button is rebuilt.
+            QTimer::singleShot(0, this, [this, value] {
+                auto *card = current();
+                if (!card) return;
+                card->values.removeAll(value);
+                commit();
+            });
+        });
+        line->addWidget(drop);
+        item->setSizeHint(QSize(0, 32));
+        m_values->setItemWidget(item, row);
     }
     m_pick->setVisible(apps);
     if (auto *b = m_path->button(int(rule->path))) b->setChecked(true);
@@ -852,7 +986,8 @@ void TrafficMapPage::refreshInspector() {
     if (!rule->adapter.isEmpty() && m_adapter->findData(rule->adapter) < 0)
         m_adapter->addItem(tr("%1 (not connected)").arg(rule->adapter), rule->adapter);
     m_adapter->setCurrentIndex(m_adapter->findData(rule->adapter));
-    m_adapter->setEnabled(rule->path != Path::Block);
+    m_adapter->setVisible(rule->path != Path::Block);
+    m_leaves->setVisible(rule->path != Path::Block);
     m_loading = false;
 }
 

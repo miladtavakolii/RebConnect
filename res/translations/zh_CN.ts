@@ -20017,6 +20017,50 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Restart core</source>
         <translation>重启核心</translation>
     </message>
+    <message>
+        <source>Ping all</source>
+        <translation>全部测速</translation>
+    </message>
+    <message>
+        <source>Press the lightning on a group or a config to measure its ping.</source>
+        <translation>点击分组或配置上的闪电图标测延迟。</translation>
+    </message>
+    <message>
+        <source>Quick start</source>
+        <translation>快速开始</translation>
+    </message>
+    <message>
+        <source>Send a site another way</source>
+        <translation>让网站走其他线路</translation>
+    </message>
+    <message>
+        <source>Send an app another way</source>
+        <translation>让应用走其他线路</translation>
+    </message>
+    <message>
+        <source>Add a second location</source>
+        <translation>添加第二个节点</translation>
+    </message>
+    <message>
+        <source>1. Click a program to see its connections.</source>
+        <translation>1. 点击程序查看其连接。</translation>
+    </message>
+    <message>
+        <source>2. Drag a program or one connection onto a way, or press VPN, Direct or Block.</source>
+        <translation>2. 将程序或某个连接拖到线路上，或点击 VPN、直连或阻止。</translation>
+    </message>
+    <message>
+        <source>3. Press Restart core when you are done.</source>
+        <translation>3. 完成后点击“重启核心”。</translation>
+    </message>
+    <message>
+        <source>Card settings</source>
+        <translation>卡片设置</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>

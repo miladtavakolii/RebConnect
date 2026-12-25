@@ -19986,6 +19986,50 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Restart core</source>
         <translation>ریستارت هسته</translation>
     </message>
+    <message>
+        <source>Ping all</source>
+        <translation>پینگ همه</translation>
+    </message>
+    <message>
+        <source>Press the lightning on a group or a config to measure its ping.</source>
+        <translation>برای گرفتن پینگ، روی آیکون صاعقهٔ گروه یا کانفیگ بزنید.</translation>
+    </message>
+    <message>
+        <source>Quick start</source>
+        <translation>شروع سریع</translation>
+    </message>
+    <message>
+        <source>Send a site another way</source>
+        <translation>یک سایت را از مسیر دیگری بفرست</translation>
+    </message>
+    <message>
+        <source>Send an app another way</source>
+        <translation>یک برنامه را از مسیر دیگری بفرست</translation>
+    </message>
+    <message>
+        <source>Add a second location</source>
+        <translation>افزودن لوکیشن دوم</translation>
+    </message>
+    <message>
+        <source>1. Click a program to see its connections.</source>
+        <translation>۱. روی یک برنامه کلیک کنید تا کانکشن‌هایش را ببینید.</translation>
+    </message>
+    <message>
+        <source>2. Drag a program or one connection onto a way, or press VPN, Direct or Block.</source>
+        <translation>۲. برنامه یا یک کانکشن را روی یک مسیر بکشید، یا VPN، مستقیم یا مسدود را بزنید.</translation>
+    </message>
+    <message>
+        <source>3. Press Restart core when you are done.</source>
+        <translation>۳. در پایان «ریستارت هسته» را بزنید.</translation>
+    </message>
+    <message>
+        <source>Card settings</source>
+        <translation>تنظیمات کارت</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>بستن</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>

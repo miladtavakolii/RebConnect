@@ -20412,6 +20412,50 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Restart core</source>
         <translation>إعادة تشغيل النواة</translation>
     </message>
+    <message>
+        <source>Ping all</source>
+        <translation>اختبار الكل</translation>
+    </message>
+    <message>
+        <source>Press the lightning on a group or a config to measure its ping.</source>
+        <translation>اضغط رمز البرق على مجموعة أو إعداد لقياس زمن الاستجابة.</translation>
+    </message>
+    <message>
+        <source>Quick start</source>
+        <translation>بداية سريعة</translation>
+    </message>
+    <message>
+        <source>Send a site another way</source>
+        <translation>أرسل موقعاً عبر مسار آخر</translation>
+    </message>
+    <message>
+        <source>Send an app another way</source>
+        <translation>أرسل تطبيقاً عبر مسار آخر</translation>
+    </message>
+    <message>
+        <source>Add a second location</source>
+        <translation>أضف موقعاً ثانياً</translation>
+    </message>
+    <message>
+        <source>1. Click a program to see its connections.</source>
+        <translation>1. انقر على برنامج لرؤية اتصالاته.</translation>
+    </message>
+    <message>
+        <source>2. Drag a program or one connection onto a way, or press VPN, Direct or Block.</source>
+        <translation>2. اسحب برنامجاً أو اتصالاً إلى مسار، أو اضغط VPN أو مباشر أو حظر.</translation>
+    </message>
+    <message>
+        <source>3. Press Restart core when you are done.</source>
+        <translation>3. عند الانتهاء اضغط «إعادة تشغيل النواة».</translation>
+    </message>
+    <message>
+        <source>Card settings</source>
+        <translation>إعدادات البطاقة</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>إغلاق</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
