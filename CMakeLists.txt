@@ -699,6 +699,12 @@ set(PROJECT_SOURCES
         src/configs/generate_chain.cpp
         src/configs/generate_outbounds.cpp
         src/configs/generate_route.cpp
+        src/configs/SplitRouting.cpp
+        include/configs/SplitRouting.h
+        src/ui/split/TrafficMapPage.cpp
+        include/ui/split/TrafficMapPage.h
+        src/ui/split/TrafficMapView.cpp
+        include/ui/split/TrafficMapView.h
         src/configs/generate_xray.cpp
         src/configs/generate_test.cpp
         include/configs/common/utils.h

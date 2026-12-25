@@ -1,0 +1,178 @@
+#include "include/configs/SplitRouting.h"
+
+#include <QHash>
+#include <QHostAddress>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QObject>
+#include <QSet>
+#include <QUrl>
+
+namespace Configs::Split {
+    namespace {
+        constexpr auto splitDirectTag = "direct";
+
+        QString pathName(Path path) {
+            return path == Path::Vpn ? QStringLiteral("vpn") : path == Path::Block ? QStringLiteral("block") : QStringLiteral("direct");
+        }
+
+        bool isAddressRange(const QString &text) {
+            if (!QHostAddress(text).isNull()) return true;
+            return text.contains(u'/') && QHostAddress::parseSubnet(text).second >= 0;
+        }
+
+        QJsonObject find(const QJsonArray &outbounds, const QString &tag) {
+            for (const auto &item : outbounds) {
+                if (item.toObject().value("tag").toString() == tag) return item.toObject();
+            }
+            return {};
+        }
+
+        // A second copy of the proxy whose first hop leaves through `adapter`. Empty when the proxy cannot be copied:
+        // groups and endpoints share state, and an Xray proxy is only a loopback bridge here.
+        QJsonArray pinnedCopy(const QJsonArray &outbounds, const QString &vpnTag, const QString &adapter, const QString &suffix) {
+            QJsonArray chain;
+            QSet<QString> seen;
+            QString tag = vpnTag;
+            while (!tag.isEmpty()) {
+                if (seen.contains(tag)) return {};
+                seen.insert(tag);
+                auto hop = find(outbounds, tag);
+                if (hop.isEmpty() || hop.contains("outbounds")) return {};
+                const auto server = QHostAddress(hop.value("server").toString());
+                if (server.isLoopback()) return {};
+                const auto detour = hop.value("detour").toString();
+                hop["tag"] = tag + suffix;
+                if (detour.isEmpty()) {
+                    hop["bind_interface"] = adapter;
+                } else {
+                    hop["detour"] = detour + suffix;
+                }
+                chain.append(hop);
+                tag = detour;
+            }
+            return chain;
+        }
+    } // namespace
+
+    QList<Rule> Parse(const QString &json) {
+        QList<Rule> rules;
+        for (const auto &item : QJsonDocument::fromJson(json.toUtf8()).array()) {
+            const auto object = item.toObject();
+            Rule rule;
+            rule.name = object.value("name").toString();
+            rule.enabled = object.value("enabled").toBool(true);
+            rule.match = object.value("match").toString() == "apps" ? Match::Apps : Match::Sites;
+            for (const auto &value : object.value("values").toArray()) {
+                if (const auto text = value.toString().trimmed(); !text.isEmpty()) rule.values << text;
+            }
+            const auto path = object.value("path").toString();
+            rule.path = path == "vpn" ? Path::Vpn : path == "block" ? Path::Block : Path::Direct;
+            rule.adapter = object.value("adapter").toString();
+            rules << rule;
+        }
+        return rules;
+    }
+
+    QString Serialize(const QList<Rule> &rules) {
+        QJsonArray array;
+        for (const auto &rule : rules) {
+            array.append(QJsonObject{
+                {"name", rule.name},
+                {"enabled", rule.enabled},
+                {"match", rule.match == Match::Apps ? "apps" : "sites"},
+                {"values", QJsonArray::fromStringList(rule.values)},
+                {"path", pathName(rule.path)},
+                {"adapter", rule.adapter},
+            });
+        }
+        return QString::fromUtf8(QJsonDocument(array).toJson(QJsonDocument::Compact));
+    }
+
+    QString NormalizeSite(const QString &text) {
+        auto value = text.trimmed();
+        if (value.isEmpty()) return {};
+        if (isAddressRange(value)) return value;
+        if (value.startsWith(QLatin1String("*."))) value.remove(0, 2);
+        while (value.startsWith(u'.')) value.remove(0, 1);
+        const auto url = QUrl::fromUserInput(value);
+        const auto host = url.host().toLower();
+        if (host.isEmpty() || host.contains(u' ')) return {};
+        return host;
+    }
+
+    Plan Build(const QList<Rule> &rules, const QJsonArray &outbounds, const QString &vpnTag) {
+        Plan plan;
+        QHash<QString, QString> directByAdapter;
+        QHash<QString, QString> vpnByAdapter;
+        for (const auto &rule : rules) {
+            if (!rule.enabled || rule.values.isEmpty()) continue;
+
+            QJsonObject out;
+            if (rule.match == Match::Apps) {
+                QJsonArray names, paths;
+                for (const auto &value : rule.values) {
+                    if (value.contains(u'/') || value.contains(u'\\')) paths.append(value);
+                    else names.append(value);
+                }
+                // Both in one rule would have to match together, so each kind gets its own below.
+                if (!names.isEmpty()) out["process_name"] = names;
+                if (!paths.isEmpty()) out["process_path"] = paths;
+                plan.needsProcessLookup = true;
+            } else {
+                QJsonArray suffixes, ranges;
+                for (const auto &value : rule.values) {
+                    const auto site = NormalizeSite(value);
+                    if (site.isEmpty()) continue;
+                    if (isAddressRange(site)) ranges.append(site);
+                    else suffixes.append(site);
+                }
+                // Domains and addresses are one destination group in the core: either matches.
+                if (!suffixes.isEmpty()) out["domain_suffix"] = suffixes;
+                if (!ranges.isEmpty()) out["ip_cidr"] = ranges;
+                if (out.isEmpty()) continue;
+            }
+
+            if (rule.path == Path::Block) {
+                out["action"] = "reject";
+            } else {
+                QString target = rule.path == Path::Vpn ? vpnTag : QString(splitDirectTag);
+                if (!rule.adapter.isEmpty()) {
+                    if (rule.path == Path::Direct) {
+                        auto &tag = directByAdapter[rule.adapter];
+                        if (tag.isEmpty()) {
+                            tag = QStringLiteral("split-direct-%1").arg(directByAdapter.size());
+                            plan.outbounds.append(QJsonObject{{"type", "direct"}, {"tag", tag}, {"bind_interface", rule.adapter}});
+                        }
+                        target = tag;
+                    } else {
+                        if (!vpnByAdapter.contains(rule.adapter)) {
+                            const auto suffix = QStringLiteral("-split-%1").arg(vpnByAdapter.size() + 1);
+                            const auto copy = pinnedCopy(outbounds, vpnTag, rule.adapter, suffix);
+                            for (const auto &hop : copy) plan.outbounds.append(hop);
+                            vpnByAdapter.insert(rule.adapter, copy.isEmpty() ? QString() : vpnTag + suffix);
+                        }
+                        if (const auto tag = vpnByAdapter.value(rule.adapter); !tag.isEmpty()) {
+                            target = tag;
+                        } else {
+                            plan.warnings << QObject::tr("Traffic map: \"%1\" uses the VPN, but this kind of profile cannot be tied to one adapter.").arg(rule.name);
+                        }
+                    }
+                }
+                out["action"] = "route";
+                out["outbound"] = target;
+            }
+
+            if (out.contains("process_name") && out.contains("process_path")) {
+                auto byPath = out;
+                byPath.remove("process_name");
+                out.remove("process_path");
+                plan.rules.append(out);
+                plan.rules.append(byPath);
+            } else {
+                plan.rules.append(out);
+            }
+        }
+        return plan;
+    }
+}

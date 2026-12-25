@@ -3,6 +3,7 @@
 
 #include <QtTest>
 
+#include "include/configs/SplitRouting.h"
 #include "include/configs/outbounds/openconnect.h"
 #include "include/configs/outbounds/openvpn.h"
 #include "include/configs/sub/SubscriptionParser.hpp"
@@ -409,6 +410,59 @@ private slots:
 
     void shippedRoutingLink_absentInAPlainList() {
         QVERIFY(Subscription::ShippedRoutingLink(QByteArray("trojan://p@a.example.com:443#A\n")).isEmpty());
+    }
+
+    void split_sitesAreNormalized() {
+        using Configs::Split::NormalizeSite;
+        QCOMPARE(NormalizeSite("https://www.Example.com:443/a?b"), QStringLiteral("www.example.com"));
+        QCOMPARE(NormalizeSite("*.youtube.com"), QStringLiteral("youtube.com"));
+        QCOMPARE(NormalizeSite("10.0.0.0/8"), QStringLiteral("10.0.0.0/8"));
+        QVERIFY(NormalizeSite("   ").isEmpty());
+    }
+
+    void split_rulesRoundTrip() {
+        using namespace Configs::Split;
+        const QList<Rule> rules{{"a", false, Match::Apps, {"x.exe"}, Path::Block, {}}, {"b", true, Match::Sites, {"c.com"}, Path::Vpn, "Ethernet"}};
+        QCOMPARE(Parse(Serialize(rules)), rules);
+        QVERIFY(Parse("not json").isEmpty());
+    }
+
+    void split_directAdaptersGetOneOutboundEach() {
+        using namespace Configs::Split;
+        const auto plan = Build({{"a", true, Match::Apps, {"game.exe", "C:/g/x.exe"}, Path::Direct, "Wi-Fi"},
+                                 {"b", true, Match::Sites, {"c.com", "1.2.3.4"}, Path::Direct, "Wi-Fi"},
+                                 {"off", false, Match::Sites, {"d.com"}, Path::Block, {}}},
+                                QJsonArray{}, "proxy");
+        QCOMPARE(plan.outbounds.size(), 1);
+        QCOMPARE(plan.outbounds[0].toObject()["bind_interface"].toString(), QStringLiteral("Wi-Fi"));
+        QCOMPARE(plan.rules.size(), 3);
+        QVERIFY(plan.needsProcessLookup);
+        QVERIFY(plan.rules[0].toObject().contains("process_name") && !plan.rules[0].toObject().contains("process_path"));
+        QVERIFY(plan.rules[1].toObject().contains("process_path"));
+        QVERIFY(plan.rules[2].toObject().contains("ip_cidr") && plan.rules[2].toObject().contains("domain_suffix"));
+    }
+
+    void split_vpnAdapterCopiesTheChain() {
+        using namespace Configs::Split;
+        const QJsonArray outbounds{QJsonObject{{"tag", "proxy"}, {"type", "vmess"}, {"server", "a.com"}, {"detour", "hop"}},
+                                   QJsonObject{{"tag", "hop"}, {"type", "ssh"}, {"server", "b.com"}}};
+        const auto plan = Build({{"a", true, Match::Sites, {"c.com"}, Path::Vpn, "Ethernet"}}, outbounds, "proxy");
+        QVERIFY(plan.warnings.isEmpty());
+        QCOMPARE(plan.outbounds.size(), 2);
+        const auto entry = plan.outbounds[0].toObject(), leaf = plan.outbounds[1].toObject();
+        QCOMPARE(plan.rules[0].toObject()["outbound"].toString(), entry["tag"].toString());
+        QCOMPARE(entry["detour"].toString(), leaf["tag"].toString());
+        QCOMPARE(leaf["bind_interface"].toString(), QStringLiteral("Ethernet"));
+        QVERIFY(!entry.contains("bind_interface"));
+    }
+
+    void split_vpnAdapterWarnsForGroups() {
+        using namespace Configs::Split;
+        const QJsonArray outbounds{QJsonObject{{"tag", "proxy"}, {"type", "selector"}, {"outbounds", QJsonArray{"x"}}}};
+        const auto plan = Build({{"a", true, Match::Sites, {"c.com"}, Path::Vpn, "Ethernet"}}, outbounds, "proxy");
+        QCOMPARE(plan.warnings.size(), 1);
+        QVERIFY(plan.outbounds.isEmpty());
+        QCOMPARE(plan.rules[0].toObject()["outbound"].toString(), QStringLiteral("proxy"));
     }
 };
 

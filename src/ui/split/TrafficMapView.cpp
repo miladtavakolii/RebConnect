@@ -1,0 +1,286 @@
+#include "include/ui/split/TrafficMapView.h"
+
+#include "include/ui/utils/LucideIcon.h"
+#include "include/ui/utils/ShellColors.h"
+
+#include <QApplication>
+#include <QMouseEvent>
+#include <QPainter>
+#include <QPainterPath>
+
+using Configs::Split::Match;
+using Configs::Split::Path;
+using Configs::Split::Rule;
+
+namespace {
+    constexpr qreal kMargin = 18, kHeader = 26, kGap = 14;
+    constexpr qreal kRuleW = 232, kLaneW = 184, kAdapterW = 204;
+    constexpr qreal kRuleH = 66, kLaneH = 56, kAdapterH = 66;
+    constexpr qreal kColumnGap = 104;
+
+    QColor pathColor(Path path) {
+        if (path == Path::Vpn) return QColor(0x3B, 0x9E, 0xFF);
+        if (path == Path::Block) return QColor(0xFF, 0x5C, 0x5C);
+        return QColor(0x34, 0xC7, 0x7B);
+    }
+
+    QPainterPath wire(const QPointF &from, const QPointF &to) {
+        QPainterPath path(from);
+        const qreal bend = qMax<qreal>(36, (to.x() - from.x()) / 2);
+        path.cubicTo(from + QPointF(bend, 0), to - QPointF(bend, 0), to);
+        return path;
+    }
+
+    void card(QPainter &p, const QRectF &box, const QColor &fill, const QColor &border, qreal width = 1) {
+        p.setPen(QPen(border, width));
+        p.setBrush(fill);
+        p.drawRoundedRect(box, 10, 10);
+    }
+
+    void text(QPainter &p, const QRectF &box, const QString &value, const QColor &color, int pixels, bool bold = false) {
+        auto font = p.font();
+        font.setPixelSize(pixels);
+        font.setBold(bold);
+        p.setFont(font);
+        p.setPen(color);
+        p.drawText(box, Qt::AlignVCenter | Qt::AlignLeft | Qt::TextSingleLine,
+                   QFontMetricsF(font).elidedText(value, Qt::ElideRight, box.width()));
+    }
+
+    void icon(QPainter &p, const QString &name, const QColor &color, const QPointF &at) {
+        p.drawPixmap(at, Lucide::pixmap(name, color, 18, p.device()->devicePixelRatioF()));
+    }
+}
+
+TrafficMapView::TrafficMapView(QWidget *parent) : QWidget(parent) {
+    setMouseTracking(true);
+    setLayoutDirection(Qt::LeftToRight);
+    relayout();
+}
+
+void TrafficMapView::setData(const QList<Rule> &rules, const QList<TrafficAdapter> &adapters, const QString &vpnName, bool enabled) {
+    m_rules = rules;
+    m_adapters = adapters;
+    m_vpnName = vpnName;
+    m_enabled = enabled;
+    if (m_selected >= m_rules.size()) m_selected = -1;
+    relayout();
+}
+
+void TrafficMapView::select(int index) {
+    m_selected = index;
+    update();
+}
+
+void TrafficMapView::relayout() {
+    const qreal x1 = kMargin, x2 = x1 + kRuleW + kColumnGap, x3 = x2 + kLaneW + kColumnGap;
+    m_ruleBoxes.clear();
+    qreal y = kMargin + kHeader;
+    for (int i = 0; i < m_rules.size(); ++i, y += kRuleH + kGap) m_ruleBoxes << QRectF(x1, y, kRuleW, kRuleH);
+    m_restBox = QRectF(x1, y, kRuleW, kRuleH);
+
+    m_lanes.clear();
+    for (const auto &rule : std::as_const(m_rules)) {
+        // A blocked rule never reaches an adapter, so there is one lane for all of them.
+        const auto adapter = rule.path == Path::Block ? QString() : rule.adapter;
+        const bool known = std::any_of(m_lanes.cbegin(), m_lanes.cend(), [&](const Lane &lane) { return lane.path == rule.path && lane.adapter == adapter; });
+        if (!known) m_lanes.append({rule.path, adapter, {}});
+    }
+    // The three ways are always there to drop a wire on.
+    for (const auto path : {Path::Vpn, Path::Direct, Path::Block}) {
+        const bool known = std::any_of(m_lanes.cbegin(), m_lanes.cend(), [&](const Lane &lane) { return lane.path == path && lane.adapter.isEmpty(); });
+        if (!known) m_lanes.append({path, {}, {}});
+    }
+    std::stable_sort(m_lanes.begin(), m_lanes.end(), [](const Lane &a, const Lane &b) { return int(a.path) < int(b.path); });
+    qreal laneY = kMargin + kHeader;
+    for (auto &lane : m_lanes) {
+        lane.box = QRectF(x2, laneY, kLaneW, kLaneH);
+        laneY += kLaneH + kGap;
+    }
+
+    m_adapterBoxes.clear();
+    qreal adapterY = kMargin + kHeader;
+    for (int i = 0; i <= m_adapters.size(); ++i, adapterY += kAdapterH + kGap) m_adapterBoxes << QRectF(x3, adapterY, kAdapterW, kAdapterH);
+
+    m_size = QSizeF(x3 + kAdapterW + kMargin, std::max({m_restBox.bottom(), laneY, adapterY}) + kMargin);
+    updateGeometry();
+    setMinimumHeight(qRound(m_size.height() * zoom()));
+    update();
+}
+
+qreal TrafficMapView::zoom() const {
+    return qBound<qreal>(0.55, width() / m_size.width(), 1.15);
+}
+
+QSize TrafficMapView::sizeHint() const {
+    return m_size.toSize();
+}
+
+void TrafficMapView::resizeEvent(QResizeEvent *event) {
+    QWidget::resizeEvent(event);
+    setMinimumHeight(qRound(m_size.height() * zoom()));
+}
+
+QPointF TrafficMapView::logical(const QPointF &pos) const {
+    return pos / zoom();
+}
+
+QPointF TrafficMapView::port(const QRectF &box, bool right) const {
+    return {right ? box.right() : box.left(), box.center().y()};
+}
+
+int TrafficMapView::ruleAt(const QPointF &point) const {
+    for (int i = 0; i < m_ruleBoxes.size(); ++i) {
+        if (m_ruleBoxes[i].adjusted(0, 0, 10, 0).contains(point)) return i;
+    }
+    return -1;
+}
+
+void TrafficMapView::paintEvent(QPaintEvent *) {
+    const auto c = ShellColors::from(qApp->palette());
+    QPainter p(this);
+    p.setRenderHints(QPainter::Antialiasing | QPainter::TextAntialiasing);
+
+    // Dotted grid, so the canvas reads as a map rather than a form.
+    p.setPen(QPen(ShellColors::mix(c.window, c.text, 0.12), 1.4));
+    for (int x = 8; x < width(); x += 22) {
+        for (int y = 8; y < height(); y += 22) p.drawPoint(x, y);
+    }
+    p.scale(zoom(), zoom());
+
+    text(p, {kMargin, kMargin - 6, kRuleW, 22}, tr("Traffic"), c.muted, 12, true);
+    text(p, {m_lanes.first().box.left(), kMargin - 6, kLaneW, 22}, tr("How it travels"), c.muted, 12, true);
+    text(p, {m_adapterBoxes.first().left(), kMargin - 6, kAdapterW, 22}, tr("Leaves through"), c.muted, 12, true);
+
+    const auto laneOf = [this](const Rule &rule) {
+        const auto adapter = rule.path == Path::Block ? QString() : rule.adapter;
+        for (int i = 0; i < m_lanes.size(); ++i) {
+            if (m_lanes[i].path == rule.path && m_lanes[i].adapter == adapter) return i;
+        }
+        return 0;
+    };
+    const auto adapterOf = [this](const QString &name) {
+        for (int i = 0; i < m_adapters.size(); ++i) {
+            if (m_adapters[i].name == name) return i;
+        }
+        return int(m_adapters.size());
+    };
+
+    // Wires first, the selected rule's last so it lies on top.
+    QList<int> order;
+    for (int i = 0; i < m_rules.size(); ++i) {
+        if (i != m_selected) order << i;
+    }
+    if (m_selected >= 0) order << m_selected;
+    for (const int i : std::as_const(order)) {
+        const auto &rule = m_rules[i];
+        const bool live = m_enabled && rule.enabled && !rule.values.isEmpty();
+        auto color = live ? pathColor(rule.path) : c.border;
+        if (m_selected >= 0 && i != m_selected) color.setAlphaF(0.3);
+        QPen pen(color, i == m_selected ? 3 : 2);
+        if (!live) pen.setStyle(Qt::DashLine);
+        p.setPen(pen);
+        p.setBrush(Qt::NoBrush);
+        const auto &lane = m_lanes[laneOf(rule)];
+        p.drawPath(wire(port(m_ruleBoxes[i], true), port(lane.box, false)));
+        if (rule.path != Path::Block) p.drawPath(wire(port(lane.box, true), port(m_adapterBoxes[adapterOf(rule.adapter)], false)));
+    }
+    p.setPen(QPen(c.border, 1.5, Qt::DotLine));
+    p.setBrush(Qt::NoBrush);
+    p.drawPath(wire(port(m_restBox, true), port(m_adapterBoxes.last(), false)));
+
+    for (int i = 0; i < m_rules.size(); ++i) {
+        const auto &rule = m_rules[i];
+        const auto &box = m_ruleBoxes[i];
+        const bool live = m_enabled && rule.enabled;
+        const auto color = live ? pathColor(rule.path) : c.muted;
+        card(p, box, c.surface, i == m_selected ? c.text : ShellColors::mix(c.border, color, 0.45), i == m_selected ? 2 : 1);
+        icon(p, rule.match == Match::Apps ? "layout-dashboard" : "globe", color, box.topLeft() + QPointF(12, 14));
+        text(p, {box.left() + 40, box.top() + 10, box.width() - 52, 22}, rule.name, live ? c.text : c.muted, 14, true);
+        const auto summary = rule.values.isEmpty() ? tr("Nothing added yet") : rule.values.join(QStringLiteral(", "));
+        text(p, {box.left() + 40, box.top() + 34, box.width() - 52, 20}, rule.enabled ? summary : tr("Off · %1").arg(summary), c.muted, 12);
+        p.setPen(QPen(c.window, 2));
+        p.setBrush(color);
+        p.drawEllipse(port(box, true), 6, 6);
+    }
+
+    card(p, m_restBox, c.window, c.border);
+    icon(p, "layers", c.muted, m_restBox.topLeft() + QPointF(12, 14));
+    text(p, {m_restBox.left() + 40, m_restBox.top() + 10, kRuleW - 52, 22}, tr("Everything else"), c.text, 14, true);
+    text(p, {m_restBox.left() + 40, m_restBox.top() + 34, kRuleW - 52, 20}, tr("Follows the Routing page"), c.muted, 12);
+
+    for (const auto &lane : std::as_const(m_lanes)) {
+        const auto color = pathColor(lane.path);
+        card(p, lane.box, ShellColors::mix(c.window, color, 0.14), ShellColors::mix(c.window, color, 0.6));
+        const auto title = lane.path == Path::Vpn ? tr("Through VPN") : lane.path == Path::Direct ? tr("Direct") : tr("Blocked");
+        // Two lanes of one way differ only in the adapter, so it leads the second line.
+        const auto detail = !lane.adapter.isEmpty()   ? tr("only via %1").arg(lane.adapter)
+                            : lane.path == Path::Vpn ? (m_vpnName.isEmpty() ? tr("the running profile") : m_vpnName)
+                            : lane.path == Path::Direct ? tr("no VPN") : tr("never leaves");
+        icon(p, lane.path == Path::Vpn ? "shield-check" : lane.path == Path::Direct ? "zap" : "ban", color, lane.box.topLeft() + QPointF(12, 18));
+        text(p, {lane.box.left() + 40, lane.box.top() + 7, kLaneW - 50, 22}, title, c.text, 14, true);
+        text(p, {lane.box.left() + 40, lane.box.top() + 29, kLaneW - 50, 20}, detail, c.muted, 12);
+    }
+
+    for (int i = 0; i <= m_adapters.size(); ++i) {
+        const auto &box = m_adapterBoxes[i];
+        const bool automatic = i == m_adapters.size();
+        const bool connected = automatic || m_adapters[i].connected;
+        card(p, box, c.surface, connected ? c.border : pathColor(Path::Block));
+        icon(p, automatic ? "route" : m_adapters[i].wireless ? "wifi" : "network", connected ? c.text : pathColor(Path::Block),
+             box.topLeft() + QPointF(12, 14));
+        text(p, {box.left() + 40, box.top() + 10, kAdapterW - 50, 22}, automatic ? tr("Automatic") : m_adapters[i].name, c.text, 14, true);
+        const auto detail = automatic ? tr("whatever Windows prefers")
+                            : connected ? QStringLiteral("%1 · %2").arg(m_adapters[i].kind, m_adapters[i].address)
+                                        : tr("Not connected");
+        text(p, {box.left() + 40, box.top() + 34, kAdapterW - 50, 20}, detail, c.muted, 12);
+    }
+
+    if (m_dragging) {
+        p.setPen(QPen(c.accent, 2.5, Qt::DashLine));
+        p.setBrush(Qt::NoBrush);
+        p.drawPath(wire(port(m_ruleBoxes[m_pressed], true), m_dragTo));
+    }
+}
+
+void TrafficMapView::mousePressEvent(QMouseEvent *event) {
+    if (event->button() != Qt::LeftButton) return;
+    m_pressAt = event->position();
+    m_pressed = ruleAt(logical(m_pressAt));
+    m_selected = m_pressed;
+    update();
+    emit ruleClicked(m_pressed);
+}
+
+void TrafficMapView::mouseMoveEvent(QMouseEvent *event) {
+    if (m_pressed >= 0 && (event->buttons() & Qt::LeftButton)) {
+        if (!m_dragging && (event->position() - m_pressAt).manhattanLength() < QApplication::startDragDistance()) return;
+        m_dragging = true;
+        m_dragTo = logical(event->position());
+        update();
+        return;
+    }
+    setCursor(ruleAt(logical(event->position())) >= 0 ? Qt::PointingHandCursor : Qt::ArrowCursor);
+}
+
+void TrafficMapView::mouseReleaseEvent(QMouseEvent *event) {
+    const int index = m_pressed;
+    const bool dragged = m_dragging;
+    m_pressed = -1;
+    m_dragging = false;
+    update();
+    if (!dragged || index < 0 || index >= m_rules.size()) return;
+    const auto at = logical(event->position());
+    for (const auto &lane : std::as_const(m_lanes)) {
+        if (lane.box.contains(at)) {
+            emit ruleRewired(index, lane.path, lane.adapter);
+            return;
+        }
+    }
+    for (int i = 0; i < m_adapterBoxes.size(); ++i) {
+        if (!m_adapterBoxes[i].contains(at)) continue;
+        const auto path = m_rules[index].path == Path::Block ? Path::Direct : m_rules[index].path;
+        emit ruleRewired(index, path, i < m_adapters.size() ? m_adapters[i].name : QString());
+        return;
+    }
+}

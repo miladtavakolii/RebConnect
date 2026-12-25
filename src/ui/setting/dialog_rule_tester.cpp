@@ -508,6 +508,8 @@ QString DialogRuleTester::originLabel(const Configs::RouteRuleOrigin &origin, co
             return origin.name.isEmpty() ? tr("Rule %1").arg(origin.profileRule + 1) : tr("“%1”").arg(origin.name);
         case Kind::RawRule:
             return tr("Raw rule %1").arg(origin.profileRule + 1);
+        case Kind::SplitRule:
+            return tr("Traffic map (RebConnect)");
         case Kind::XrayBridge:
             return tr("Xray bridge (RebConnect)");
         case Kind::ExtraCore:

@@ -4946,6 +4946,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <source>Route Lookup</source>
         <translation>Поиск маршрута</translation>
     </message>
+    <message>
+        <source>Traffic map (RebConnect)</source>
+        <translation>Карта трафика (RebConnect)</translation>
+    </message>
 </context>
 <context>
     <name>DialogScanInstance</name>
@@ -11579,6 +11583,10 @@ Error: %2</source>
         <source>A profile could not be checked. No profiles were removed.</source>
         <translation>Не удалось проверить один из профилей. Профили не удалены.</translation>
     </message>
+    <message>
+        <source>Traffic Map</source>
+        <translation>Карта трафика</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -13866,6 +13874,10 @@ RebConnect продолжает попытки в фоне; перезапуск
     <message>
         <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which RebConnect generates for another Xray profile; make the selector more specific in the custom config</source>
         <translation>Селектор «%1» пользовательской конфигурации Xray также совпадает с «%2», который RebConnect создаёт для другого профиля Xray; уточните селектор в пользовательской конфигурации</translation>
+    </message>
+    <message>
+        <source>Traffic map: &quot;%1&quot; uses the VPN, but this kind of profile cannot be tied to one adapter.</source>
+        <translation>Карта трафика: «%1» использует VPN, но профиль этого типа нельзя привязать к одному адаптеру.</translation>
     </message>
 </context>
 <context>
@@ -19871,6 +19883,216 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>XUDP Concurrency</source>
         <translation>Кол-во потоков XUDP</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapPage</name>
+    <message>
+        <source>Traffic Map</source>
+        <translation>Карта трафика</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Включено</translation>
+    </message>
+    <message>
+        <source>Add sites</source>
+        <translation>Добавить сайты</translation>
+    </message>
+    <message>
+        <source>Add apps</source>
+        <translation>Добавить программы</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Применить</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Add a card, or click one to change it. You can also drag its dot onto a way or an adapter.</source>
+        <translation>Направляйте выбранные сайты и программы через VPN или в обход и выбирайте сетевой адаптер для каждого.
+
+Добавьте карточку или щёлкните по ней, чтобы изменить. Её точку можно перетащить на путь или адаптер.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Название</translation>
+    </message>
+    <message>
+        <source>Use this card</source>
+        <translation>Использовать эту карточку</translation>
+    </message>
+    <message>
+        <source>Choose apps...</source>
+        <translation>Выбрать программы…</translation>
+    </message>
+    <message>
+        <source>Remove selected</source>
+        <translation>Удалить выбранное</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>Как идёт трафик</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>Напрямую</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Блокировать</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>Выходит через</translation>
+    </message>
+    <message>
+        <source>Move up: the upper card wins when two match</source>
+        <translation>Выше: при совпадении двух побеждает верхняя карточка</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Ниже</translation>
+    </message>
+    <message>
+        <source>Delete card</source>
+        <translation>Удалить карточку</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>Сайты</translation>
+    </message>
+    <message>
+        <source>Empty card</source>
+        <translation>Пустая карточка</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>Программы</translation>
+    </message>
+    <message>
+        <source>Restart the running profile with these cards</source>
+        <translation>Перезапустить активный профиль с этими карточками</translation>
+    </message>
+    <message>
+        <source>Takes effect the next time you connect</source>
+        <translation>Вступит в силу при следующем подключении</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>Включите режим Tun: игры и подобные программы игнорируют системный прокси, их карточки работают только с Tun.</translation>
+    </message>
+    <message>
+        <source>This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.</source>
+        <translation>Этот профиль нельзя привязать к адаптеру: его VPN-карточки выходят через автоматический.</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges</source>
+        <translation>Сайты и диапазоны IP</translation>
+    </message>
+    <message>
+        <source>game.exe, then Enter</source>
+        <translation>game.exe, затем Enter</translation>
+    </message>
+    <message>
+        <source>youtube.com, then Enter</source>
+        <translation>youtube.com, затем Enter</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Автоматически</translation>
+    </message>
+    <message>
+        <source>%1 (not connected)</source>
+        <translation>%1 (не подключён)</translation>
+    </message>
+    <message>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Cable</source>
+        <translation>Кабель</translation>
+    </message>
+    <message>
+        <source>Virtual</source>
+        <translation>Виртуальный</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapView</name>
+    <message>
+        <source>Traffic</source>
+        <translation>Трафик</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>Как идёт трафик</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>Выходит через</translation>
+    </message>
+    <message>
+        <source>Nothing added yet</source>
+        <translation>Пока ничего не добавлено</translation>
+    </message>
+    <message>
+        <source>Off · %1</source>
+        <translation>Выкл. · %1</translation>
+    </message>
+    <message>
+        <source>Everything else</source>
+        <translation>Всё остальное</translation>
+    </message>
+    <message>
+        <source>Follows the Routing page</source>
+        <translation>По странице маршрутизации</translation>
+    </message>
+    <message>
+        <source>Through VPN</source>
+        <translation>Через VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>Напрямую</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>Заблокировано</translation>
+    </message>
+    <message>
+        <source>only via %1</source>
+        <translation>только через %1</translation>
+    </message>
+    <message>
+        <source>the running profile</source>
+        <translation>активный профиль</translation>
+    </message>
+    <message>
+        <source>no VPN</source>
+        <translation>без VPN</translation>
+    </message>
+    <message>
+        <source>never leaves</source>
+        <translation>никуда не уходит</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Автоматически</translation>
+    </message>
+    <message>
+        <source>whatever Windows prefers</source>
+        <translation>по выбору Windows</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Не подключён</translation>
     </message>
 </context>
 </TS>

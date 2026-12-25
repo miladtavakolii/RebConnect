@@ -5006,6 +5006,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <source>Route Lookup</source>
         <translation>البحث عن المسار</translation>
     </message>
+    <message>
+        <source>Traffic map (RebConnect)</source>
+        <translation>خريطة حركة البيانات (RebConnect)</translation>
+    </message>
 </context>
 <context>
     <name>DialogScanInstance</name>
@@ -11678,6 +11682,10 @@ Error: %2</source>
         <source>A profile could not be checked. No profiles were removed.</source>
         <translation>تعذّر فحص أحد ملفات التعريف. لم تتم إزالة أي ملف تعريف.</translation>
     </message>
+    <message>
+        <source>Traffic Map</source>
+        <translation>خريطة الحركة</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -13992,6 +14000,10 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
     <message>
         <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which RebConnect generates for another Xray profile; make the selector more specific in the custom config</source>
         <translation>المحدِّد &quot;%1&quot; في تكوين Xray المخصّص يطابق أيضًا &quot;%2&quot;، الذي يُنشئه RebConnect لملف تعريف Xray آخر؛ اجعل المحدِّد أكثر تحديدًا في التكوين المخصّص.</translation>
+    </message>
+    <message>
+        <source>Traffic map: &quot;%1&quot; uses the VPN, but this kind of profile cannot be tied to one adapter.</source>
+        <translation>خريطة الحركة: «%1» تستخدم VPN، لكن لا يمكن ربط هذا النوع من ملفات التعريف بمحوّل واحد.</translation>
     </message>
 </context>
 <context>
@@ -20108,6 +20120,216 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Custom Multiplex</source>
         <translation>تعدد الإرسال المخصص</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapPage</name>
+    <message>
+        <source>Traffic Map</source>
+        <translation>خريطة الحركة</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>مفعّل</translation>
+    </message>
+    <message>
+        <source>Add sites</source>
+        <translation>إضافة مواقع</translation>
+    </message>
+    <message>
+        <source>Add apps</source>
+        <translation>إضافة تطبيقات</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>تطبيق</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Add a card, or click one to change it. You can also drag its dot onto a way or an adapter.</source>
+        <translation>مرّر المواقع أو التطبيقات المختارة عبر VPN أو خارجه، واختر محوّل الشبكة لكل منها.
+
+أضف بطاقة أو انقر عليها لتعديلها. يمكنك أيضًا سحب نقطتها إلى طريق أو محوّل.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>الاسم</translation>
+    </message>
+    <message>
+        <source>Use this card</source>
+        <translation>استخدم هذه البطاقة</translation>
+    </message>
+    <message>
+        <source>Choose apps...</source>
+        <translation>اختيار تطبيقات…</translation>
+    </message>
+    <message>
+        <source>Remove selected</source>
+        <translation>إزالة المحدد</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>طريقة المرور</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>مباشر</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>حظر</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>يخرج عبر</translation>
+    </message>
+    <message>
+        <source>Move up: the upper card wins when two match</source>
+        <translation>تحريك لأعلى: عند تطابق بطاقتين تفوز العليا</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>تحريك لأسفل</translation>
+    </message>
+    <message>
+        <source>Delete card</source>
+        <translation>حذف البطاقة</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>مواقع</translation>
+    </message>
+    <message>
+        <source>Empty card</source>
+        <translation>بطاقة فارغة</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>تطبيقات</translation>
+    </message>
+    <message>
+        <source>Restart the running profile with these cards</source>
+        <translation>إعادة تشغيل الملف النشط بهذه البطاقات</translation>
+    </message>
+    <message>
+        <source>Takes effect the next time you connect</source>
+        <translation>يسري عند الاتصال التالي</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>فعّل وضع Tun: تتجاهل تطبيقات مثل الألعاب وكيل النظام، لذا لا تعمل بطاقاتها إلا مع Tun.</translation>
+    </message>
+    <message>
+        <source>This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.</source>
+        <translation>لا يمكن ربط هذا الملف بمحوّل واحد: تخرج بطاقات VPN الخاصة به عبر المحوّل التلقائي.</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges</source>
+        <translation>المواقع ونطاقات IP</translation>
+    </message>
+    <message>
+        <source>game.exe, then Enter</source>
+        <translation>game.exe ثم Enter</translation>
+    </message>
+    <message>
+        <source>youtube.com, then Enter</source>
+        <translation>youtube.com ثم Enter</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>%1 (not connected)</source>
+        <translation>%1 (غير متصل)</translation>
+    </message>
+    <message>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Cable</source>
+        <translation>سلكي</translation>
+    </message>
+    <message>
+        <source>Virtual</source>
+        <translation>افتراضي</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapView</name>
+    <message>
+        <source>Traffic</source>
+        <translation>الحركة</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>طريقة المرور</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>يخرج عبر</translation>
+    </message>
+    <message>
+        <source>Nothing added yet</source>
+        <translation>لم يُضف شيء بعد</translation>
+    </message>
+    <message>
+        <source>Off · %1</source>
+        <translation>متوقف · %1</translation>
+    </message>
+    <message>
+        <source>Everything else</source>
+        <translation>كل ما عدا ذلك</translation>
+    </message>
+    <message>
+        <source>Follows the Routing page</source>
+        <translation>يتبع صفحة التوجيه</translation>
+    </message>
+    <message>
+        <source>Through VPN</source>
+        <translation>عبر VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>مباشر</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>محظور</translation>
+    </message>
+    <message>
+        <source>only via %1</source>
+        <translation>عبر %1 فقط</translation>
+    </message>
+    <message>
+        <source>the running profile</source>
+        <translation>الملف النشط</translation>
+    </message>
+    <message>
+        <source>no VPN</source>
+        <translation>بدون VPN</translation>
+    </message>
+    <message>
+        <source>never leaves</source>
+        <translation>لا يغادر</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>whatever Windows prefers</source>
+        <translation>ما يفضّله Windows</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>غير متصل</translation>
     </message>
 </context>
 </TS>

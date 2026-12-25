@@ -127,6 +127,8 @@ public:
     class ConnectCard *connectCard = nullptr;
     QWidget *pageSettings = nullptr;
     QWidget *pageRouting = nullptr;
+    QWidget *pageTraffic = nullptr;
+    QPushButton *sideBtnTraffic = nullptr;
     class QVBoxLayout *routingBody = nullptr;
     void setupRoutingPage();
     QWidget *pageSubscriptions = nullptr;

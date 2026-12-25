@@ -211,6 +211,8 @@ namespace Configs::SettingsSchema {
                 {"inbound_auth", &SettingsValues::inbound_auth, Host, RestartProfile},
                 {"inbound_user", &SettingsValues::inbound_user, Host, RestartProfile},
                 {"inbound_pass", &SettingsValues::inbound_pass, Host, RestartProfile},
+                {"netsplit_enabled", &SettingsValues::netsplit_enabled, Host, RestartProfile},
+                {"netsplit_rules", &SettingsValues::netsplit_rules, Host, RestartProfile},
                 {"custom_route", &SettingsValues::custom_route_global},
                 {"active_routing", &SettingsValues::active_routing},
                 {"adblock_enable", &SettingsValues::adblock_enable, Portable, RestartRouting},

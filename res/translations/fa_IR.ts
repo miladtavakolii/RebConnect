@@ -4901,6 +4901,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <source>Route Lookup</source>
         <translation>جستجوی مسیر</translation>
     </message>
+    <message>
+        <source>Traffic map (RebConnect)</source>
+        <translation>نقشهٔ ترافیک (RebConnect)</translation>
+    </message>
 </context>
 <context>
     <name>DialogScanInstance</name>
@@ -11500,6 +11504,10 @@ Error: %2</source>
         <source>A profile could not be checked. No profiles were removed.</source>
         <translation>یک پروفایل بررسی نشد. هیچ پروفایلی حذف نشد.</translation>
     </message>
+    <message>
+        <source>Traffic Map</source>
+        <translation>نقشهٔ ترافیک</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -13767,6 +13775,10 @@ Deleted %5 Profiles:
     <message>
         <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which RebConnect generates for another Xray profile; make the selector more specific in the custom config</source>
         <translation>انتخابگر «%1» در پیکربندی سفارشی Xray با «%2» هم تطبیق دارد که RebConnect آن را برای یک نمایهٔ Xray دیگر می‌سازد؛ انتخابگر را در پیکربندی سفارشی دقیق‌تر کنید</translation>
+    </message>
+    <message>
+        <source>Traffic map: &quot;%1&quot; uses the VPN, but this kind of profile cannot be tied to one adapter.</source>
+        <translation>نقشهٔ ترافیک: «%1» از VPN استفاده می‌کند، ولی این نوع پروفایل را نمی‌توان به یک کارت شبکه محدود کرد.</translation>
     </message>
 </context>
 <context>
@@ -19682,6 +19694,216 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Custom Multiplex</source>
         <translation>Multiplex سفارشی</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapPage</name>
+    <message>
+        <source>Traffic Map</source>
+        <translation>نقشهٔ ترافیک</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>Add sites</source>
+        <translation>افزودن سایت</translation>
+    </message>
+    <message>
+        <source>Add apps</source>
+        <translation>افزودن برنامه</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>اعمال</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Add a card, or click one to change it. You can also drag its dot onto a way or an adapter.</source>
+        <translation>سایت‌ها یا برنامه‌های دلخواه را از VPN رد کنید یا دور بزنید و کارت شبکهٔ هر کدام را انتخاب کنید.
+
+یک کارت اضافه کنید یا برای تغییر روی آن کلیک کنید. می‌توانید نقطهٔ آن را هم روی یک مسیر یا کارت شبکه بکشید.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>نام</translation>
+    </message>
+    <message>
+        <source>Use this card</source>
+        <translation>این کارت فعال باشد</translation>
+    </message>
+    <message>
+        <source>Choose apps...</source>
+        <translation>انتخاب برنامه…</translation>
+    </message>
+    <message>
+        <source>Remove selected</source>
+        <translation>حذف انتخاب‌شده</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>چطور عبور کند</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>مستقیم</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>مسدود</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>خروج از</translation>
+    </message>
+    <message>
+        <source>Move up: the upper card wins when two match</source>
+        <translation>بالا بردن: اگر دو کارت منطبق باشند، کارت بالاتر اعمال می‌شود</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>پایین بردن</translation>
+    </message>
+    <message>
+        <source>Delete card</source>
+        <translation>حذف کارت</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>سایت‌ها</translation>
+    </message>
+    <message>
+        <source>Empty card</source>
+        <translation>کارت خالی</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Restart the running profile with these cards</source>
+        <translation>راه‌اندازی دوبارهٔ پروفایل فعال با این کارت‌ها</translation>
+    </message>
+    <message>
+        <source>Takes effect the next time you connect</source>
+        <translation>از اتصال بعدی اعمال می‌شود</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>حالت Tun را روشن کنید: برنامه‌هایی مثل بازی‌ها پروکسی سیستم را نادیده می‌گیرند و کارت آن‌ها فقط با Tun کار می‌کند.</translation>
+    </message>
+    <message>
+        <source>This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.</source>
+        <translation>این پروفایل را نمی‌توان به یک کارت شبکه محدود کرد: کارت‌های VPN آن از مسیر خودکار خارج می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges</source>
+        <translation>سایت‌ها و بازه‌های IP</translation>
+    </message>
+    <message>
+        <source>game.exe, then Enter</source>
+        <translation>game.exe و سپس Enter</translation>
+    </message>
+    <message>
+        <source>youtube.com, then Enter</source>
+        <translation>youtube.com و سپس Enter</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>خودکار</translation>
+    </message>
+    <message>
+        <source>%1 (not connected)</source>
+        <translation>%1 (متصل نیست)</translation>
+    </message>
+    <message>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Cable</source>
+        <translation>کابل</translation>
+    </message>
+    <message>
+        <source>Virtual</source>
+        <translation>مجازی</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapView</name>
+    <message>
+        <source>Traffic</source>
+        <translation>ترافیک</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>چطور عبور کند</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>خروج از</translation>
+    </message>
+    <message>
+        <source>Nothing added yet</source>
+        <translation>هنوز چیزی اضافه نشده</translation>
+    </message>
+    <message>
+        <source>Off · %1</source>
+        <translation>خاموش · %1</translation>
+    </message>
+    <message>
+        <source>Everything else</source>
+        <translation>بقیهٔ ترافیک</translation>
+    </message>
+    <message>
+        <source>Follows the Routing page</source>
+        <translation>طبق صفحهٔ مسیریابی</translation>
+    </message>
+    <message>
+        <source>Through VPN</source>
+        <translation>از طریق VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>مستقیم</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>مسدود</translation>
+    </message>
+    <message>
+        <source>only via %1</source>
+        <translation>فقط از %1</translation>
+    </message>
+    <message>
+        <source>the running profile</source>
+        <translation>پروفایل فعال</translation>
+    </message>
+    <message>
+        <source>no VPN</source>
+        <translation>بدون VPN</translation>
+    </message>
+    <message>
+        <source>never leaves</source>
+        <translation>خارج نمی‌شود</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>خودکار</translation>
+    </message>
+    <message>
+        <source>whatever Windows prefers</source>
+        <translation>هر کدام که Windows ترجیح دهد</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>متصل نیست</translation>
     </message>
 </context>
 </TS>

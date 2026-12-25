@@ -1,3 +1,4 @@
+#include "include/ui/split/TrafficMapPage.h"
 #include <QEventLoop>
 #include "include/ui/mainWindow/MainWindowInternal.h"
 #include <QLibrary>
@@ -451,6 +452,24 @@ void MainWindow::setupShell() {
     ui->pages->addWidget(pageSettings);
     setupRoutingPage();
     setupSubscriptionsPage();
+    auto *traffic = new TrafficMapPage(
+        [this] {
+            TrafficMapPage::VpnInfo info;
+            auto profile = runningSnapshot();
+            info.running = profile != nullptr;
+            if (!profile) profile = Configs::dataManager->profilesRepo->GetProfile(Configs::dataManager->settingsRepo->remember_id);
+            if (!profile || !profile->outbound) return info;
+            info.name = profile->outbound->DisplayName();
+            info.pinnable = profile->type != "autoselector" && profile->type != "custom" && !profile->outbound->IsEndpoint() &&
+                            !profile->outbound->IsXray();
+            return info;
+        },
+        ui->pages);
+    connect(traffic, &TrafficMapPage::applyRequested, this, [this] {
+        if (const auto running = runningSnapshot()) profile_start(running->id);
+    });
+    pageTraffic = traffic;
+    ui->pages->addWidget(pageTraffic);
     ui->rootLayout->setContentsMargins(4, 0, 0, 0);
     ui->rootLayout->setSpacing(0);
 
@@ -511,6 +530,7 @@ void MainWindow::setupShell() {
     const QList<Entry> entries = {
         {ui->sideBtn_home, "house", tr("Home")},
         {ui->sideBtn_config, "route", tr("Routing")},
+        {sideBtnTraffic, "network", tr("Traffic Map")},
         {ui->sideBtn_data, "rss", tr("Subscriptions")},
         {ui->sideBtn_logs, "scroll-text", tr("Logs")},
         {sideBtnConnections, "activity", tr("Connections")},
@@ -557,7 +577,7 @@ void MainWindow::applyCompactSidebar() {
     const bool compact = width() < 720;
     if (compact == m_compactSidebar && ui->sidebar->width() != 0) return;
     m_compactSidebar = compact;
-    for (auto *b : {ui->sideBtn_home, ui->sideBtn_config, ui->sideBtn_data, ui->sideBtn_logs, sideBtnConnections, ui->sideBtn_settings}) {
+    for (auto *b : {ui->sideBtn_home, ui->sideBtn_config, sideBtnTraffic, ui->sideBtn_data, ui->sideBtn_logs, sideBtnConnections, ui->sideBtn_settings}) {
         if (b->property("fullText").isNull()) b->setProperty("fullText", b->text());
         b->setToolTip(b->property("fullText").toString());
         b->setText(compact ? QString() : b->property("fullText").toString());
@@ -572,6 +592,7 @@ void MainWindow::syncSidebar() {
     if (page == ui->pageHome) ui->sideBtn_home->setChecked(true);
     else if (page == pageSettings) ui->sideBtn_settings->setChecked(true);
     else if (page == pageRouting) ui->sideBtn_config->setChecked(true);
+    else if (page == pageTraffic && sideBtnTraffic) sideBtnTraffic->setChecked(true);
     else if (page == pageSubscriptions) ui->sideBtn_data->setChecked(true);
     else if (page == pageConnections && sideBtnConnections) sideBtnConnections->setChecked(true);
     else if (page == ui->pageLogs) {

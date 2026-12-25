@@ -2,6 +2,7 @@
 #include "include/configs/generate_internal.h"
 #include "include/api/RPC.h"
 #include "include/configs/AutoSelectorPlan.h"
+#include "include/configs/SplitRouting.h"
 #include "include/configs/common/ResolverSource.h"
 #include "include/configs/common/utils.h"
 #include "include/global/Configs.hpp"
@@ -481,6 +482,16 @@ namespace Configs {
                 vpnFallthroughRules.append(QJsonObject{{"action", "reject"}});
             }
 
+            // The Traffic Map outranks the routing profile; only a real run has adapters worth binding.
+            Split::Plan split;
+            if (ctx.policy.listeners && ctx.policy.fullRouting && settings.netsplit_enabled) {
+                auto outbounds = ctx.result->coreConfig["outbounds"].toArray();
+                split = Split::Build(Split::Parse(settings.netsplit_rules), outbounds, tags::proxy);
+                for (const auto &outbound : std::as_const(split.outbounds)) outbounds.append(outbound);
+                ctx.result->coreConfig["outbounds"] = outbounds;
+                for (const auto &warning : std::as_const(split.warnings)) MW_show_log(warning);
+            }
+
             using Kind = RouteRuleOriginKind;
             QJsonArray routeRules;
             QList<RouteRuleOrigin> origins;
@@ -496,6 +507,7 @@ namespace Configs {
             appendIfSet(injected.resolve, Kind::Resolve);
             appendIfSet(injected.dnsHijack, Kind::DnsHijack);
             appendIfSet(injected.dnsInReject, Kind::DnsInboundReject);
+            for (const auto& r : std::as_const(split.rules)) append(r, Kind::SplitRule);
             const bool originsKnown = profileOrigins.size() == profileRules.size();
             for (const auto& r : profileRules) routeRules.append(r);
             origins.append(profileOrigins);
@@ -517,6 +529,7 @@ namespace Configs {
                 route["final"] = finalTag;
             }
             if (settings.enable_stats && !route.contains("find_process"))  route["find_process"] = true;
+            if (split.needsProcessLookup) route["find_process"] = true;
             if (!route.contains("default_domain_resolver"))
                 route["default_domain_resolver"] = directDomainResolver();
             if (settings.spmode_vpn && !route.contains("auto_detect_interface")) route["auto_detect_interface"] = true;

@@ -4906,6 +4906,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <source>Route Lookup</source>
         <translation>路由查询</translation>
     </message>
+    <message>
+        <source>Traffic map (RebConnect)</source>
+        <translation>流量地图 (RebConnect)</translation>
+    </message>
 </context>
 <context>
     <name>DialogScanInstance</name>
@@ -11513,6 +11517,10 @@ Error: %2</source>
         <source>A profile could not be checked. No profiles were removed.</source>
         <translation>有一个配置档无法检查。未删除任何配置档。</translation>
     </message>
+    <message>
+        <source>Traffic Map</source>
+        <translation>流量地图</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -13782,6 +13790,10 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
     <message>
         <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which RebConnect generates for another Xray profile; make the selector more specific in the custom config</source>
         <translation>自定义 Xray 配置的选择器 &quot;%1&quot; 也匹配 &quot;%2&quot;，后者是 RebConnect 为另一个 Xray 配置档生成的；在自定义配置中使选择器更具体</translation>
+    </message>
+    <message>
+        <source>Traffic map: &quot;%1&quot; uses the VPN, but this kind of profile cannot be tied to one adapter.</source>
+        <translation>流量地图：“%1”使用 VPN，但此类配置档无法绑定到单个网卡。</translation>
     </message>
 </context>
 <context>
@@ -19713,6 +19725,216 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Custom Multiplex</source>
         <translation>自定义复用</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapPage</name>
+    <message>
+        <source>Traffic Map</source>
+        <translation>流量地图</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>启用</translation>
+    </message>
+    <message>
+        <source>Add sites</source>
+        <translation>添加网站</translation>
+    </message>
+    <message>
+        <source>Add apps</source>
+        <translation>添加应用</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Add a card, or click one to change it. You can also drag its dot onto a way or an adapter.</source>
+        <translation>让选定的网站或应用走 VPN 或绕过它，并为每一项选择网卡。
+
+添加卡片，或点击卡片进行修改。也可以把卡片的圆点拖到某种方式或网卡上。</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Use this card</source>
+        <translation>使用此卡片</translation>
+    </message>
+    <message>
+        <source>Choose apps...</source>
+        <translation>选择应用…</translation>
+    </message>
+    <message>
+        <source>Remove selected</source>
+        <translation>删除所选</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>传输方式</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>直连</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>阻止</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>出口网卡</translation>
+    </message>
+    <message>
+        <source>Move up: the upper card wins when two match</source>
+        <translation>上移：两张卡片同时匹配时，靠上的生效</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>下移</translation>
+    </message>
+    <message>
+        <source>Delete card</source>
+        <translation>删除卡片</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>网站</translation>
+    </message>
+    <message>
+        <source>Empty card</source>
+        <translation>空白卡片</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Restart the running profile with these cards</source>
+        <translation>使用这些卡片重启当前配置档</translation>
+    </message>
+    <message>
+        <source>Takes effect the next time you connect</source>
+        <translation>下次连接时生效</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>请开启 Tun 模式：游戏等应用会忽略系统代理，它们的卡片只在 Tun 下生效。</translation>
+    </message>
+    <message>
+        <source>This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.</source>
+        <translation>此配置档无法绑定到单个网卡：其 VPN 卡片将走自动网卡。</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges</source>
+        <translation>网站和 IP 段</translation>
+    </message>
+    <message>
+        <source>game.exe, then Enter</source>
+        <translation>game.exe，然后按回车</translation>
+    </message>
+    <message>
+        <source>youtube.com, then Enter</source>
+        <translation>youtube.com，然后按回车</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>%1 (not connected)</source>
+        <translation>%1（未连接）</translation>
+    </message>
+    <message>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Cable</source>
+        <translation>有线</translation>
+    </message>
+    <message>
+        <source>Virtual</source>
+        <translation>虚拟</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapView</name>
+    <message>
+        <source>Traffic</source>
+        <translation>流量</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>传输方式</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>出口网卡</translation>
+    </message>
+    <message>
+        <source>Nothing added yet</source>
+        <translation>尚未添加内容</translation>
+    </message>
+    <message>
+        <source>Off · %1</source>
+        <translation>已关闭 · %1</translation>
+    </message>
+    <message>
+        <source>Everything else</source>
+        <translation>其他流量</translation>
+    </message>
+    <message>
+        <source>Follows the Routing page</source>
+        <translation>遵循路由页面</translation>
+    </message>
+    <message>
+        <source>Through VPN</source>
+        <translation>经由 VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>直连</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>已阻止</translation>
+    </message>
+    <message>
+        <source>only via %1</source>
+        <translation>仅经由 %1</translation>
+    </message>
+    <message>
+        <source>the running profile</source>
+        <translation>当前配置档</translation>
+    </message>
+    <message>
+        <source>no VPN</source>
+        <translation>不使用 VPN</translation>
+    </message>
+    <message>
+        <source>never leaves</source>
+        <translation>不会发出</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>whatever Windows prefers</source>
+        <translation>由 Windows 决定</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>未连接</translation>
     </message>
 </context>
 </TS>

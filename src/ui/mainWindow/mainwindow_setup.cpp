@@ -541,6 +541,16 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     sideBtnConnections->setFocusPolicy(Qt::NoFocus);
     sideBtnConnections->setSizePolicy(ui->sideBtn_logs->sizePolicy());
     ui->sidebarLayout->insertWidget(ui->sidebarLayout->indexOf(ui->sideBtn_logs) + 1, sideBtnConnections);
+    sideBtnTraffic = new QPushButton(tr("Traffic Map"), ui->sidebar);
+    sideBtnTraffic->setObjectName(QStringLiteral("sideBtn_traffic"));
+    sideBtnTraffic->setCheckable(true);
+    sideBtnTraffic->setAutoExclusive(true);
+    sideBtnTraffic->setFocusPolicy(Qt::NoFocus);
+    sideBtnTraffic->setSizePolicy(ui->sideBtn_logs->sizePolicy());
+    ui->sidebarLayout->insertWidget(ui->sidebarLayout->indexOf(ui->sideBtn_config) + 1, sideBtnTraffic);
+    connect(sideBtnTraffic, &QAbstractButton::clicked, this, [this] {
+        if (pageTraffic) ui->pages->setCurrentWidget(pageTraffic);
+    });
     connect(sideBtnConnections, &QAbstractButton::clicked, this, [this] {
         if (pageConnections) ui->pages->setCurrentWidget(pageConnections);
     });
