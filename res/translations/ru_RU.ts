@@ -20111,6 +20111,10 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
         <translation>Этот профиль не может использовать два адаптера сразу: распределяется только прямой трафик.</translation>
     </message>
+    <message>
+        <source>Copy address</source>
+        <translation>Копировать адрес</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20209,6 +20213,22 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>%1 · connections: %2</source>
         <translation>%1 · соединений: %2</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Блок</translation>
+    </message>
+    <message>
+        <source>All of this program</source>
+        <translation>Вся программа</translation>
+    </message>
+    <message>
+        <source>+%1 more on the Connections page</source>
+        <translation>ещё %1 на странице Connections</translation>
     </message>
 </context>
 <context>

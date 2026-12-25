@@ -19922,6 +19922,10 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
         <translation>این پروفایل نمی‌تواند هم‌زمان از دو کارت‌شبکه استفاده کند: فقط ترافیک مستقیم تقسیم می‌شود.</translation>
     </message>
+    <message>
+        <source>Copy address</source>
+        <translation>کپی نشانی</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20020,6 +20024,22 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>%1 · connections: %2</source>
         <translation>%1 · اتصال‌ها: %2</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>وی‌پی‌ان</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>مسدود</translation>
+    </message>
+    <message>
+        <source>All of this program</source>
+        <translation>کل این برنامه</translation>
+    </message>
+    <message>
+        <source>+%1 more on the Connections page</source>
+        <translation>+%1 مورد دیگر در صفحهٔ Connections</translation>
     </message>
 </context>
 <context>

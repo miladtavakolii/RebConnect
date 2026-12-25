@@ -43,6 +43,10 @@ namespace Configs::Split {
     // A value lives on one card only, so it moves off the others (a card emptied that way goes). Returns the card, or -1.
     int Add(QList<Rule> &rules, const Addition &addition);
 
+    // The one-click VPN / Direct / Block of a live connection: puts the value on a card of that way, or takes it off
+    // when it is already there. Site cards go to the top, so they win over an app card. Returns the card, or -1.
+    int Route(QList<Rule> &rules, Match match, const QString &value, Path path);
+
     // The enabled card that claims a connection, the first one winning; -1 for none.
     int MatchCard(const QList<Rule> &rules, const QString &program, const QString &programPath, const QString &host);
 

@@ -2,6 +2,7 @@
 
 #include "include/global/Configs.hpp"
 #include "include/api/RPC.h"
+#include "include/engine/services/StatsService.h"
 #include "include/stats/connections/connectionLister.hpp"
 #include "include/ui/split/TrafficAddDialog.h"
 #include "include/ui/utils/LucideIcon.h"
@@ -10,6 +11,7 @@
 #include <QApplication>
 #include <QButtonGroup>
 #include <QCheckBox>
+#include <QClipboard>
 #include <QComboBox>
 #include <QDateTime>
 #include <QFrame>
@@ -225,13 +227,29 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
         refresh();
     });
     connect(m_balancePick, &QPushButton::clicked, this, &TrafficMapPage::showBalanceMenu);
-    connect(m_view, &TrafficMapView::programClicked, this, [this](const QString &program, const QString &path, const QPoint &at) {
-        if (program.isEmpty()) return;
+    m_autoApply = new QTimer(this);
+    m_autoApply->setSingleShot(true);
+    m_autoApply->setInterval(1500);
+    connect(m_autoApply, &QTimer::timeout, this, [this] {
+        if (m_dirty && m_vpnInfo().running) apply();
+    });
+    connect(m_view, &TrafficMapView::routeRequested, this, &TrafficMapPage::routeLive);
+    connect(m_view, &TrafficMapView::closeRequested, this, [this](const QStringList &ids) {
+        Engine::StatsService::closeConnections(ids);
+        QTimer::singleShot(300, this, &TrafficMapPage::pollFlows);
+    });
+    connect(m_view, &TrafficMapView::liveMenuRequested, this,
+            [this](const QString &program, const QString &path, const QString &host, const QPoint &at) {
         QMenu menu(this);
-        menu.addAction(tr("Add %1 to a card...").arg(program), this, [this, program, path] {
-            openAdd(Match::Apps, {TrafficAddDialog::ProgramValue(program, path)});
-        });
-        menu.exec(at);
+        if (!host.isEmpty()) {
+            menu.addAction(tr("Add %1 to a card...").arg(host), this, [this, host] { openAdd(Match::Sites, {host}); });
+            menu.addAction(tr("Copy address"), this, [host] { QApplication::clipboard()->setText(host); });
+        } else if (!program.isEmpty()) {
+            menu.addAction(tr("Add %1 to a card...").arg(program), this, [this, program, path] {
+                openAdd(Match::Apps, {TrafficAddDialog::ProgramValue(program, path)});
+            });
+        }
+        if (!menu.isEmpty()) menu.exec(at);
     });
     connect(m_view, &TrafficMapView::ruleClicked, this, &TrafficMapPage::selectRule);
     connect(m_view, &TrafficMapView::ruleRewired, this, [this](int index, Path path, const QString &adapter) {
@@ -561,6 +579,18 @@ void TrafficMapPage::refreshInspector() {
     m_loading = false;
 }
 
+void TrafficMapPage::routeLive(const QString &program, const QString &programPath, const QString &host, Path path) {
+    const bool site = !host.isEmpty();
+    Configs::Split::Route(m_rules, site ? Match::Sites : Match::Apps,
+                                           site ? host : TrafficAddDialog::ProgramValue(program, programPath), path);
+    Configs::dataManager->settingsRepo->netsplit_enabled = true;
+    m_current = -1;
+    commit();
+    if (m_vpnInfo().running) m_autoApply->start();
+    // Blocking should bite now, not at the next connection.
+    pollFlows();
+}
+
 QStringList TrafficMapPage::balanceAdapters() {
     return Configs::dataManager->settingsRepo->netsplit_balance_adapters.split(u'\n', Qt::SkipEmptyParts);
 }
@@ -630,8 +660,19 @@ void TrafficMapPage::pollFlows() {
                 const auto key = QStringLiteral("%1|%2|%3|%4").arg(flow.card).arg(flow.program).arg(int(flow.path)).arg(flow.adapter);
                 auto &sum = flows[key];
                 flow.connections = sum.connections + 1;
-                flow.speed = sum.speed;
-                if (elapsed > 0 && self->m_bytes.contains(id)) flow.speed += qMax<qint64>(0, total - self->m_bytes.value(id)) * 1000 / elapsed;
+                const qint64 rate = elapsed > 0 && self->m_bytes.contains(id)
+                                        ? qMax<qint64>(0, total - self->m_bytes.value(id)) * 1000 / elapsed
+                                        : 0;
+                flow.speed = sum.speed + rate;
+                flow.destinations = sum.destinations;
+                auto it = std::find_if(flow.destinations.begin(), flow.destinations.end(),
+                                       [&](const TrafficDestination &d) { return d.host == host; });
+                if (it == flow.destinations.end()) {
+                    flow.destinations.append({host, {}, 0});
+                    it = flow.destinations.end() - 1;
+                }
+                it->ids << id;
+                it->speed += rate;
                 sum = flow;
             }
             self->m_bytes = bytes;

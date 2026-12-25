@@ -19953,6 +19953,10 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
         <translation>此配置无法同时使用两个适配器：仅直连流量会分担。</translation>
     </message>
+    <message>
+        <source>Copy address</source>
+        <translation>复制地址</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20051,6 +20055,22 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>%1 · connections: %2</source>
         <translation>%1 · 连接数：%2</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>阻止</translation>
+    </message>
+    <message>
+        <source>All of this program</source>
+        <translation>整个程序</translation>
+    </message>
+    <message>
+        <source>+%1 more on the Connections page</source>
+        <translation>另有 %1 项见 Connections 页面</translation>
     </message>
 </context>
 <context>

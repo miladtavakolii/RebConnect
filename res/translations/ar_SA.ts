@@ -20348,6 +20348,10 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
         <translation>لا يمكن لهذا الملف استخدام محوّلين معاً: تُوزَّع الحركة المباشرة فقط.</translation>
     </message>
+    <message>
+        <source>Copy address</source>
+        <translation>نسخ العنوان</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20446,6 +20450,22 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>%1 · connections: %2</source>
         <translation>%1 · الاتصالات: %2</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>حظر</translation>
+    </message>
+    <message>
+        <source>All of this program</source>
+        <translation>البرنامج بالكامل</translation>
+    </message>
+    <message>
+        <source>+%1 more on the Connections page</source>
+        <translation>+%1 أخرى في صفحة Connections</translation>
     </message>
 </context>
 <context>

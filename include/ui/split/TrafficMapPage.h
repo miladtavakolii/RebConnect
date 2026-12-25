@@ -62,6 +62,7 @@ private:
     // Reads the core's open connections off the UI thread, then draws them.
     void pollFlows();
     void showBalanceMenu();
+    void routeLive(const QString &program, const QString &programPath, const QString &host, Configs::Split::Path path);
     [[nodiscard]] static QStringList balanceAdapters();
 
     std::function<VpnInfo()> m_vpnInfo;
@@ -74,6 +75,8 @@ private:
     QHash<QString, qint64> m_bytes;
     qint64 m_polledAt = 0;
     QTimer *m_live;
+    // Waits for the clicks to stop, so several choices reconnect once.
+    QTimer *m_autoApply;
     QCheckBox *m_balance;
     QPushButton *m_balancePick;
     bool m_loading = false;

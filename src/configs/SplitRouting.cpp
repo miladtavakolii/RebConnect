@@ -229,6 +229,28 @@ namespace Configs::Split {
         return card;
     }
 
+    int Route(QList<Rule> &rules, Match match, const QString &value, Path path) {
+        const auto wanted = match == Match::Sites ? NormalizeSite(value) : value.trimmed();
+        if (wanted.isEmpty()) return -1;
+        int target = -1;
+        for (int i = 0; i < rules.size(); ++i) {
+            auto &rule = rules[i];
+            if (rule.match != match || rule.path != path || !rule.enabled) continue;
+            if (rule.values.contains(wanted, Qt::CaseInsensitive)) {
+                rule.values.removeIf([&](const QString &v) { return v.compare(wanted, Qt::CaseInsensitive) == 0; });
+                if (rule.values.isEmpty()) rules.removeAt(i);
+                return -1;
+            }
+            if (target < 0 && rule.adapter.isEmpty()) target = i;
+        }
+        int card = Add(rules, {match, {wanted}, target, {}, path, {}});
+        if (card > 0 && match == Match::Sites) {
+            rules.move(card, 0);
+            card = 0;
+        }
+        return card;
+    }
+
     int MatchCard(const QList<Rule> &rules, const QString &program, const QString &programPath, const QString &host) {
         const auto name = host.toLower();
         const QHostAddress address(name);

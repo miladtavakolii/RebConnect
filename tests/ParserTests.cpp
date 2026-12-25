@@ -490,6 +490,20 @@ private slots:
         QCOMPARE(warnings.size(), 1);
     }
 
+    void split_oneClickRouting() {
+        using namespace Configs::Split;
+        QList<Rule> rules{{"games", true, Match::Apps, {"g.exe"}, Path::Direct, "Wi-Fi"}};
+        QCOMPARE(Route(rules, Match::Sites, "a.com", Path::Block), 0);
+        QCOMPARE(rules.size(), 2);
+        QCOMPARE(Route(rules, Match::Sites, "b.com", Path::Block), 0);
+        QCOMPARE(rules[0].values, (QStringList{"a.com", "b.com"}));
+        QCOMPARE(Route(rules, Match::Sites, "a.com", Path::Direct), 0);
+        QCOMPARE(rules[0].path, Path::Direct);
+        QCOMPARE(Route(rules, Match::Sites, "a.com", Path::Direct), -1);
+        QCOMPARE(rules.size(), 2);
+        QCOMPARE(Route(rules, Match::Apps, "x.exe", Path::Direct), 2);
+    }
+
     void split_connectionsFindTheirCard() {
         using namespace Configs::Split;
         const QList<Rule> rules{{"off", false, Match::Sites, {"a.com"}, Path::Vpn, {}},

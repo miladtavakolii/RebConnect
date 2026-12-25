@@ -20,7 +20,8 @@ using Configs::Split::Rule;
 namespace {
     constexpr qreal kMargin = 18, kHeader = 26, kGap = 14;
     constexpr qreal kRuleH = 66, kLaneH = 56, kAdapterH = 66, kAddH = 40, kProgramH = 50;
-    constexpr int kShownPrograms = 8;
+    constexpr int kShownPrograms = 8, kShownRows = 14;
+    constexpr qreal kRowH = 50;
     // Column widths and the gap between columns stretch between these as the window allows.
     constexpr qreal kRuleMin = 168, kRuleMax = 290;
     constexpr qreal kLaneMin = 146, kLaneMax = 220;
@@ -137,30 +138,76 @@ void TrafficMapView::relayout() {
     m_addBox = QRectF(x1, y, ruleW, kAddH);
     y += kAddH + kGap;
 
-    // Programs no card claims, the busiest first.
+    // Programs no card claims, the busiest first. While one is open nothing changes place under the pointer.
+    QStringList previous;
+    if (m_open) {
+        for (const auto &program : std::as_const(m_programs)) previous << program.name;
+    }
     m_programs.clear();
     for (const auto &flow : std::as_const(m_flows)) {
         if (flow.card >= 0) continue;
         auto it = std::find_if(m_programs.begin(), m_programs.end(), [&](const Program &p) { return p.name == flow.program; });
         if (it == m_programs.end()) {
-            m_programs.append({flow.program, flow.programPath, 0, 0, {}, {}});
+            m_programs.append({flow.program, flow.programPath, 0, 0, {}, {}, {}});
             it = m_programs.end() - 1;
         }
         it->connections += flow.connections;
         it->speed += flow.speed;
         it->flows << flow;
     }
-    std::stable_sort(m_programs.begin(), m_programs.end(), [](const Program &a, const Program &b) {
+    std::stable_sort(m_programs.begin(), m_programs.end(), [&previous](const Program &a, const Program &b) {
+        const auto ia = previous.indexOf(a.name), ib = previous.indexOf(b.name);
+        if (ia != ib) return ia >= 0 && (ib < 0 || ia < ib);
         // Coarse steps, so near-idle programs keep their places.
         const auto ka = a.speed / 20000, kb = b.speed / 20000;
         return ka != kb ? ka > kb : a.name.compare(b.name, Qt::CaseInsensitive) < 0;
     });
-    if (m_programs.size() > kShownPrograms) m_programs.resize(kShownPrograms);
+    for (qsizetype i = m_programs.size() - 1; m_programs.size() > kShownPrograms && i >= 0; --i) {
+        if (!m_open || m_programs[i].name != m_openName) m_programs.removeAt(i);
+    }
     m_nowY = y;
     y += kHeader;
+    m_rows.clear();
+    m_hiddenRows = 0;
     for (auto &program : m_programs) {
         program.box = QRectF(x1, y, ruleW, kProgramH);
-        y += kProgramH + 8;
+        y += kProgramH;
+        if (m_open && program.name == m_openName) {
+            for (const auto &flow : std::as_const(program.flows)) {
+                for (const auto &destination : flow.destinations) {
+                    auto it = std::find_if(m_rows.begin(), m_rows.end(), [&](const Row &row) {
+                        return row.host == destination.host && row.path == flow.path && row.adapter == flow.adapter;
+                    });
+                    if (it == m_rows.end()) {
+                        m_rows.append({destination.host, flow.path, flow.adapter, {}, 0, {}});
+                        it = m_rows.end() - 1;
+                    }
+                    it->ids << destination.ids;
+                    it->speed += destination.speed;
+                }
+            }
+            // By name, so a row stays where it was.
+            std::sort(m_rows.begin(), m_rows.end(), [](const Row &a, const Row &b) { return a.host != b.host ? a.host < b.host : a.adapter < b.adapter; });
+            if (m_rows.size() > kShownRows) {
+                m_hiddenRows = int(m_rows.size()) - kShownRows;
+                m_rows.resize(kShownRows);
+            }
+            Row all;
+            all.speed = program.speed;
+            // Highlighted only when everything goes one way.
+            all.path = program.flows.first().path;
+            for (const auto &flow : std::as_const(program.flows)) {
+                for (const auto &destination : flow.destinations) all.ids << destination.ids;
+            }
+            m_rows.prepend(all);
+            for (auto &row : m_rows) {
+                row.box = QRectF(x1, y, ruleW, kRowH);
+                y += kRowH;
+            }
+            if (m_hiddenRows > 0) y += 20;
+        }
+        program.frame = QRectF(program.box.topLeft(), QPointF(program.box.right(), y));
+        y += 8;
     }
 
     m_lanes.clear();
@@ -352,11 +399,43 @@ void TrafficMapView::paintEvent(QPaintEvent *) {
     }
     for (const auto &program : std::as_const(m_programs)) {
         const auto &box = program.box;
-        card(p, box, c.window, c.border);
+        const bool open = m_open && program.name == m_openName;
+        card(p, program.frame, c.window, open ? c.accent : c.border);
         p.drawPixmap(QRectF(box.left() + 12, box.center().y() - 9, 18, 18).toRect(), ProcessIcon::ForPath(program.path).pixmap(18, 18));
-        text(p, {box.left() + 40, box.top() + 5, box.width() - 48, 21}, program.name.isEmpty() ? tr("Unknown program") : program.name, c.text, 13, true);
-        text(p, {box.left() + 40, box.top() + 26, box.width() - 48, 18},
+        icon(p, open ? "chevron-down" : "chevron-right", c.muted, QPointF(box.right() - 26, box.center().y() - 9));
+        text(p, {box.left() + 40, box.top() + 5, box.width() - 72, 21}, program.name.isEmpty() ? tr("Unknown program") : program.name, c.text, 13, true);
+        text(p, {box.left() + 40, box.top() + 26, box.width() - 72, 18},
              tr("%1 · connections: %2").arg(speedText(program.speed)).arg(program.connections), c.muted, 12);
+    }
+
+    const bool mixed = m_open && std::any_of(m_rows.cbegin(), m_rows.cend(),
+                                             [this](const Row &row) { return !row.host.isEmpty() && row.path != m_rows.first().path; });
+    const QString buttons[] = {tr("VPN"), tr("Direct"), tr("Block"), QStringLiteral("\u2715")};
+    for (const auto &row : std::as_const(m_rows)) {
+        const bool all = row.host.isEmpty();
+        p.setPen(QPen(c.border, 1));
+        p.drawLine(QPointF(row.box.left() + 8, row.box.top()), QPointF(row.box.right() - 8, row.box.top()));
+        auto name = all ? tr("All of this program") : row.host;
+        if (!row.adapter.isEmpty()) name += QStringLiteral(" · %1").arg(row.adapter);
+        const qreal speedW = row.speed > 0 ? 62 : 0;
+        text(p, {row.box.left() + 10, row.box.top() + 3, row.box.width() - 20 - speedW, 20}, name, c.text, 12, all);
+        if (speedW > 0) text(p, {row.box.right() - 8 - speedW, row.box.top() + 3, speedW, 20}, speedText(row.speed), c.muted, 11);
+        for (int i = 0; i < 4; ++i) {
+            const auto box = buttonBox(row.box, i);
+            const bool current = i < 3 && int(row.path) == i && !(all && mixed);
+            const auto color = i < 3 ? pathColor(Path(i)) : c.muted;
+            card(p, box, current ? ShellColors::mix(c.window, color, 0.45) : c.surface, current ? color : c.border);
+            auto font = p.font();
+            font.setPixelSize(11);
+            font.setBold(current);
+            p.setFont(font);
+            p.setPen(current ? c.text : c.muted);
+            p.drawText(box, Qt::AlignCenter, QFontMetricsF(font).elidedText(buttons[i], Qt::ElideRight, box.width() - 4));
+        }
+    }
+    if (m_hiddenRows > 0 && !m_rows.isEmpty()) {
+        const auto &last = m_rows.last().box;
+        text(p, {last.left() + 10, last.bottom(), last.width() - 20, 18}, tr("+%1 more on the Connections page").arg(m_hiddenRows), c.muted, 11);
     }
 
     for (const auto &lane : std::as_const(m_lanes)) {
@@ -406,6 +485,27 @@ void TrafficMapView::paintEvent(QPaintEvent *) {
     }
 }
 
+int TrafficMapView::rowAt(const QPointF &point) const {
+    for (int i = 0; i < m_rows.size(); ++i) {
+        if (m_rows[i].box.contains(point)) return i;
+    }
+    return -1;
+}
+
+QRectF TrafficMapView::buttonBox(const QRectF &row, int button) {
+    // Three ways of equal width, then a narrow close.
+    constexpr qreal gap = 4, close = 24;
+    const qreal width = (row.width() - 16 - close - 3 * gap) / 3;
+    return {row.left() + 8 + button * (width + gap), row.top() + 24, button < 3 ? width : close, 21};
+}
+
+int TrafficMapView::buttonAt(const QRectF &row, const QPointF &point) const {
+    for (int i = 0; i < 4; ++i) {
+        if (buttonBox(row, i).contains(point)) return i;
+    }
+    return -1;
+}
+
 bool TrafficMapView::reordering() const {
     return m_dragTo.x() <= m_columnRight + 12;
 }
@@ -425,10 +525,23 @@ void TrafficMapView::mousePressEvent(QMouseEvent *event) {
         emit menuRequested(-1, event->globalPosition().toPoint());
         return;
     }
-    if (const int program = programAt(logical(m_pressAt)); program >= 0) {
+    const auto point = logical(m_pressAt);
+    if (const int index = rowAt(point); index >= 0) {
         m_pressed = -1;
-        const auto picked = m_programs[program];
-        emit programClicked(picked.name, picked.path, event->globalPosition().toPoint());
+        const auto row = m_rows[index];
+        const auto program = std::find_if(m_programs.cbegin(), m_programs.cend(), [this](const Program &p) { return p.name == m_openName; });
+        if (program == m_programs.cend()) return;
+        const auto name = program->name, path = program->path;
+        const int button = buttonAt(row.box, point);
+        if (button == 3) emit closeRequested(row.ids);
+        else if (button >= 0 && !(row.host.isEmpty() && name.isEmpty())) emit routeRequested(name, path, row.host, Path(button));
+        return;
+    }
+    if (const int program = programAt(point); program >= 0) {
+        m_pressed = -1;
+        m_open = !(m_open && m_openName == m_programs[program].name);
+        m_openName = m_programs[program].name;
+        relayout();
         return;
     }
     m_pressed = ruleAt(logical(m_pressAt));
@@ -447,7 +560,8 @@ void TrafficMapView::mouseMoveEvent(QMouseEvent *event) {
         return;
     }
     const auto at = logical(event->position());
-    setCursor(ruleAt(at) >= 0 ? Qt::OpenHandCursor : m_addBox.contains(at) || programAt(at) >= 0 ? Qt::PointingHandCursor : Qt::ArrowCursor);
+    setCursor(ruleAt(at) >= 0 ? Qt::OpenHandCursor
+              : m_addBox.contains(at) || programAt(at) >= 0 || (rowAt(at) >= 0 && buttonAt(m_rows[rowAt(at)].box, at) >= 0) ? Qt::PointingHandCursor : Qt::ArrowCursor);
 }
 
 void TrafficMapView::mouseReleaseEvent(QMouseEvent *event) {
@@ -492,6 +606,17 @@ void TrafficMapView::mouseDoubleClickEvent(QMouseEvent *event) {
 }
 
 void TrafficMapView::contextMenuEvent(QContextMenuEvent *event) {
+    const auto point = logical(event->pos());
+    const int row = rowAt(point), header = programAt(point);
+    if (row >= 0 || header >= 0) {
+        const auto program = std::find_if(m_programs.cbegin(), m_programs.cend(), [&](const Program &p) {
+            return p.name == (header >= 0 ? m_programs[header].name : m_openName);
+        });
+        if (program != m_programs.cend()) {
+            emit liveMenuRequested(program->name, program->path, row >= 0 ? m_rows[row].host : QString(), event->globalPos());
+        }
+        return;
+    }
     const int index = ruleAt(logical(event->pos()));
     if (index >= 0) {
         m_selected = index;
