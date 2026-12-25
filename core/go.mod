@@ -28,15 +28,15 @@ require (
 	google.golang.org/protobuf v1.36.12
 )
 
-replace github.com/xtls/xray-core => github.com/throneproj/xray-core v1.251015.1-0.20261223140228-6347fce92e09
+replace github.com/xtls/xray-core => github.com/ppouria/Xray-core v1.251015.1-0.20261223140228-6347fce92e09
 
-replace github.com/sagernet/sing-box => github.com/throneproj/sing-box v1.11.16-0.20261224121630-2cfd02932e41
+replace github.com/sagernet/sing-box => github.com/ppouria/sing-box v1.11.16-0.20261224121630-2cfd02932e41
 
 replace github.com/sagernet/sing-wireguard => github.com/throneproj/sing-wireguard v0.0.0-20261223141057-ee19110c75f3
 
-replace github.com/sagernet/sing => github.com/throneproj/sing v0.9.4-0.20261223133013-3cbd95873781
+replace github.com/sagernet/sing => github.com/ppouria/sing v0.9.4-0.20261223133013-3cbd95873781
 
-replace github.com/metacubex/utls => github.com/throneproj/utls v0.0.0-20261122110438-55d28d9fd9a0
+replace github.com/metacubex/utls => github.com/ppouria/utls v0.0.0-20261122110438-55d28d9fd9a0
 
 require (
 	filippo.io/bigmod v0.1.0 // indirect
@@ -200,9 +200,9 @@ require (
 	zombiezen.com/go/capnproto2 v2.18.2+incompatible // indirect
 )
 
-// Built by github.com/throneproj/cronet-go with parhelia512's macOS 10.15 patch; script/build_go.sh checks it against the binding's headers.
-replace github.com/sagernet/cronet-go/lib/darwin_amd64 => github.com/throneproj/cronet-go/lib/darwin_amd64 v0.0.0-20261220012007-ec91b7844222
+// Built by github.com/ppouria/cronet-go with parhelia512's macOS 10.15 patch; script/build_go.sh checks it against the binding's headers.
+replace github.com/sagernet/cronet-go/lib/darwin_amd64 => github.com/ppouria/cronet-go/lib/darwin_amd64 v0.0.0-20261220012007-ec91b7844222
 
-replace github.com/sagernet/cronet-go/lib/darwin_arm64 => github.com/throneproj/cronet-go/lib/darwin_arm64 v0.0.0-20261220012007-ec91b7844222
+replace github.com/sagernet/cronet-go/lib/darwin_arm64 => github.com/ppouria/cronet-go/lib/darwin_arm64 v0.0.0-20261220012007-ec91b7844222
 
-replace github.com/sagernet/sing-openvpn => github.com/throneproj/sing-openvpn v0.1.1-0.20261218105747-dc2fdfe32418
+replace github.com/sagernet/sing-openvpn => github.com/ppouria/sing-openvpn v0.1.1-0.20261218105747-dc2fdfe32418
