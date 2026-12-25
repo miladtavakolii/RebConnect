@@ -97,6 +97,17 @@ namespace {
         p->drawPixmap(r.center().x() - size / 2 + 1, r.center().y() - size / 2 + 1, pm);
     }
 
+    // A row button: under the pointer its icon is a little larger and in full text colour.
+    void drawRowButton(QPainter *p, const QStyleOptionViewItem &option, const QModelIndex &index, ServerListView::RowButton button,
+                       const QString &name, const QRect &box, const QColor &idle) {
+        const auto *view = qobject_cast<const ServerListView *>(option.widget);
+        if (view != nullptr && view->isButtonHovered(index, button)) {
+            drawLucide(p, name, box, ShellColors::from(qApp->palette()).text, 18);
+        } else {
+            drawLucide(p, name, box, idle, 15);
+        }
+    }
+
     // A row's two text lines: a semi-bold title and a small muted subtitle, each elided to the space between left and right.
     void drawTitleAndSubtitle(QPainter *p, const QFont &base, int left, int right, int titleTop, int subtitleTop,
                               const QColor &titleColor, const QColor &subtitleColor, const QString &title, const QString &subtitle) {
@@ -446,12 +457,13 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
             drawLucide(p, QStringLiteral("refresh-cw"), box, QColor(0x0A, 0x84, 0xFF), 15);
             p->restore();
         } else {
-            drawLucide(p, QStringLiteral("refresh-cw"), updateButtonRect(r), muted, 15);
+            drawRowButton(p, option, index, ServerListView::RowButton::Update, QStringLiteral("refresh-cw"), updateButtonRect(r), muted);
         }
-        if (!picker) drawLucide(p, QStringLiteral("zap"), refreshButtonRect(r), muted, 15);
+        if (!picker) drawRowButton(p, option, index, ServerListView::RowButton::Test, QStringLiteral("zap"), refreshButtonRect(r), muted);
         const bool announcement = !picker && index.data(ServerListModel::AnnouncementUnseenRole).toBool();
         const QRect infoBox = infoButtonRect(r);
-        drawLucide(p, picker ? QStringLiteral("zap") : QStringLiteral("info"), infoBox, announcement ? QColor(0x0A, 0x84, 0xFF) : muted, 15);
+        drawRowButton(p, option, index, ServerListView::RowButton::Info, picker ? QStringLiteral("zap") : QStringLiteral("info"), infoBox,
+                      announcement ? QColor(0x0A, 0x84, 0xFF) : muted);
         if (announcement) {
             // A new announcement from the provider: a dot on the info button until the details are opened.
             p->setRenderHint(QPainter::Antialiasing, true);
@@ -534,8 +546,9 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
         p->setPen(lc);
         p->drawText(QRect(buttonsLeft - latW - 2, r.top(), latW, r.height()), Qt::AlignRight | Qt::AlignVCenter, latency);
     }
-    if (!picking) drawLucide(p, QStringLiteral("zap"), ServerItemDelegate::refreshButtonRect(r), muted, 15);
-    drawLucide(p, picking ? QStringLiteral("zap") : QStringLiteral("info"), infoR, muted, 15);
+    if (!picking)
+        drawRowButton(p, option, index, ServerListView::RowButton::Test, QStringLiteral("zap"), ServerItemDelegate::refreshButtonRect(r), muted);
+    drawRowButton(p, option, index, ServerListView::RowButton::Info, picking ? QStringLiteral("zap") : QStringLiteral("info"), infoR, muted);
 
     if (!last) {
         p->setPen(QPen(line, 1));
@@ -674,13 +687,46 @@ void ServerListView::hoverTo(const QModelIndex &index) {
     m_liftAnim->start();
 }
 
+bool ServerListView::isButtonHovered(const QModelIndex &index, RowButton button) const {
+    return button == m_button && index == m_buttonIndex;
+}
+
+ServerListView::RowButton ServerListView::buttonAt(const QModelIndex &index, const QPoint &pos) const {
+    if (!index.isValid()) return RowButton::None;
+    const bool group = ServerListModel::isGroup(index);
+    const bool picker = property("picker").toBool();
+    const QRect row = group ? visualRect(index).adjusted(0, kGroupGap, 0, 0) : visualRect(index);
+    if (ServerItemDelegate::infoButtonRect(row).contains(pos)) return RowButton::Info;
+    if (picker) return RowButton::None;
+    if (ServerItemDelegate::refreshButtonRect(row).contains(pos)) return RowButton::Test;
+    if (group && index.data(ServerListModel::IsSubscriptionRole).toBool() && ServerItemDelegate::updateButtonRect(row).contains(pos))
+        return RowButton::Update;
+    return RowButton::None;
+}
+
+void ServerListView::hoverButton(const QModelIndex &index, RowButton button) {
+    const QModelIndex target = button == RowButton::None ? QModelIndex() : index;
+    if (target == m_buttonIndex && button == m_button) return;
+    const QModelIndex previous = m_buttonIndex;
+    m_buttonIndex = target;
+    m_button = button;
+    if (button == RowButton::None) viewport()->unsetCursor();
+    else viewport()->setCursor(Qt::PointingHandCursor);
+    for (const auto &i : {previous, target}) {
+        if (i.isValid()) viewport()->update(visualRect(i).adjusted(-4, -6, 4, 6));
+    }
+}
+
 void ServerListView::mouseMoveEvent(QMouseEvent *event) {
-    hoverTo(indexAt(event->pos()));
+    const QModelIndex under = indexAt(event->pos());
+    hoverTo(under);
+    hoverButton(under, buttonAt(under, event->pos()));
     QTreeView::mouseMoveEvent(event);
 }
 
 void ServerListView::leaveEvent(QEvent *event) {
     hoverTo({});
+    hoverButton({}, RowButton::None);
     QTreeView::leaveEvent(event);
 }
 

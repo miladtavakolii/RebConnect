@@ -88,6 +88,9 @@ public:
 class ServerListView : public QTreeView {
     Q_OBJECT
 public:
+    // The buttons on a row; a picker's test button sits in the Info slot.
+    enum class RowButton { None, Update, Test, Info };
+    bool isButtonHovered(const QModelIndex &index, RowButton button) const;
     explicit ServerListView(QWidget *parent = nullptr);
 
     void expandGroup(int gid);
@@ -116,6 +119,10 @@ protected:
 
 private:
     void hoverTo(const QModelIndex &index);
+    RowButton buttonAt(const QModelIndex &index, const QPoint &pos) const;
+    void hoverButton(const QModelIndex &index, RowButton button);
+    QPersistentModelIndex m_buttonIndex;
+    RowButton m_button = RowButton::None;
     bool m_fitQueued = false;
     // Configs of a collapsed group that were selected, so opening it again restores them.
     QList<int> m_keptIds;
