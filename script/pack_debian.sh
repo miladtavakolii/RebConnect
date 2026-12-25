@@ -86,7 +86,7 @@ cat >/usr/share/applications/RebConnect.desktop<<-END
 [Desktop Entry]
 Name=RebConnect
 Comment=Qt based cross-platform GUI proxy configuration manager (backend: sing-box)
-Exec=sh -c "PATH=/opt/RebConnect:$PATH exec /opt/RebConnect/RebConnect -appdata"
+Exec=sh -c "PATH=/opt/RebConnect:\$PATH exec /opt/RebConnect/RebConnect -appdata"
 Icon=/opt/RebConnect/RebConnect.png
 Terminal=false
 Type=Application

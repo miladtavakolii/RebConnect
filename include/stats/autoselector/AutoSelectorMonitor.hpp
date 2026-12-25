@@ -3,11 +3,12 @@
 #include <QList>
 #include <QMutex>
 #include <QObject>
-#include <QSet>
 #include <QString>
 #include <QStringList>
+#include <functional>
 #include <memory>
 
+#include "include/configs/HopPath.h"
 #include "include/configs/generate.h"
 
 namespace Stats
@@ -18,7 +19,7 @@ namespace Stats
         int profileID = -1;
         QString name;
         int rank = 0;
-        QString state; // ok | degraded | untested | dead | cooldown | suspect
+        QString state; // ok | degraded | untested | dead | cooldown | suspect | stalled
         bool selected = false;
         bool selectedUDP = false;
         bool pinned = false;
@@ -48,23 +49,25 @@ namespace Stats
         int recentAnswered = 0;
         int recentFailed = 0;
         qint64 suspectUntilMs = 0;
+        // When a poll first found it stalled; the core does not say when it checked.
+        qint64 stalledSinceMs = 0;
 
         [[nodiscard]] bool isDead() const { return state == "dead"; }
         [[nodiscard]] bool isUsable() const { return state == "ok" || state == "degraded"; }
         // Passes its probes, but recent real connections mostly fail.
         [[nodiscard]] bool isSuspect() const { return state == "suspect"; }
+        // Passes its probes, but froze when the core loaded more through it.
+        [[nodiscard]] bool isStalled() const { return state == "stalled"; }
 
         [[nodiscard]] bool hasProblem() const
         {
-            return state == "dead" || state == "cooldown" || state == "degraded" || state == "suspect";
+            return state == "dead" || state == "cooldown" || state == "degraded" || state == "suspect" || state == "stalled";
         }
     };
 
     struct AutoSelectorView
     {
         bool valid = false;
-        quint64 session = 0;
-        bool actionPending = false;
         QString groupTag;
         int profileID = -1;
         QString phase; // starting | probing | ready | suspended
@@ -134,20 +137,16 @@ namespace Stats
 
         [[nodiscard]] bool Active() const;
 
-        enum class Action { Select, Recheck };
+        // UI thread. Both return at once; done runs there with the error, empty on success.
+        void RequestRecheck(const std::function<void(const QString &error)> &done) const;
 
-        // Main thread. Tags are positional, valid only in the session that displayed them.
-        // An empty member with Select restores automatic selection.
-        void RequestAction(quint64 session, Action action, const QString &member = {});
-
-        void InvalidateMembers(int selectorID, const QSet<int> &ids);
+        // An empty `tag` restores automatic selection.
+        void RequestSelect(const QString &tag, const std::function<void(const QString &error)> &done = {});
 
         void PersistHealth();
 
     signals:
         void updated();
-        void actionStateChanged();
-        void actionFinished(int selectorID, bool recheck, const QString &error);
         // Emitted only once every member has been unusable for the grace period while the local network is fine.
         void poolExhausted(int profileID);
 
@@ -156,26 +155,23 @@ namespace Stats
 
         mutable QMutex mutex;
         AutoSelectorView view;
-        // Keep the built profile live in the repo's weak identity map until this build ends.
-        struct BuiltMember {
-            std::shared_ptr<Configs::Profile> profile;
-            std::weak_ptr<Configs::outbound> outbound;
-        };
-        QHash<QString, BuiltMember> builtMembers;
-        // Under mutex and Subscription::memberReplacementMutex.
-        [[nodiscard]] int currentMemberID(const QString &tag) const;
+        QHash<QString, int> tagToProfile;
         QHash<QString, QString> tagToName;
+        // See AutoSelectorBuildInfo.
+        Configs::PathKeys pathKeys;
+        QSet<int> warmed;
         // Taken from the profile at build time: every poll starts its view from scratch.
         QStringList tierLabels;
         QString groupTag;
         int profileID = -1;
         bool upstream = false;
         bool active = false;
-        quint64 revision = 0;
 
         qint64 exhaustedSince = 0;
         qint64 lastRebuildRequest = 0;
         int rebuildBackoffSecs = 0;
+        // Until then a usable member does not reset the backoff.
+        qint64 backoffHeldUntil = 0;
         qint64 lastHealthPersist = 0;
     };
 

@@ -3,7 +3,7 @@
 
 PREFIX ?= /usr/local
 JOBS ?= $(shell nproc 2>/dev/null || echo 2)
-# RULESETS=0 leaves out the rule-sets of the route presets, which RebConnect then downloads on first use.
+# RULESETS=0 leaves out the route presets and their rule-sets, which RebConnect then downloads on first use.
 RULESETS ?= 1
 CMAKE_FLAGS ?=
 
@@ -52,7 +52,7 @@ install:
 	install -Dm755 "$(BUILD)/RebConnect" "$(DESTDIR)$(LIBDIR)/RebConnect"
 	install -Dm755 "$(BUILD)/core/RebCore" "$(DESTDIR)$(LIBDIR)/RebCore"
 	install -Dm644 "$(BUILD)/core/libcronet.so" "$(DESTDIR)$(LIBDIR)/libcronet.so"
-	[ ! -d "$(BUILD)/rule-sets" ] || install -Dm644 -t "$(DESTDIR)$(LIBDIR)/rule-sets" "$(BUILD)"/rule-sets/*.srs
+	[ ! -d "$(BUILD)/rule-sets" ] || install -Dm644 -t "$(DESTDIR)$(LIBDIR)/rule-sets" "$(BUILD)"/rule-sets/*
 	install -d "$(DESTDIR)$(PREFIX)/bin" "$(DESTDIR)$(PREFIX)/share/applications"
 	ln -sf "$(LIBDIR)/RebConnect" "$(DESTDIR)$(PREFIX)/bin/rebconnect"
 	install -Dm644 res/public/RebConnect.png "$(DESTDIR)$(PREFIX)/share/icons/hicolor/512x512/apps/rebconnect.png"

@@ -62,14 +62,14 @@ void DialogEditProfile::setupXrayXHTTPControls() {
 }
 
 void DialogEditProfile::loadXrayXHTTP(const Configs::xrayXHTTP &xhttp) {
-    CACHE.XrayXHTTPExtra = xhttp.ExportExtra();
+    CACHE.XrayXHTTPExtra = xhttp.extra;
     CACHE.XrayXHTTPExtraEdited = false;
     if (xhttpPanel != nullptr) xhttpPanel->setExtra(shownXrayXHTTPExtra());
 }
 
 void DialogEditProfile::saveXrayXHTTP(Configs::xrayXHTTP &xhttp) {
     if (CACHE.XrayXHTTPExtraEdited) xhttp.SetExtra(CACHE.XrayXHTTPExtra);
-    if (xhttp.mode == "stream-one") xhttp.downloadSettings.clear();
+    if (xhttp.mode == "stream-one") xhttp.extra.remove("downloadSettings");
 }
 
 QJsonObject DialogEditProfile::shownXrayXHTTPExtra() {

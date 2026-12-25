@@ -12,10 +12,6 @@
         <translation>بحث في الإعدادات</translation>
     </message>
     <message>
-        <source>Commands and settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>↑↓ move · Enter run · Esc close · &gt; commands only · @ settings only</source>
         <translation>↑↓ للتنقل · Enter للتشغيل · Esc للإغلاق · &gt; للأوامر فقط · @ للإعدادات فقط</translation>
     </message>
@@ -38,6 +34,10 @@
     <message>
         <source> (off)</source>
         <translation> (معطّل)</translation>
+    </message>
+    <message>
+        <source>Commands and settings</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -62,6 +62,18 @@
 <context>
     <name>ConnectionsFilterHeader</name>
     <message>
+        <source>Disable Filter</source>
+        <translation>تعطيل المرشّح</translation>
+    </message>
+    <message>
+        <source>Enable Filter</source>
+        <translation>تفعيل المرشّح</translation>
+    </message>
+    <message>
+        <source>Filter...</source>
+        <translation>المرشّح...</translation>
+    </message>
+    <message>
         <source>Filter by process or destination</source>
         <translation type="unfinished"></translation>
     </message>
@@ -76,18 +88,6 @@
     <message>
         <source>Filter by outbound</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Disable Filter</source>
-        <translation>تعطيل المرشّح</translation>
-    </message>
-    <message>
-        <source>Enable Filter</source>
-        <translation>تفعيل المرشّح</translation>
-    </message>
-    <message>
-        <source>Filter...</source>
-        <translation>المرشّح...</translation>
     </message>
 </context>
 <context>
@@ -184,6 +184,34 @@ Outbound: %4</source>
         <source>Click to sort by speed; right-click to choose total/down/up</source>
         <translation>انقر للفرز حسب السرعة؛ والنقر بالزر الأيمن للاختيار بين الإجمالي أو التنزيل أو الرفع.</translation>
     </message>
+    <message>
+        <source>Closed</source>
+        <translation>مغلق</translation>
+    </message>
+    <message>
+        <source>Recently closed: %1</source>
+        <translation>أُغلق مؤخرًا: %1</translation>
+    </message>
+    <message>
+        <source>Closed %1 s ago</source>
+        <translation>أُغلق قبل %1 ث</translation>
+    </message>
+    <message>
+        <source>Lifetime: %1</source>
+        <translation>مدة الاتصال: %1</translation>
+    </message>
+    <message>
+        <source>Longest lifetime: %1</source>
+        <translation>أطول مدة اتصال: %1</translation>
+    </message>
+    <message>
+        <source>Close connection</source>
+        <translation>إغلاق الاتصال</translation>
+    </message>
+    <message>
+        <source>Close all connections (%1)</source>
+        <translation>إغلاق جميع الاتصالات (%1)</translation>
+    </message>
 </context>
 <context>
     <name>DiagnosticsTab</name>
@@ -216,10 +244,6 @@ Outbound: %4</source>
         <translation>تضمين سجلات RebConnect</translation>
     </message>
     <message>
-        <source>Saves the RebConnect log of this session as one file, including the core output shown in the Logs tab.</source>
-        <translation>يحفظ سجل RebConnect لهذه الجلسة في ملف واحد، بما في ذلك مخرجات النواة الظاهرة في علامة تبويب السجلات.</translation>
-    </message>
-    <message>
         <source>Start</source>
         <translation>بدء</translation>
     </message>
@@ -238,6 +262,10 @@ Outbound: %4</source>
     <message>
         <source>Logs</source>
         <translation>السجلات</translation>
+    </message>
+    <message>
+        <source>Saves the RebConnect log of this session as one file, including the core output shown in the Logs tab.</source>
+        <translation>يحفظ سجل RebConnect لهذه الجلسة في ملف واحد، بما في ذلك مخرجات النواة الظاهرة في علامة تبويب السجلات.</translation>
     </message>
     <message>
         <source>Saved %1 (%2)</source>
@@ -275,6 +303,26 @@ Outbound: %4</source>
 <context>
     <name>DialogAbout</name>
     <message>
+        <source>About RebConnect</source>
+        <translation>حول RebConnect</translation>
+    </message>
+    <message>
+        <source>Version:</source>
+        <translation>الإصدار:</translation>
+    </message>
+    <message>
+        <source>Open-source and cross platform Desktop Proxy management utility developed as a successor to Nekoray.</source>
+        <translation>أداة مفتوحة المصدر ومتعددة المنصات لإدارة الوكلاء على سطح المكتب، طُوِّرت لتكون خلفًا لـ Nekoray.</translation>
+    </message>
+    <message>
+        <source>Support RebConnect</source>
+        <translation>دعم RebConnect</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>غير معروف</translation>
+    </message>
+    <message>
         <source>About</source>
         <translation type="unfinished">حول</translation>
     </message>
@@ -293,10 +341,6 @@ Outbound: %4</source>
     <message>
         <source>Copy version info</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unknown</source>
-        <translation>غير معروف</translation>
     </message>
 </context>
 <context>
@@ -584,6 +628,18 @@ Outbound: %4</source>
         <translation>مهلة اختبار الرابط بالمللي ثانية؛ تحتاج ملفات التعريف التي تستخدم multiplex إلى وقت أطول.</translation>
     </message>
     <message>
+        <source>After a passed test, load 32 KB: some networks freeze a connection after about 16 KB.</source>
+        <translation>بعد اجتياز الاختبار، تُحمَّل 32 كيلوبايت: بعض الشبكات تُجمّد الاتصال بعد نحو 16 كيلوبايت.</translation>
+    </message>
+    <message>
+        <source>Detect stalling servers</source>
+        <translation>اكتشاف الخوادم التي تتجمّد</translation>
+    </message>
+    <message>
+        <source>Register rebconnect:// links at startup</source>
+        <translation>تسجيل روابط rebconnect:// عند بدء التشغيل</translation>
+    </message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registers the handler now, without waiting for the next start.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;يسجّل المعالج الآن دون انتظار التشغيل التالي.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -596,8 +652,20 @@ Outbound: %4</source>
         <translation>الروابط والملفات</translation>
     </message>
     <message>
+        <source>Make RebConnect the rebconnect:// link handler at every start.</source>
+        <translation>اجعل RebConnect معالج روابط rebconnect:// عند كل بدء تشغيل.</translation>
+    </message>
+    <message>
+        <source>Remove the rebconnect:// handler RebConnect registered.</source>
+        <translation>إزالة معالج rebconnect:// الذي سجّله RebConnect.</translation>
+    </message>
+    <message>
         <source>Uninstall</source>
         <translation>إلغاء التثبيت</translation>
+    </message>
+    <message>
+        <source>Add RebConnect to Open with for JSON and YAML config files at every start.</source>
+        <translation>إضافة RebConnect إلى «فتح باستخدام» لملفات التكوين بصيغة JSON و YAML عند كل بدء تشغيل.</translation>
     </message>
     <message>
         <source>Register config files at startup</source>
@@ -606,6 +674,10 @@ Outbound: %4</source>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registers the associations now, without waiting for the next start.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;يسجّل ارتباطات الملفات الآن دون انتظار التشغيل التالي.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Remove the config file associations RebConnect added.</source>
+        <translation>إزالة ارتباطات ملفات التكوين التي أضافها RebConnect.</translation>
     </message>
     <message>
         <source>Max log lines</source>
@@ -658,22 +730,6 @@ Outbound: %4</source>
     <message>
         <source>Show profile security</source>
         <translation>إظهار أمان ملف التعريف</translation>
-    </message>
-    <message>
-        <source>Table style</source>
-        <translation>نمط الجدول</translation>
-    </message>
-    <message>
-        <source>Refined marks the running row with a band and aligns numbers right.</source>
-        <translation>النمط المحسّن يميّز الصف قيد التشغيل بشريط ويحاذي الأرقام إلى نهاية الخلية.</translation>
-    </message>
-    <message>
-        <source>Classic</source>
-        <translation>كلاسيكي</translation>
-    </message>
-    <message>
-        <source>Refined</source>
-        <translation>محسّن</translation>
     </message>
     <message>
         <source>Hide main window at startup</source>
@@ -784,18 +840,6 @@ Outbound: %4</source>
         <translation>السماح لتحديثات الاشتراك بإيقاف ملف التعريف قيد التشغيل لإزالته أو تحديثه.</translation>
     </message>
     <message>
-        <source>Make RebConnect the rebconnect:// link handler at every start.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Register rebconnect:// links at startup</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Remove the rebconnect:// handler RebConnect registered.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Allow stopping the active profile</source>
         <translation>السماح بإيقاف ملف التعريف النشط</translation>
     </message>
@@ -862,22 +906,6 @@ Outbound: %4</source>
     <message>
         <source>Send subscription updates and downloads through the proxy.</source>
         <translation>إرسال تحديثات الاشتراكات والتنزيلات عبر الوكيل.</translation>
-    </message>
-    <message>
-        <source>Send RebConnect&apos;s own requests through the proxy</source>
-        <translation>إرسال طلبات RebConnect الخاصة عبر الوكيل</translation>
-    </message>
-    <message>
-        <source>Ignore TLS errors in RebConnect&apos;s own requests</source>
-        <translation>تجاهل أخطاء TLS في طلبات RebConnect الخاصة</translation>
-    </message>
-    <message>
-        <source>Add RebConnect to Open with for JSON and YAML config files at every start.</source>
-        <translation>إضافة RebConnect إلى «فتح باستخدام» لملفات التكوين بصيغة JSON و YAML عند كل بدء تشغيل.</translation>
-    </message>
-    <message>
-        <source>Remove the config file associations RebConnect added.</source>
-        <translation>إزالة ارتباطات ملفات التكوين التي أضافها RebConnect.</translation>
     </message>
     <message>
         <source>Port of the local DNS server.</source>
@@ -952,10 +980,6 @@ Outbound: %4</source>
         <translation>تنزيل geosite.dat الآن من الرابط في الحقل المجاور</translation>
     </message>
     <message>
-        <source>Block all traffic outside RebConnect while it runs, even with no profile on.</source>
-        <translation>حظر كل حركة البيانات خارج RebConnect أثناء تشغيله، حتى إن لم يكن أي ملف تعريف مفعّلًا.</translation>
-    </message>
-    <message>
         <source>Create Backup</source>
         <translation>إنشاء نسخة احتياطية</translation>
     </message>
@@ -1020,6 +1044,10 @@ Outbound: %4</source>
         <translation>الأمان</translation>
     </message>
     <message>
+        <source>Block all traffic outside RebConnect while it runs, even with no profile on.</source>
+        <translation>حظر كل حركة البيانات خارج RebConnect أثناء تشغيله، حتى إن لم يكن أي ملف تعريف مفعّلًا.</translation>
+    </message>
+    <message>
         <source>Kill switch</source>
         <translation>مفتاح الإيقاف الطارئ</translation>
     </message>
@@ -1052,6 +1080,10 @@ Outbound: %4</source>
         <translation>البدء دائمًا كمستخدم عادي</translation>
     </message>
     <message>
+        <source>Could not register the handler for rebconnect:// links.</source>
+        <translation>تعذّر تسجيل معالج روابط rebconnect://.</translation>
+    </message>
+    <message>
         <source>Could not register the config file associations.</source>
         <translation>تعذّر تسجيل ارتباطات ملفات التكوين.</translation>
     </message>
@@ -1066,10 +1098,6 @@ Outbound: %4</source>
     <message>
         <source>Diagnostics</source>
         <translation>التشخيص</translation>
-    </message>
-    <message>
-        <source>RebConnect API</source>
-        <translation>RebConnect API</translation>
     </message>
     <message>
         <source>Not available for this installation</source>
@@ -1098,6 +1126,10 @@ Outbound: %4</source>
     <message>
         <source>Select at least one part to include in the backup.</source>
         <translation>حدّد جزءًا واحدًا على الأقل لتضمينه في النسخة الاحتياطية.</translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.thrbackup)</source>
+        <translation>نسخة RebConnect الاحتياطية (*.thrbackup)</translation>
     </message>
     <message>
         <source>Backup failed</source>
@@ -1148,6 +1180,10 @@ Outbound: %4</source>
         <translation>معامل غير معروف أو غير صحيح &quot;%1&quot;. استخدم hwid=…, os=…, osVersion=…, model=… مفصولةً بفواصل.</translation>
     </message>
     <message>
+        <source>Not a valid RebConnect backup file.</source>
+        <translation>ملف نسخة RebConnect الاحتياطية غير صالح.</translation>
+    </message>
+    <message>
         <source>Unsupported backup format version: %1.
 This backup may have been created with a newer version of the application.</source>
         <translation>إصدار تنسيق النسخة الاحتياطية غير مدعوم: %1.
@@ -1174,48 +1210,8 @@ This backup may have been created with a newer version of the application.</sour
         <translation>يجري تحديث للاشتراك؛ حاول مجددًا بعد انتهائه.</translation>
     </message>
     <message>
-        <source>Search settings</source>
-        <translation type="unfinished">بحث في الإعدادات</translation>
-    </message>
-    <message>
-        <source>Local proxy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Address the local proxy listens on.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The port programs connect to.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Advanced inbound settings as JSON.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Require a user name and password on the local proxy.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Port of the built-in DNS server.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Icon files</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Automatic</source>
         <translation>تلقائي</translation>
-    </message>
-    <message>
-        <source>Could not register the handler for rebconnect:// links.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose files</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Speed test timeout</source>
@@ -1242,10 +1238,6 @@ This backup may have been created with a newer version of the application.</sour
         <translation>المنفذ %1 مستخدم بالفعل من قِبل: %2. اختر منفذًا آخر.</translation>
     </message>
     <message>
-        <source>Not a valid RebConnect backup file.</source>
-        <translation>ملف نسخة RebConnect الاحتياطية غير صالح.</translation>
-    </message>
-    <message>
         <source>NTP server</source>
         <translation>خادم NTP</translation>
     </message>
@@ -1256,14 +1248,6 @@ This backup may have been created with a newer version of the application.</sour
     <message>
         <source>A geo asset download is already running.</source>
         <translation>عملية تنزيل ملف geo قيد التشغيل بالفعل.</translation>
-    </message>
-    <message>
-        <source>RebConnect Backup (*.rcbackup)</source>
-        <translation>نسخة RebConnect الاحتياطية (*.rcbackup)</translation>
-    </message>
-    <message>
-        <source>RebConnect Backup (*.rcbackup *.thrbackup)</source>
-        <translation>نسخة RebConnect الاحتياطية (*.rcbackup *.thrbackup)</translation>
     </message>
     <message>
         <source>Created by: %1</source>
@@ -1280,27 +1264,18 @@ Select which parts to restore:</source>
         <translation>تاريخ غير معروف</translation>
     </message>
     <message>
+        <source>Each selected part replaces the current data. This cannot be undone.
+RebConnect will restart to complete the restore.</source>
+        <translation>كل جزء محدد يستبدل البيانات الحالية. لا يمكن التراجع عن هذا الإجراء.
+سيعيد RebConnect تشغيل نفسه لإكمال الاستعادة.</translation>
+    </message>
+    <message>
         <source>Restore</source>
         <translation>استعادة</translation>
     </message>
     <message>
         <source>Select at least one part to restore.</source>
         <translation>حدّد جزءًا واحدًا على الأقل للاستعادة.</translation>
-    </message>
-    <message>
-        <source>Backup restored successfully. RebConnect will now restart for the changes to take effect.</source>
-        <translation>تمت استعادة النسخة الاحتياطية بنجاح. سيعيد RebConnect تشغيل نفسه الآن لتطبيق التغييرات.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Skipped %n routing rule(s) that use conditions this version of RebConnect does not support.</source>
-        <translation>
-            <numerusform>لم يتم تخطّي أي قاعدة توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect (%n).</numerusform>
-            <numerusform>تم تخطّي قاعدة توجيهية واحدة تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
-            <numerusform>تم تخطّي قاعدتين توجيهيتين تستخدمان شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
-            <numerusform>تم تخطّي %n قواعد توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
-            <numerusform>تم تخطّي %n قاعدةً توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
-            <numerusform>تم تخطّي %n قاعدة توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
-        </translation>
     </message>
     <message>
         <source>Enter your WebDAV server in WebDAV Settings first.</source>
@@ -1474,9 +1449,24 @@ Select which parts to restore:</source>
         <source>Failed to restore database: %1</source>
         <translation>تعذّر استعادة قاعدة البيانات: %1</translation>
     </message>
+    <message numerus="yes">
+        <source>Skipped %n routing rule(s) that use conditions this version of RebConnect does not support.</source>
+        <translation>
+            <numerusform>لم يتم تخطّي أي قاعدة توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect (%n).</numerusform>
+            <numerusform>تم تخطّي قاعدة توجيهية واحدة تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
+            <numerusform>تم تخطّي قاعدتين توجيهيتين تستخدمان شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
+            <numerusform>تم تخطّي %n قواعد توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
+            <numerusform>تم تخطّي %n قاعدةً توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
+            <numerusform>تم تخطّي %n قاعدة توجيهية تستخدم شروطًا لا يدعمها هذا الإصدار من RebConnect.</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Restore complete</source>
         <translation>تمت الاستعادة</translation>
+    </message>
+    <message>
+        <source>Backup restored successfully. RebConnect will now restart for the changes to take effect.</source>
+        <translation>تمت استعادة النسخة الاحتياطية بنجاح. سيعيد RebConnect تشغيل نفسه الآن لتطبيق التغييرات.</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -1513,6 +1503,10 @@ Select which parts to restore:</source>
     <message>
         <source>General</source>
         <translation>عام</translation>
+    </message>
+    <message>
+        <source>Ignore TLS errors in RebConnect&apos;s own requests</source>
+        <translation>تجاهل أخطاء TLS في طلبات RebConnect الخاصة</translation>
     </message>
     <message>
         <source>Latency</source>
@@ -1559,6 +1553,10 @@ Select which parts to restore:</source>
         <translation>إعادة تشغيل الوكيل عند إيقاف وكيل النظام</translation>
     </message>
     <message>
+        <source>Send RebConnect&apos;s own requests through the proxy</source>
+        <translation>إرسال طلبات RebConnect الخاصة عبر الوكيل</translation>
+    </message>
+    <message>
         <source>Speed Test</source>
         <translation>اختبار السرعة</translation>
     </message>
@@ -1569,6 +1567,10 @@ Select which parts to restore:</source>
     <message>
         <source>Subscriptions</source>
         <translation>الاشتراكات</translation>
+    </message>
+    <message>
+        <source>RebConnect API</source>
+        <translation>RebConnect API</translation>
     </message>
     <message>
         <source>Updates and Downloads</source>
@@ -1591,12 +1593,6 @@ Included: %2</source>
 %1
 
 تشمل: %2</translation>
-    </message>
-    <message>
-        <source>Each selected part replaces the current data. This cannot be undone.
-RebConnect will restart to complete the restore.</source>
-        <translation>كل جزء محدد يستبدل البيانات الحالية. لا يمكن التراجع عن هذا الإجراء.
-سيعيد RebConnect تشغيل نفسه لإكمال الاستعادة.</translation>
     </message>
     <message>
         <source>Delete this backup from the WebDAV server? This cannot be undone.
@@ -1623,6 +1619,70 @@ RebConnect will restart to complete the restore.</source>
         <translation>تُستبعد أسطر السجل المطابقة لهذا التعبير النمطي قبل أن تصل إلى السجل.</translation>
     </message>
     <message>
+        <source>Log Files</source>
+        <translation>ملفات السجل</translation>
+    </message>
+    <message>
+        <source>Max total size</source>
+        <translation>الحد الأقصى للحجم الإجمالي</translation>
+    </message>
+    <message>
+        <source>The oldest log files are deleted to stay within this size.</source>
+        <translation>تُحذف أقدم ملفات السجل للبقاء ضمن هذا الحجم.</translation>
+    </message>
+    <message>
+        <source>Max file size</source>
+        <translation>الحد الأقصى لحجم الملف</translation>
+    </message>
+    <message>
+        <source>A new log file is started when this size is reached.</source>
+        <translation>يبدأ ملف سجل جديد عند بلوغ هذا الحجم.</translation>
+    </message>
+    <message>
+        <source>Max files</source>
+        <translation>الحد الأقصى لعدد الملفات</translation>
+    </message>
+    <message>
+        <source>The oldest log files are deleted to stay within this number.</source>
+        <translation>تُحذف أقدم ملفات السجل للبقاء ضمن هذا العدد.</translation>
+    </message>
+    <message>
+        <source>New file every</source>
+        <translation>ملف جديد كل</translation>
+    </message>
+    <message>
+        <source>A new log file is also started each time RebConnect starts.</source>
+        <translation>يبدأ أيضًا ملف سجل جديد عند كل تشغيل لـ RebConnect.</translation>
+    </message>
+    <message>
+        <source>Only when full</source>
+        <translation>عند الامتلاء فقط</translation>
+    </message>
+    <message>
+        <source> h</source>
+        <translation> ساعة</translation>
+    </message>
+    <message>
+        <source>Delete after</source>
+        <translation>الحذف بعد</translation>
+    </message>
+    <message>
+        <source>Log files, crash logs included, are deleted this long after their last line.</source>
+        <translation>تُحذف ملفات السجل، بما فيها سجلات الأعطال، بعد هذه المدة من آخر سطر فيها.</translation>
+    </message>
+    <message>
+        <source> d</source>
+        <translation> يوم</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>أبدًا</translation>
+    </message>
+    <message>
+        <source>A log file cannot be larger than the total size.</source>
+        <translation>لا يمكن أن يكون ملف السجل أكبر من الحجم الإجمالي.</translation>
+    </message>
+    <message>
         <source>System</source>
         <translation>النظام</translation>
     </message>
@@ -1633,6 +1693,58 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>TLS engine</source>
         <translation>محرك TLS</translation>
+    </message>
+    <message>
+        <source>Some routing profiles used a profile that could not be found on this device. The proxy is used instead, and such endpoints were removed.</source>
+        <translation>بعض ملفات تعريف التوجيه كانت تستخدم ملف تعريف لم يُعثر عليه على هذا الجهاز. يُستخدم الوكيل بدلًا منه، وأُزيلت نقاط النهاية هذه.</translation>
+    </message>
+    <message>
+        <source>Some profiles used an IP list or an OTP entry that could not be found on this device. Choose them again in the profiles&apos; settings.</source>
+        <translation>بعض ملفات التعريف كانت تستخدم قائمة IP أو مدخل OTP لم يُعثر عليهما على هذا الجهاز. اخترهما مجددًا في إعدادات ملفات التعريف.</translation>
+    </message>
+    <message>
+        <source>Search settings</source>
+        <translation type="unfinished">بحث في الإعدادات</translation>
+    </message>
+    <message>
+        <source>Local proxy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Address the local proxy listens on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The port programs connect to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Advanced inbound settings as JSON.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Require a user name and password on the local proxy.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Port of the built-in DNS server.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Icon files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.rcbackup)</source>
+        <translation>نسخة RebConnect الاحتياطية (*.rcbackup)</translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.rcbackup *.thrbackup)</source>
+        <translation>نسخة RebConnect الاحتياطية (*.rcbackup *.thrbackup)</translation>
     </message>
     <message>
         <source>Failed to save settings.</source>
@@ -1769,10 +1881,6 @@ RebConnect will restart to complete the restore.</source>
         <translation>%1 (من هذا الاشتراك)</translation>
     </message>
     <message>
-        <source>Update when the app starts</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>No profile named &quot;%1&quot;. Pick one from the list.</source>
         <translation>لا يوجد ملف تعريف باسم &quot;%1&quot;. اختر واحدًا من القائمة.</translation>
     </message>
@@ -1783,10 +1891,6 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>None</source>
         <translation>لا شيء</translation>
-    </message>
-    <message>
-        <source>Refresh this subscription every time RebConnect is opened, in addition to any update interval.</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>INVALID</source>
@@ -1803,6 +1907,14 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>The band above the profile list with traffic, expiry and provider links.</source>
         <translation>الشريط الذي يظهر أعلى قائمة ملفات التعريف ويتضمن حركة البيانات وتاريخ انتهاء الصلاحية وروابط المزوّد.</translation>
+    </message>
+    <message>
+        <source>Update when the app starts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Refresh this subscription every time RebConnect is opened, in addition to any update interval.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2087,14 +2199,6 @@ RebConnect will restart to complete the restore.</source>
         <translation>MASQUE</translation>
     </message>
     <message>
-        <source>MASQUE IP</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>IKEv2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>MasterDNS</source>
         <translation>MasterDNS</translation>
     </message>
@@ -2157,6 +2261,18 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>WireGuard / AmneziaWG</source>
         <translation>WireGuard / AmneziaWG</translation>
+    </message>
+    <message>
+        <source>Tailscale</source>
+        <translation>Tailscale</translation>
+    </message>
+    <message>
+        <source>MASQUE IP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IKEv2</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3059,24 +3175,8 @@ RebConnect will restart to complete the restore.</source>
         <translation>إضافي</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>المصافحة</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>المصافحة + السجلات</translation>
-    </message>
-    <message>
-        <source>Handshake splits the ClientHello into TCP segments, Records into TLS records. Keep default: Preset Settings.</source>
-        <translation>المصافحة تقسّم ClientHello إلى مقاطع TCP، والسجلات تقسّمها إلى سجلات TLS. الإبقاء على الافتراضي: الإعدادات المعدّة مسبقًا.</translation>
-    </message>
-    <message>
         <source>No extra settings are set. Available keys:</source>
         <translation>لم تُضبط أي إعدادات إضافية. المفاتيح المتاحة:</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>السجلات</translation>
     </message>
     <message>
         <source>XHTTP extra settings as JSON: padding, upload tuning, session keys, xmux and downloadSettings.</source>
@@ -3093,6 +3193,10 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>allowInsecure: skip the certificate check; a pinned certificate or name still applies.</source>
         <translation>allowInsecure: تخطّي فحص الشهادة؛ تظل الشهادة المثبّتة أو الاسم ساريين.</translation>
+    </message>
+    <message>
+        <source>How to split the ClientHello; Disorder needs a direct connection.</source>
+        <translation>كيفية تقسيم ClientHello؛ «خارج الترتيب» يتطلب اتصالًا مباشرًا.</translation>
     </message>
     <message>
         <source>minVersion: lowest TLS version Xray will speak.</source>
@@ -3133,6 +3237,10 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>Curves</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Handshake</source>
+        <translation>المصافحة</translation>
     </message>
 </context>
 <context>
@@ -3225,8 +3333,8 @@ RebConnect will restart to complete the restore.</source>
         <translation>إدارة المجموعات</translation>
     </message>
     <message>
-        <source>Open Routing Settings</source>
-        <translation>فتح إعدادات التوجيه</translation>
+        <source>Open Network Settings</source>
+        <translation>فتح إعدادات الشبكة</translation>
     </message>
     <message>
         <source>Proxy mode</source>
@@ -3334,7 +3442,7 @@ RebConnect will restart to complete the restore.</source>
     </message>
     <message>
         <source>Scripts connect with rebctl or the RebConnect API library.</source>
-        <translation type="unfinished"></translation>
+        <translation>تتصل النصوص البرمجية عبر rebctl أو مكتبة RebConnect API.</translation>
     </message>
     <message>
         <source>Hide</source>
@@ -3617,16 +3725,16 @@ RebConnect will restart to complete the restore.</source>
         <translation>تحديث جميع الاشتراكات</translation>
     </message>
     <message>
-        <source>Groups</source>
-        <translation type="unfinished">المجموعات</translation>
-    </message>
-    <message>
         <source>Confirmation</source>
         <translation>تأكيد</translation>
     </message>
     <message>
         <source>Update all subscriptions?</source>
         <translation>هل تريد تحديث جميع الاشتراكات؟</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation type="unfinished">المجموعات</translation>
     </message>
 </context>
 <context>
@@ -3802,6 +3910,10 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>Default DNS server</source>
         <translation>خادم DNS الافتراضي</translation>
+    </message>
+    <message>
+        <source>auto: direct for a profile that proxies only listed sites, otherwise remote.</source>
+        <translation>auto: مباشر (direct) لملف التعريف الذي يمرّر عبر الوكيل المواقع المدرجة فقط، وإلا فبعيد (remote).</translation>
     </message>
     <message>
         <source>Enable FakeIP</source>
@@ -4108,12 +4220,12 @@ RebConnect will restart to complete the restore.</source>
         <translation>استيراد من الحافظة</translation>
     </message>
     <message>
-        <source>Paste a RebConnect route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
-        <translation>الصق رابط مسار RebConnect، أو رابط remoteRoute، أو كتلة base64، أو مصفوفة قواعد JSON</translation>
-    </message>
-    <message>
         <source>Import routing profile</source>
         <translation>استيراد ملف تعريف التوجيه</translation>
+    </message>
+    <message>
+        <source>Paste a RebConnect route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
+        <translation>الصق رابط مسار RebConnect، أو رابط remoteRoute، أو كتلة base64، أو مصفوفة قواعد JSON</translation>
     </message>
     <message>
         <source>Could not import this routing profile:
@@ -4227,16 +4339,12 @@ RebConnect will restart to complete the restore.</source>
         <translation>استراتيجية النطاق</translation>
     </message>
     <message>
-        <source>Exit</source>
-        <translation>الخروج</translation>
+        <source>Config</source>
+        <translation>التكوين</translation>
     </message>
     <message>
         <source>Enable</source>
         <translation>تفعيل</translation>
-    </message>
-    <message>
-        <source>Exit through</source>
-        <translation>الخروج عبر</translation>
     </message>
     <message>
         <source>Interval (minute, invalid if less than 30)</source>
@@ -4251,24 +4359,16 @@ RebConnect will restart to complete the restore.</source>
         <translation>التوجيه</translation>
     </message>
     <message>
-        <source>Routing Settings</source>
-        <translation>إعدادات التوجيه</translation>
+        <source>Network Settings</source>
+        <translation>إعدادات الشبكة</translation>
     </message>
     <message>
         <source>Routing profiles auto update</source>
         <translation>التحديث التلقائي لملفات تعريف التوجيه</translation>
     </message>
     <message>
-        <source>Selected profile</source>
-        <translation>ملف التعريف المحدد</translation>
-    </message>
-    <message>
         <source>Servers</source>
         <translation>الخوادم</translation>
-    </message>
-    <message>
-        <source>Traffic leaves through the profile you started.</source>
-        <translation>تخرج حركة البيانات عبر ملف التعريف الذي بدأته.</translation>
     </message>
     <message>
         <source>Updates</source>
@@ -4306,8 +4406,8 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
 أي نطاق مُدرَج بعائلة عناوين واحدة فقط يُجاب بـ NXDOMAIN للعائلة الأخرى، حتى لا يمكن تجاوز هذا التخصيص.</translation>
     </message>
     <message>
-        <source>Exit Through</source>
-        <translation>الخروج عبر</translation>
+        <source>Enable WARP</source>
+        <translation>تفعيل WARP</translation>
     </message>
     <message>
         <source>Import Routing Profile</source>
@@ -4318,20 +4418,8 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>%1 في الإعدادات المتقدمة</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>المصافحة</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>المصافحة + السجلات</translation>
-    </message>
-    <message>
         <source>Keys, MASQUE options, registration domains and TLS fragmentation</source>
         <translation>المفاتيح، وخيارات MASQUE، ونطاقات التسجيل، وتجزئة TLS</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>السجلات</translation>
     </message>
     <message>
         <source>IP Lists</source>
@@ -4344,6 +4432,18 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Manage IP lists</source>
         <translation>إدارة قوائم IP</translation>
+    </message>
+    <message>
+        <source>Exit through</source>
+        <translation>الخروج عبر</translation>
+    </message>
+    <message>
+        <source>Selected profile</source>
+        <translation>ملف التعريف المحدد</translation>
+    </message>
+    <message>
+        <source>Handshake</source>
+        <translation>المصافحة</translation>
     </message>
 </context>
 <context>
@@ -4426,10 +4526,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
             <numerusform>…%n عنصرًا آخر</numerusform>
             <numerusform>…%n عنصر آخر</numerusform>
         </translation>
-    </message>
-    <message>
-        <source>OTP accounts</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Paste otpauth:// links, an otpauth-migration:// link, a JSON export, or just a base32 secret.</source>
@@ -4521,6 +4617,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>تم تصدير عناصر OTP: %1
 %2</translation>
     </message>
+    <message>
+        <source>OTP accounts</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>DialogPresetSettings</name>
@@ -4549,10 +4649,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>التنفيذ</translation>
     </message>
     <message>
-        <source>TLS fragmentation used by profiles: built-in (sing-box) or custom (Hiddify).</source>
-        <translation>تجزئة TLS المستخدمة في ملفات التعريف: مدمجة (sing-box) أو مخصصة (Hiddify).</translation>
-    </message>
-    <message>
         <source>Size</source>
         <translation>الحجم</translation>
     </message>
@@ -4567,10 +4663,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Custom only: milliseconds between fragment bursts, as min-max (e.g. 2-5).</source>
         <translation>للتجزئة المخصصة فقط: الفاصل بالمللي ثانية بين دفعات الأجزاء، بصيغة الأدنى-الأقصى (مثل 2-5).</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fragment profiles whose Fragment setting is left on &amp;quot;Keep default&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ملفات التعريف التي يُترك فيها إعداد التجزئة على &amp;quot;الإبقاء على الافتراضي&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>TLS Tricks</source>
@@ -4660,6 +4752,18 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <source>Not applied to XHTTP, which pools connections itself.</source>
         <translation>لا يُطبَّق على XHTTP، فهو يدير تجمّع اتصالاته بنفسه.</translation>
     </message>
+    <message>
+        <source>Default</source>
+        <translation>افتراضي</translation>
+    </message>
+    <message>
+        <source>How Segment splits: built-in (sing-box) or custom (Hiddify).</source>
+        <translation>طريقة تقسيم «مقطع»: مدمجة (sing-box) أو مخصصة (Hiddify).</translation>
+    </message>
+    <message>
+        <source>Method for profiles left on &quot;Keep default&quot;. Disorder needs a direct connection.</source>
+        <translation>الطريقة لملفات التعريف المتروكة على «الإبقاء على الافتراضي». «خارج الترتيب» يتطلب اتصالًا مباشرًا.</translation>
+    </message>
 </context>
 <context>
     <name>DialogRuleTester</name>
@@ -4699,6 +4803,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>حظر</translation>
     </message>
     <message>
+        <source>Block the rest (RebConnect)</source>
+        <translation>حظر ما تبقّى (RebConnect)</translation>
+    </message>
+    <message>
         <source>Built with %1</source>
         <translation>مبني باستخدام %1</translation>
     </message>
@@ -4717,6 +4825,14 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Could not build the configuration: %1</source>
         <translation>تعذّر بناء التكوين: %1</translation>
+    </message>
+    <message>
+        <source>DNS hijack (RebConnect)</source>
+        <translation>اعتراض DNS (RebConnect)</translation>
+    </message>
+    <message>
+        <source>DNS inbound guard (RebConnect)</source>
+        <translation>حماية DNS الوارد (RebConnect)</translation>
     </message>
     <message>
         <source>Destination: %1</source>
@@ -4739,6 +4855,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>النطاق</translation>
     </message>
     <message>
+        <source>Domain resolve (RebConnect)</source>
+        <translation>تحليل النطاق (RebConnect)</translation>
+    </message>
+    <message>
         <source>Domain: %1</source>
         <translation>النطاق: %1</translation>
     </message>
@@ -4753,6 +4873,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Error: %1</source>
         <translation>خطأ: %1</translation>
+    </message>
+    <message>
+        <source>Extra Core goes direct (RebConnect)</source>
+        <translation>النواة الإضافية تذهب مباشرة (RebConnect)</translation>
     </message>
     <message>
         <source>Found %1, domain %2</source>
@@ -4789,6 +4913,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>L3 bridge copy of %1</source>
         <translation>نسخة جسر L3 من %1</translation>
+    </message>
+    <message>
+        <source>L3 bridge direct (RebConnect)</source>
+        <translation>جسر L3 مباشر (RebConnect)</translation>
     </message>
     <message>
         <source>Matched %1</source>
@@ -4839,46 +4967,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>مرفوض بواسطة %1</translation>
     </message>
     <message>
-        <source>Xray bridge (RebConnect)</source>
-        <translation>جسر Xray (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Extra Core goes direct (RebConnect)</source>
-        <translation>النواة الإضافية تذهب مباشرة (RebConnect)</translation>
-    </message>
-    <message>
-        <source>System DNS (RebConnect)</source>
-        <translation>DNS النظام (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Sniff (RebConnect)</source>
-        <translation>كشف البروتوكول (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Domain resolve (RebConnect)</source>
-        <translation>تحليل النطاق (RebConnect)</translation>
-    </message>
-    <message>
-        <source>DNS hijack (RebConnect)</source>
-        <translation>اعتراض DNS (RebConnect)</translation>
-    </message>
-    <message>
-        <source>DNS inbound guard (RebConnect)</source>
-        <translation>حماية DNS الوارد (RebConnect)</translation>
-    </message>
-    <message>
-        <source>L3 bridge direct (RebConnect)</source>
-        <translation>جسر L3 مباشر (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Tunnel gate (RebConnect)</source>
-        <translation>بوابة النفق (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Block the rest (RebConnect)</source>
-        <translation>حظر ما تبقّى (RebConnect)</translation>
-    </message>
-    <message>
         <source>Resolve</source>
         <translation>تحليل</translation>
     </message>
@@ -4919,8 +5007,16 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>كشف البروتوكول</translation>
     </message>
     <message>
+        <source>Sniff (RebConnect)</source>
+        <translation>كشف البروتوكول (RebConnect)</translation>
+    </message>
+    <message>
         <source>Sniffed protocol</source>
         <translation>البروتوكول المكتشف</translation>
+    </message>
+    <message>
+        <source>System DNS (RebConnect)</source>
+        <translation>DNS النظام (RebConnect)</translation>
     </message>
     <message>
         <source>Test</source>
@@ -4951,12 +5047,20 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>تعذّر إجراء الاختبار: %1</translation>
     </message>
     <message>
+        <source>Tunnel gate (RebConnect)</source>
+        <translation>بوابة النفق (RebConnect)</translation>
+    </message>
+    <message>
         <source>Unknown outbound</source>
         <translation>صادر غير معروف</translation>
     </message>
     <message>
         <source>What a sniff rule finds in the connection&apos;s first packets.</source>
         <translation>ما تعثر عليه قاعدة كشف البروتوكول في أولى حزم الاتصال.</translation>
+    </message>
+    <message>
+        <source>Xray bridge (RebConnect)</source>
+        <translation>جسر Xray (RebConnect)</translation>
     </message>
     <message>
         <source>a protocol</source>
@@ -5334,6 +5438,18 @@ Close without saving?</source>
         <source>%1 exit</source>
         <translation>خروج %1</translation>
     </message>
+    <message>
+        <source>App traffic route</source>
+        <translation>مسار حركة مرور التطبيقات</translation>
+    </message>
+    <message>
+        <source>All traffic</source>
+        <translation>كل حركة المرور</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>وكيل</translation>
+    </message>
 </context>
 <context>
     <name>DialogUpdate</name>
@@ -5396,6 +5512,14 @@ Close without saving?</source>
     <message>
         <source>Auto redirect</source>
         <translation>إعادة التوجيه التلقائي</translation>
+    </message>
+    <message>
+        <source>Bind core traffic to the default interface, ignoring other VPNs&apos; routes.</source>
+        <translation>ربط حركة مرور النواة بالواجهة الافتراضية مع تجاهل مسارات شبكات VPN الأخرى.</translation>
+    </message>
+    <message>
+        <source>Force auto detect interface</source>
+        <translation>فرض الكشف التلقائي عن الواجهة</translation>
     </message>
     <message>
         <source>Forward bypassed UDP and ICMP straight out, keeping NAT intact for games.</source>
@@ -5944,8 +6068,8 @@ Close without saving?</source>
         <translation>حيل TLS</translation>
     </message>
     <message>
-        <source>Wait between handshake fragments when the round trip cannot be measured, e.g. on Windows without administrator rights.</source>
-        <translation>الانتظار بين أجزاء المصافحة عندما يتعذّر قياس زمن الذهاب والإياب، مثل Windows دون صلاحيات المسؤول.</translation>
+        <source>Wait between segments when the round trip cannot be measured.</source>
+        <translation>الانتظار بين المقاطع عندما يتعذّر قياس زمن الذهاب والإياب.</translation>
     </message>
 </context>
 <context>
@@ -6024,6 +6148,14 @@ Close without saving?</source>
     <message>
         <source>Only countries</source>
         <translation>الدول فقط</translation>
+    </message>
+    <message>
+        <source>Only reaching</source>
+        <translation>فقط ما يصل إلى</translation>
+    </message>
+    <message>
+        <source>Judged by the last service check; unchecked profiles are skipped.</source>
+        <translation>حسب آخر فحص للخدمات؛ تُتخطى ملفات التعريف غير المفحوصة.</translation>
     </message>
     <message>
         <source>Profiles from every checked group are pooled.</source>
@@ -6427,6 +6559,10 @@ Close without saving?</source>
         <translation>تم الاتصال</translation>
     </message>
     <message>
+        <source>Stalls</source>
+        <translation>يتجمّد</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -6453,6 +6589,10 @@ Close without saving?</source>
     <message>
         <source>Works through every hop above it.</source>
         <translation>يعمل عبر كل القفزات التي فوقها.</translation>
+    </message>
+    <message>
+        <source>Passes the test, but freezes once data flows.</source>
+        <translation>يجتاز الاختبار، لكنه يتجمّد عند تدفق البيانات.</translation>
     </message>
     <message>
         <source>Not reached</source>
@@ -6503,6 +6643,10 @@ Close without saving?</source>
         <translation>تعمل كل القفزات، لكن وكيل الوجهة التابع للمجموعة غير متاح.</translation>
     </message>
     <message>
+        <source>Every hop works, but the group&apos;s landing proxy stalls.</source>
+        <translation>تعمل كل القفزات، لكن وكيل الوجهة التابع للمجموعة يتجمّد.</translation>
+    </message>
+    <message>
         <source>Every hop works through the ones above it.</source>
         <translation>تعمل كل القفزات عبر القفزات التي فوقها.</translation>
     </message>
@@ -6521,6 +6665,18 @@ Close without saving?</source>
     <message>
         <source>Another test is running; try again when it finishes.</source>
         <translation>اختبار آخر قيد التشغيل؛ أعد المحاولة بعد انتهائه.</translation>
+    </message>
+    <message>
+        <source>A chain cannot be a hop of another chain.</source>
+        <translation>لا يمكن أن تكون السلسلة قفزةً في سلسلة أخرى.</translation>
+    </message>
+    <message>
+        <source>An auto selector cannot be used as a hop; it is not a fixed server.</source>
+        <translation>لا يمكن استخدام المحدِّد التلقائي كقفزة؛ فهو ليس خادمًا ثابتًا.</translation>
+    </message>
+    <message>
+        <source>A Direct profile can only be the final hop; move it to the top of the list.</source>
+        <translation>لا يمكن أن يكون ملف التعريف المباشر إلا القفزة الأخيرة؛ انقله إلى أعلى القائمة.</translation>
     </message>
 </context>
 <context>
@@ -6764,6 +6920,14 @@ Close without saving?</source>
     <message>
         <source>Password</source>
         <translation>كلمة المرور</translation>
+    </message>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>الفاصل الزمني لتدوير الاتصال</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>يفتح اتصالًا جديدًا للتدفقات الجديدة بعد هذه المدة، مثل 10m.</translation>
     </message>
     <message>
         <source>Advanced</source>
@@ -7296,6 +7460,14 @@ Close without saving?</source>
 <context>
     <name>EditMasqueClient</name>
     <message>
+        <source>Connection Rotation Interval</source>
+        <translation>الفاصل الزمني لتدوير الاتصال</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>يفتح اتصالًا جديدًا للتدفقات الجديدة بعد هذه المدة، مثل 10m.</translation>
+    </message>
+    <message>
         <source>Username</source>
         <translation type="unfinished">اسم المستخدم</translation>
     </message>
@@ -7612,6 +7784,30 @@ Close without saving?</source>
         <source>Default</source>
         <translation>افتراضي</translation>
     </message>
+    <message>
+        <source>Stream Receive Window</source>
+        <translation>نافذة استقبال التدفق</translation>
+    </message>
+    <message>
+        <source>Connection Receive Window</source>
+        <translation>نافذة استقبال الاتصال</translation>
+    </message>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>الفاصل الزمني لتدوير الاتصال</translation>
+    </message>
+    <message>
+        <source>Flow-control window per stream, such as 8m. Empty: default.</source>
+        <translation>نافذة التحكم في التدفق لكل تدفق، مثل 8m. فارغ: الافتراضي.</translation>
+    </message>
+    <message>
+        <source>Flow-control window per connection, such as 16m. Empty: default.</source>
+        <translation>نافذة التحكم في التدفق لكل اتصال، مثل 16m. فارغ: الافتراضي.</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>يفتح اتصالًا جديدًا للتدفقات الجديدة بعد هذه المدة، مثل 10m.</translation>
+    </message>
 </context>
 <context>
     <name>EditOpenConnect</name>
@@ -7752,10 +7948,6 @@ Close without saving?</source>
         <translation>يُستبدل %1 عند الاتصال</translation>
     </message>
     <message>
-        <source>Already set</source>
-        <translation>مضبوط بالفعل</translation>
-    </message>
-    <message>
         <source>This protocol does not accept the reported OS &quot;%1&quot; set under Advanced.</source>
         <translation>هذا البروتوكول لا يقبل نظام التشغيل المُبلَّغ عنه &quot;%1&quot; المضبوط ضمن الإعدادات المتقدمة.</translation>
     </message>
@@ -7766,6 +7958,10 @@ Close without saving?</source>
     <message>
         <source>None</source>
         <translation>بدون</translation>
+    </message>
+    <message>
+        <source>Already set</source>
+        <translation>مضبوط بالفعل</translation>
     </message>
 </context>
 <context>
@@ -8422,10 +8618,6 @@ Close without saving?</source>
         <translation>مفتاح تغليف قناة التحكم</translation>
     </message>
     <message>
-        <source>Already set</source>
-        <translation>مضبوط بالفعل</translation>
-    </message>
-    <message>
         <source>Control Channel Wrap Type</source>
         <translation>نوع تغليف قناة التحكم</translation>
     </message>
@@ -8456,6 +8648,10 @@ Close without saving?</source>
     <message>
         <source>Static key mode does not use the credentials, certificates or control channel wrap on the profile page; clear them there.</source>
         <translation>وضع المفتاح الثابت لا يستخدم بيانات الاعتماد أو الشهادات أو تغليف قناة التحكم في صفحة ملف التعريف؛ امسحها من هناك.</translation>
+    </message>
+    <message>
+        <source>Already set</source>
+        <translation>مضبوط بالفعل</translation>
     </message>
 </context>
 <context>
@@ -8495,6 +8691,13 @@ Close without saving?</source>
     <message>
         <source>Choose file</source>
         <translation>اختيار ملف</translation>
+    </message>
+</context>
+<context>
+    <name>EditSSTP</name>
+    <message>
+        <source>Host header of the SSTP request. Empty: the TLS server name or address.</source>
+        <translation>ترويسة Host لطلب SSTP. فارغ: اسم خادم TLS أو العنوان.</translation>
     </message>
 </context>
 <context>
@@ -8666,6 +8869,34 @@ Close without saving?</source>
     <message>
         <source>Global DNS</source>
         <translation>DNS شامل</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>متقدم</translation>
+    </message>
+    <message>
+        <source>ID of the relay region to use. Empty: the nearest one.</source>
+        <translation>معرّف منطقة الترحيل المستخدمة. فارغ: الأقرب.</translation>
+    </message>
+    <message>
+        <source>DERP region</source>
+        <translation>منطقة DERP</translation>
+    </message>
+    <message>
+        <source>Your own relay servers as host or host:port, comma-separated.</source>
+        <translation>خوادم الترحيل الخاصة بك بصيغة host أو host:port، مفصولة بفواصل.</translation>
+    </message>
+    <message>
+        <source>DERP servers</source>
+        <translation>خوادم DERP</translation>
+    </message>
+    <message>
+        <source>Never relay through the servers the control server lists.</source>
+        <translation>عدم الترحيل عبر الخوادم التي يدرجها خادم التحكم.</translation>
+    </message>
+    <message>
+        <source>Ignore the control server&apos;s DERP servers</source>
+        <translation>تجاهل خوادم DERP الخاصة بخادم التحكم</translation>
     </message>
 </context>
 <context>
@@ -9155,15 +9386,11 @@ Close without saving?</source>
     <name>Engine::ConnectionManager</name>
     <message>
         <source>A background RebConnect (PID %1) owns Tun on this computer; stop it or use rebctl.</source>
-        <translation type="unfinished"></translation>
+        <translation>يتحكم RebConnect آخر يعمل في الخلفية (PID %1) في Tun على هذا الحاسوب؛ أوقفه أو استخدم rebctl.</translation>
     </message>
 </context>
 <context>
     <name>Engine::CoreSupervisor</name>
-    <message>
-        <source>RebConnect could not open the local channel the core connects to (%1), so no profile can start.</source>
-        <translation>تعذّر على RebConnect فتح القناة المحلية التي تتصل بها النواة (%1)، لذلك لا يمكن بدء أي ملف تعريف.</translation>
-    </message>
     <message>
         <source>Core unavailable</source>
         <translation>النواة غير متاحة</translation>
@@ -9171,6 +9398,10 @@ Close without saving?</source>
     <message>
         <source>The core did not connect within %1 s, restarting it.</source>
         <translation>لم تتصل النواة خلال %1 ث، جارٍ إعادة تشغيلها.</translation>
+    </message>
+    <message>
+        <source>RebConnect could not open the local channel the core connects to (%1), so no profile can start.</source>
+        <translation>تعذّر على RebConnect فتح القناة المحلية التي تتصل بها النواة (%1)، لذلك لا يمكن بدء أي ملف تعريف.</translation>
     </message>
     <message>
         <source>The core keeps exiting, so it is no longer restarted. Use Restart core to try again.</source>
@@ -9200,8 +9431,28 @@ Close without saving?</source>
         <translation>يستخدمه &quot;%1&quot; بالفعل.</translation>
     </message>
     <message>
+        <source>KDE&apos;s shortcut service failed: %1</source>
+        <translation>فشلت خدمة الاختصارات في KDE: %1</translation>
+    </message>
+    <message>
+        <source>Registration failed: X error %1</source>
+        <translation>تعذّر التسجيل: خطأ X %1</translation>
+    </message>
+    <message>
         <source>Registration failed: %1</source>
         <translation>تعذّر التسجيل: %1</translation>
+    </message>
+    <message>
+        <source>The connection to the Wayland compositor was lost.</source>
+        <translation>انقطع الاتصال بمُركِّب Wayland.</translation>
+    </message>
+    <message>
+        <source>The desktop doesn&apos;t allow this key.</source>
+        <translation>لا يسمح سطح المكتب باستخدام هذا المفتاح.</translation>
+    </message>
+    <message>
+        <source>The desktop doesn&apos;t allow this key: %1</source>
+        <translation>لا يسمح سطح المكتب باستخدام هذا المفتاح: %1</translation>
     </message>
 </context>
 <context>
@@ -9251,7 +9502,7 @@ Close without saving?</source>
     <name>GuiStartup</name>
     <message>
         <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use rebctl.</source>
-        <translation type="unfinished"></translation>
+        <translation>يعمل RebConnect في الخلفية على هذا الحاسوب (PID %1، ومجلد البيانات: %2). وضع Tun غير متاح أثناء تشغيله؛ أوقفه أو استخدم rebctl.</translation>
     </message>
     <message>
         <source>RebConnect is running in the background</source>
@@ -9445,10 +9696,6 @@ Close without saving?</source>
         <translation>إعادة ترتيب الأعمدة</translation>
     </message>
     <message>
-        <source>Exit IP of %1: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Drag the columns into the order you want.</source>
         <translation>اسحب الأعمدة إلى الترتيب الذي تريده.</translation>
     </message>
@@ -9459,26 +9706,6 @@ Close without saving?</source>
     <message>
         <source>Test latency</source>
         <translation>اختبار زمن الاستجابة</translation>
-    </message>
-    <message>
-        <source>Filter profiles</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Status</source>
-        <translation type="unfinished">الحالة</translation>
-    </message>
-    <message>
-        <source>Profile Groups</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Status and Logs</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Search logs</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Test exit IP</source>
@@ -9511,18 +9738,6 @@ Close without saving?</source>
     <message>
         <source>Logs</source>
         <translation>السجلات</translation>
-    </message>
-    <message>
-        <source>Home</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Config</source>
-        <translation type="unfinished">التكوين</translation>
-    </message>
-    <message>
-        <source>Data</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Filter logs</source>
@@ -9585,8 +9800,8 @@ Close without saving?</source>
         <translation>إيقاف</translation>
     </message>
     <message>
-        <source>Routing Settings</source>
-        <translation>إعدادات التوجيه</translation>
+        <source>Network Settings</source>
+        <translation>إعدادات الشبكة</translation>
     </message>
     <message>
         <source>Paste from clipboard</source>
@@ -9737,8 +9952,8 @@ Close without saving?</source>
         <translation>الانتقال إلى ملف التعريف قيد التشغيل</translation>
     </message>
     <message>
-        <source>All groups</source>
-        <translation>كل المجموعات</translation>
+        <source>Right-click for all groups</source>
+        <translation>انقر بالزر الأيمن لعرض كل المجموعات</translation>
     </message>
     <message>
         <source>Filter groups</source>
@@ -9785,10 +10000,6 @@ Close without saving?</source>
         <translation>إعدادات التكامل</translation>
     </message>
     <message>
-        <source>Compound test</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Auto Selector Stats</source>
         <translation>إحصاءات المحدِّد التلقائي</translation>
     </message>
@@ -9833,10 +10044,6 @@ Close without saving?</source>
         <translation>تفعيل التصفية</translation>
     </message>
     <message>
-        <source>Filter connections</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Close every connection listed below</source>
         <translation>إغلاق كل اتصال مدرج أدناه</translation>
     </message>
@@ -9867,10 +10074,6 @@ Close without saving?</source>
     <message>
         <source>Failed to close connections: %1</source>
         <translation>تعذّر إغلاق الاتصالات: %1</translation>
-    </message>
-    <message>
-        <source>IPC error</source>
-        <translation>خطأ IPC</translation>
     </message>
     <message>
         <source>Collapse all</source>
@@ -10193,60 +10396,8 @@ Close without saving?</source>
         <translation>تم حذف هذه المجموعة أثناء تعديلها.</translation>
     </message>
     <message>
-        <source>Subscriptions</source>
-        <translation type="unfinished">الاشتراكات</translation>
-    </message>
-    <message>
-        <source>Groups hold your configs. A subscription group refreshes itself from a link.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Update all</source>
-        <translation type="unfinished">تحديث الكل</translation>
-    </message>
-    <message>
-        <source>Updating all subscriptions…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation type="unfinished">إضافة</translation>
-    </message>
-    <message>
-        <source>Subscription (from a link)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Empty group</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Default</source>
-        <translation>الافتراضي</translation>
-    </message>
-    <message>
-        <source>Update now</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Copy subscription link</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show configs</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Remove %1?</source>
         <translation>هل تريد إزالة %1؟</translation>
-    </message>
-    <message>
-        <source>Update interval, request options and notifications</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Subscription settings</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Scroll to the newest logs and keep following them.</source>
@@ -10321,6 +10472,10 @@ Close without saving?</source>
         <translation>إعادة التشغيل بصفة المسؤول</translation>
     </message>
     <message>
+        <source>Start core again</source>
+        <translation>تشغيل النواة مرة أخرى</translation>
+    </message>
+    <message>
         <source>Retry</source>
         <translation>إعادة المحاولة</translation>
     </message>
@@ -10365,30 +10520,6 @@ Close without saving?</source>
         <translation>إعادة البدء</translation>
     </message>
     <message>
-        <source>The core did not get administrator rights, although they were granted. The log shows why.
-
-Restart RebConnect as administrator to use Tun mode and the kill switch.</source>
-        <translation>لم تحصل النواة على صلاحيات المسؤول، رغم منحها. يوضّح السجل السبب.
-
-أعد تشغيل RebConnect بصلاحيات المسؤول لاستخدام وضع Tun ومفتاح الإيقاف الطارئ.</translation>
-    </message>
-    <message>
-        <source>Tun mode and the kill switch need the core to run with administrator rights.
-
-Grant them once with a Windows confirmation; RebConnect itself keeps running as a standard user.</source>
-        <translation>يحتاج وضع Tun ومفتاح الإيقاف الطارئ إلى تشغيل النواة بصلاحيات المسؤول.
-
-امنحها مرة واحدة عبر تأكيد Windows؛ يبقى RebConnect نفسه قيد التشغيل بصلاحيات المستخدم العادي.</translation>
-    </message>
-    <message>
-        <source>RebConnect can restart as administrator instead.</source>
-        <translation>يمكن لـ RebConnect إعادة التشغيل بصلاحيات المسؤول بدلًا من ذلك.</translation>
-    </message>
-    <message>
-        <source>Please run RebConnect as admin</source>
-        <translation>يرجى تشغيل RebConnect بصفة المسؤول.</translation>
-    </message>
-    <message>
         <source>[Auto selector] Running the best %1 of %2 ranked profiles.</source>
         <translation>[المحدِّد التلقائي] تشغيل الأفضل: %1 من %2 (ملفات التعريف المصنّفة).</translation>
     </message>
@@ -10427,10 +10558,6 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
     <message>
         <source>Failed to start profile %1</source>
         <translation>تعذّر بدء ملف التعريف %1</translation>
-    </message>
-    <message>
-        <source>Stop return error</source>
-        <translation>خطأ إرجاع الإيقاف</translation>
     </message>
     <message>
         <source>Stopping profile %1</source>
@@ -10584,12 +10711,12 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>هل تريد تحديث جميع الاشتراكات؟</translation>
     </message>
     <message>
-        <source>Block ads</source>
-        <translation>حظر الإعلانات</translation>
+        <source>Enable ad blocker</source>
+        <translation>تفعيل مانع الإعلانات</translation>
     </message>
     <message>
-        <source>Toggle WARP</source>
-        <translation>تفعيل WARP أو تعطيله</translation>
+        <source>Enable WARP</source>
+        <translation>تفعيل WARP</translation>
     </message>
     <message>
         <source> Test result(s) copied to clipboard!</source>
@@ -10644,6 +10771,10 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>يرجى منح النواة صلاحيات الجذر (root).</translation>
     </message>
     <message>
+        <source>Please run RebConnect as admin</source>
+        <translation>يرجى تشغيل RebConnect بصفة المسؤول.</translation>
+    </message>
+    <message>
         <source>Requesting permission</source>
         <translation>جارٍ طلب الصلاحية</translation>
     </message>
@@ -10652,16 +10783,12 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>يرجى إدخال كلمة المرور في الطرفية المفتوحة، ثم المحاولة مرة أخرى.</translation>
     </message>
     <message>
-        <source>Disable kill switch</source>
-        <translation>تعطيل مفتاح الإيقاف الطارئ</translation>
-    </message>
-    <message>
         <source>Restart as administrator was cancelled, RebConnect keeps running</source>
         <translation>تم إلغاء إعادة التشغيل بصفة المسؤول، وما زال RebConnect يعمل.</translation>
     </message>
     <message>
-        <source>The update was cancelled, RebConnect keeps running</source>
-        <translation>تم إلغاء التحديث، ويبقى RebConnect قيد التشغيل.</translation>
+        <source>Disable kill switch</source>
+        <translation>تعطيل مفتاح الإيقاف الطارئ</translation>
     </message>
     <message>
         <source>Turn off the kill switch? Traffic that does not go through RebConnect will no longer be blocked.</source>
@@ -10780,6 +10907,10 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>غير متاح</translation>
     </message>
     <message>
+        <source>Stalls</source>
+        <translation>يتجمّد</translation>
+    </message>
+    <message>
         <source>Failed to stop tests</source>
         <translation>تعذّر إيقاف الاختبارات</translation>
     </message>
@@ -10796,14 +10927,6 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>[%1] خطأ في اختبار عنوان IP الخارجي: %2</translation>
     </message>
     <message>
-        <source>[%1] Exit IP test: %2 %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>[%1] service check finished</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Profile test aborted</source>
         <translation>تم إلغاء اختبار ملف التعريف.</translation>
     </message>
@@ -10814,14 +10937,6 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
     <message>
         <source>Profile manager data is corrupted, try again.</source>
         <translation>بيانات مدير ملفات التعريف تالفة. يرجى المحاولة مرة أخرى.</translation>
-    </message>
-    <message>
-        <source>[%1] URL test: %2 ms</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>[%1] URL test: connected (no latency)</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Failed to build test config for batch: </source>
@@ -10836,44 +10951,12 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>انتهى اختبار عنوان IP الخارجي!</translation>
     </message>
     <message>
-        <source>Failed to build batch test config: </source>
-        <translation>تعذّر إنشاء تكوين اختبار الدفعة: </translation>
-    </message>
-    <message>
         <source>Speed test finished!</source>
         <translation>انتهى اختبار السرعة!</translation>
     </message>
     <message>
-        <source>Choose at least one service for the compound test&apos;s service check.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Compound test: %1 of %2 profiles passed the URL test.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Compound test: only the %1 fastest of %2 profiles go on to the service check.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>None of the compound test&apos;s services are in the current service list.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Compound test: %1 of %2 profiles reach the chosen services.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Compound test finished!</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Profile speed test aborted</source>
         <translation>تم إلغاء اختبار سرعة ملف التعريف.</translation>
-    </message>
-    <message>
-        <source>[%1] speed test: down %2, up %3</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>[%1] speed test error: %2</source>
@@ -10884,8 +10967,8 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>تفعيل النافذة الرئيسية</translation>
     </message>
     <message>
-        <source>Open Routing Settings</source>
-        <translation>فتح إعدادات التوجيه</translation>
+        <source>Open Network Settings</source>
+        <translation>فتح إعدادات الشبكة</translation>
     </message>
     <message>
         <source>Proxy mode</source>
@@ -10928,6 +11011,18 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>لم تستجب النواة للاختبار.</translation>
     </message>
     <message>
+        <source>Tun mode and the kill switch need the core to run with administrator rights.
+
+Grant them once with a Windows confirmation; RebConnect itself keeps running as a standard user.</source>
+        <translation>يحتاج وضع Tun ومفتاح الإيقاف الطارئ إلى تشغيل النواة بصلاحيات المسؤول.
+
+امنحها مرة واحدة عبر تأكيد Windows؛ يبقى RebConnect نفسه قيد التشغيل بصلاحيات المستخدم العادي.</translation>
+    </message>
+    <message>
+        <source>The update was cancelled, RebConnect keeps running</source>
+        <translation>تم إلغاء التحديث، ويبقى RebConnect قيد التشغيل.</translation>
+    </message>
+    <message>
         <source>Service check</source>
         <translation>فحص الخدمات</translation>
     </message>
@@ -10950,6 +11045,18 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
     <message>
         <source>Service check failed: %1</source>
         <translation>تعذّر فحص الخدمات: %1</translation>
+    </message>
+    <message>
+        <source>The core did not get administrator rights, although they were granted. The log shows why.
+
+Start the core again, or restart RebConnect as administrator to use Tun mode and the kill switch.</source>
+        <translation>لم تحصل النواة على صلاحيات المسؤول، رغم منحها. يوضّح السجل السبب.
+
+شغّل النواة مرة أخرى، أو أعد تشغيل RebConnect بصلاحيات المسؤول لاستخدام وضع Tun ومفتاح الإيقاف الطارئ.</translation>
+    </message>
+    <message>
+        <source>RebConnect can restart as administrator instead.</source>
+        <translation>يمكن لـ RebConnect إعادة التشغيل بصلاحيات المسؤول بدلًا من ذلك.</translation>
     </message>
     <message>
         <source>Pin to top</source>
@@ -10979,16 +11086,16 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>نافذة الإعدادات مفتوحة؛ أغلقها وحاول مرة أخرى.</translation>
     </message>
     <message>
-        <source>Routing Settings is open; close it and try again.</source>
-        <translation>إعدادات التوجيه مفتوحة؛ أغلقها وحاول مرة أخرى.</translation>
+        <source>Network Settings is open; close it and try again.</source>
+        <translation>إعدادات الشبكة مفتوحة؛ أغلقها وحاول مرة أخرى.</translation>
     </message>
     <message>
         <source>One of the profiles to delete is open in an editor. Close it first.</source>
         <translation>أحد ملفات التعريف المراد حذفها مفتوح في المحرر. أغلقه أولًا.</translation>
     </message>
     <message>
-        <source>WARP has no config yet: click Generate WARP config in Routing Settings &gt; Exit.</source>
-        <translation>لا يوجد تكوين لـ WARP بعد: انقر «إنشاء تكوين WARP» في إعدادات التوجيه &gt; الخروج.</translation>
+        <source>WARP has no config yet: click Generate WARP config in Network Settings &gt; WARP.</source>
+        <translation>لا يوجد تكوين لـ WARP بعد: انقر «إنشاء تكوين WARP» في إعدادات الشبكة &gt; WARP.</translation>
     </message>
     <message>
         <source>Add this routing profile?
@@ -11017,8 +11124,8 @@ URL: %2</source>
         <translation>الصين</translation>
     </message>
     <message>
-        <source>Close Routing Settings before switching the routing profile.</source>
-        <translation>أغلق إعدادات التوجيه قبل تبديل ملف تعريف التوجيه.</translation>
+        <source>Close Network Settings before switching the routing profile.</source>
+        <translation>أغلق إعدادات الشبكة قبل تبديل ملف تعريف التوجيه.</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -11061,6 +11168,10 @@ Please try again.</source>
         <translation>جارٍ اختبار URL</translation>
     </message>
     <message>
+        <source>Checking for stalls</source>
+        <translation>جارٍ التحقق من التجمّد</translation>
+    </message>
+    <message>
         <source>Running service check</source>
         <translation>جارٍ فحص الخدمات</translation>
     </message>
@@ -11085,12 +11196,20 @@ Please try again.</source>
         <translation>%1 تم بنجاح</translation>
     </message>
     <message>
+        <source>%1 stall</source>
+        <translation>%1 تجمّد</translation>
+    </message>
+    <message>
         <source>%1 failed</source>
         <translation>%1 فشل</translation>
     </message>
     <message>
         <source>%1 under 100 ms · %2 under 300 ms · %3 slower · %4 failed</source>
         <translation>%1 أقل من 100 ms · %2 أقل من 300 ms · %3 أبطأ · %4 فشل</translation>
+    </message>
+    <message>
+        <source>%1 under 100 ms · %2 under 300 ms · %3 slower · %4 stall · %5 failed</source>
+        <translation>%1 أقل من 100 ms · %2 أقل من 300 ms · %3 أبطأ · %4 تجمّد · %5 فشل</translation>
     </message>
     <message>
         <source>URL test done</source>
@@ -11185,42 +11304,6 @@ Error: %1</source>
         <translation>التحذيرات %1</translation>
     </message>
     <message>
-        <source>All</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>App</source>
-        <translation type="unfinished">التطبيق</translation>
-    </message>
-    <message>
-        <source>Tests</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Core</source>
-        <translation type="unfinished">النواة</translation>
-    </message>
-    <message>
-        <source>Xray</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>sing-box</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>System</source>
-        <translation type="unfinished">النظام</translation>
-    </message>
-    <message>
-        <source>API</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Jump to latest logs</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Info %1</source>
         <translation>معلومات %1</translation>
     </message>
@@ -11247,10 +11330,6 @@ Error: %1</source>
     <message>
         <source>Move to group</source>
         <translation>نقل إلى المجموعة</translation>
-    </message>
-    <message>
-        <source>Selected profile</source>
-        <translation>ملف التعريف المحدد</translation>
     </message>
     <message>
         <source>Edit current profile</source>
@@ -11345,6 +11424,14 @@ Error: %2</source>
         <translation>تصدير التكوين</translation>
     </message>
     <message>
+        <source>Connection list options</source>
+        <translation>خيارات قائمة الاتصالات</translation>
+    </message>
+    <message>
+        <source>Show recently closed connections</source>
+        <translation>إظهار الاتصالات المغلقة مؤخرًا</translation>
+    </message>
+    <message>
         <source>Graph options</source>
         <translation>خيارات الرسم البياني</translation>
     </message>
@@ -11398,6 +11485,190 @@ Error: %2</source>
     <message>
         <source>Traffic resets on %1</source>
         <translation>يُعاد ضبط حركة البيانات في %1</translation>
+    </message>
+    <message>
+        <source>Domains are already being resolved; try again when that finishes.</source>
+        <translation>يجري بالفعل تحليل النطاقات؛ حاول مجددًا بعد انتهائه.</translation>
+    </message>
+    <message>
+        <source>The %1 list is turned off in this routing profile; turn it on and try again.</source>
+        <translation>قائمة %1 معطّلة في ملف تعريف التوجيه هذا؛ فعّلها وحاول مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Exit IP of %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filter profiles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation type="unfinished">الحالة</translation>
+    </message>
+    <message>
+        <source>Profile Groups</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Status and Logs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search logs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Config</source>
+        <translation type="unfinished">التكوين</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compound test</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filter connections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Subscriptions</source>
+        <translation type="unfinished">الاشتراكات</translation>
+    </message>
+    <message>
+        <source>Groups hold your configs. A subscription group refreshes itself from a link.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update all</source>
+        <translation type="unfinished">تحديث الكل</translation>
+    </message>
+    <message>
+        <source>Updating all subscriptions…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation type="unfinished">إضافة</translation>
+    </message>
+    <message>
+        <source>Subscription (from a link)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Empty group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>الافتراضي</translation>
+    </message>
+    <message>
+        <source>Update now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy subscription link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show configs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update interval, request options and notifications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Subscription settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] Exit IP test: %2 %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] service check finished</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] URL test: %2 ms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] URL test: connected (no latency)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose at least one service for the compound test&apos;s service check.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compound test: %1 of %2 profiles passed the URL test.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compound test: only the %1 fastest of %2 profiles go on to the service check.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>None of the compound test&apos;s services are in the current service list.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compound test: %1 of %2 profiles reach the chosen services.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compound test finished!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] speed test: down %2, up %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>App</source>
+        <translation type="unfinished">التطبيق</translation>
+    </message>
+    <message>
+        <source>Tests</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Core</source>
+        <translation type="unfinished">النواة</translation>
+    </message>
+    <message>
+        <source>Xray</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>sing-box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation type="unfinished">النظام</translation>
+    </message>
+    <message>
+        <source>API</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Jump to latest logs</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Remove insecure</source>
@@ -11702,6 +11973,18 @@ Error: %2</source>
         <source>A route is broken and needs repair: %1</source>
         <translation>أحد المسارات معطل ويحتاج إلى إصلاح: %1</translation>
     </message>
+    <message>
+        <source>IPC error</source>
+        <translation>خطأ IPC</translation>
+    </message>
+    <message>
+        <source>Routing Settings is open; close it and try again.</source>
+        <translation>إعدادات التوجيه مفتوحة؛ أغلقها وحاول مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Selected profile</source>
+        <translation>ملف التعريف المحدد</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -11783,6 +12066,29 @@ Error: %2</source>
     <message>
         <source>%1s</source>
         <translation>%1s</translation>
+    </message>
+</context>
+<context>
+    <name>PemDialog</name>
+    <message>
+        <source>Choose file</source>
+        <translation>اختيار ملف</translation>
+    </message>
+    <message>
+        <source>Certificates and keys (*.pem *.crt *.cer *.der *.key);;All files (*)</source>
+        <translation>الشهادات والمفاتيح (*.pem *.crt *.cer *.der *.key);;جميع الملفات (*)</translation>
+    </message>
+    <message>
+        <source>This file holds no certificate.</source>
+        <translation>لا يحتوي هذا الملف على شهادة.</translation>
+    </message>
+    <message>
+        <source>This file holds no private key.</source>
+        <translation>لا يحتوي هذا الملف على مفتاح خاص.</translation>
+    </message>
+    <message>
+        <source>This file holds no OpenVPN key.</source>
+        <translation>لا يحتوي هذا الملف على مفتاح OpenVPN.</translation>
     </message>
 </context>
 <context>
@@ -12015,6 +12321,22 @@ Error: %2</source>
         <translation>تصفية...</translation>
     </message>
     <message>
+        <source>Filter by country or service...</source>
+        <translation>تصفية حسب الدولة أو الخدمة...</translation>
+    </message>
+    <message>
+        <source>Countries or working services, e.g. &quot;!RU gemini+US&quot; (Gemini sees US); &quot;=netflix&quot; skips partial; &quot;!netflix&quot; finds refusals.</source>
+        <translation>الدول أو الخدمات العاملة، مثلًا &quot;!RU gemini+US&quot; (يرى Gemini الولايات المتحدة)؛ و &quot;=netflix&quot; يستبعد الجزئي؛ و &quot;!netflix&quot; يعثر على حالات الرفض.</translation>
+    </message>
+    <message>
+        <source>Disable Filter</source>
+        <translation>تعطيل التصفية</translation>
+    </message>
+    <message>
+        <source>Enable Filter</source>
+        <translation>تفعيل التصفية</translation>
+    </message>
+    <message>
         <source>Filter by type</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12027,24 +12349,8 @@ Error: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Filter by country or service...</source>
-        <translation>تصفية حسب الدولة أو الخدمة...</translation>
-    </message>
-    <message>
         <source>Filter by test result</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Countries or working services, e.g. &quot;!RU gemini+US&quot; (Gemini sees US); &quot;!netflix&quot; finds refusals.</source>
-        <translation>الدول أو الخدمات العاملة، مثلًا &quot;!RU gemini+US&quot; (يرى Gemini الولايات المتحدة)؛ و &quot;!netflix&quot; يعثر على حالات الرفض.</translation>
-    </message>
-    <message>
-        <source>Disable Filter</source>
-        <translation>تعطيل التصفية</translation>
-    </message>
-    <message>
-        <source>Enable Filter</source>
-        <translation>تفعيل التصفية</translation>
     </message>
 </context>
 <context>
@@ -12088,6 +12394,10 @@ Error: %2</source>
     <message>
         <source>The network was down during the test, so it says nothing about this profile.</source>
         <translation>كانت الشبكة غير متصلة أثناء الاختبار، لذلك لا تدل النتيجة على شيء بشأن ملف التعريف هذا.</translation>
+    </message>
+    <message>
+        <source>Passes the test, but freezes once data flows.</source>
+        <translation>يجتاز الاختبار، لكنه يتجمّد عند تدفق البيانات.</translation>
     </message>
 </context>
 <context>
@@ -12235,16 +12545,24 @@ Error: %2</source>
         <translation>ملف تعريف Tailscale</translation>
     </message>
     <message>
-        <source>OpenVPN, OpenConnect or IKEv2 profile</source>
-        <translation>ملف تعريف OpenVPN أو OpenConnect أو IKEv2</translation>
-    </message>
-    <message>
         <source>filtered out by name</source>
         <translation>مستبعد حسب الاسم</translation>
     </message>
     <message>
         <source>filtered out by country</source>
         <translation>مستبعد حسب الدولة</translation>
+    </message>
+    <message>
+        <source>filtered out by service</source>
+        <translation>مستبعد حسب الخدمة</translation>
+    </message>
+    <message>
+        <source>not checked for the chosen services</source>
+        <translation>لم تُفحص للخدمات المختارة</translation>
+    </message>
+    <message>
+        <source>Auto selector has no usable members</source>
+        <translation>لا يحتوي المحدِّد التلقائي على ملفات تعريف صالحة للاستخدام</translation>
     </message>
     <message>
         <source>Xray full config cannot be combined with the group&apos;s proxies</source>
@@ -12297,10 +12615,6 @@ Error: %2</source>
     <message>
         <source>%1 is listed as a routing profile endpoint but a hop of it no longer exists</source>
         <translation>%1 مُدرَج كنقطة نهاية لملف تعريف التوجيه، لكن إحدى قفزاته لم تعد موجودة.</translation>
-    </message>
-    <message>
-        <source>%1 is listed as a routing profile endpoint, so its last hop must be an OpenVPN, OpenConnect or IKEv2 profile</source>
-        <translation>%1 مُدرَج كنقطة نهاية لملف تعريف التوجيه، لذلك يجب أن تكون آخر قفزة فيه ملف تعريف OpenVPN أو OpenConnect أو IKEv2.</translation>
     </message>
     <message>
         <source>Hops of the routing profile endpoint %1 cannot use an extra core, a full config, or be a chain</source>
@@ -12463,10 +12777,6 @@ Error: %2</source>
         <translation>تمت إزالة ملفات التعريف غير الصالحة (%1):</translation>
     </message>
     <message>
-        <source>The running profile was kept.</source>
-        <translation>تم الإبقاء على ملف التعريف قيد التشغيل.</translation>
-    </message>
-    <message>
         <source>Removed %1 unavailable profiles:</source>
         <translation>تمت إزالة ملفات التعريف غير المتاحة (%1):</translation>
     </message>
@@ -12561,32 +12871,8 @@ Deleted %5 Profiles:
 %1</translation>
     </message>
     <message>
-        <source>Added</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Updated</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Deleted</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Kept</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Nothing</source>
         <translation>لا شيء</translation>
-    </message>
-    <message>
-        <source>No changes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Problems</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Change of %1:</source>
@@ -12615,6 +12901,10 @@ Deleted %5 Profiles:
     <message>
         <source>could not parse a routing profile from the response</source>
         <translation>تعذّر تحليل ملف تعريف توجيه من الاستجابة.</translation>
+    </message>
+    <message>
+        <source>The download failed (%1). The copy that came with RebConnect is used until the next update.</source>
+        <translation>فشل التنزيل (%1). ستُستخدم النسخة المرفقة مع RebConnect حتى التحديث التالي.</translation>
     </message>
     <message>
         <source>the routing profile is not in the Happ format</source>
@@ -12937,10 +13227,6 @@ Deleted %5 Profiles:
         <translation>تعذّر كتابة الملف.</translation>
     </message>
     <message>
-        <source>Download failed: the file arrived incomplete.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Could not save downloaded file.</source>
         <translation>تعذّر حفظ الملف المنزَّل.</translation>
     </message>
@@ -12978,11 +13264,11 @@ Deleted %5 Profiles:
     </message>
     <message>
         <source>RebConnect is running in the background (PID %1). Stop the service or use rebctl.</source>
-        <translation type="unfinished"></translation>
+        <translation>يعمل RebConnect في الخلفية (PID %1). أوقف الخدمة أو استخدم rebctl.</translation>
     </message>
     <message>
         <source>RebConnect is running in the background. Stop the service or use rebctl.</source>
-        <translation type="unfinished"></translation>
+        <translation>يعمل RebConnect في الخلفية. أوقف الخدمة أو استخدم rebctl.</translation>
     </message>
     <message>
         <source>Another RebConnect instance (PID %1)</source>
@@ -13105,22 +13391,6 @@ Direct: %2</source>
         <translation>إعادة توجيه IPv4 تعطّل وضع Tun</translation>
     </message>
     <message>
-        <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
-
-Windows then ignores the adapter binding that keeps RebConnect&apos;s own connections out of the Tun, so they loop back into it and fail.
-
-To fix this, share the hotspot from the rebconnect-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>After Tun stopped, RebConnect could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
-
-RebConnect keeps retrying in the background, and restarting RebConnect retries as well.</source>
-        <translation>بعد إيقاف Tun، تعذّر على RebConnect إعادة خوادم DNS الخاصة بخدمات الشبكة هذه: %1. قد لا تُحمَّل مواقع الويب حتى تتم استعادتها.
-
-يواصل RebConnect المحاولة في الخلفية، وتؤدي إعادة تشغيل RebConnect إلى محاولة الاستعادة أيضًا.</translation>
-    </message>
-    <message>
         <source>Core exited, cleaning up...</source>
         <translation>خرجت النواة، جارٍ التنظيف...</translation>
     </message>
@@ -13147,6 +13417,28 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
     <message>
         <source>Added remote routing profiles: %1 of %2 fetched</source>
         <translation>تمت إضافة ملفات تعريف التوجيه عن بُعد: تم جلب %1 من %2</translation>
+    </message>
+    <message>
+        <source>Add profiles to this group</source>
+        <translation>إضافة ملفات تعريف إلى هذه المجموعة</translation>
+    </message>
+    <message>
+        <source>Create new subscription group</source>
+        <translation>إنشاء مجموعة اشتراك جديدة</translation>
+    </message>
+    <message>
+        <source>Import HTTP proxy profile</source>
+        <translation>استيراد ملف تعريف وكيل HTTP</translation>
+    </message>
+    <message>
+        <source>URL detected</source>
+        <translation>تم اكتشاف رابط</translation>
+    </message>
+    <message>
+        <source>%1
+How to update?</source>
+        <translation>%1
+كيف تريد التحديث؟</translation>
     </message>
     <message>
         <source>Requesting profile error: %1</source>
@@ -13285,6 +13577,10 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
     <message>
         <source>Unknown</source>
         <translation>غير معروف</translation>
+    </message>
+    <message>
+        <source>Stalls</source>
+        <translation>يتجمّد</translation>
     </message>
     <message>
         <source>The schema is empty</source>
@@ -13557,20 +13853,20 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>تم التغيير: %1</translation>
     </message>
     <message>
-        <source>This group&apos;s subscription is being updated. Try again when it finishes.</source>
-        <translation>يتم تحديث اشتراك هذه المجموعة حاليًا. يرجى المحاولة مرة أخرى بعد انتهائه.</translation>
-    </message>
-    <message>
         <source>RebConnect needs at least one group.</source>
         <translation>يحتاج RebConnect إلى مجموعة واحدة على الأقل.</translation>
+    </message>
+    <message>
+        <source>This group&apos;s subscription is being updated. Try again when it finishes.</source>
+        <translation>يتم تحديث اشتراك هذه المجموعة حاليًا. يرجى المحاولة مرة أخرى بعد انتهائه.</translation>
     </message>
     <message>
         <source>Close the editor of this group or of one of its profiles first.</source>
         <translation>أغلق محرر هذه المجموعة أو محرر أحد ملفات تعريفها أولًا.</translation>
     </message>
     <message>
-        <source>Close Routing Settings or the editor of this group&apos;s routing profile first.</source>
-        <translation>أغلق إعدادات التوجيه أو محرر ملف تعريف التوجيه الخاص بهذه المجموعة أولًا.</translation>
+        <source>Close Network Settings or the editor of this group&apos;s routing profile first.</source>
+        <translation>أغلق إعدادات الشبكة أو محرر ملف تعريف التوجيه الخاص بهذه المجموعة أولًا.</translation>
     </message>
     <message>
         <source>This group no longer exists.</source>
@@ -13707,19 +14003,15 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <source>The WARP profile could not be built</source>
         <translation>تعذّر إنشاء ملف تعريف WARP</translation>
     </message>
-    <message>
-        <source>The routing profile sends traffic to %1, which holds an auto selector; such a chain can only be started, not used in routing rules</source>
-        <translation>ملف تعريف التوجيه يرسل حركة البيانات إلى %1 الذي يحتوي على محدّد تلقائي، ويمكن تشغيل هذه السلسلة فقط ولا يمكن استخدامها في قواعد التوجيه.</translation>
-    </message>
     <message numerus="yes">
-        <source>[Auto selector] Left out %n profile(s) that cannot be reached through the hops in front of the selector (custom Xray configs, or too many switches between %1 and Xray).</source>
+        <source>[Auto selector] Left out %n profile(s) that cannot be reached through the hops in front of the selector (Direct profiles, custom Xray configs, or too many switches between %1 and Xray).</source>
         <translation>
-            <numerusform>[المحدّد التلقائي] لم يُستبعد أي ملف تعريف لا يمكن الوصول إليه عبر القفزات قبل المحدّد (تكوينات Xray مخصّصة، أو عدد كبير جدًا من التبديلات بين %1 و Xray).</numerusform>
-            <numerusform>[المحدّد التلقائي] تم استبعاد ملف تعريف واحد لا يمكن الوصول إليه عبر القفزات قبل المحدّد (تكوينات Xray مخصّصة، أو عدد كبير جدًا من التبديلات بين %1 و Xray).</numerusform>
-            <numerusform>[المحدّد التلقائي] تم استبعاد ملفين من ملفات التعريف لا يمكن الوصول إليهما عبر القفزات قبل المحدّد (تكوينات Xray مخصّصة، أو عدد كبير جدًا من التبديلات بين %1 و Xray).</numerusform>
-            <numerusform>[المحدّد التلقائي] تم استبعاد %n ملفات تعريف لا يمكن الوصول إليها عبر القفزات قبل المحدّد (تكوينات Xray مخصّصة، أو عدد كبير جدًا من التبديلات بين %1 و Xray).</numerusform>
-            <numerusform>[المحدّد التلقائي] تم استبعاد %n ملفًا من ملفات التعريف لا يمكن الوصول إليها عبر القفزات قبل المحدّد (تكوينات Xray مخصّصة، أو عدد كبير جدًا من التبديلات بين %1 و Xray).</numerusform>
-            <numerusform>[المحدّد التلقائي] تم استبعاد %n ملف تعريف لا يمكن الوصول إليه عبر القفزات قبل المحدّد (تكوينات Xray مخصّصة، أو عدد كبير جدًا من التبديلات بين %1 و Xray).</numerusform>
+            <numerusform>[المحدّد التلقائي] لم يُستبعد أي ملف تعريف لا يمكن الوصول إليه عبر القفزات قبل المحدّد (ملفات تعريف مباشرة، أو تكوينات Xray مخصّصة، أو عدد كبير جدًا من التبديلات بين %1 و Xray).</numerusform>
+            <numerusform>[المحدّد التلقائي] تم استبعاد ملف تعريف واحد لا يمكن الوصول إليه عبر القفزات قبل المحدّد (ملفات تعريف مباشرة، أو تكوينات Xray مخصّصة، أو عدد كبير جدًا من التبديلات بين %1 و Xray).</numerusform>
+            <numerusform>[المحدّد التلقائي] تم استبعاد ملفين من ملفات التعريف لا يمكن الوصول إليهما عبر القفزات قبل المحدّد (ملفات تعريف مباشرة، أو تكوينات Xray مخصّصة، أو عدد كبير جدًا من التبديلات بين %1 و Xray).</numerusform>
+            <numerusform>[المحدّد التلقائي] تم استبعاد %n ملفات تعريف لا يمكن الوصول إليها عبر القفزات قبل المحدّد (ملفات تعريف مباشرة، أو تكوينات Xray مخصّصة، أو عدد كبير جدًا من التبديلات بين %1 و Xray).</numerusform>
+            <numerusform>[المحدّد التلقائي] تم استبعاد %n ملفًا من ملفات التعريف لا يمكن الوصول إليها عبر القفزات قبل المحدّد (ملفات تعريف مباشرة، أو تكوينات Xray مخصّصة، أو عدد كبير جدًا من التبديلات بين %1 و Xray).</numerusform>
+            <numerusform>[المحدّد التلقائي] تم استبعاد %n ملف تعريف لا يمكن الوصول إليه عبر القفزات قبل المحدّد (ملفات تعريف مباشرة، أو تكوينات Xray مخصّصة، أو عدد كبير جدًا من التبديلات بين %1 و Xray).</numerusform>
         </translation>
     </message>
     <message>
@@ -13727,16 +14019,8 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>لا يمكن أن تحتوي السلسلة إلا على محدّد تلقائي واحد.</translation>
     </message>
     <message>
-        <source>An auto selector&apos;s group cannot use an Extra Core profile or a custom config as its front or landing proxy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Extra Core profiles and custom configs cannot share a chain with an auto selector</source>
         <translation>لا يمكن لملفات تعريف النواة الإضافية والتكوينات المخصّصة أن تشترك في سلسلة مع محدّد تلقائي.</translation>
-    </message>
-    <message>
-        <source>The group&apos;s front or landing proxy no longer exists</source>
-        <translation>الوكيل الأمامي أو الوكيل الختامي للمجموعة لم يعد موجودًا.</translation>
     </message>
     <message>
         <source>Chains with an auto selector cannot be tested hop by hop; test its members instead</source>
@@ -13827,16 +14111,20 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>مُدرَج كـ %1</translation>
     </message>
     <message>
+        <source>The custom Xray config uses the tag &quot;%1&quot;, which RebConnect also generates for another Xray profile; rename it in the custom config</source>
+        <translation>يستخدم تكوين Xray المخصّص الوسم &quot;%1&quot;، الذي يُنشئه RebConnect أيضًا لملف تعريف Xray آخر؛ أعِد تسميته في التكوين المخصّص.</translation>
+    </message>
+    <message>
+        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which RebConnect generates for another Xray profile; make the selector more specific in the custom config</source>
+        <translation>المحدِّد &quot;%1&quot; في تكوين Xray المخصّص يطابق أيضًا &quot;%2&quot;، الذي يُنشئه RebConnect لملف تعريف Xray آخر؛ اجعل المحدِّد أكثر تحديدًا في التكوين المخصّص.</translation>
+    </message>
+    <message>
         <source>These groups use a profile being deleted as their front or landing proxy. It will be removed from them, so they will connect without it:</source>
         <translation>تستخدم هذه المجموعات ملف التعريف الذي يجري حذفه كوكيل أمامي أو ختامي. سيُزال منها، وستتصل من دونه:</translation>
     </message>
     <message>
         <source>These groups used a deleted profile as their front or landing proxy. It was removed from them, so they connect without it:</source>
         <translation>استخدمت هذه المجموعات ملف تعريف محذوفًا كوكيل أمامي أو ختامي. تمت إزالته منها، لذا تتصل من دونه:</translation>
-    </message>
-    <message>
-        <source>RebConnect is shutting down, so the settings were not saved.</source>
-        <translation>RebConnect يُغلق الآن، لذلك لم يتم حفظ الإعدادات.</translation>
     </message>
     <message>
         <source>%1 (front proxy)</source>
@@ -13855,12 +14143,20 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>اثنان من هذه الإعدادات سيستخدمان المنفذ نفسه. اختر منفذًا مختلفًا، ثم أعِد المحاولة.</translation>
     </message>
     <message>
+        <source>RebConnect is shutting down, so the settings were not saved.</source>
+        <translation>RebConnect يُغلق الآن، لذلك لم يتم حفظ الإعدادات.</translation>
+    </message>
+    <message>
         <source>the routing profiles are open for editing</source>
         <translation>ملفات تعريف التوجيه مفتوحة للتعديل.</translation>
     </message>
     <message>
         <source>%1 suspect</source>
         <translation>مشتبه بها: %1</translation>
+    </message>
+    <message>
+        <source>%1 stalling</source>
+        <translation>يتجمّد: %1</translation>
     </message>
     <message>
         <source>Auto selector on %1, tier %2 (%3 of %4 working)</source>
@@ -13871,8 +14167,32 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>تحتوي المجموعة &quot;%1&quot; على وكيل أمامي أو ختامي يستخدم نواة إضافية أو هو تكوين كامل، لذلك لا يمكن استخدام ملفات تعريفها كاتصالات صادرة لقواعد التوجيه.</translation>
     </message>
     <message>
+        <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
+
+Windows then ignores the adapter binding that keeps RebConnect&apos;s own connections out of the Tun, so they loop back into it and fail.
+
+To fix this, share the hotspot from the rebconnect-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.
+
+If rebconnect-tun is missing from Windows Settings, see https://rebconnectproj.github.io/guides/recipes/#hotspot for the workaround.</source>
+        <translation>إعادة توجيه IPv4 مفعّلة لمحوِّل الشبكة &quot;%1&quot;، ويحدث ذلك عادةً بسبب مشاركة نقطة الاتصال المحمولة أو مشاركة الاتصال بالإنترنت لهذا المحوِّل.
+
+عندها يتجاهل Windows ربط المحوِّل الذي يُبقي اتصالات RebConnect نفسها خارج Tun، فتعود هذه الاتصالات إلى Tun وتفشل.
+
+لإصلاح ذلك، شارِك نقطة الاتصال من محوِّل rebconnect-tun بدلًا من &quot;%1&quot; (الإعدادات &gt; نقطة الاتصال المحمولة &gt; مشاركة اتصالي بالإنترنت من)، أو أوقف نقطة الاتصال أثناء استخدام وضع Tun.
+
+إذا لم يظهر rebconnect-tun في إعدادات Windows، راجع https://rebconnectproj.github.io/guides/recipes/#hotspot للاطلاع على الحل البديل.</translation>
+    </message>
+    <message>
         <source>System DNS not restored</source>
         <translation>لم تتم استعادة DNS النظام</translation>
+    </message>
+    <message>
+        <source>After Tun stopped, RebConnect could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
+
+RebConnect keeps retrying in the background, and restarting RebConnect retries as well.</source>
+        <translation>بعد إيقاف Tun، تعذّر على RebConnect إعادة خوادم DNS الخاصة بخدمات الشبكة هذه: %1. قد لا تُحمَّل مواقع الويب حتى تتم استعادتها.
+
+يواصل RebConnect المحاولة في الخلفية، وتؤدي إعادة تشغيل RebConnect إلى محاولة الاستعادة أيضًا.</translation>
     </message>
     <message>
         <source>No profile can be used to build the routing configuration: add a proxy profile first.</source>
@@ -13919,6 +14239,10 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>الاتصالات الفعلية تفشل — ستُعاد المحاولة قريبًا</translation>
     </message>
     <message>
+        <source>connections freeze once data flows</source>
+        <translation>تتجمّد الاتصالات عند تدفق البيانات</translation>
+    </message>
+    <message>
         <source>recovering</source>
         <translation>في طور التعافي</translation>
     </message>
@@ -13961,6 +14285,118 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
     <message>
         <source>`scramble` is a patched OpenVPN obfuscation that the OpenVPN endpoint does not implement, so the server would refuse every connection.</source>
         <translation>`scramble` تمويه خاص بنسخة OpenVPN معدّلة لا تنفّذه نقطة نهاية OpenVPN، لذلك سيرفض الخادم كل اتصال.</translation>
+    </message>
+    <message>
+        <source>%1 is listed as a routing profile endpoint, so its last hop must be an OpenVPN, OpenConnect, IKEv2 or SSTP profile</source>
+        <translation>%1 مُدرَج كنقطة نهاية لملف تعريف التوجيه، لذلك يجب أن تكون آخر قفزة فيه ملف تعريف OpenVPN أو OpenConnect أو IKEv2 أو SSTP.</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2 or SSTP profile</source>
+        <translation>ملف تعريف OpenVPN أو OpenConnect أو IKEv2 أو SSTP</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Segment</source>
+        <translation>مقطع</translation>
+    </message>
+    <message>
+        <source>Disorder</source>
+        <translation>خارج الترتيب</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <translation>سجل</translation>
+    </message>
+    <message>
+        <source>Download failed: the file does not match the checksum published with the release.</source>
+        <translation>تعذّر التنزيل: لا يطابق الملف المجموع الاختباري المنشور مع الإصدار.</translation>
+    </message>
+    <message>
+        <source>The changes could not be saved.</source>
+        <translation>تعذّر حفظ التغييرات.</translation>
+    </message>
+    <message>
+        <source>Group &quot;%1&quot; cannot use &quot;%2&quot; as its front proxy; pick another one in the group&apos;s settings.</source>
+        <translation>لا يمكن للمجموعة &quot;%1&quot; استخدام &quot;%2&quot; كوكيل أمامي؛ اختر وكيلًا آخر في إعدادات المجموعة.</translation>
+    </message>
+    <message>
+        <source>Group &quot;%1&quot; cannot use &quot;%2&quot; as its landing proxy; pick another one in the group&apos;s settings.</source>
+        <translation>لا يمكن للمجموعة &quot;%1&quot; استخدام &quot;%2&quot; كوكيل ختامي؛ اختر وكيلًا آخر في إعدادات المجموعة.</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; does not work with the front or landing proxy of its group &quot;%2&quot;. %3</source>
+        <translation>لا يعمل &quot;%1&quot; مع الوكيل الأمامي أو الختامي لمجموعته &quot;%2&quot;. %3</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; can only be dialed directly, so it cannot run behind the front proxy of its group &quot;%2&quot;.</source>
+        <translation>لا يمكن الاتصال بـ &quot;%1&quot; إلا مباشرةً، لذلك لا يمكنه العمل خلف الوكيل الأمامي لمجموعته &quot;%2&quot;.</translation>
+    </message>
+    <message>
+        <source>behind a group proxy that cannot be used</source>
+        <translation>خلف وكيل مجموعة لا يمكن استخدامه</translation>
+    </message>
+    <message>
+        <source>[Auto selector] Left out %1, because the other profiles already run through it.</source>
+        <translation>[المحدّد التلقائي] تم استبعاد %1 لأن ملفات التعريف الأخرى تمرّ عبره بالفعل.</translation>
+    </message>
+    <message>
+        <source>it was edited or deleted during the download</source>
+        <translation>تم تعديله أو حذفه أثناء التنزيل</translation>
+    </message>
+    <message>
+        <source>%1 is left out because the core refuses it without its env section, which is used only when the profile itself is started: %2</source>
+        <translation>تم استبعاد %1 لأن النواة ترفضه من دون قسم env، وهذا القسم لا يُستخدم إلا عند تشغيل ملف التعريف نفسه: %2</translation>
+    </message>
+    <message>
+        <source>Direct profile behind the group&apos;s front proxy</source>
+        <translation>ملف تعريف مباشر خلف الوكيل الأمامي للمجموعة</translation>
+    </message>
+    <message>
+        <source>File contents not imported: %1. Paste them in the profile editor, or set the full path under Advanced.</source>
+        <translation>لم يتم استيراد محتويات الملفات: %1. الصقها في محرر ملف التعريف، أو اضبط المسار الكامل في الإعدادات المتقدمة.</translation>
+    </message>
+    <message>
+        <source>`verify-hash` was ignored; the server is still checked against the CA certificate.</source>
+        <translation>تم تجاهل `verify-hash`؛ ولا يزال يتم التحقق من الخادم باستخدام شهادة CA.</translation>
+    </message>
+    <message>
+        <source>%1 is left out because a geo file or category it names is missing: %2</source>
+        <translation>تم استبعاد %1 لأن ملف البيانات الجغرافية أو الفئة التي يشير إليها غير موجودة: %2</translation>
+    </message>
+    <message>
+        <source>Added</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Problems</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download failed: the file arrived incomplete.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An auto selector&apos;s group cannot use an Extra Core profile or a custom config as its front or landing proxy</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>IPsec</source>
@@ -14008,14 +14444,6 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
     <message>
         <source>Auto-update off</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The custom Xray config uses the tag &quot;%1&quot;, which RebConnect also generates for another Xray profile; rename it in the custom config</source>
-        <translation>يستخدم تكوين Xray المخصّص الوسم &quot;%1&quot;، الذي يُنشئه RebConnect أيضًا لملف تعريف Xray آخر؛ أعِد تسميته في التكوين المخصّص.</translation>
-    </message>
-    <message>
-        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which RebConnect generates for another Xray profile; make the selector more specific in the custom config</source>
-        <translation>المحدِّد &quot;%1&quot; في تكوين Xray المخصّص يطابق أيضًا &quot;%2&quot;، الذي يُنشئه RebConnect لملف تعريف Xray آخر؛ اجعل المحدِّد أكثر تحديدًا في التكوين المخصّص.</translation>
     </message>
     <message>
         <source>Traffic map: &quot;%1&quot; uses the VPN, but this kind of profile cannot be tied to one adapter.</source>
@@ -14206,10 +14634,6 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>معطّل: محفوظ في ملف التعريف، لكنه مُستبعد من التكوين.</translation>
     </message>
     <message>
-        <source>Nothing here yet. Add a domain, IP range, app or rule-set below.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>example.com, 10.0.0.0/8, app.exe or ruleset:name</source>
         <translation>example.com, 10.0.0.0/8, app.exe أو ruleset:name</translation>
     </message>
@@ -14220,18 +14644,6 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
     <message>
         <source>%1 list</source>
         <translation>قائمة %1</translation>
-    </message>
-    <message>
-        <source>%1 (text)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Add to %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Edit %1 as text</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>The %1 list also has rows at %2.</source>
@@ -14260,6 +14672,22 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
     <message>
         <source>Remove</source>
         <translation>إزالة</translation>
+    </message>
+    <message>
+        <source>Nothing here yet. Add a domain, IP range, app or rule-set below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 (text)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add to %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit %1 as text</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -14359,16 +14787,16 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>منع التعديلات</translation>
     </message>
     <message>
+        <source>Use the route object as written; RebConnect adds only the rules that Xray profiles and endpoints need.</source>
+        <translation>استخدم كائن المسار كما هو مكتوب؛ يضيف RebConnect فقط القواعد التي تحتاجها ملفات تعريف Xray ونقاط النهاية.</translation>
+    </message>
+    <message>
         <source>Format JSON</source>
         <translation>تنسيق JSON</translation>
     </message>
     <message>
         <source>Raw Routing Profile</source>
         <translation>ملف تعريف التوجيه الخام</translation>
-    </message>
-    <message>
-        <source>Use the route object as written, without RebConnect&apos;s DNS and Xray additions.</source>
-        <translation>استخدم كائن المسار كما هو مكتوب، دون إضافات DNS و Xray الخاصة بـ RebConnect.</translation>
     </message>
     <message>
         <source>The route must be a valid JSON object</source>
@@ -14490,10 +14918,6 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>رُفض %1: تجاوز عدد الاتصالات الحد</translation>
     </message>
     <message>
-        <source>RebConnect is shutting down</source>
-        <translation>جارٍ إيقاف RebConnect</translation>
-    </message>
-    <message>
         <source>Refused %1: too many failed attempts</source>
         <translation>رُفض %1: تجاوز عدد المحاولات الفاشلة الحد</translation>
     </message>
@@ -14508,6 +14932,10 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
     <message>
         <source>The response is too large</source>
         <translation>الاستجابة كبيرة جدًا</translation>
+    </message>
+    <message>
+        <source>RebConnect is shutting down</source>
+        <translation>جارٍ إيقاف RebConnect</translation>
     </message>
     <message>
         <source>a frame failed authentication, most likely the key is wrong</source>
@@ -14584,8 +15012,8 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>استخدام إعدادات DNS العامة</translation>
     </message>
     <message>
-        <source>The servers set in Routing Settings &gt; DNS.</source>
-        <translation>الخوادم المحددة في إعدادات التوجيه &gt; DNS.</translation>
+        <source>The servers set in Network Settings &gt; DNS.</source>
+        <translation>الخوادم المحددة في إعدادات الشبكة &gt; DNS.</translation>
     </message>
     <message>
         <source>Use custom DNS settings</source>
@@ -14596,8 +15024,8 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>تحلّ هذه الخوادم محل الخوادم العامة أثناء استخدام ملف تعريف التوجيه هذا.</translation>
     </message>
     <message>
-        <source>Routing Settings use a custom DNS object, so that object applies instead of the values below.</source>
-        <translation>تستخدم إعدادات التوجيه كائن DNS مخصّصًا، لذلك يُطبَّق هذا الكائن بدلًا من القيم الموجودة أدناه.</translation>
+        <source>Network Settings use a custom DNS object, so that object applies instead of the values below.</source>
+        <translation>تستخدم إعدادات الشبكة كائن DNS مخصّصًا، لذلك يُطبَّق هذا الكائن بدلًا من القيم الموجودة أدناه.</translation>
     </message>
     <message>
         <source>DNS servers, e.g. tls://8.8.8.8, https://domain/path or localhost.</source>
@@ -14624,6 +15052,10 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>خادم DNS الافتراضي</translation>
     </message>
     <message>
+        <source>auto: direct for a profile that proxies only listed sites, otherwise remote.</source>
+        <translation>auto: مباشر (direct) لملف التعريف الذي يمرّر عبر الوكيل المواقع المدرجة فقط، وإلا فبعيد (remote).</translation>
+    </message>
+    <message>
         <source>Enable DNS routing</source>
         <translation>تفعيل توجيه DNS</translation>
     </message>
@@ -14644,8 +15076,8 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>لا تُوزِّع أي عناوين IPv6 وهمية؛ ويُرد على استعلامات AAAA بنتيجة فارغة.</translation>
     </message>
     <message>
-        <source>The resolver for DNS server names, the hosts file, predefined answers and the advanced DNS settings always come from Routing Settings &gt; DNS.</source>
-        <translation>يأتي دائمًا من إعدادات التوجيه &gt; DNS: المحلِّل الخاص بأسماء خوادم DNS، وملف hosts، والردود المحددة مسبقًا، وإعدادات DNS المتقدمة.</translation>
+        <source>The resolver for DNS server names, the hosts file, predefined answers and the advanced DNS settings always come from Network Settings &gt; DNS.</source>
+        <translation>يأتي دائمًا من إعدادات الشبكة &gt; DNS: المحلِّل الخاص بأسماء خوادم DNS، وملف hosts، والردود المحددة مسبقًا، وإعدادات DNS المتقدمة.</translation>
     </message>
 </context>
 <context>
@@ -14867,10 +15299,6 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>الاتصال</translation>
     </message>
     <message>
-        <source>Wi-Fi</source>
-        <translation>Wi-Fi</translation>
-    </message>
-    <message>
         <source>any private address</source>
         <translation>أي عنوان خاص</translation>
     </message>
@@ -14894,6 +15322,22 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <source>Fragment TLS</source>
         <translation>تقسيم TLS</translation>
     </message>
+    <message>
+        <source>Gateway MAC</source>
+        <translation>MAC البوابة</translation>
+    </message>
+    <message>
+        <source>Local network</source>
+        <translation>الشبكة المحلية</translation>
+    </message>
+    <message>
+        <source>Only for rule matching</source>
+        <translation>لمطابقة القواعد فقط</translation>
+    </message>
+    <message>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
 </context>
 <context>
     <name>RouteEditor::ValueChip</name>
@@ -14915,6 +15359,10 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
     <message>
         <source>URL</source>
         <translation>URL</translation>
+    </message>
+    <message>
+        <source>https://... (rebconnect://route link, base64, or JSON)</source>
+        <translation>https://... (رابط rebconnect://route أو base64 أو JSON)</translation>
     </message>
     <message>
         <source>Auto update</source>
@@ -15013,10 +15461,6 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <translation>السماح بالتوجيه إلى القفزات الداخلية</translation>
     </message>
     <message>
-        <source>Add a rule for each OpenVPN, OpenConnect or IKEv2 hop behind this exit.</source>
-        <translation>أضف قاعدة لكل قفزة OpenVPN أو OpenConnect أو IKEv2 خلف هذا الخروج.</translation>
-    </message>
-    <message>
         <source>%1 route prefer</source>
         <translation>تفضيل المسار %1</translation>
     </message>
@@ -15069,16 +15513,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>متابعة التحرير</translation>
     </message>
     <message>
-        <source>Final Exit</source>
-        <translation>الخروج النهائي</translation>
+        <source>Default outbound</source>
+        <translation>الصادر الافتراضي</translation>
     </message>
     <message>
         <source>Remote profile</source>
         <translation>ملف تعريف بعيد</translation>
-    </message>
-    <message>
-        <source>https://... (rebconnect://route link, base64, or JSON)</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Re-fetch this profile from the URL when subscriptions auto-update.</source>
@@ -15093,12 +15533,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>كل تحديث يستبدل القواعد المستمدة من الرابط، لذلك لا تبقى التعديلات عليها إلا حتى التحديث التالي. القواعد المضافة هنا تبقى محفوظة.</translation>
     </message>
     <message>
-        <source>OpenVPN, OpenConnect and IKEv2 profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
-        <translation>ملفات تعريف OpenVPN و OpenConnect و IKEv2 التي تُشغَّل مع ملف تعريف التوجيه هذا. يضيف كل منها قاعدة نقطة نهاية إلى القائمة، ويمكن نقلها ولكن لا يمكن تعديلها.</translation>
-    </message>
-    <message>
         <source>Choose a profile</source>
         <translation>اختر ملف تعريف</translation>
+    </message>
+    <message>
+        <source>Add a rule for each OpenVPN, OpenConnect, IKEv2 or SSTP hop behind this exit.</source>
+        <translation>أضف قاعدة لكل قفزة OpenVPN أو OpenConnect أو IKEv2 أو SSTP خلف هذا الخروج.</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2 and SSTP profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
+        <translation>ملفات تعريف OpenVPN و OpenConnect و IKEv2 و SSTP التي تُشغَّل مع ملف تعريف التوجيه هذا. يضيف كل منها قاعدة نقطة نهاية إلى القائمة، ويمكن نقلها ولكن لا يمكن تعديلها.</translation>
     </message>
 </context>
 <context>
@@ -15200,22 +15644,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>ملف تعريف هذه القاعدة لم يعد موجودًا. اختر ملفًا آخر لعرض JSON.</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>المصافحة</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>المصافحة + السجلات</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>إيقاف</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>السجلات</translation>
-    </message>
-    <message>
         <source>Done</source>
         <translation>تم</translation>
     </message>
@@ -15253,6 +15681,18 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Copy all values</source>
         <translation>نسخ كل القيم</translation>
+    </message>
+    <message>
+        <source>Outbounds that take domains still get the domain, not the resolved address.</source>
+        <translation>تظل الصادرات التي تقبل النطاقات تتلقى النطاق، لا العنوان الذي تم تحليله.</translation>
+    </message>
+    <message>
+        <source>Handshake</source>
+        <translation>المصافحة</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>إيقاف</translation>
     </message>
 </context>
 <context>
@@ -15328,6 +15768,17 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Select a rule to edit it.</source>
         <translation>حدّد قاعدة لتعديلها.</translation>
     </message>
+    <message numerus="yes">
+        <source>%n rules selected</source>
+        <translation>
+            <numerusform>لا توجد قواعد محددة (%n)</numerusform>
+            <numerusform>قاعدة واحدة محددة</numerusform>
+            <numerusform>قاعدتان محددتان</numerusform>
+            <numerusform>%n قواعد محددة</numerusform>
+            <numerusform>%n قاعدة محددة</numerusform>
+            <numerusform>%n قاعدة محددة</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Rule %1 &quot;%2&quot;</source>
         <translation>القاعدة %1 &quot;%2&quot;</translation>
@@ -15359,25 +15810,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>%1 copy</source>
         <translation>نسخة من %1</translation>
-    </message>
-    <message>
-        <source>Delete rule</source>
-        <translation>حذف القاعدة</translation>
-    </message>
-    <message>
-        <source>Delete the rule &quot;%1&quot;?</source>
-        <translation>هل تريد حذف القاعدة &quot;%1&quot;؟</translation>
-    </message>
-    <message numerus="yes">
-        <source>Remove all %n entries from the %1 list?</source>
-        <translation>
-            <numerusform>هل تريد إزالة كل %n مدخل من قائمة %1؟</numerusform>
-            <numerusform>هل تريد إزالة المدخل الوحيد من قائمة %1؟</numerusform>
-            <numerusform>هل تريد إزالة المدخلين من قائمة %1؟</numerusform>
-            <numerusform>هل تريد إزالة كل %n مدخلات من قائمة %1؟</numerusform>
-            <numerusform>هل تريد إزالة كل %n مدخلًا من قائمة %1؟</numerusform>
-            <numerusform>هل تريد إزالة كل %n مدخل من قائمة %1؟</numerusform>
-        </translation>
     </message>
     <message>
         <source>Move to top</source>
@@ -16291,20 +16723,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>جارٍ الاتصال… انقر للإيقاف</translation>
     </message>
     <message>
-        <source>Connecting</source>
-        <translation type="unfinished">جارٍ الاتصال</translation>
-    </message>
-    <message>
         <source>Stop</source>
         <translation>إيقاف</translation>
     </message>
     <message>
         <source>Stopping…</source>
         <translation>جارٍ الإيقاف…</translation>
-    </message>
-    <message>
-        <source>Stopping</source>
-        <translation type="unfinished">جارٍ الإيقاف</translation>
     </message>
     <message>
         <source>Kill switch: starting…</source>
@@ -16325,6 +16749,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Kill switch is not active</source>
         <translation>مفتاح الإيقاف الطارئ غير نشط</translation>
+    </message>
+    <message>
+        <source>Connecting</source>
+        <translation type="unfinished">جارٍ الاتصال</translation>
+    </message>
+    <message>
+        <source>Stopping</source>
+        <translation type="unfinished">جارٍ الإيقاف</translation>
     </message>
 </context>
 <context>
@@ -16401,10 +16833,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>تفاصيل الاشتراك</translation>
     </message>
     <message>
-        <source>Subscription traffic usage</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Subscription details (new announcement)</source>
         <translation>تفاصيل الاشتراك (إعلان جديد)</translation>
     </message>
@@ -16445,10 +16873,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>الموقع</translation>
     </message>
     <message>
-        <source>Edit group</source>
-        <translation type="unfinished">تعديل المجموعة</translation>
-    </message>
-    <message>
         <source>Hide card</source>
         <translation>إخفاء البطاقة</translation>
     </message>
@@ -16463,6 +16887,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Traffic resets on %1</source>
         <translation>يُعاد ضبط حركة البيانات في %1</translation>
+    </message>
+    <message>
+        <source>Subscription traffic usage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit group</source>
+        <translation type="unfinished">تعديل المجموعة</translation>
     </message>
 </context>
 <context>
@@ -16558,6 +16990,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>يحتاج مفتاح الإيقاف الطارئ إلى أن تعمل النواة بصلاحيات المسؤول.</translation>
     </message>
     <message>
+        <source>RebConnect was updated: grant the core administrator rights again to turn the kill switch back on.</source>
+        <translation>تم تحديث RebConnect: امنح النواة صلاحيات المسؤول مجددًا لإعادة تفعيل مفتاح الإيقاف الطارئ.</translation>
+    </message>
+    <message>
         <source>The kill switch needs the core to have root privileges.</source>
         <translation>يحتاج مفتاح الإيقاف الطارئ إلى أن تملك النواة صلاحيات root.</translation>
     </message>
@@ -16592,10 +17028,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>[Kill switch] Warning: %1</source>
         <translation>[مفتاح الإيقاف الطارئ] تحذير: %1</translation>
-    </message>
-    <message>
-        <source>RebConnect was updated: grant the core administrator rights again to turn the kill switch back on.</source>
-        <translation>تم تحديث RebConnect: امنح النواة صلاحيات المسؤول مجددًا لإعادة تفعيل مفتاح الإيقاف الطارئ.</translation>
     </message>
     <message>
         <source>[Kill switch] On: only traffic through RebConnect can leave this device.</source>
@@ -16647,6 +17079,101 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
 </context>
 <context>
+    <name>TrafficAddDialog</name>
+    <message>
+        <source>Add to Traffic Map</source>
+        <translation>إضافة إلى خريطة حركة البيانات</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>التطبيقات</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>المواقع</translation>
+    </message>
+    <message>
+        <source>Add typed</source>
+        <translation>إضافة المكتوب</translation>
+    </message>
+    <message>
+        <source>Choose file...</source>
+        <translation>اختيار ملف…</translation>
+    </message>
+    <message>
+        <source>Add to:</source>
+        <translation>إضافة إلى:</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>مباشر</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>حظر</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>فعّل وضع Tun: تتجاهل تطبيقات مثل الألعاب وكيل النظام، لذا لا تعمل بطاقاتها إلا مع Tun.</translation>
+    </message>
+    <message>
+        <source>Apply now (reconnects)</source>
+        <translation>التطبيق الآن (يعيد الاتصال)</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>إضافة</translation>
+    </message>
+    <message>
+        <source>Search, or type a program name and press Enter</source>
+        <translation>ابحث، أو اكتب اسم البرنامج واضغط Enter</translation>
+    </message>
+    <message>
+        <source>Search, or type a site and press Enter</source>
+        <translation>ابحث، أو اكتب موقعاً واضغط Enter</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>بطاقة جديدة</translation>
+    </message>
+    <message>
+        <source>on card &quot;%1&quot;</source>
+        <translation>على البطاقة «%1»</translation>
+    </message>
+    <message>
+        <source>used by %1</source>
+        <translation>يستخدمه %1</translation>
+    </message>
+    <message>
+        <source>Connected now</source>
+        <translation>متصل الآن</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*)</source>
+        <translation>البرامج (*.exe);;كل الملفات (*)</translation>
+    </message>
+    <message>
+        <source>Applications (*.app);;All files (*)</source>
+        <translation>التطبيقات (*.app);;كل الملفات (*)</translation>
+    </message>
+    <message>
+        <source>Choose a program</source>
+        <translation>اختر برنامجاً</translation>
+    </message>
+    <message>
+        <source>Add (%1)</source>
+        <translation>إضافة (%1)</translation>
+    </message>
+</context>
+<context>
     <name>TrafficChartWidget</name>
     <message>
         <source>No traffic recorded for this period</source>
@@ -16662,15 +17189,445 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
 </context>
 <context>
+    <name>TrafficMapPage</name>
+    <message>
+        <source>Traffic Map</source>
+        <translation>خريطة الحركة</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>مفعّل</translation>
+    </message>
+    <message>
+        <source>Add sites</source>
+        <translation>إضافة مواقع</translation>
+    </message>
+    <message>
+        <source>Add apps</source>
+        <translation>إضافة تطبيقات</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>تطبيق</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Add a card, or click one to change it. You can also drag its dot onto a way or an adapter.</source>
+        <translation>مرّر المواقع أو التطبيقات المختارة عبر VPN أو خارجه، واختر محوّل الشبكة لكل منها.
+
+أضف بطاقة أو انقر عليها لتعديلها. يمكنك أيضًا سحب نقطتها إلى طريق أو محوّل.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>الاسم</translation>
+    </message>
+    <message>
+        <source>Use this card</source>
+        <translation>استخدم هذه البطاقة</translation>
+    </message>
+    <message>
+        <source>Choose apps...</source>
+        <translation>اختيار تطبيقات…</translation>
+    </message>
+    <message>
+        <source>Remove selected</source>
+        <translation>إزالة المحدد</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>طريقة المرور</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>مباشر</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>حظر</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>يخرج عبر</translation>
+    </message>
+    <message>
+        <source>Move up: the upper card wins when two match</source>
+        <translation>تحريك لأعلى: عند تطابق بطاقتين تفوز العليا</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>تحريك لأسفل</translation>
+    </message>
+    <message>
+        <source>Delete card</source>
+        <translation>حذف البطاقة</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>مواقع</translation>
+    </message>
+    <message>
+        <source>Empty card</source>
+        <translation>بطاقة فارغة</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>تطبيقات</translation>
+    </message>
+    <message>
+        <source>Restart the running profile with these cards</source>
+        <translation>إعادة تشغيل الملف النشط بهذه البطاقات</translation>
+    </message>
+    <message>
+        <source>Takes effect the next time you connect</source>
+        <translation>يسري عند الاتصال التالي</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>فعّل وضع Tun: تتجاهل تطبيقات مثل الألعاب وكيل النظام، لذا لا تعمل بطاقاتها إلا مع Tun.</translation>
+    </message>
+    <message>
+        <source>This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.</source>
+        <translation>لا يمكن ربط هذا الملف بمحوّل واحد: تخرج بطاقات VPN الخاصة به عبر المحوّل التلقائي.</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges</source>
+        <translation>المواقع ونطاقات IP</translation>
+    </message>
+    <message>
+        <source>%1, then Enter</source>
+        <translation>%1 ثم Enter</translation>
+    </message>
+    <message>
+        <source>youtube.com, then Enter</source>
+        <translation>youtube.com ثم Enter</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>%1 (not connected)</source>
+        <translation>%1 (غير متصل)</translation>
+    </message>
+    <message>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Cable</source>
+        <translation>سلكي</translation>
+    </message>
+    <message>
+        <source>Virtual</source>
+        <translation>افتراضي</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>تراجع</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Click a card to change it, right-click for everything else. Drag a card up or down to reorder it, or onto a way or an adapter to rewire it.</source>
+        <translation>مرّر المواقع أو التطبيقات المختارة عبر VPN أو خارجه، واختر محوّل الشبكة لكل منها.
+
+انقر على البطاقة لتعديلها، وبالزر الأيمن لبقية الخيارات. اسحب البطاقة لأعلى أو لأسفل لإعادة ترتيبها، أو إلى مسار أو محوّل لإعادة توصيلها.</translation>
+    </message>
+    <message>
+        <source>From list...</source>
+        <translation>من القائمة…</translation>
+    </message>
+    <message>
+        <source>Add apps to this card...</source>
+        <translation>إضافة تطبيقات إلى هذه البطاقة…</translation>
+    </message>
+    <message>
+        <source>Add sites to this card...</source>
+        <translation>إضافة مواقع إلى هذه البطاقة…</translation>
+    </message>
+    <message>
+        <source>Move to</source>
+        <translation>نقل إلى</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>بطاقة جديدة</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>إزالة</translation>
+    </message>
+    <message>
+        <source>Turn off</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Turn on</source>
+        <translation>تشغيل</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>نقل لأعلى</translation>
+    </message>
+    <message>
+        <source>Load balance</source>
+        <translation>موازنة الحمل</translation>
+    </message>
+    <message>
+        <source>Connections take turns over the chosen adapters, in Tun and system proxy mode. One connection stays on one adapter, so the speeds add up when there are several: browsing, downloads in parts, torrents.</source>
+        <translation>تتوزع الاتصالات بالتناوب على المحوّلات المختارة في وضعي Tun ووكيل النظام. يبقى الاتصال الواحد على محوّل واحد، لذا تُجمع السرعات عند وجود عدة اتصالات: التصفح والتنزيل المجزّأ والتورنت.</translation>
+    </message>
+    <message>
+        <source>Adapters...</source>
+        <translation>المحوّلات…</translation>
+    </message>
+    <message>
+        <source>Add %1 to a card...</source>
+        <translation>إضافة %1 إلى بطاقة…</translation>
+    </message>
+    <message>
+        <source>Load balancing needs two connected adapters. Choose them with the Adapters button.</source>
+        <translation>تحتاج موازنة الحمل إلى محوّلين متصلين. اخترهما بزر المحوّلات.</translation>
+    </message>
+    <message>
+        <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
+        <translation>لا يمكن لهذا الملف استخدام محوّلين معاً: تُوزَّع الحركة المباشرة فقط.</translation>
+    </message>
+    <message>
+        <source>Copy address</source>
+        <translation>نسخ العنوان</translation>
+    </message>
+    <message>
+        <source>Direct through %1</source>
+        <translation>مباشر عبر %1</translation>
+    </message>
+    <message>
+        <source>VPN through %1</source>
+        <translation>VPN عبر %1</translation>
+    </message>
+    <message>
+        <source>Another location...</source>
+        <translation>موقع آخر…</translation>
+    </message>
+    <message>
+        <source>Deleted config</source>
+        <translation>إعداد محذوف</translation>
+    </message>
+    <message>
+        <source>Add location</source>
+        <translation>إضافة موقع</translation>
+    </message>
+    <message>
+        <source>Search your configs</source>
+        <translation>ابحث في إعداداتك</translation>
+    </message>
+    <message>
+        <source>Remove this location</source>
+        <translation>إزالة هذا الموقع</translation>
+    </message>
+    <message>
+        <source>Remove this way</source>
+        <translation>إزالة هذا المسار</translation>
+    </message>
+    <message>
+        <source>%1 is not connected, so the traffic wired to it cannot leave.</source>
+        <translation>%1 غير متصل، لذا لا يمكن للحركة الموصولة به الخروج.</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges, only for %1</source>
+        <translation>المواقع ونطاقات IP، فقط لـ %1</translation>
+    </message>
+    <message>
+        <source>The core has to restart for your changes to take effect. Open connections drop for a moment.</source>
+        <translation>يجب إعادة تشغيل النواة لتطبيق التغييرات. ستنقطع الاتصالات المفتوحة للحظة.</translation>
+    </message>
+    <message>
+        <source>Restart core</source>
+        <translation>إعادة تشغيل النواة</translation>
+    </message>
+    <message>
+        <source>Ping all</source>
+        <translation>اختبار الكل</translation>
+    </message>
+    <message>
+        <source>Press the lightning on a group or a config to measure its ping.</source>
+        <translation>اضغط رمز البرق على مجموعة أو إعداد لقياس زمن الاستجابة.</translation>
+    </message>
+    <message>
+        <source>Quick start</source>
+        <translation>بداية سريعة</translation>
+    </message>
+    <message>
+        <source>Send a site another way</source>
+        <translation>أرسل موقعاً عبر مسار آخر</translation>
+    </message>
+    <message>
+        <source>Send an app another way</source>
+        <translation>أرسل تطبيقاً عبر مسار آخر</translation>
+    </message>
+    <message>
+        <source>Add a second location</source>
+        <translation>أضف موقعاً ثانياً</translation>
+    </message>
+    <message>
+        <source>1. Click a program to see its connections.</source>
+        <translation>1. انقر على برنامج لرؤية اتصالاته.</translation>
+    </message>
+    <message>
+        <source>2. Drag a program or one connection onto a way, or press VPN, Direct or Block.</source>
+        <translation>2. اسحب برنامجاً أو اتصالاً إلى مسار، أو اضغط VPN أو مباشر أو حظر.</translation>
+    </message>
+    <message>
+        <source>3. Press Restart core when you are done.</source>
+        <translation>3. عند الانتهاء اضغط «إعادة تشغيل النواة».</translation>
+    </message>
+    <message>
+        <source>Card settings</source>
+        <translation>إعدادات البطاقة</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>إغلاق</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapView</name>
+    <message>
+        <source>Traffic</source>
+        <translation>الحركة</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>طريقة المرور</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>يخرج عبر</translation>
+    </message>
+    <message>
+        <source>Nothing added yet</source>
+        <translation>لم يُضف شيء بعد</translation>
+    </message>
+    <message>
+        <source>Off · %1</source>
+        <translation>متوقف · %1</translation>
+    </message>
+    <message>
+        <source>Everything else</source>
+        <translation>كل ما عدا ذلك</translation>
+    </message>
+    <message>
+        <source>Follows the Routing page</source>
+        <translation>يتبع صفحة التوجيه</translation>
+    </message>
+    <message>
+        <source>Through VPN</source>
+        <translation>عبر VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>مباشر</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>محظور</translation>
+    </message>
+    <message>
+        <source>only via %1</source>
+        <translation>عبر %1 فقط</translation>
+    </message>
+    <message>
+        <source>the running profile</source>
+        <translation>الملف النشط</translation>
+    </message>
+    <message>
+        <source>no VPN</source>
+        <translation>بدون VPN</translation>
+    </message>
+    <message>
+        <source>never leaves</source>
+        <translation>لا يغادر</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>whatever Windows prefers</source>
+        <translation>ما يفضّله Windows</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>غير متصل</translation>
+    </message>
+    <message>
+        <source>Add apps or sites</source>
+        <translation>إضافة تطبيقات أو مواقع</translation>
+    </message>
+    <message>
+        <source>whatever the system prefers</source>
+        <translation>ما يفضّله النظام</translation>
+    </message>
+    <message>
+        <source>Happening now</source>
+        <translation>يحدث الآن</translation>
+    </message>
+    <message>
+        <source>No open connections</source>
+        <translation>لا توجد اتصالات مفتوحة</translation>
+    </message>
+    <message>
+        <source>All of it is on your cards</source>
+        <translation>كلها ضمن بطاقاتك</translation>
+    </message>
+    <message>
+        <source>Unknown program</source>
+        <translation>برنامج غير معروف</translation>
+    </message>
+    <message>
+        <source>%1 · connections: %2</source>
+        <translation>%1 · الاتصالات: %2</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>حظر</translation>
+    </message>
+    <message>
+        <source>All of this program</source>
+        <translation>البرنامج بالكامل</translation>
+    </message>
+    <message>
+        <source>+%1 more on the Connections page</source>
+        <translation>+%1 أخرى في صفحة Connections</translation>
+    </message>
+    <message>
+        <source>Not responding</source>
+        <translation>لا يستجيب</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>موقع</translation>
+    </message>
+    <message>
+        <source>Add way</source>
+        <translation>إضافة مسار</translation>
+    </message>
+    <message>
+        <source>Blocked: %1</source>
+        <translation>محظور: %1</translation>
+    </message>
+</context>
+<context>
     <name>TrayOtpCodes</name>
-    <message>
-        <source>OTP Codes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OTP accounts</source>
-        <translation type="unfinished"></translation>
-    </message>
     <message>
         <source>No OTP entries yet</source>
         <translation>لا توجد إدخالات OTP بعد</translation>
@@ -16687,6 +17644,14 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Copied</source>
         <translation>تم النسخ</translation>
     </message>
+    <message>
+        <source>OTP Codes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OTP accounts</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>TrayPopupFrame</name>
@@ -16695,12 +17660,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>بحث…</translation>
     </message>
     <message>
-        <source>Search</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Close</source>
         <translation>إغلاق</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -16726,6 +17691,18 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>تحديد ملف التعريف</translation>
     </message>
     <message>
+        <source>Stop: %1</source>
+        <translation>إيقاف: %1</translation>
+    </message>
+    <message>
+        <source>No profiles</source>
+        <translation>لا توجد ملفات تعريف</translation>
+    </message>
+    <message>
+        <source>Page %1/%2</source>
+        <translation>الصفحة %1/%2</translation>
+    </message>
+    <message>
         <source>Routing profiles</source>
         <translation type="unfinished">ملفات تعريف التوجيه</translation>
     </message>
@@ -16742,24 +17719,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Stop: %1</source>
-        <translation>إيقاف: %1</translation>
-    </message>
-    <message>
-        <source>No profiles</source>
-        <translation>لا توجد ملفات تعريف</translation>
-    </message>
-    <message>
         <source>%1 (group)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Active: %1</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Page %1/%2</source>
-        <translation>الصفحة %1/%2</translation>
     </message>
 </context>
 <context>
@@ -16921,10 +17886,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>يجب أن يختلف SNI المموَّه عن SNI الحقيقي.</translation>
     </message>
     <message>
-        <source>TLS spoof is skipped while TLS fragment or record fragment is on with a uTLS fingerprint.</source>
-        <translation>يُتخطى تمويه TLS عندما تكون تجزئة TLS أو تجزئة السجلات مفعّلة مع بصمة uTLS.</translation>
-    </message>
-    <message>
         <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. Only VLESS profiles running on Xray support it.</source>
         <translation>لا يستطيع sing-box التحقق من مفتاح REALITY ML-DSA-65، وتجاهله سيُضعف فحص الخادم. ولا تدعمه إلا ملفات تعريف VLESS التي تعمل على Xray.</translation>
     </message>
@@ -16935,10 +17896,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>The headers must alternate names and values separated by |, for example User-Agent|curl, so they were ignored.</source>
         <translation>يجب أن تتناوب الترويسات بين الأسماء والقيم مفصولة بالرمز |، مثل User-Agent|curl، لذلك تم تجاهلها.</translation>
-    </message>
-    <message>
-        <source>Unknown network, so no transport is used. Use tcp, ws, http, h2 or grpc.</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>sing-box does not support the transport &quot;%1&quot;. Use ws, httpupgrade, http, grpc or quic.</source>
@@ -17041,8 +17998,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>تنتمي قائمة عناوين IP للمحلِّلات إلى تثبيت آخر، لذلك لم تُستورد.</translation>
     </message>
     <message>
-        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.</source>
-        <translation type="unfinished"></translation>
+        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp or xdrive.</source>
+        <translation>لا يدعم RebConnect نقل Xray &quot;%1&quot;. استخدم raw، xhttp، ws، httpupgrade، grpc، kcp أو xdrive.</translation>
     </message>
     <message>
         <source>Xray does not support the security &quot;%1&quot;. Use none, tls or reality.</source>
@@ -17139,14 +18096,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Enter the directory both ends share.</source>
         <translation>أدخل المجلد الذي يتشاركه الطرفان.</translation>
-    </message>
-    <message>
-        <source>Xray reads only host, path and mode next to extra, so these keys were ignored.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This transport has no share-link format. Import the JSON configuration instead.</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Enter the ID of the Google Drive folder both ends share.</source>
@@ -17301,22 +18250,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>تمت إزالة هذا من التكوين المستورد: فهو سيفتح منفذًا على هذا الحاسوب يمكن للأجهزة الأخرى الوصول إليه.</translation>
     </message>
     <message>
-        <source>Removed the V2Ray API from the imported configuration: RebConnect&apos;s core is built without it and would not start, and it would open a statistics port on this computer.</source>
-        <translation>تمت إزالة V2Ray API من التكوين المستورد: نواة RebConnect مبنية بدونه ولن تبدأ التشغيل، وسيفتح منفذًا للإحصاءات على هذا الحاسوب.</translation>
-    </message>
-    <message>
-        <source>Removed the inbounds from the imported configuration: RebConnect adds its own local inbound, and these could let other devices connect through this computer.</source>
-        <translation>تمت إزالة الواردات من التكوين المستورد: يضيف RebConnect واردًا محليًا خاصًا به، وقد تتيح هذه الواردات للأجهزة الأخرى الاتصال عبر هذا الحاسوب.</translation>
-    </message>
-    <message>
-        <source>Removed the environment variables from the imported configuration: they would apply to RebConnect&apos;s core and to the programs it starts.</source>
-        <translation>تمت إزالة متغيرات البيئة من التكوين المستورد: ستنطبق على نواة RebConnect والبرامج التي تشغّلها.</translation>
-    </message>
-    <message>
-        <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in RebConnect&apos;s folder.</source>
-        <translation>تمت إزالة أداة تحديث geodata من التكوين المستورد: فستنزّل ملفات من عناوين اختارها المرسل، وتستبدل ملفات في مجلد RebConnect.</translation>
-    </message>
-    <message>
         <source>Removed from the imported configuration: it would write a file on this computer at a path the sender chose.</source>
         <translation>تمت إزالة هذا من التكوين المستورد: فهو سيكتب ملفًا على هذا الحاسوب في مسار اختاره المرسل.</translation>
     </message>
@@ -17331,6 +18264,22 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Removed the Clash API from the imported configuration: web pages and programs on this computer could use it to control the core, and its external_ui setting downloads files.</source>
         <translation>تمت إزالة Clash API من التكوين المستورد: فقد تستخدمه صفحات الويب والبرامج على هذا الحاسوب للتحكم في النواة، كما يقوم إعداد external_ui فيه بتنزيل ملفات.</translation>
+    </message>
+    <message>
+        <source>Removed the V2Ray API from the imported configuration: RebConnect&apos;s core is built without it and would not start, and it would open a statistics port on this computer.</source>
+        <translation>تمت إزالة V2Ray API من التكوين المستورد: نواة RebConnect مبنية بدونه ولن تبدأ التشغيل، وسيفتح منفذًا للإحصاءات على هذا الحاسوب.</translation>
+    </message>
+    <message>
+        <source>Removed the inbounds from the imported configuration: RebConnect adds its own local inbound, and these could let other devices connect through this computer.</source>
+        <translation>تمت إزالة الواردات من التكوين المستورد: يضيف RebConnect واردًا محليًا خاصًا به، وقد تتيح هذه الواردات للأجهزة الأخرى الاتصال عبر هذا الحاسوب.</translation>
+    </message>
+    <message>
+        <source>Removed the environment variables from the imported configuration: they would apply to RebConnect&apos;s core and to the programs it starts.</source>
+        <translation>تمت إزالة متغيرات البيئة من التكوين المستورد: ستنطبق على نواة RebConnect والبرامج التي تشغّلها.</translation>
+    </message>
+    <message>
+        <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in RebConnect&apos;s folder.</source>
+        <translation>تمت إزالة أداة تحديث geodata من التكوين المستورد: فستنزّل ملفات من عناوين اختارها المرسل، وتستبدل ملفات في مجلد RebConnect.</translation>
     </message>
     <message>
         <source>Removed the webhook from this routing rule: it would send the details of every matching connection to an address the sender chose.</source>
@@ -17359,22 +18308,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Enter a user name too; without one the password is not sent.</source>
         <translation>أدخل اسم المستخدم أيضًا، وإلا فلن تُرسل كلمة المرور.</translation>
-    </message>
-    <message>
-        <source>HTTP/3 needs TLS.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>HTTP/2 without fallback needs TLS.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A path or Host header works only with HTTP/1.1.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>uTLS is not used with HTTP/3.</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>The headers must alternate names and values separated by commas, for example User-Agent,curl, so they were ignored.</source>
@@ -17461,22 +18394,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>يجب أن يكون المفتاح بترميز base64 الناتج عن تسجيل WARP (base64 قياسي مع الحشو =).</translation>
     </message>
     <message>
-        <source>This link is for a MASQUE server that signs in with an Authorization header. Add it as a MASQUE IP profile with the header under Extra Headers.</source>
-        <translation>هذا الرابط لخادم MASQUE يسجّل الدخول عبر رأس Authorization. أضفه كملف تعريف MASQUE IP وضع الرأس في «الرؤوس الإضافية».</translation>
-    </message>
-    <message>
-        <source>Ignored; RebConnect opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
-        <translation>تم تجاهله؛ يفتح RebConnect نفق WARP بطلب Cloudflare نفسه، من دون ترويسات أو مضيف أو مسار مخصص.</translation>
-    </message>
-    <message>
-        <source>RebConnect has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
-        <translation>لا يملك RebConnect وضع وكيل لـ TCP فقط، لذلك يعمل هذا كنفق MASQUE كامل، بما في ذلك UDP.</translation>
-    </message>
-    <message>
-        <source>RebConnect always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
-        <translation>يفتح RebConnect النفق دائمًا على https://cloudflareaccess.com، لذلك سيرفض الخادم الذي يحتاج إلى هذا العنوان الاتصال.</translation>
-    </message>
-    <message>
         <source>At least one local address is required, for example 10.0.0.2/32.</source>
         <translation>مطلوب عنوان محلي واحد على الأقل، مثل 10.0.0.2/32.</translation>
     </message>
@@ -17487,10 +18404,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>The range starts after it ends; write it as %1-%2.</source>
         <translation>يبدأ المدى بعد نهايته؛ اكتبه بالصيغة %1-%2.</translation>
-    </message>
-    <message>
-        <source>The configuration holds only a hashed password; RebConnect needs the password itself.</source>
-        <translation>لا يحتوي التكوين إلا على قيمة hash لكلمة المرور؛ ويحتاج RebConnect إلى كلمة المرور نفسها.</translation>
     </message>
     <message>
         <source>The = padding at the end is missing; copy the whole pattern.</source>
@@ -17625,8 +18538,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>&quot;%1&quot; ليس مجموعة تشفير TLS 1.2 تدعمها النواة، مثل ECDHE-RSA-AES256-GCM-SHA384.</translation>
     </message>
     <message>
-        <source>&quot;%1&quot; is not a TLS group the core supports. Use X25519, P-256, P-384 or P-521, separated by colons.</source>
-        <translation>&quot;%1&quot; ليس مجموعة TLS تدعمها النواة. استخدم X25519 أو P-256 أو P-384 أو P-521، مفصولة بنقطتين رأسيتين.</translation>
+        <source>&quot;%1&quot; is not a TLS group the core supports. Use X25519, X25519MLKEM768, P-256, P-384 or P-521, separated by colons.</source>
+        <translation>&quot;%1&quot; ليس مجموعة TLS تدعمها النواة. استخدم X25519 أو X25519MLKEM768 أو P-256 أو P-384 أو P-521، مفصولة بنقطتين رأسيتين.</translation>
     </message>
     <message>
         <source>Must be 0 (off) or at least 68.</source>
@@ -17837,10 +18750,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>لا يرسل SOCKS4 كلمة مرور، لذلك تُتجاهل كلمة المرور.</translation>
     </message>
     <message>
-        <source>sing-box&apos;s SOCKS outbound cannot run over TLS.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>An entry that is not valid base64 was ignored.</source>
         <translation>تم تجاهل مدخل ليس بترميز base64 صالح.</translation>
     </message>
@@ -17920,14 +18829,6 @@ Remove that endpoint from this routing profile as well?</source>
         </translation>
     </message>
     <message>
-        <source>RebConnect has no OpenSSL fingerprint, so the default one is used.</source>
-        <translation>لا يملك RebConnect بصمة OpenSSL، لذلك تُستخدم البصمة الافتراضية.</translation>
-    </message>
-    <message>
-        <source>RebConnect&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
-        <translation>لا يملك TrustTunnel في RebConnect خيار cwnd أو bbr-profile، لذلك تُستخدم القيم الافتراضية للنواة.</translation>
-    </message>
-    <message>
         <source>Missing UUID. TUIC v4 (token authentication) is not supported; only TUIC v5 servers work.</source>
         <translation>UUID مفقود. TUIC v4 (المصادقة بالرمز) غير مدعوم؛ تعمل خوادم TUIC v5 فقط.</translation>
     </message>
@@ -17946,14 +18847,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Unknown security, so auto was used. Use auto, none, zero, aes-128-gcm, chacha20-poly1305 or aes-128-cfb.</source>
         <translation>قيمة الأمان غير معروفة، لذلك تم استخدام auto. استخدم auto أو none أو zero أو aes-128-gcm أو chacha20-poly1305 أو aes-128-cfb.</translation>
-    </message>
-    <message>
-        <source>sing-box cannot send the raw TCP HTTP header over TLS, and RebConnect runs %1 only on sing-box.</source>
-        <translation>لا يستطيع sing-box إرسال ترويسة HTTP الخام لـ TCP عبر TLS، ولا يشغّل RebConnect بروتوكول %1 إلا على sing-box.</translation>
-    </message>
-    <message>
-        <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. RebConnect runs %1 only on sing-box.</source>
-        <translation>لا يستطيع sing-box التحقق من مفتاح REALITY ML-DSA-65، وتجاهله سيُضعف فحص الخادم. ولا يشغّل RebConnect بروتوكول %1 إلا على sing-box.</translation>
     </message>
     <message>
         <source>Unsupported TLS mode; a VMess link can use only tls, reality or none.</source>
@@ -17976,10 +18869,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Jmin أكبر من Jmax، لذلك ستكون كل حزمة حشو بحجم Jmin بايت.</translation>
     </message>
     <message>
-        <source>Must not contain line breaks.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>A tag is missing its closing &gt;.</source>
         <translation>ينقص الوسم علامة الإغلاق &gt;.</translation>
     </message>
@@ -18000,28 +18889,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>وسم غير معروف &lt;%1&gt;. استخدم &lt;b 0x...&gt; أو &lt;r N&gt; أو &lt;rc N&gt; أو &lt;rd N&gt; أو &lt;dz N&gt; أو &lt;t&gt; أو &lt;d&gt; أو &lt;ds&gt;.</translation>
     </message>
     <message>
-        <source>RebConnect cannot build this masquerade packet, so none is sent; the server does not need it.</source>
-        <translation>لا يستطيع RebConnect بناء حزمة التنكّر هذه، لذلك لا يُرسَل شيء؛ والخادم لا يحتاج إليها.</translation>
-    </message>
-    <message>
         <source>Unknown setting, ignored.</source>
         <translation>إعداد غير معروف، تم تجاهله.</translation>
     </message>
     <message>
-        <source>Ignored; RebConnect sends all traffic of this profile through the tunnel.</source>
-        <translation>يُتجاهل، إذ يرسل RebConnect كل حركة البيانات الخاصة بملف التعريف هذا عبر النفق.</translation>
-    </message>
-    <message>
-        <source>RebConnect sends at most five special packets, as I1 to I5; the rest were ignored.</source>
-        <translation>يرسل RebConnect خمس حزم خاصة على الأكثر، هي I1 إلى I5؛ وتم تجاهل البقية.</translation>
-    </message>
-    <message>
-        <source>The link lets the app pick a WARP endpoint; RebConnect uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
-        <translation>يترك الرابط للتطبيق اختيار نقطة نهاية WARP؛ ويستخدم RebConnect العنوان %1:%2. إذا لم يتصل، فاستخدم «البحث عن نقطة نهاية WARP» في المحرر.</translation>
-    </message>
-    <message>
         <source>Only one of the %1 [Peer] sections is used.</source>
         <translation>يُستخدم قسم [Peer] واحد فقط، من أصل عدد الأقسام: %1.</translation>
+    </message>
+    <message>
+        <source>Ignored; RebConnect sends all traffic of this profile through the tunnel.</source>
+        <translation>يُتجاهل، إذ يرسل RebConnect كل حركة البيانات الخاصة بملف التعريف هذا عبر النفق.</translation>
     </message>
     <message>
         <source>The [Peer] section has no Endpoint such as vpn.example.com:51820.</source>
@@ -18096,10 +18973,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>كان متوقعًا عددًا صحيحًا؛ تم تجاهل القيمة.</translation>
     </message>
     <message>
-        <source>RebConnect runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
-        <translation>يشغّل RebConnect بروتوكول %1 فوق ShadowTLS كسلسلة: أضف ملف تعريف ShadowTLS لهذا الخادم، ثم سلسلة يكون فيها ذلك الملف أولًا وملف تعريف %1 مع إيقاف TLS ثانيًا.</translation>
-    </message>
-    <message>
         <source>Expected true or false; ignored.</source>
         <translation>كان متوقعًا true أو false؛ تم تجاهل القيمة.</translation>
     </message>
@@ -18118,10 +18991,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Update of %1</source>
         <translation>تحديث %1</translation>
-    </message>
-    <message>
-        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. RebConnect sends it only for the subscriptions you allow.</source>
-        <translation>لا يقدّم %1 ملفات تعريفه إلا للتطبيقات التي ترسل معرّف هذا الجهاز (HWID)، لذلك تُركت المجموعة دون تغيير. لا يرسله RebConnect إلا للاشتراكات التي تسمح بها.</translation>
     </message>
     <message>
         <source>Import</source>
@@ -18256,50 +19125,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>ملف تعريف VLESS لا يمكنه تخزين هذا الإعداد، لذلك تم تجاهله. ويُبقى على مثل هذا الاتصال الصادر كما هو مكتوب فقط عندما لا يحتاج أي جزء آخر فيه إلى إصلاح.</translation>
     </message>
     <message>
-        <source>Could not be parsed.</source>
-        <translation>تعذّر تحليله.</translation>
-    </message>
-    <message>
-        <source>Not valid JSON: %1 at line %2, column %3.</source>
-        <translation>ليس JSON صالحًا: %1 في السطر %2، العمود %3.</translation>
-    </message>
-    <message>
-        <source>RebConnect connects to MASQUE servers only over TLS, so TLS was turned on.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Must start with /, as in /.well-known/masque/ip/{target}/{ipproto}/.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Use printable ASCII characters without spaces.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unsupported template expression %1; use simple ones such as {target}.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Must be from 1280 (the minimum for IPv6) to 65535.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The headers value must be a JSON object, so it was ignored.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unknown ALPN, so HTTP/3 with fallback to HTTP/2 is used.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>MASQUE does not run over REALITY, so its settings were ignored.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>RebConnect cannot store these settings, so they were ignored: %1.</source>
-        <translation>لا يستطيع RebConnect تخزين هذه الإعدادات، لذلك تم تجاهلها: %1.</translation>
-    </message>
-    <message>
         <source>Rename this key to &quot;%1&quot;: RebConnect reads only that spelling, and dropping its value would weaken the connection&apos;s security.</source>
         <translation>أعد تسمية هذا المفتاح إلى &quot;%1&quot;: يقرأ RebConnect هذه الصيغة فقط، وتجاهل قيمته سيُضعف أمان الاتصال.</translation>
     </message>
@@ -18308,8 +19133,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>أعد تسمية هذا المفتاح إلى &quot;%1&quot;: يقرأ RebConnect هذه الصيغة فقط، لذلك تم تجاهل قيمته.</translation>
     </message>
     <message>
-        <source>Not a sing-box, Xray, SIP008 or Clash config.</source>
-        <translation type="unfinished"></translation>
+        <source>Could not be parsed.</source>
+        <translation>تعذّر تحليله.</translation>
+    </message>
+    <message>
+        <source>Not valid JSON: %1 at line %2, column %3.</source>
+        <translation>ليس JSON صالحًا: %1 في السطر %2، العمود %3.</translation>
     </message>
     <message>
         <source>Empty object.</source>
@@ -18396,10 +19225,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>الرابط تالف: ليس عنوان URL صالحًا.</translation>
     </message>
     <message>
-        <source>This %1:// link is encrypted for that app, so RebConnect cannot read it. Ask your provider for the plain subscription URL.</source>
-        <translation>رابط %1:// هذا مشفّر لذلك التطبيق، لذا لا يستطيع RebConnect قراءته. اطلب من مزوّدك عنوان URL الاشتراك غير المشفّر.</translation>
-    </message>
-    <message>
         <source>The link is too long.</source>
         <translation>الرابط طويل جدًا.</translation>
     </message>
@@ -18452,8 +19277,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>DNS مباشر &quot;%1&quot;: %2</translation>
     </message>
     <message>
-        <source>The default DNS server must be remote or direct, not &quot;%1&quot;.</source>
-        <translation>يجب أن يكون خادم DNS الافتراضي بعيدًا أو مباشرًا، لا &quot;%1&quot;.</translation>
+        <source>The default DNS server must be auto, remote or direct, not &quot;%1&quot;.</source>
+        <translation>يجب أن يكون خادم DNS الافتراضي auto أو remote أو direct، لا &quot;%1&quot;.</translation>
     </message>
     <message>
         <source>The profile&apos;s own DNS settings were dropped, so it uses the global ones: %1</source>
@@ -18536,14 +19361,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>أضف قيمة بعد &quot;%1:&quot;.</translation>
     </message>
     <message>
-        <source>Start the line with domain:, suffix:, keyword:, regex:, ruleset: or ip:.</source>
-        <translation>ابدأ السطر بإحدى البادئات: domain:، suffix:، keyword:، regex:، ruleset: أو ip:.</translation>
-    </message>
-    <message>
-        <source>Start the line with processName: or processPath:.</source>
-        <translation>ابدأ السطر بـ processName: أو processPath:.</translation>
-    </message>
-    <message>
         <source>Write only the domain, without a scheme such as https://; as written, this never matches.</source>
         <translation>اكتب النطاق فقط دون بروتوكول مثل https://؛ بصيغته الحالية لن يطابق هذا أبدًا.</translation>
     </message>
@@ -18618,18 +19435,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Unknown rule-set. Use a built-in name such as geosite-google, or an http(s) URL of a .srs or .json rule-set file.</source>
         <translation>مجموعة قواعد غير معروفة. استخدم اسمًا مدمجًا مثل geosite-google، أو عنوان URL من نوع http(s) لملف مجموعة قواعد بامتداد .srs أو .json.</translation>
-    </message>
-    <message>
-        <source>A route-options rule cannot turn on both tls_fragment and tls_record_fragment; keep one, or use a route rule, which accepts both.</source>
-        <translation>لا يمكن لقاعدة خيارات المسار تفعيل tls_fragment و tls_record_fragment معًا؛ أبقِ واحدًا منهما، أو استخدم قاعدة مسار، فهي تقبل الاثنين.</translation>
-    </message>
-    <message>
-        <source>A route-options rule must set at least one option: override_address, override_port, tls_fragment, tls_record_fragment or tls_spoof.</source>
-        <translation>يجب أن تحدد قاعدة خيارات المسار خيارًا واحدًا على الأقل: override_address، أو override_port، أو tls_fragment، أو tls_record_fragment، أو tls_spoof.</translation>
-    </message>
-    <message>
-        <source>Has no effect unless tls_fragment is on.</source>
-        <translation>لا يُحدث أثرًا ما لم يكن tls_fragment مفعّلًا.</translation>
     </message>
     <message>
         <source>Has no effect without a tls_spoof host name.</source>
@@ -19248,6 +20053,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>رفض %1 هذا الجهاز لأن الاشتراك بلغ حدّه الأقصى من الأجهزة، لذلك تُركت المجموعة دون تغيير. أزل جهازًا من لوحة مزوّدك أو من البوت الخاص به، ثم حدّث المجموعة.</translation>
     </message>
     <message>
+        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. RebConnect sends it only for the subscriptions you allow.</source>
+        <translation>لا يقدّم %1 ملفات تعريفه إلا للتطبيقات التي ترسل معرّف هذا الجهاز (HWID)، لذلك تُركت المجموعة دون تغيير. لا يرسله RebConnect إلا للاشتراكات التي تسمح بها.</translation>
+    </message>
+    <message>
         <source>A realm link carries the Hysteria password in its auth parameter, and it is missing.</source>
         <translation>يحمل رابط realm كلمة مرور Hysteria في معامل auth، وهذا المعامل مفقود.</translation>
     </message>
@@ -19277,6 +20086,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Each query would carry %1 bytes, fewer than the %2 the tunnel needs: use a shorter domain.</source>
         <translation>يحمل كل استعلام %1 B، أي أقل من الحد الذي يحتاجه النفق (%2 B): استخدم نطاقًا أقصر.</translation>
+    </message>
+    <message>
+        <source>Ignored; RebConnect opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
+        <translation>تم تجاهله؛ يفتح RebConnect نفق WARP بطلب Cloudflare نفسه، من دون ترويسات أو مضيف أو مسار مخصص.</translation>
     </message>
     <message>
         <source>Its packetSize turns the link&apos;s salamander obfuscation into gecko, as Xray runs it.</source>
@@ -19350,8 +20163,16 @@ Remove that endpoint from this routing profile as well?</source>
         </translation>
     </message>
     <message>
+        <source>The configuration holds only a hashed password; RebConnect needs the password itself.</source>
+        <translation>لا يحتوي التكوين إلا على قيمة hash لكلمة المرور؛ ويحتاج RebConnect إلى كلمة المرور نفسها.</translation>
+    </message>
+    <message>
         <source>The link has no WARP device key. Create a MASQUE profile and use Generate WARP identity instead.</source>
         <translation>لا يحتوي الرابط على مفتاح جهاز WARP. بدلًا من ذلك، أنشئ ملف تعريف MASQUE واستخدم «إنشاء هوية WARP».</translation>
+    </message>
+    <message>
+        <source>The link lets the app pick a WARP endpoint; RebConnect uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
+        <translation>يترك الرابط للتطبيق اختيار نقطة نهاية WARP؛ ويستخدم RebConnect العنوان %1:%2. إذا لم يتصل، فاستخدم «البحث عن نقطة نهاية WARP» في المحرر.</translation>
     </message>
     <message>
         <source>The mode is used only by Snell v6; set the version to 6 or remove the mode.</source>
@@ -19413,6 +20234,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>لا يحمل رابط %1:// هذا عنوان URL لاشتراك http أو https.</translation>
     </message>
     <message>
+        <source>This %1:// link is encrypted for that app, so RebConnect cannot read it. Ask your provider for the plain subscription URL.</source>
+        <translation>رابط %1:// هذا مشفّر لذلك التطبيق، لذا لا يستطيع RebConnect قراءته. اطلب من مزوّدك عنوان URL الاشتراك غير المشفّر.</translation>
+    </message>
+    <message>
         <source>This finalmask entry has no mask type, so it was ignored.</source>
         <translation>لا يحتوي إدخال finalmask هذا على نوع قناع، لذلك تم تجاهله.</translation>
     </message>
@@ -19433,12 +20258,48 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>لا يحتوي هذا الرابط إلا على عنوان اشتراك؛ أضف ذلك العنوان كاشتراك، أو اطلب من مزوّدك رابطًا كاملًا.</translation>
     </message>
     <message>
+        <source>This link is for a MASQUE server that signs in with an Authorization header. Add it as a MASQUE IP profile with the header under Extra Headers.</source>
+        <translation>هذا الرابط لخادم MASQUE يسجّل الدخول عبر رأس Authorization. أضفه كملف تعريف MASQUE IP وضع الرأس في «الرؤوس الإضافية».</translation>
+    </message>
+    <message>
         <source>This noise mode is not available, so it was ignored.</source>
         <translation>وضع الضجيج هذا غير متاح، لذلك تم تجاهله.</translation>
     </message>
     <message>
         <source>This profile connects to the server directly, not through &quot;%1&quot;. To keep that, build a chain profile with &quot;%1&quot; first and this profile last.</source>
         <translation>يتصل ملف التعريف هذا بالخادم مباشرةً، لا عبر &quot;%1&quot;. للإبقاء على ذلك، أنشئ ملف تعريف سلسلة يكون فيه &quot;%1&quot; أولًا وملف التعريف هذا أخيرًا.</translation>
+    </message>
+    <message>
+        <source>RebConnect always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
+        <translation>يفتح RebConnect النفق دائمًا على https://cloudflareaccess.com، لذلك سيرفض الخادم الذي يحتاج إلى هذا العنوان الاتصال.</translation>
+    </message>
+    <message>
+        <source>RebConnect cannot build this masquerade packet, so none is sent; the server does not need it.</source>
+        <translation>لا يستطيع RebConnect بناء حزمة التنكّر هذه، لذلك لا يُرسَل شيء؛ والخادم لا يحتاج إليها.</translation>
+    </message>
+    <message>
+        <source>RebConnect cannot store these settings, so they were ignored: %1.</source>
+        <translation>لا يستطيع RebConnect تخزين هذه الإعدادات، لذلك تم تجاهلها: %1.</translation>
+    </message>
+    <message>
+        <source>RebConnect has no OpenSSL fingerprint, so the default one is used.</source>
+        <translation>لا يملك RebConnect بصمة OpenSSL، لذلك تُستخدم البصمة الافتراضية.</translation>
+    </message>
+    <message>
+        <source>RebConnect has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
+        <translation>لا يملك RebConnect وضع وكيل لـ TCP فقط، لذلك يعمل هذا كنفق MASQUE كامل، بما في ذلك UDP.</translation>
+    </message>
+    <message>
+        <source>RebConnect runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
+        <translation>يشغّل RebConnect بروتوكول Shadowsocks فوق ShadowTLS كسلسلة: أضف ملف تعريف ShadowTLS لهذا الخادم، ثم سلسلة يكون فيها ذلك الملف أولًا وملف تعريف Shadowsocks بطريقة التشفير وكلمة المرور هذه ثانيًا.</translation>
+    </message>
+    <message>
+        <source>RebConnect sends at most five special packets, as I1 to I5; the rest were ignored.</source>
+        <translation>يرسل RebConnect خمس حزم خاصة على الأكثر، هي I1 إلى I5؛ وتم تجاهل البقية.</translation>
+    </message>
+    <message>
+        <source>RebConnect&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
+        <translation>لا يملك TrustTunnel في RebConnect خيار cwnd أو bbr-profile، لذلك تُستخدم القيم الافتراضية للنواة.</translation>
     </message>
     <message>
         <source>TrustTunnel subscription</source>
@@ -19509,6 +20370,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>لا يستطيع sing-box تشغيل قناع Xray هذا، والخادم يحتاج إليه. بدلًا من ذلك، استورد تكوين Xray الخاص بالخادم.</translation>
     </message>
     <message>
+        <source>sing-box cannot send the raw TCP HTTP header over TLS, and RebConnect runs %1 only on sing-box.</source>
+        <translation>لا يستطيع sing-box إرسال ترويسة HTTP الخام لـ TCP عبر TLS، ولا يشغّل RebConnect بروتوكول %1 إلا على sing-box.</translation>
+    </message>
+    <message>
         <source>sing-box does not read Xray&apos;s QUIC settings, so they were dropped.</source>
         <translation>لا يقرأ sing-box إعدادات QUIC الخاصة بـ Xray، لذلك تم إسقاطها.</translation>
     </message>
@@ -19553,10 +20418,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>لا يستطيع v2ray-plugin في sing-box تثبيت الشهادة، لذلك يفحصها مقابل جهات CA في النظام بدلًا من ذلك؛ وتفشل الشهادة الموقّعة ذاتيًا.</translation>
     </message>
     <message>
-        <source>RebConnect runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
-        <translation>يشغّل RebConnect بروتوكول Shadowsocks فوق ShadowTLS كسلسلة: أضف ملف تعريف ShadowTLS لهذا الخادم، ثم سلسلة يكون فيها ذلك الملف أولًا وملف تعريف Shadowsocks بطريقة التشفير وكلمة المرور هذه ثانيًا.</translation>
-    </message>
-    <message>
         <source>sing-box&apos;s v2ray-plugin cannot run HTTPUpgrade, which this server uses.</source>
         <translation>لا يستطيع v2ray-plugin في sing-box تشغيل HTTPUpgrade، الذي يستخدمه هذا الخادم.</translation>
     </message>
@@ -19577,12 +20438,136 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>لا يشفّر unsafe-raw حركة البيانات؛ يستطيع أي طرف على المسار قراءتها أو تغييرها.</translation>
     </message>
     <message>
-        <source>Expected text; ignored.</source>
-        <translation type="unfinished"></translation>
+        <source>RebConnect runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
+        <translation>يشغّل RebConnect بروتوكول %1 فوق ShadowTLS كسلسلة: أضف ملف تعريف ShadowTLS لهذا الخادم، ثم سلسلة يكون فيها ذلك الملف أولًا وملف تعريف %1 مع إيقاف TLS ثانيًا.</translation>
     </message>
     <message>
         <source>%1 inside %2 is not supported.</source>
         <translation>%1 داخل %2 غير مدعوم.</translation>
+    </message>
+    <message>
+        <source>A route-options rule must set at least one option: override_address, override_port, tls_fragment or tls_spoof.</source>
+        <translation>يجب أن تحدد قاعدة خيارات المسار خيارًا واحدًا على الأقل: override_address، أو override_port، أو tls_fragment، أو tls_spoof.</translation>
+    </message>
+    <message>
+        <source>Has no effect unless tls_fragment is segment.</source>
+        <translation>لا يُحدث أثرًا ما لم يكن tls_fragment هو segment.</translation>
+    </message>
+    <message>
+        <source>Connection rotation needs HTTP/2 or HTTP/3.</source>
+        <translation>يتطلب تدوير الاتصال HTTP/2 أو HTTP/3.</translation>
+    </message>
+    <message>
+        <source>These DERP server options are not supported and were ignored: %1.</source>
+        <translation>خيارات خادم DERP هذه غير مدعومة وتم تجاهلها: %1.</translation>
+    </message>
+    <message>
+        <source>A DERP region is one of the control server&apos;s; clear it to use your own servers.</source>
+        <translation>منطقة DERP تابعة لخادم التحكم؛ امسحها لاستخدام خوادمك الخاصة.</translation>
+    </message>
+    <message>
+        <source>Routing rules cannot use the chain &quot;%1&quot;. %2</source>
+        <translation>لا يمكن لقواعد التوجيه استخدام السلسلة &quot;%1&quot;. %2</translation>
+    </message>
+    <message>
+        <source>Xray cannot send a client certificate, so a server that needs one refuses the connection.</source>
+        <translation>لا يستطيع Xray إرسال شهادة عميل، لذلك سيرفض الخادم الذي يحتاج إليها الاتصال.</translation>
+    </message>
+    <message>
+        <source>This looks like a subscription address, so it was not added as a profile.</source>
+        <translation>يبدو أن هذا عنوان اشتراك، لذلك لم تتم إضافته كملف تعريف.</translation>
+    </message>
+    <message>
+        <source>Xray needs the ECH configuration or a DNS server to look it up, so ECH was left off.</source>
+        <translation>يحتاج Xray إلى تكوين ECH أو خادم DNS للبحث عنه، لذلك بقي ECH متوقفًا.</translation>
+    </message>
+    <message>
+        <source>This chain connects without &quot;%1&quot;, which is not in the imported text. To keep it, import the whole config.</source>
+        <translation>تتصل هذه السلسلة من دون &quot;%1&quot;، لأنه غير موجود في النص المستورد. للإبقاء عليه، استورد التكوين بالكامل.</translation>
+    </message>
+    <message>
+        <source>XTLS Vision cannot be used with the raw TCP HTTP header; clear the flow.</source>
+        <translation>لا يمكن استخدام XTLS Vision مع ترويسة HTTP الخام لـ TCP؛ امسح قيمة flow.</translation>
+    </message>
+    <message>
+        <source>Unknown network, so no transport is used. Use tcp, ws, http, h2 or grpc.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Xray reads only host, path and mode next to extra, so these keys were ignored.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This transport has no share-link format. Import the JSON configuration instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HTTP/3 needs TLS.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HTTP/2 without fallback needs TLS.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A path or Host header works only with HTTP/1.1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>uTLS is not used with HTTP/3.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>sing-box&apos;s SOCKS outbound cannot run over TLS.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Must not contain line breaks.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RebConnect connects to MASQUE servers only over TLS, so TLS was turned on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Must start with /, as in /.well-known/masque/ip/{target}/{ipproto}/.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use printable ASCII characters without spaces.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unsupported template expression %1; use simple ones such as {target}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Must be from 1280 (the minimum for IPv6) to 65535.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The headers value must be a JSON object, so it was ignored.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unknown ALPN, so HTTP/3 with fallback to HTTP/2 is used.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MASQUE does not run over REALITY, so its settings were ignored.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not a sing-box, Xray, SIP008 or Clash config.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Expected text; ignored.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Unknown algorithm &quot;%1&quot;.</source>
@@ -20148,539 +21133,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Custom Multiplex</source>
         <translation>تعدد الإرسال المخصص</translation>
-    </message>
-</context>
-<context>
-    <name>TrafficMapPage</name>
-    <message>
-        <source>Traffic Map</source>
-        <translation>خريطة الحركة</translation>
-    </message>
-    <message>
-        <source>Enabled</source>
-        <translation>مفعّل</translation>
-    </message>
-    <message>
-        <source>Add sites</source>
-        <translation>إضافة مواقع</translation>
-    </message>
-    <message>
-        <source>Add apps</source>
-        <translation>إضافة تطبيقات</translation>
-    </message>
-    <message>
-        <source>Apply</source>
-        <translation>تطبيق</translation>
-    </message>
-    <message>
-        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
-
-Add a card, or click one to change it. You can also drag its dot onto a way or an adapter.</source>
-        <translation>مرّر المواقع أو التطبيقات المختارة عبر VPN أو خارجه، واختر محوّل الشبكة لكل منها.
-
-أضف بطاقة أو انقر عليها لتعديلها. يمكنك أيضًا سحب نقطتها إلى طريق أو محوّل.</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation>الاسم</translation>
-    </message>
-    <message>
-        <source>Use this card</source>
-        <translation>استخدم هذه البطاقة</translation>
-    </message>
-    <message>
-        <source>Choose apps...</source>
-        <translation>اختيار تطبيقات…</translation>
-    </message>
-    <message>
-        <source>Remove selected</source>
-        <translation>إزالة المحدد</translation>
-    </message>
-    <message>
-        <source>How it travels</source>
-        <translation>طريقة المرور</translation>
-    </message>
-    <message>
-        <source>VPN</source>
-        <translation>VPN</translation>
-    </message>
-    <message>
-        <source>Direct</source>
-        <translation>مباشر</translation>
-    </message>
-    <message>
-        <source>Block</source>
-        <translation>حظر</translation>
-    </message>
-    <message>
-        <source>Leaves through</source>
-        <translation>يخرج عبر</translation>
-    </message>
-    <message>
-        <source>Move up: the upper card wins when two match</source>
-        <translation>تحريك لأعلى: عند تطابق بطاقتين تفوز العليا</translation>
-    </message>
-    <message>
-        <source>Move down</source>
-        <translation>تحريك لأسفل</translation>
-    </message>
-    <message>
-        <source>Delete card</source>
-        <translation>حذف البطاقة</translation>
-    </message>
-    <message>
-        <source>Sites</source>
-        <translation>مواقع</translation>
-    </message>
-    <message>
-        <source>Empty card</source>
-        <translation>بطاقة فارغة</translation>
-    </message>
-    <message>
-        <source>Apps</source>
-        <translation>تطبيقات</translation>
-    </message>
-    <message>
-        <source>Restart the running profile with these cards</source>
-        <translation>إعادة تشغيل الملف النشط بهذه البطاقات</translation>
-    </message>
-    <message>
-        <source>Takes effect the next time you connect</source>
-        <translation>يسري عند الاتصال التالي</translation>
-    </message>
-    <message>
-        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
-        <translation>فعّل وضع Tun: تتجاهل تطبيقات مثل الألعاب وكيل النظام، لذا لا تعمل بطاقاتها إلا مع Tun.</translation>
-    </message>
-    <message>
-        <source>This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.</source>
-        <translation>لا يمكن ربط هذا الملف بمحوّل واحد: تخرج بطاقات VPN الخاصة به عبر المحوّل التلقائي.</translation>
-    </message>
-    <message>
-        <source>Sites and IP ranges</source>
-        <translation>المواقع ونطاقات IP</translation>
-    </message>
-    <message>
-        <source>%1, then Enter</source>
-        <translation>%1 ثم Enter</translation>
-    </message>
-    <message>
-        <source>youtube.com, then Enter</source>
-        <translation>youtube.com ثم Enter</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <translation>تلقائي</translation>
-    </message>
-    <message>
-        <source>%1 (not connected)</source>
-        <translation>%1 (غير متصل)</translation>
-    </message>
-    <message>
-        <source>Wi-Fi</source>
-        <translation>Wi-Fi</translation>
-    </message>
-    <message>
-        <source>Cable</source>
-        <translation>سلكي</translation>
-    </message>
-    <message>
-        <source>Virtual</source>
-        <translation>افتراضي</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation>تراجع</translation>
-    </message>
-    <message>
-        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
-
-Click a card to change it, right-click for everything else. Drag a card up or down to reorder it, or onto a way or an adapter to rewire it.</source>
-        <translation>مرّر المواقع أو التطبيقات المختارة عبر VPN أو خارجه، واختر محوّل الشبكة لكل منها.
-
-انقر على البطاقة لتعديلها، وبالزر الأيمن لبقية الخيارات. اسحب البطاقة لأعلى أو لأسفل لإعادة ترتيبها، أو إلى مسار أو محوّل لإعادة توصيلها.</translation>
-    </message>
-    <message>
-        <source>From list...</source>
-        <translation>من القائمة…</translation>
-    </message>
-    <message>
-        <source>Add apps to this card...</source>
-        <translation>إضافة تطبيقات إلى هذه البطاقة…</translation>
-    </message>
-    <message>
-        <source>Add sites to this card...</source>
-        <translation>إضافة مواقع إلى هذه البطاقة…</translation>
-    </message>
-    <message>
-        <source>Move to</source>
-        <translation>نقل إلى</translation>
-    </message>
-    <message>
-        <source>A new card</source>
-        <translation>بطاقة جديدة</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>إزالة</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation>إيقاف</translation>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation>تشغيل</translation>
-    </message>
-    <message>
-        <source>Move up</source>
-        <translation>نقل لأعلى</translation>
-    </message>
-    <message>
-        <source>Load balance</source>
-        <translation>موازنة الحمل</translation>
-    </message>
-    <message>
-        <source>Connections take turns over the chosen adapters, in Tun and system proxy mode. One connection stays on one adapter, so the speeds add up when there are several: browsing, downloads in parts, torrents.</source>
-        <translation>تتوزع الاتصالات بالتناوب على المحوّلات المختارة في وضعي Tun ووكيل النظام. يبقى الاتصال الواحد على محوّل واحد، لذا تُجمع السرعات عند وجود عدة اتصالات: التصفح والتنزيل المجزّأ والتورنت.</translation>
-    </message>
-    <message>
-        <source>Adapters...</source>
-        <translation>المحوّلات…</translation>
-    </message>
-    <message>
-        <source>Add %1 to a card...</source>
-        <translation>إضافة %1 إلى بطاقة…</translation>
-    </message>
-    <message>
-        <source>Load balancing needs two connected adapters. Choose them with the Adapters button.</source>
-        <translation>تحتاج موازنة الحمل إلى محوّلين متصلين. اخترهما بزر المحوّلات.</translation>
-    </message>
-    <message>
-        <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
-        <translation>لا يمكن لهذا الملف استخدام محوّلين معاً: تُوزَّع الحركة المباشرة فقط.</translation>
-    </message>
-    <message>
-        <source>Copy address</source>
-        <translation>نسخ العنوان</translation>
-    </message>
-    <message>
-        <source>Direct through %1</source>
-        <translation>مباشر عبر %1</translation>
-    </message>
-    <message>
-        <source>VPN through %1</source>
-        <translation>VPN عبر %1</translation>
-    </message>
-    <message>
-        <source>Another location...</source>
-        <translation>موقع آخر…</translation>
-    </message>
-    <message>
-        <source>Deleted config</source>
-        <translation>إعداد محذوف</translation>
-    </message>
-    <message>
-        <source>Add location</source>
-        <translation>إضافة موقع</translation>
-    </message>
-    <message>
-        <source>Search your configs</source>
-        <translation>ابحث في إعداداتك</translation>
-    </message>
-    <message>
-        <source>Remove this location</source>
-        <translation>إزالة هذا الموقع</translation>
-    </message>
-    <message>
-        <source>Remove this way</source>
-        <translation>إزالة هذا المسار</translation>
-    </message>
-    <message>
-        <source>%1 is not connected, so the traffic wired to it cannot leave.</source>
-        <translation>%1 غير متصل، لذا لا يمكن للحركة الموصولة به الخروج.</translation>
-    </message>
-    <message>
-        <source>Sites and IP ranges, only for %1</source>
-        <translation>المواقع ونطاقات IP، فقط لـ %1</translation>
-    </message>
-    <message>
-        <source>The core has to restart for your changes to take effect. Open connections drop for a moment.</source>
-        <translation>يجب إعادة تشغيل النواة لتطبيق التغييرات. ستنقطع الاتصالات المفتوحة للحظة.</translation>
-    </message>
-    <message>
-        <source>Restart core</source>
-        <translation>إعادة تشغيل النواة</translation>
-    </message>
-    <message>
-        <source>Ping all</source>
-        <translation>اختبار الكل</translation>
-    </message>
-    <message>
-        <source>Press the lightning on a group or a config to measure its ping.</source>
-        <translation>اضغط رمز البرق على مجموعة أو إعداد لقياس زمن الاستجابة.</translation>
-    </message>
-    <message>
-        <source>Quick start</source>
-        <translation>بداية سريعة</translation>
-    </message>
-    <message>
-        <source>Send a site another way</source>
-        <translation>أرسل موقعاً عبر مسار آخر</translation>
-    </message>
-    <message>
-        <source>Send an app another way</source>
-        <translation>أرسل تطبيقاً عبر مسار آخر</translation>
-    </message>
-    <message>
-        <source>Add a second location</source>
-        <translation>أضف موقعاً ثانياً</translation>
-    </message>
-    <message>
-        <source>1. Click a program to see its connections.</source>
-        <translation>1. انقر على برنامج لرؤية اتصالاته.</translation>
-    </message>
-    <message>
-        <source>2. Drag a program or one connection onto a way, or press VPN, Direct or Block.</source>
-        <translation>2. اسحب برنامجاً أو اتصالاً إلى مسار، أو اضغط VPN أو مباشر أو حظر.</translation>
-    </message>
-    <message>
-        <source>3. Press Restart core when you are done.</source>
-        <translation>3. عند الانتهاء اضغط «إعادة تشغيل النواة».</translation>
-    </message>
-    <message>
-        <source>Card settings</source>
-        <translation>إعدادات البطاقة</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>إغلاق</translation>
-    </message>
-</context>
-<context>
-    <name>TrafficMapView</name>
-    <message>
-        <source>Traffic</source>
-        <translation>الحركة</translation>
-    </message>
-    <message>
-        <source>How it travels</source>
-        <translation>طريقة المرور</translation>
-    </message>
-    <message>
-        <source>Leaves through</source>
-        <translation>يخرج عبر</translation>
-    </message>
-    <message>
-        <source>Nothing added yet</source>
-        <translation>لم يُضف شيء بعد</translation>
-    </message>
-    <message>
-        <source>Off · %1</source>
-        <translation>متوقف · %1</translation>
-    </message>
-    <message>
-        <source>Everything else</source>
-        <translation>كل ما عدا ذلك</translation>
-    </message>
-    <message>
-        <source>Follows the Routing page</source>
-        <translation>يتبع صفحة التوجيه</translation>
-    </message>
-    <message>
-        <source>Through VPN</source>
-        <translation>عبر VPN</translation>
-    </message>
-    <message>
-        <source>Direct</source>
-        <translation>مباشر</translation>
-    </message>
-    <message>
-        <source>Blocked</source>
-        <translation>محظور</translation>
-    </message>
-    <message>
-        <source>only via %1</source>
-        <translation>عبر %1 فقط</translation>
-    </message>
-    <message>
-        <source>the running profile</source>
-        <translation>الملف النشط</translation>
-    </message>
-    <message>
-        <source>no VPN</source>
-        <translation>بدون VPN</translation>
-    </message>
-    <message>
-        <source>never leaves</source>
-        <translation>لا يغادر</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <translation>تلقائي</translation>
-    </message>
-    <message>
-        <source>whatever Windows prefers</source>
-        <translation>ما يفضّله Windows</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>غير متصل</translation>
-    </message>
-    <message>
-        <source>Add apps or sites</source>
-        <translation>إضافة تطبيقات أو مواقع</translation>
-    </message>
-    <message>
-        <source>whatever the system prefers</source>
-        <translation>ما يفضّله النظام</translation>
-    </message>
-    <message>
-        <source>Happening now</source>
-        <translation>يحدث الآن</translation>
-    </message>
-    <message>
-        <source>No open connections</source>
-        <translation>لا توجد اتصالات مفتوحة</translation>
-    </message>
-    <message>
-        <source>All of it is on your cards</source>
-        <translation>كلها ضمن بطاقاتك</translation>
-    </message>
-    <message>
-        <source>Unknown program</source>
-        <translation>برنامج غير معروف</translation>
-    </message>
-    <message>
-        <source>%1 · connections: %2</source>
-        <translation>%1 · الاتصالات: %2</translation>
-    </message>
-    <message>
-        <source>VPN</source>
-        <translation>VPN</translation>
-    </message>
-    <message>
-        <source>Block</source>
-        <translation>حظر</translation>
-    </message>
-    <message>
-        <source>All of this program</source>
-        <translation>البرنامج بالكامل</translation>
-    </message>
-    <message>
-        <source>+%1 more on the Connections page</source>
-        <translation>+%1 أخرى في صفحة Connections</translation>
-    </message>
-    <message>
-        <source>Not responding</source>
-        <translation>لا يستجيب</translation>
-    </message>
-    <message>
-        <source>Location</source>
-        <translation>موقع</translation>
-    </message>
-    <message>
-        <source>Add way</source>
-        <translation>إضافة مسار</translation>
-    </message>
-    <message>
-        <source>Blocked: %1</source>
-        <translation>محظور: %1</translation>
-    </message>
-</context>
-<context>
-    <name>TrafficAddDialog</name>
-    <message>
-        <source>Add to Traffic Map</source>
-        <translation>إضافة إلى خريطة حركة البيانات</translation>
-    </message>
-    <message>
-        <source>Apps</source>
-        <translation>التطبيقات</translation>
-    </message>
-    <message>
-        <source>Sites</source>
-        <translation>المواقع</translation>
-    </message>
-    <message>
-        <source>Add typed</source>
-        <translation>إضافة المكتوب</translation>
-    </message>
-    <message>
-        <source>Choose file...</source>
-        <translation>اختيار ملف…</translation>
-    </message>
-    <message>
-        <source>Add to:</source>
-        <translation>إضافة إلى:</translation>
-    </message>
-    <message>
-        <source>VPN</source>
-        <translation>VPN</translation>
-    </message>
-    <message>
-        <source>Direct</source>
-        <translation>مباشر</translation>
-    </message>
-    <message>
-        <source>Block</source>
-        <translation>حظر</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <translation>تلقائي</translation>
-    </message>
-    <message>
-        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
-        <translation>فعّل وضع Tun: تتجاهل تطبيقات مثل الألعاب وكيل النظام، لذا لا تعمل بطاقاتها إلا مع Tun.</translation>
-    </message>
-    <message>
-        <source>Apply now (reconnects)</source>
-        <translation>التطبيق الآن (يعيد الاتصال)</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>إضافة</translation>
-    </message>
-    <message>
-        <source>Search, or type a program name and press Enter</source>
-        <translation>ابحث، أو اكتب اسم البرنامج واضغط Enter</translation>
-    </message>
-    <message>
-        <source>Search, or type a site and press Enter</source>
-        <translation>ابحث، أو اكتب موقعاً واضغط Enter</translation>
-    </message>
-    <message>
-        <source>A new card</source>
-        <translation>بطاقة جديدة</translation>
-    </message>
-    <message>
-        <source>on card &quot;%1&quot;</source>
-        <translation>على البطاقة «%1»</translation>
-    </message>
-    <message>
-        <source>used by %1</source>
-        <translation>يستخدمه %1</translation>
-    </message>
-    <message>
-        <source>Connected now</source>
-        <translation>متصل الآن</translation>
-    </message>
-    <message>
-        <source>Programs (*.exe);;All files (*)</source>
-        <translation>البرامج (*.exe);;كل الملفات (*)</translation>
-    </message>
-    <message>
-        <source>Applications (*.app);;All files (*)</source>
-        <translation>التطبيقات (*.app);;كل الملفات (*)</translation>
-    </message>
-    <message>
-        <source>Choose a program</source>
-        <translation>اختر برنامجاً</translation>
-    </message>
-    <message>
-        <source>Add (%1)</source>
-        <translation>إضافة (%1)</translation>
     </message>
 </context>
 </TS>

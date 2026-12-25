@@ -44,11 +44,12 @@ cat >"$WORK/RebConnect.desktop" <<-EOF
 [Desktop Entry]
 Name=RebConnect
 Comment=Qt based cross-platform GUI proxy configuration manager (backend: sing-box)
-Exec=sh -c "PATH=/opt/RebConnect:\$PATH /opt/RebConnect/RebConnect -appdata"
+Exec=sh -c "PATH=/opt/RebConnect:\$PATH exec /opt/RebConnect/RebConnect -appdata"
 Icon=/opt/RebConnect/RebConnect.png
 Terminal=false
 Type=Application
 Categories=Network;Application;
+StartupWMClass=RebConnect
 EOF
 
 # Scriptlets: POSIX sh, never fail the transaction, never enable or start rebconnect.service or rebconnect-web.service, and

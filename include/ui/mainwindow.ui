@@ -874,6 +874,9 @@ QToolButton::menu-indicator {
    <property name="text">
     <string>Quit</string>
    </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::QuitRole</enum>
+   </property>
   </action>
   <action name="actionShow_window">
    <property name="text">
@@ -916,7 +919,7 @@ QToolButton::menu-indicator {
   </action>
   <action name="menu_routing_settings">
    <property name="text">
-    <string>Routing Settings</string>
+    <string>Network Settings</string>
    </property>
   </action>
   <action name="menu_add_from_clipboard">
@@ -1228,6 +1231,9 @@ QToolButton::menu-indicator {
    <property name="text">
     <string>Exit IP</string>
    </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
+   </property>
   </action>
   <action name="actionAdd_New_Group">
    <property name="text">
@@ -1265,6 +1271,9 @@ QToolButton::menu-indicator {
   <action name="actionResolve_Selected_Out_IP">
    <property name="text">
     <string>Exit IP</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
    </property>
   </action>
   <action name="actionService_Check_Selected">
@@ -1338,7 +1347,7 @@ QToolButton::menu-indicator {
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>Block ads</string>
+    <string>Enable ad blocker</string>
    </property>
   </action>
   <action name="actionWarp">
@@ -1346,22 +1355,7 @@ QToolButton::menu-indicator {
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>Toggle WARP</string>
-   </property>
-  </action>
-  <action name="actionRule_Tester">
-   <property name="text">
-    <string>Route lookup</string>
-   </property>
-  </action>
-  <action name="menu_edit">
-   <property name="text">
-    <string>Edit</string>
-   </property>
-  </action>
-  <action name="menu_add_subscription">
-   <property name="text">
-    <string>Add subscription</string>
+    <string>Enable WARP</string>
    </property>
   </action>
   <action name="menu_exit_server">
@@ -1378,6 +1372,21 @@ QToolButton::menu-indicator {
    </property>
    <property name="text">
     <string notr="true">Cloudflare WARP</string>
+   </property>
+  </action>
+  <action name="actionRule_Tester">
+   <property name="text">
+    <string>Route lookup</string>
+   </property>
+  </action>
+  <action name="menu_edit">
+   <property name="text">
+    <string>Edit</string>
+   </property>
+  </action>
+  <action name="menu_add_subscription">
+   <property name="text">
+    <string>Add subscription</string>
    </property>
   </action>
   <action name="menu_edit_route">

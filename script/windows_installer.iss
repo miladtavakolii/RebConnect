@@ -71,7 +71,7 @@ Type: files; Name: "{app}\updater.old"
 Filename: "{app}\RebConnect.exe"; Description: "{cm:LaunchProgram,RebConnect}"; Flags: postinstall nowait skipifsilent
 
 [UninstallRun]
-; Removes this user's elevated-core task and protected RebCore copy; asks for UAC only when there is one.
+; Removes this user's autostart task, elevated-core task and protected RebCore copy; asks for UAC only when one of them needs it.
 Filename: "{app}\RebConnect.exe"; Parameters: "--elevated-helper uninstall"; Flags: runhidden waituntilterminated; RunOnceId: "RevokeCoreElevation"
 
 [Code]

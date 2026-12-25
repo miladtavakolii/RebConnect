@@ -4,6 +4,10 @@
 <context>
     <name>CommandPalette</name>
     <message>
+        <source>Settings</source>
+        <translation>تنظیمات</translation>
+    </message>
+    <message>
         <source>Search Settings</source>
         <translation>جستجو در تنظیمات</translation>
     </message>
@@ -22,10 +26,6 @@
     <message>
         <source>Commands</source>
         <translation>دستورها</translation>
-    </message>
-    <message>
-        <source>Settings</source>
-        <translation>تنظیمات</translation>
     </message>
     <message>
         <source>Nothing found</source>
@@ -121,6 +121,50 @@
         <translation>برای مرتب‌سازی بر اساس فرآیند کلیک کنید</translation>
     </message>
     <message>
+        <source>Click To Sort By Protocol</source>
+        <translation>برای مرتب‌سازی بر اساس پروتکل کلیک کنید</translation>
+    </message>
+    <message>
+        <source>Click To Sort By Outbound</source>
+        <translation>برای مرتب‌سازی بر اساس outbound کلیک کنید</translation>
+    </message>
+    <message>
+        <source>Click to sort by traffic; right-click to choose total/down/up</source>
+        <translation>برای مرتب‌سازی بر اساس ترافیک کلیک کنید؛ با راست‌کلیک کل/دانلود/آپلود را انتخاب کنید</translation>
+    </message>
+    <message>
+        <source>Click to sort by speed; right-click to choose total/down/up</source>
+        <translation>برای مرتب‌سازی بر اساس سرعت کلیک کنید؛ با راست‌کلیک کل/دانلود/آپلود را انتخاب کنید</translation>
+    </message>
+    <message>
+        <source>Closed</source>
+        <translation>بسته شده</translation>
+    </message>
+    <message>
+        <source>Recently closed: %1</source>
+        <translation>اخیراً بسته شده: %1</translation>
+    </message>
+    <message>
+        <source>Closed %1 s ago</source>
+        <translation>%1 ثانیه پیش بسته شد</translation>
+    </message>
+    <message>
+        <source>Lifetime: %1</source>
+        <translation>مدت اتصال: %1</translation>
+    </message>
+    <message>
+        <source>Longest lifetime: %1</source>
+        <translation>طولانی‌ترین مدت اتصال: %1</translation>
+    </message>
+    <message>
+        <source>Close connection</source>
+        <translation>بستن اتصال</translation>
+    </message>
+    <message>
+        <source>Close all connections (%1)</source>
+        <translation>بستن همهٔ اتصال‌ها (%1)</translation>
+    </message>
+    <message>
         <source>Matched: %1 → %2</source>
         <translation>منطبق: %1 → %2</translation>
     </message>
@@ -167,22 +211,6 @@ Outbound: %4</translation>
     <message>
         <source>Process / Destination</source>
         <translation>فرایند / مقصد</translation>
-    </message>
-    <message>
-        <source>Click To Sort By Protocol</source>
-        <translation>برای مرتب‌سازی بر اساس پروتکل کلیک کنید</translation>
-    </message>
-    <message>
-        <source>Click To Sort By Outbound</source>
-        <translation>برای مرتب‌سازی بر اساس outbound کلیک کنید</translation>
-    </message>
-    <message>
-        <source>Click to sort by traffic; right-click to choose total/down/up</source>
-        <translation>برای مرتب‌سازی بر اساس ترافیک کلیک کنید؛ با راست‌کلیک کل/دانلود/آپلود را انتخاب کنید</translation>
-    </message>
-    <message>
-        <source>Click to sort by speed; right-click to choose total/down/up</source>
-        <translation>برای مرتب‌سازی بر اساس سرعت کلیک کنید؛ با راست‌کلیک کل/دانلود/آپلود را انتخاب کنید</translation>
     </message>
 </context>
 <context>
@@ -275,6 +303,26 @@ Outbound: %4</translation>
 <context>
     <name>DialogAbout</name>
     <message>
+        <source>About RebConnect</source>
+        <translation>درباره RebConnect</translation>
+    </message>
+    <message>
+        <source>Version:</source>
+        <translation>نسخه:</translation>
+    </message>
+    <message>
+        <source>Open-source and cross platform Desktop Proxy management utility developed as a successor to Nekoray.</source>
+        <translation>ابزار متن‌باز و چندسکویی مدیریت پروکسی برای دسکتاپ که به‌عنوان جانشین Nekoray توسعه یافته است.</translation>
+    </message>
+    <message>
+        <source>Support RebConnect</source>
+        <translation>حمایت از RebConnect</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>نامشخص</translation>
+    </message>
+    <message>
         <source>About</source>
         <translation>درباره</translation>
     </message>
@@ -294,10 +342,6 @@ Outbound: %4</translation>
         <source>Copy version info</source>
         <translation>کپی اطلاعات نسخه</translation>
     </message>
-    <message>
-        <source>Unknown</source>
-        <translation>نامشخص</translation>
-    </message>
 </context>
 <context>
     <name>DialogAutoSelector</name>
@@ -310,6 +354,28 @@ Outbound: %4</translation>
         <translation>به محض اینکه نمایه‌ای از سطح بالاتر %1 بررسی پیاپی را با موفقیت بگذراند و %2 ثانیه بدون خطا بماند، انتخابگر به آن سطح بازمی‌گردد.</translation>
     </message>
     <message>
+        <source>Prefer the selected profile over the ranking while it works.</source>
+        <translation>نمایهٔ انتخاب‌شده تا زمانی که کار می‌کند بر رتبه‌بندی ترجیح داده می‌شود.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Learning from real connections: %n site(s) remember a profile.</source>
+        <translation>
+            <numerusform>یادگیری از اتصال‌های واقعی: برای %n سایت، نمایه‌ای به خاطر سپرده شده است.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Real traffic</source>
+        <translation>ترافیک واقعی</translation>
+    </message>
+    <message>
+        <source>Tier</source>
+        <translation>سطح</translation>
+    </message>
+    <message>
+        <source>Using tier %1: %2.</source>
+        <translation>استفاده از سطح %1: %2.</translation>
+    </message>
+    <message>
         <source>Auto Selector Stats</source>
         <translation>آمار انتخاب‌گر خودکار</translation>
     </message>
@@ -320,10 +386,6 @@ Outbound: %4</translation>
     <message>
         <source>Use this profile</source>
         <translation>استفاده از این پروفایل</translation>
-    </message>
-    <message>
-        <source>Prefer the selected profile over the ranking while it works.</source>
-        <translation>نمایهٔ انتخاب‌شده تا زمانی که کار می‌کند بر رتبه‌بندی ترجیح داده می‌شود.</translation>
     </message>
     <message>
         <source>Back to automatic</source>
@@ -401,12 +463,6 @@ Outbound: %4</translation>
         <source>Next in %1s.</source>
         <translation>بعدی تا %1 ثانیه دیگر.</translation>
     </message>
-    <message numerus="yes">
-        <source>Learning from real connections: %n site(s) remember a profile.</source>
-        <translation>
-            <numerusform>یادگیری از اتصال‌های واقعی: برای %n سایت، نمایه‌ای به خاطر سپرده شده است.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>Using %1 because you chose it.</source>
         <translation>از %1 استفاده می‌شود چون شما آن را انتخاب کرده‌اید.</translation>
@@ -438,18 +494,6 @@ Outbound: %4</translation>
     <message>
         <source>Real connection attempts made by apps through this profile.</source>
         <translation>تلاش‌های واقعی اتصال برنامه‌ها از طریق این پروفایل.</translation>
-    </message>
-    <message>
-        <source>Real traffic</source>
-        <translation>ترافیک واقعی</translation>
-    </message>
-    <message>
-        <source>Tier</source>
-        <translation>سطح</translation>
-    </message>
-    <message>
-        <source>Using tier %1: %2.</source>
-        <translation>استفاده از سطح %1: %2.</translation>
     </message>
 </context>
 <context>
@@ -500,6 +544,10 @@ Outbound: %4</translation>
         <translation>مخفی کردن پنجرهٔ اصلی هنگام راه‌اندازی</translation>
     </message>
     <message>
+        <source>Start minimized to the tray.</source>
+        <translation>اجرا به حالت کوچک‌شده در سینی سیستم.</translation>
+    </message>
+    <message>
         <source>Clear profiles before updating subscription</source>
         <translation>قبل از به‌روزرسانی اشتراک، نمایه‌ها پاک شوند</translation>
     </message>
@@ -522,6 +570,444 @@ Outbound: %4</translation>
     <message>
         <source>Exit when the window is closed instead of minimizing to the tray.</source>
         <translation>خروج از برنامه هنگام بستن پنجره، به‌جای به حداقل بردن آن در سینی سیستم.</translation>
+    </message>
+    <message>
+        <source>Interval (minute, invalid if less than 30)</source>
+        <translation>فاصله (به دقیقا ، اگر کمتر از ۳۰ باشد نادرست است)</translation>
+    </message>
+    <message>
+        <source>Custom System Parameters (optional)</source>
+        <translation>پارامترهای سفارشی سیستم (اختیاری)</translation>
+    </message>
+    <message>
+        <source>hwid=custom_value,os=custom_os,osVersion=custom_version,model=custom_model</source>
+        <translation>hwid=custom_value,os=custom_os,osVersion=custom_version,model=custom_model</translation>
+    </message>
+    <message>
+        <source>NTP Settings</source>
+        <translation>تنظیمات NTP</translation>
+    </message>
+    <message>
+        <source>server</source>
+        <translation>سرور</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>پورت</translation>
+    </message>
+    <message>
+        <source>sync interval</source>
+        <translation>فاصله همگام‌سازی</translation>
+    </message>
+    <message>
+        <source>Listen Port</source>
+        <translation>پورت شنود</translation>
+    </message>
+    <message>
+        <source>Port of the local SOCKS and HTTP proxy.</source>
+        <translation>پورت پروکسی محلی SOCKS و HTTP.</translation>
+    </message>
+    <message>
+        <source>Font Size</source>
+        <translation>اندازه قلم</translation>
+    </message>
+    <message>
+        <source>Font</source>
+        <translation>قلم</translation>
+    </message>
+    <message>
+        <source>Proxy Format</source>
+        <translation>قالب پروکسی</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>زبان</translation>
+    </message>
+    <message>
+        <source>Speed test mode</source>
+        <translation>حالت تست سرعت</translation>
+    </message>
+    <message>
+        <source>Download + upload</source>
+        <translation>بارگیری + بارگذاری</translation>
+    </message>
+    <message>
+        <source>Only download</source>
+        <translation>فقط بارگیری</translation>
+    </message>
+    <message>
+        <source>Only upload</source>
+        <translation>فقط بارگذاری</translation>
+    </message>
+    <message>
+        <source>Xray Core</source>
+        <translation>هستهٔ Xray</translation>
+    </message>
+    <message>
+        <source>Xray VLESS Preference</source>
+        <translation>ترجیح Xray برای VLESS</translation>
+    </message>
+    <message>
+        <source>Disable privilege request</source>
+        <translation>غیرفعال کردن درخواست دسترسی</translation>
+    </message>
+    <message>
+        <source>Simple download</source>
+        <translation>بارگیری ساده</translation>
+    </message>
+    <message>
+        <source>Simple Download URL</source>
+        <translation>نشانی بارگیری ساده</translation>
+    </message>
+    <message>
+        <source>Never start as administrator unless you ask for it.</source>
+        <translation>هرگز به‌عنوان مدیر شروع نمی‌شود، مگر اینکه خودتان درخواست کنید.</translation>
+    </message>
+    <message>
+        <source>Always start as standard user</source>
+        <translation>همیشه به‌عنوان کاربر استاندارد شروع شود</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selects a random available port on every run&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;در هر اجرا یک پورت آزاد تصادفی انتخاب می‌کند&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Random port</source>
+        <translation>پورت تصادفی</translation>
+    </message>
+    <message>
+        <source>Allow updating to beta versions</source>
+        <translation>اجازهٔ به‌روزرسانی به نسخه‌های بتا</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>مهلت</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>انتخاب</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;HWID=%1&lt;/p&gt;&lt;p&gt;OS=%2&lt;/p&gt;&lt;p&gt;OS Version=%3&lt;/p&gt;&lt;p&gt;Model=%4&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;HWID=%1&lt;/p&gt;&lt;p&gt;OS=%2&lt;/p&gt;&lt;p&gt;OS Version=%3&lt;/p&gt;&lt;p&gt;Model=%4&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable sending HWID, device model, and OS version when updating subscription</source>
+        <translation>ارسال HWID، مدل دستگاه و نسخهٔ سیستم‌عامل هنگام به‌روزرسانی اشتراک فعال شود</translation>
+    </message>
+    <message>
+        <source>Select png icons</source>
+        <translation>انتخاب آیکون‌های png</translation>
+    </message>
+    <message>
+        <source>Image Files (*.png)</source>
+        <translation>فایل‌های تصویر (*.png)</translation>
+    </message>
+    <message>
+        <source>A geo asset download is already running.</source>
+        <translation>دانلود داده‌های جغرافیایی در حال انجام است.</translation>
+    </message>
+    <message>
+        <source>The backup file is damaged or incomplete.</source>
+        <translation>فایل پشتیبان آسیب دیده یا ناقص است.</translation>
+    </message>
+    <message>
+        <source>There is nothing to back up</source>
+        <translation>چیزی برای پشتیبان‌گیری وجود ندارد</translation>
+    </message>
+    <message>
+        <source>A subscription update is running; try again when it finishes.</source>
+        <translation>به‌روزرسانی اشتراک در حال انجام است؛ پس از پایان آن دوباره تلاش کنید.</translation>
+    </message>
+    <message>
+        <source>The backup&apos;s database is damaged: %1</source>
+        <translation>پایگاه دادهٔ پشتیبان آسیب دیده است: %1</translation>
+    </message>
+    <message>
+        <source>Trust system certificates in Xray</source>
+        <translation>اعتماد Xray به گواهی‌های سیستم</translation>
+    </message>
+    <message>
+        <source>Let Xray also trust the root certificates installed in the system.</source>
+        <translation>به Xray اجازه می‌دهد به گواهی‌های ریشهٔ نصب‌شده در سیستم هم اعتماد کند.</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>رابط کاربری</translation>
+    </message>
+    <message>
+        <source>Allow other devices to use this DNS server</source>
+        <translation>به دستگاه‌های دیگر اجازه دهید از این سرور DNS استفاده کنند</translation>
+    </message>
+    <message>
+        <source>Let other devices on your network use this DNS server.</source>
+        <translation>به دستگاه‌های دیگر در شبکهٔ شما اجازه می‌دهد از این سرور DNS استفاده کنند.</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>ظاهر</translation>
+    </message>
+    <message>
+        <source>Authentication</source>
+        <translation>احراز هویت</translation>
+    </message>
+    <message>
+        <source>Auto Update</source>
+        <translation>به‌روزرسانی خودکار</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>پشتیبان‌گیری</translation>
+    </message>
+    <message>
+        <source>Certificates</source>
+        <translation>گواهی‌ها</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>اتصال</translation>
+    </message>
+    <message>
+        <source>Enable connection statistics</source>
+        <translation>فعال‌سازی آمار اتصال‌ها</translation>
+    </message>
+    <message>
+        <source>Exit Country</source>
+        <translation>کشور خروجی</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>عمومی</translation>
+    </message>
+    <message>
+        <source>Ignore TLS errors in RebConnect&apos;s own requests</source>
+        <translation>نادیده گرفتن خطاهای TLS در درخواست‌های خود RebConnect</translation>
+    </message>
+    <message>
+        <source>Latency</source>
+        <translation>تأخیر</translation>
+    </message>
+    <message>
+        <source>Local DNS Server</source>
+        <translation>سرور DNS محلی</translation>
+    </message>
+    <message>
+        <source>Local Proxy</source>
+        <translation>پروکسی محلی</translation>
+    </message>
+    <message>
+        <source>Log Level</source>
+        <translation>سطح لاگ</translation>
+    </message>
+    <message>
+        <source>Logs Tab</source>
+        <translation>برگهٔ گزارش‌ها</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>لاگ‌ها</translation>
+    </message>
+    <message>
+        <source>Privileges</source>
+        <translation>دسترسی‌ها</translation>
+    </message>
+    <message>
+        <source>Profile List</source>
+        <translation>فهرست نمایه‌ها</translation>
+    </message>
+    <message>
+        <source>Protection</source>
+        <translation>محافظت</translation>
+    </message>
+    <message>
+        <source>Requests</source>
+        <translation>درخواست‌ها</translation>
+    </message>
+    <message>
+        <source>Restart proxy when the system proxy is turned off</source>
+        <translation>راه‌اندازی مجدد پروکسی هنگام خاموش شدن پروکسی سیستم</translation>
+    </message>
+    <message>
+        <source>Send RebConnect&apos;s own requests through the proxy</source>
+        <translation>ارسال درخواست‌های خود RebConnect از طریق پروکسی</translation>
+    </message>
+    <message>
+        <source>Speed Test</source>
+        <translation>تست سرعت</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>آمار</translation>
+    </message>
+    <message>
+        <source>Subscriptions</source>
+        <translation>اشتراک‌ها</translation>
+    </message>
+    <message>
+        <source>RebConnect API</source>
+        <translation>RebConnect API</translation>
+    </message>
+    <message>
+        <source>Updates and Downloads</source>
+        <translation>به‌روزرسانی و دانلود</translation>
+    </message>
+    <message>
+        <source>When Updating</source>
+        <translation>هنگام به‌روزرسانی</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>پنجره</translation>
+    </message>
+    <message>
+        <source>Testing</source>
+        <translation>تست</translation>
+    </message>
+    <message>
+        <source>Backup created successfully:
+%1
+
+Included: %2</source>
+        <translation>پشتیبان با موفقیت ایجاد شد:
+%1
+
+شامل: %2</translation>
+    </message>
+    <message>
+        <source>Delete this backup from the WebDAV server? This cannot be undone.
+
+%1</source>
+        <translation>این پشتیبان از سرور WebDAV حذف شود؟ این کار برگشت‌پذیر نیست.
+
+%1</translation>
+    </message>
+    <message>
+        <source>Service Check</source>
+        <translation>بررسی سرویس‌ها</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>تست</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>تنظیمات</translation>
+    </message>
+    <message>
+        <source>Hide lines matching</source>
+        <translation>پنهان کردن خطوط مطابق</translation>
+    </message>
+    <message>
+        <source>Log lines matching this regular expression are dropped before they reach the log.</source>
+        <translation>خطوطی که با این عبارت باقاعده مطابقت دارند، پیش از رسیدن به لاگ حذف می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Log Files</source>
+        <translation>فایل‌های لاگ</translation>
+    </message>
+    <message>
+        <source>Max total size</source>
+        <translation>حداکثر حجم کل</translation>
+    </message>
+    <message>
+        <source>The oldest log files are deleted to stay within this size.</source>
+        <translation>قدیمی‌ترین فایل‌های لاگ حذف می‌شوند تا حجم کل از این مقدار بیشتر نشود.</translation>
+    </message>
+    <message>
+        <source>Max file size</source>
+        <translation>حداکثر حجم هر فایل</translation>
+    </message>
+    <message>
+        <source>A new log file is started when this size is reached.</source>
+        <translation>با رسیدن به این حجم، فایل لاگ جدیدی شروع می‌شود.</translation>
+    </message>
+    <message>
+        <source>Max files</source>
+        <translation>حداکثر تعداد فایل‌ها</translation>
+    </message>
+    <message>
+        <source>The oldest log files are deleted to stay within this number.</source>
+        <translation>قدیمی‌ترین فایل‌های لاگ حذف می‌شوند تا تعداد از این مقدار بیشتر نشود.</translation>
+    </message>
+    <message>
+        <source>New file every</source>
+        <translation>فایل جدید هر</translation>
+    </message>
+    <message>
+        <source>A new log file is also started each time RebConnect starts.</source>
+        <translation>با هر بار اجرای RebConnect نیز فایل لاگ جدیدی شروع می‌شود.</translation>
+    </message>
+    <message>
+        <source>Only when full</source>
+        <translation>فقط وقتی پر شود</translation>
+    </message>
+    <message>
+        <source> h</source>
+        <translation> ساعت</translation>
+    </message>
+    <message>
+        <source>Delete after</source>
+        <translation>حذف پس از</translation>
+    </message>
+    <message>
+        <source>Log files, crash logs included, are deleted this long after their last line.</source>
+        <translation>فایل‌های لاگ، از جمله لاگ‌های کرش، این مدت پس از آخرین خط خود حذف می‌شوند.</translation>
+    </message>
+    <message>
+        <source> d</source>
+        <translation> روز</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>هرگز</translation>
+    </message>
+    <message>
+        <source>A log file cannot be larger than the total size.</source>
+        <translation>حجم یک فایل لاگ نمی‌تواند از حجم کل بیشتر باشد.</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>سیستم</translation>
+    </message>
+    <message>
+        <source>System uses the OS TLS for profiles without uTLS, REALITY, ECH or fragment.</source>
+        <translation>«سیستم» برای نمایه‌هایی که uTLS، REALITY، ECH یا قطعه‌بندی ندارند، از TLS سیستم‌عامل استفاده می‌کند.</translation>
+    </message>
+    <message>
+        <source>TLS engine</source>
+        <translation>موتور TLS</translation>
+    </message>
+    <message>
+        <source>Use a menu bar icon that follows light and dark mode.</source>
+        <translation>استفاده از آیکون نوار منو که با حالت روشن و تیره هماهنگ می‌شود.</translation>
+    </message>
+    <message>
+        <source>Monochrome tray icon</source>
+        <translation>آیکون تک‌رنگ در سینی</translation>
+    </message>
+    <message>
+        <source>Animate starts, tests and sorting. Off when the system reduces motion.</source>
+        <translation>پویانمایی هنگام شروع، تست‌ها و مرتب‌سازی. وقتی کاهش حرکت در سیستم فعال باشد، خاموش است.</translation>
+    </message>
+    <message>
+        <source>Animations</source>
+        <translation>پویانمایی‌ها</translation>
+    </message>
+    <message>
+        <source>After a passed test, load 32 KB: some networks freeze a connection after about 16 KB.</source>
+        <translation>پس از تست موفق، 32 کیلوبایت بار می‌شود: برخی شبکه‌ها اتصال را پس از حدود 16 کیلوبایت متوقف می‌کنند.</translation>
+    </message>
+    <message>
+        <source>Detect stalling servers</source>
+        <translation>شناسایی سرورهایی که گیر می‌کنند</translation>
+    </message>
+    <message>
+        <source>Some routing profiles used a profile that could not be found on this device. The proxy is used instead, and such endpoints were removed.</source>
+        <translation>برخی از نمایه‌های مسیریابی از نمایه‌ای استفاده می‌کردند که در این دستگاه پیدا نشد. به جای آن از پروکسی استفاده می‌شود و این نقاط پایانی حذف شدند.</translation>
+    </message>
+    <message>
+        <source>Some profiles used an IP list or an OTP entry that could not be found on this device. Choose them again in the profiles&apos; settings.</source>
+        <translation>برخی از نمایه‌ها از یک فهرست IP یا ورودی OTP استفاده می‌کردند که در این دستگاه پیدا نشد. آن‌ها را دوباره در تنظیمات نمایه‌ها انتخاب کنید.</translation>
     </message>
     <message>
         <source>Skip confirmation when deleting profiles</source>
@@ -632,10 +1118,6 @@ Outbound: %4</translation>
         <translation>سرویس جستجو</translation>
     </message>
     <message>
-        <source>Interval (minute, invalid if less than 30)</source>
-        <translation>فاصله (به دقیقا ، اگر کمتر از ۳۰ باشد نادرست است)</translation>
-    </message>
-    <message>
         <source>Use the update interval a subscription server sends, if any.</source>
         <translation>اگر سرور اشتراک بازهٔ به‌روزرسانی بفرستد، از آن استفاده کن.</translation>
     </message>
@@ -696,14 +1178,6 @@ Outbound: %4</translation>
         <translation>جایگزین‌ها، مثلاً hwid=value,os=value,model=value. خالی: پیش‌فرض‌ها.</translation>
     </message>
     <message>
-        <source>Custom System Parameters (optional)</source>
-        <translation>پارامترهای سفارشی سیستم (اختیاری)</translation>
-    </message>
-    <message>
-        <source>hwid=custom_value,os=custom_os,osVersion=custom_version,model=custom_model</source>
-        <translation>hwid=custom_value,os=custom_os,osVersion=custom_version,model=custom_model</translation>
-    </message>
-    <message>
         <source>Stop recording per-profile and per-app usage history for Traffic Statistics.</source>
         <translation>ثبت تاریخچهٔ مصرف هر پروفایل و هر برنامه را برای آمار ترافیک متوقف کن.</translation>
     </message>
@@ -714,22 +1188,6 @@ Outbound: %4</translation>
     <message>
         <source>Settings for sing-box&apos;s built-in NTP client.</source>
         <translation>تنظیمات کلاینت NTP داخلی sing-box.</translation>
-    </message>
-    <message>
-        <source>NTP Settings</source>
-        <translation>تنظیمات NTP</translation>
-    </message>
-    <message>
-        <source>server</source>
-        <translation>سرور</translation>
-    </message>
-    <message>
-        <source>Port</source>
-        <translation>پورت</translation>
-    </message>
-    <message>
-        <source>sync interval</source>
-        <translation>فاصله همگام‌سازی</translation>
     </message>
     <message>
         <source>Block all traffic outside RebConnect while it runs, even with no profile on.</source>
@@ -800,60 +1258,12 @@ Outbound: %4</translation>
         <translation>بازیابی از WebDAV</translation>
     </message>
     <message>
-        <source>Listen Port</source>
-        <translation>پورت شنود</translation>
-    </message>
-    <message>
-        <source>Port of the local SOCKS and HTTP proxy.</source>
-        <translation>پورت پروکسی محلی SOCKS و HTTP.</translation>
-    </message>
-    <message>
-        <source>Font Size</source>
-        <translation>اندازه قلم</translation>
-    </message>
-    <message>
-        <source>Font</source>
-        <translation>قلم</translation>
-    </message>
-    <message>
-        <source>Proxy Format</source>
-        <translation>قالب پروکسی</translation>
-    </message>
-    <message>
-        <source>Language</source>
-        <translation>زبان</translation>
-    </message>
-    <message>
-        <source>Send RebConnect&apos;s own requests through the proxy</source>
-        <translation>ارسال درخواست‌های خود RebConnect از طریق پروکسی</translation>
-    </message>
-    <message>
-        <source>Ignore TLS errors in RebConnect&apos;s own requests</source>
-        <translation>نادیده گرفتن خطاهای TLS در درخواست‌های خود RebConnect</translation>
-    </message>
-    <message>
         <source>Add RebConnect to Open with for JSON and YAML config files at every start.</source>
         <translation>RebConnect را هنگام هر شروع به «باز کردن با» برای فایل‌های کانفیگ JSON و YAML اضافه کن.</translation>
     </message>
     <message>
         <source>Remove the config file associations RebConnect added.</source>
         <translation>وابستگی‌های فایل کانفیگ را که RebConnect اضافه کرده بود حذف کن.</translation>
-    </message>
-    <message>
-        <source>Speed test mode</source>
-        <translation>حالت تست سرعت</translation>
-    </message>
-    <message>
-        <source>Download + upload</source>
-        <translation>بارگیری + بارگذاری</translation>
-    </message>
-    <message>
-        <source>Only download</source>
-        <translation>فقط بارگیری</translation>
-    </message>
-    <message>
-        <source>Only upload</source>
-        <translation>فقط بارگذاری</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In minutes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -868,16 +1278,8 @@ Outbound: %4</translation>
         <translation>Outboundی که پرسش NTP از آن عبور می‌کند.</translation>
     </message>
     <message>
-        <source>Xray Core</source>
-        <translation>هستهٔ Xray</translation>
-    </message>
-    <message>
         <source>When imported VLESS profiles use Xray.</source>
         <translation>زمانی که پروفایل‌های VLESS واردشده از Xray استفاده می‌کنند.</translation>
-    </message>
-    <message>
-        <source>Xray VLESS Preference</source>
-        <translation>ترجیح Xray برای VLESS</translation>
     </message>
     <message>
         <source>Where to get geoip.dat for Xray configs with geoip: rules.</source>
@@ -936,62 +1338,6 @@ Outbound: %4</translation>
         <translation>استفاده از مخزن گواهی Mozilla</translation>
     </message>
     <message>
-        <source>Disable privilege request</source>
-        <translation>غیرفعال کردن درخواست دسترسی</translation>
-    </message>
-    <message>
-        <source>Simple download</source>
-        <translation>بارگیری ساده</translation>
-    </message>
-    <message>
-        <source>Simple Download URL</source>
-        <translation>نشانی بارگیری ساده</translation>
-    </message>
-    <message>
-        <source>Never start as administrator unless you ask for it.</source>
-        <translation>هرگز به‌عنوان مدیر شروع نمی‌شود، مگر اینکه خودتان درخواست کنید.</translation>
-    </message>
-    <message>
-        <source>Always start as standard user</source>
-        <translation>همیشه به‌عنوان کاربر استاندارد شروع شود</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selects a random available port on every run&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;در هر اجرا یک پورت آزاد تصادفی انتخاب می‌کند&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Random port</source>
-        <translation>پورت تصادفی</translation>
-    </message>
-    <message>
-        <source>Allow updating to beta versions</source>
-        <translation>اجازهٔ به‌روزرسانی به نسخه‌های بتا</translation>
-    </message>
-    <message>
-        <source>Timeout</source>
-        <translation>مهلت</translation>
-    </message>
-    <message>
-        <source>Select</source>
-        <translation>انتخاب</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;HWID=%1&lt;/p&gt;&lt;p&gt;OS=%2&lt;/p&gt;&lt;p&gt;OS Version=%3&lt;/p&gt;&lt;p&gt;Model=%4&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;HWID=%1&lt;/p&gt;&lt;p&gt;OS=%2&lt;/p&gt;&lt;p&gt;OS Version=%3&lt;/p&gt;&lt;p&gt;Model=%4&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Enable sending HWID, device model, and OS version when updating subscription</source>
-        <translation>ارسال HWID، مدل دستگاه و نسخهٔ سیستم‌عامل هنگام به‌روزرسانی اشتراک فعال شود</translation>
-    </message>
-    <message>
-        <source>Select png icons</source>
-        <translation>انتخاب آیکون‌های png</translation>
-    </message>
-    <message>
-        <source>Image Files (*.png)</source>
-        <translation>فایل‌های تصویر (*.png)</translation>
-    </message>
-    <message>
         <source>Diagnostics</source>
         <translation>عیب‌یابی</translation>
     </message>
@@ -1048,14 +1394,6 @@ Outbound: %4</translation>
         <translation>لطفاً ابتدا نشانی URL مربوط به %1 را وارد کنید.</translation>
     </message>
     <message>
-        <source>A geo asset download is already running.</source>
-        <translation>دانلود داده‌های جغرافیایی در حال انجام است.</translation>
-    </message>
-    <message>
-        <source>The backup file is damaged or incomplete.</source>
-        <translation>فایل پشتیبان آسیب دیده یا ناقص است.</translation>
-    </message>
-    <message>
         <source>Enter a whole number of milliseconds, for example %1 (without a unit), or 0 for the default.</source>
         <translation>یک عدد صحیح بر حسب میلی‌ثانیه وارد کنید، مثلاً %1 (بدون واحد)، یا 0 برای پیش‌فرض.</translation>
     </message>
@@ -1104,14 +1442,6 @@ This backup may have been created with a newer version of the application.</sour
     <message>
         <source>Failed to restore database: %1</source>
         <translation>بازیابی پایگاه داده ناموفق بود: %1</translation>
-    </message>
-    <message>
-        <source>There is nothing to back up</source>
-        <translation>چیزی برای پشتیبان‌گیری وجود ندارد</translation>
-    </message>
-    <message>
-        <source>A subscription update is running; try again when it finishes.</source>
-        <translation>به‌روزرسانی اشتراک در حال انجام است؛ پس از پایان آن دوباره تلاش کنید.</translation>
     </message>
     <message>
         <source>Profiles</source>
@@ -1182,148 +1512,6 @@ This backup may have been created with a newer version of the application.</sour
         <translation>پشتیبان ساخته شد</translation>
     </message>
     <message>
-        <source>The backup&apos;s database is damaged: %1</source>
-        <translation>پایگاه دادهٔ پشتیبان آسیب دیده است: %1</translation>
-    </message>
-    <message>
-        <source>Trust system certificates in Xray</source>
-        <translation>اعتماد Xray به گواهی‌های سیستم</translation>
-    </message>
-    <message>
-        <source>Let Xray also trust the root certificates installed in the system.</source>
-        <translation>به Xray اجازه می‌دهد به گواهی‌های ریشهٔ نصب‌شده در سیستم هم اعتماد کند.</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>رابط کاربری</translation>
-    </message>
-    <message>
-        <source>Allow other devices to use this DNS server</source>
-        <translation>به دستگاه‌های دیگر اجازه دهید از این سرور DNS استفاده کنند</translation>
-    </message>
-    <message>
-        <source>Let other devices on your network use this DNS server.</source>
-        <translation>به دستگاه‌های دیگر در شبکهٔ شما اجازه می‌دهد از این سرور DNS استفاده کنند.</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>ظاهر</translation>
-    </message>
-    <message>
-        <source>Authentication</source>
-        <translation>احراز هویت</translation>
-    </message>
-    <message>
-        <source>Auto Update</source>
-        <translation>به‌روزرسانی خودکار</translation>
-    </message>
-    <message>
-        <source>Backup</source>
-        <translation>پشتیبان‌گیری</translation>
-    </message>
-    <message>
-        <source>Certificates</source>
-        <translation>گواهی‌ها</translation>
-    </message>
-    <message>
-        <source>Connection</source>
-        <translation>اتصال</translation>
-    </message>
-    <message>
-        <source>Enable connection statistics</source>
-        <translation>فعال‌سازی آمار اتصال‌ها</translation>
-    </message>
-    <message>
-        <source>Exit Country</source>
-        <translation>کشور خروجی</translation>
-    </message>
-    <message>
-        <source>General</source>
-        <translation>عمومی</translation>
-    </message>
-    <message>
-        <source>Latency</source>
-        <translation>تأخیر</translation>
-    </message>
-    <message>
-        <source>Local DNS Server</source>
-        <translation>سرور DNS محلی</translation>
-    </message>
-    <message>
-        <source>Local Proxy</source>
-        <translation>پروکسی محلی</translation>
-    </message>
-    <message>
-        <source>Log Level</source>
-        <translation>سطح لاگ</translation>
-    </message>
-    <message>
-        <source>Logs Tab</source>
-        <translation>برگهٔ گزارش‌ها</translation>
-    </message>
-    <message>
-        <source>Logs</source>
-        <translation>لاگ‌ها</translation>
-    </message>
-    <message>
-        <source>Privileges</source>
-        <translation>دسترسی‌ها</translation>
-    </message>
-    <message>
-        <source>Profile List</source>
-        <translation>فهرست نمایه‌ها</translation>
-    </message>
-    <message>
-        <source>Protection</source>
-        <translation>محافظت</translation>
-    </message>
-    <message>
-        <source>Requests</source>
-        <translation>درخواست‌ها</translation>
-    </message>
-    <message>
-        <source>Restart proxy when the system proxy is turned off</source>
-        <translation>راه‌اندازی مجدد پروکسی هنگام خاموش شدن پروکسی سیستم</translation>
-    </message>
-    <message>
-        <source>Speed Test</source>
-        <translation>تست سرعت</translation>
-    </message>
-    <message>
-        <source>Statistics</source>
-        <translation>آمار</translation>
-    </message>
-    <message>
-        <source>Subscriptions</source>
-        <translation>اشتراک‌ها</translation>
-    </message>
-    <message>
-        <source>Updates and Downloads</source>
-        <translation>به‌روزرسانی و دانلود</translation>
-    </message>
-    <message>
-        <source>When Updating</source>
-        <translation>هنگام به‌روزرسانی</translation>
-    </message>
-    <message>
-        <source>Window</source>
-        <translation>پنجره</translation>
-    </message>
-    <message>
-        <source>Testing</source>
-        <translation>تست</translation>
-    </message>
-    <message>
-        <source>Backup created successfully:
-%1
-
-Included: %2</source>
-        <translation>پشتیبان با موفقیت ایجاد شد:
-%1
-
-شامل: %2</translation>
-    </message>
-    <message>
         <source>Restore backup</source>
         <translation>بازیابی پشتیبان</translation>
     </message>
@@ -1360,10 +1548,6 @@ Select which parts to restore:</source>
     <message>
         <source>Could not register the handler for rebconnect:// links.</source>
         <translation>ثبت handler برای پیوندهای rebconnect:// ممکن نشد.</translation>
-    </message>
-    <message>
-        <source>RebConnect API</source>
-        <translation>RebConnect API</translation>
     </message>
     <message>
         <source>RebConnect Backup (*.rcbackup)</source>
@@ -1530,14 +1714,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>حذف پشتیبان</translation>
     </message>
     <message>
-        <source>Delete this backup from the WebDAV server? This cannot be undone.
-
-%1</source>
-        <translation>این پشتیبان از سرور WebDAV حذف شود؟ این کار برگشت‌پذیر نیست.
-
-%1</translation>
-    </message>
-    <message>
         <source>Deleting the backup...</source>
         <translation>در حال حذف پشتیبان...</translation>
     </message>
@@ -1552,76 +1728,12 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>پشتیبان حذف شد، اما فهرست پشتیبان‌ها به‌روز نشد: %1</translation>
     </message>
     <message>
-        <source>Service Check</source>
-        <translation>بررسی سرویس‌ها</translation>
-    </message>
-    <message>
-        <source>Test</source>
-        <translation>تست</translation>
-    </message>
-    <message>
-        <source>Settings</source>
-        <translation>تنظیمات</translation>
-    </message>
-    <message>
-        <source>Hide lines matching</source>
-        <translation>پنهان کردن خطوط مطابق</translation>
-    </message>
-    <message>
-        <source>Log lines matching this regular expression are dropped before they reach the log.</source>
-        <translation>خطوطی که با این عبارت باقاعده مطابقت دارند، پیش از رسیدن به لاگ حذف می‌شوند.</translation>
-    </message>
-    <message>
-        <source>System</source>
-        <translation>سیستم</translation>
-    </message>
-    <message>
-        <source>System uses the OS TLS for profiles without uTLS, REALITY, ECH or fragment.</source>
-        <translation>«سیستم» برای نمایه‌هایی که uTLS، REALITY، ECH یا قطعه‌بندی ندارند، از TLS سیستم‌عامل استفاده می‌کند.</translation>
-    </message>
-    <message>
-        <source>TLS engine</source>
-        <translation>موتور TLS</translation>
-    </message>
-    <message>
-        <source>Use a menu bar icon that follows light and dark mode.</source>
-        <translation>استفاده از آیکون نوار منو که با حالت روشن و تیره هماهنگ می‌شود.</translation>
-    </message>
-    <message>
         <source>Make RebConnect the rebconnect:// link handler at every start.</source>
         <translation>RebConnect را هنگام هر شروع، مدیر پیوندهای rebconnect:// کن.</translation>
     </message>
     <message>
         <source>Register rebconnect:// links at startup</source>
         <translation>ثبت پیوندهای rebconnect:// هنگام شروع</translation>
-    </message>
-    <message>
-        <source>Monochrome tray icon</source>
-        <translation>آیکون تک‌رنگ در سینی</translation>
-    </message>
-    <message>
-        <source>Animate starts, tests and sorting. Off when the system reduces motion.</source>
-        <translation>پویانمایی هنگام شروع، تست‌ها و مرتب‌سازی. وقتی کاهش حرکت در سیستم فعال باشد، خاموش است.</translation>
-    </message>
-    <message>
-        <source>Animations</source>
-        <translation>پویانمایی‌ها</translation>
-    </message>
-    <message>
-        <source>Table style</source>
-        <translation>سبک جدول</translation>
-    </message>
-    <message>
-        <source>Refined marks the running row with a band and aligns numbers right.</source>
-        <translation>«پیراسته» ردیف در حال اجرا را با یک نوار مشخص می‌کند و اعداد را در انتهای خانه‌ها تراز می‌کند.</translation>
-    </message>
-    <message>
-        <source>Classic</source>
-        <translation>کلاسیک</translation>
-    </message>
-    <message>
-        <source>Refined</source>
-        <translation>پیراسته</translation>
     </message>
     <message>
         <source>Failed to save settings.</source>
@@ -1690,20 +1802,12 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>اشتراک</translation>
     </message>
     <message>
-        <source>Auto clear unavailable profiles</source>
-        <translation>پاک‌کردن خودکار پروفایل‌های در دسترس‌نبودنی</translation>
-    </message>
-    <message>
         <source>URL</source>
         <translation>URL</translation>
     </message>
     <message>
         <source>Copy profile share links</source>
         <translation>لینک های اشتراک گذاری نمایه را کپی کنید</translation>
-    </message>
-    <message>
-        <source>Copy profile share links (deep links)</source>
-        <translation>کپی پیوندهای اشتراک‌گذاری پروفایل (deep link)</translation>
     </message>
     <message>
         <source>Copied</source>
@@ -1742,14 +1846,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>%1 (از این اشتراک)</translation>
     </message>
     <message>
-        <source>Update when the app starts</source>
-        <translation>به‌روزرسانی هنگام شروع برنامه</translation>
-    </message>
-    <message>
-        <source>Refresh this subscription every time RebConnect is opened, in addition to any update interval.</source>
-        <translation>این اشتراک را هر بار که RebConnect باز می‌شود، علاوه بر هر بازهٔ به‌روزرسانی، تازه کن.</translation>
-    </message>
-    <message>
         <source>Routing Profile</source>
         <translation>نمایه مسیریابی</translation>
     </message>
@@ -1768,10 +1864,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
     <message>
         <source>None</source>
         <translation>هیچ‌کدام</translation>
-    </message>
-    <message>
-        <source>No profile named &quot;%1&quot;. Pick one from the list.</source>
-        <translation>پروفایلی به نام «%1» وجود ندارد. یکی را از فهرست انتخاب کنید.</translation>
     </message>
     <message>
         <source>INVALID</source>
@@ -1793,9 +1885,199 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <source>The band above the profile list with traffic, expiry and provider links.</source>
         <translation>نوار بالای فهرست نمایه‌ها با ترافیک، تاریخ انقضا و پیوندهای ارائه‌دهنده.</translation>
     </message>
+    <message>
+        <source>Auto clear unavailable profiles</source>
+        <translation>پاک‌کردن خودکار پروفایل‌های در دسترس‌نبودنی</translation>
+    </message>
+    <message>
+        <source>Copy profile share links (deep links)</source>
+        <translation>کپی پیوندهای اشتراک‌گذاری پروفایل (deep link)</translation>
+    </message>
+    <message>
+        <source>Update when the app starts</source>
+        <translation>به‌روزرسانی هنگام شروع برنامه</translation>
+    </message>
+    <message>
+        <source>Refresh this subscription every time RebConnect is opened, in addition to any update interval.</source>
+        <translation>این اشتراک را هر بار که RebConnect باز می‌شود، علاوه بر هر بازهٔ به‌روزرسانی، تازه کن.</translation>
+    </message>
+    <message>
+        <source>No profile named &quot;%1&quot;. Pick one from the list.</source>
+        <translation>پروفایلی به نام «%1» وجود ندارد. یکی را از فهرست انتخاب کنید.</translation>
+    </message>
 </context>
 <context>
     <name>DialogEditGroupAdvanced</name>
+    <message>
+        <source>Filter</source>
+        <translation>فیلتر</translation>
+    </message>
+    <message>
+        <source>Keep only profiles whose name matches this regex (any case). Empty: keep all.</source>
+        <translation>فقط نگه داشتن نمایه‌هایی که نامشان با این عبارت باقاعده منطبق است (بدون حساسیت به بزرگی و کوچکی حروف). خالی: نگه داشتن همه.</translation>
+    </message>
+    <message>
+        <source>Keep only matching</source>
+        <translation>فقط نگه داشتن موارد منطبق</translation>
+    </message>
+    <message>
+        <source>e.g. HK|Hong Kong</source>
+        <translation>مثلاً HK|Hong Kong</translation>
+    </message>
+    <message>
+        <source>Remove profiles whose name matches this regex (any case).</source>
+        <translation>حذف نمایه‌هایی که نامشان با این عبارت باقاعده منطبق است (بدون حساسیت به بزرگی و کوچکی حروف).</translation>
+    </message>
+    <message>
+        <source>Remove matching</source>
+        <translation>حذف موارد منطبق</translation>
+    </message>
+    <message>
+        <source>e.g. expire|traffic</source>
+        <translation>مثلاً expire|traffic</translation>
+    </message>
+    <message>
+        <source>Remove every profile of the ticked protocols.</source>
+        <translation>حذف همهٔ نمایه‌های پروتکل‌های علامت‌خورده.</translation>
+    </message>
+    <message>
+        <source>Remove types</source>
+        <translation>حذف انواع</translation>
+    </message>
+    <message>
+        <source>Exit countries to keep, e.g. HK,JP, or to remove, e.g. !RU.</source>
+        <translation>کشورهای خروجی برای نگه داشتن (مثلاً HK,JP) یا حذف (مثلاً !RU).</translation>
+    </message>
+    <message>
+        <source>Countries</source>
+        <translation>کشورها</translation>
+    </message>
+    <message>
+        <source>e.g. HK,JP or !RU</source>
+        <translation>مثلاً HK,JP یا !RU</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>هیچ‌کدام</translation>
+    </message>
+    <message>
+        <source>Keeps %1.</source>
+        <translation>%1 را نگه می‌دارد.</translation>
+    </message>
+    <message>
+        <source>Removes %1.</source>
+        <translation>%1 را حذف می‌کند.</translation>
+    </message>
+    <message numerus="yes">
+        <source>After each update, profiles whose exit country is unknown get an exit IP test, so the next update can test up to %n profile(s). On a large group this takes a while.</source>
+        <translation>
+            <numerusform>پس از هر به‌روزرسانی، برای نمایه‌هایی که کشور خروجی‌شان نامعلوم است تست IP خروجی انجام می‌شود، بنابراین به‌روزرسانی بعدی ممکن است تا %n نمایه را تست کند. در یک گروه بزرگ این کار مدتی طول می‌کشد.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>After each update, profiles whose exit country is unknown get an exit IP test. On a large subscription this takes a while.</source>
+        <translation>پس از هر به‌روزرسانی، برای نمایه‌هایی که کشور خروجی‌شان نامعلوم است تست IP خروجی انجام می‌شود. در یک اشتراک بزرگ این کار مدتی طول می‌کشد.</translation>
+    </message>
+    <message>
+        <source>Custom (JSON)</source>
+        <translation>سفارشی (JSON)</translation>
+    </message>
+    <message>
+        <source>AnyTLS</source>
+        <translation>AnyTLS</translation>
+    </message>
+    <message>
+        <source>DNSTT</source>
+        <translation>DNSTT</translation>
+    </message>
+    <message>
+        <source>HTTP</source>
+        <translation>HTTP</translation>
+    </message>
+    <message>
+        <source>Hysteria / Hysteria2</source>
+        <translation>Hysteria / Hysteria2</translation>
+    </message>
+    <message>
+        <source>MASQUE</source>
+        <translation>MASQUE</translation>
+    </message>
+    <message>
+        <source>MasterDNS</source>
+        <translation>MasterDNS</translation>
+    </message>
+    <message>
+        <source>Mieru</source>
+        <translation>Mieru</translation>
+    </message>
+    <message>
+        <source>NaiveProxy</source>
+        <translation>NaiveProxy</translation>
+    </message>
+    <message>
+        <source>OpenConnect</source>
+        <translation>OpenConnect</translation>
+    </message>
+    <message>
+        <source>OpenVPN</source>
+        <translation>OpenVPN</translation>
+    </message>
+    <message>
+        <source>SOCKS</source>
+        <translation>SOCKS</translation>
+    </message>
+    <message>
+        <source>SSH</source>
+        <translation>SSH</translation>
+    </message>
+    <message>
+        <source>ShadowTLS</source>
+        <translation>ShadowTLS</translation>
+    </message>
+    <message>
+        <source>Shadowsocks</source>
+        <translation>Shadowsocks</translation>
+    </message>
+    <message>
+        <source>Snell</source>
+        <translation>Snell</translation>
+    </message>
+    <message>
+        <source>TUIC</source>
+        <translation>TUIC</translation>
+    </message>
+    <message>
+        <source>Trojan</source>
+        <translation>Trojan</translation>
+    </message>
+    <message>
+        <source>TrustTunnel</source>
+        <translation>TrustTunnel</translation>
+    </message>
+    <message>
+        <source>VLESS</source>
+        <translation>VLESS</translation>
+    </message>
+    <message>
+        <source>VMess</source>
+        <translation>VMess</translation>
+    </message>
+    <message>
+        <source>WireGuard / AmneziaWG</source>
+        <translation>WireGuard / AmneziaWG</translation>
+    </message>
+    <message>
+        <source>Keep default</source>
+        <translation>نگه داری مقدار پیشفرض</translation>
+    </message>
+    <message>
+        <source>Remove insecure profiles</source>
+        <translation>حذف نمایه‌های ناامن</translation>
+    </message>
+    <message>
+        <source>Tailscale</source>
+        <translation>Tailscale</translation>
+    </message>
     <message>
         <source>Advanced Group Settings</source>
         <translation>تنظیمات پیشرفتهٔ گروه</translation>
@@ -1877,54 +2159,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>مدل دستگاه</translation>
     </message>
     <message>
-        <source>Filter</source>
-        <translation>فیلتر</translation>
-    </message>
-    <message>
-        <source>Keep only profiles whose name matches this regex (any case). Empty: keep all.</source>
-        <translation>فقط نگه داشتن نمایه‌هایی که نامشان با این عبارت باقاعده منطبق است (بدون حساسیت به بزرگی و کوچکی حروف). خالی: نگه داشتن همه.</translation>
-    </message>
-    <message>
-        <source>Keep only matching</source>
-        <translation>فقط نگه داشتن موارد منطبق</translation>
-    </message>
-    <message>
-        <source>e.g. HK|Hong Kong</source>
-        <translation>مثلاً HK|Hong Kong</translation>
-    </message>
-    <message>
-        <source>Remove profiles whose name matches this regex (any case).</source>
-        <translation>حذف نمایه‌هایی که نامشان با این عبارت باقاعده منطبق است (بدون حساسیت به بزرگی و کوچکی حروف).</translation>
-    </message>
-    <message>
-        <source>Remove matching</source>
-        <translation>حذف موارد منطبق</translation>
-    </message>
-    <message>
-        <source>e.g. expire|traffic</source>
-        <translation>مثلاً expire|traffic</translation>
-    </message>
-    <message>
-        <source>Remove every profile of the ticked protocols.</source>
-        <translation>حذف همهٔ نمایه‌های پروتکل‌های علامت‌خورده.</translation>
-    </message>
-    <message>
-        <source>Remove types</source>
-        <translation>حذف انواع</translation>
-    </message>
-    <message>
-        <source>Exit countries to keep, e.g. HK,JP, or to remove, e.g. !RU.</source>
-        <translation>کشورهای خروجی برای نگه داشتن (مثلاً HK,JP) یا حذف (مثلاً !RU).</translation>
-    </message>
-    <message>
-        <source>Countries</source>
-        <translation>کشورها</translation>
-    </message>
-    <message>
-        <source>e.g. HK,JP or !RU</source>
-        <translation>مثلاً HK,JP یا !RU</translation>
-    </message>
-    <message>
         <source>Remove profiles the core rejects.</source>
         <translation>پروفایل‌هایی را که هسته رد می‌کند حذف کن.</translation>
     </message>
@@ -1973,126 +2207,12 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>باید دست‌کم ۳۰ دقیقه باشد، یا 0 برای نگه داشتن پیش‌فرض.</translation>
     </message>
     <message>
-        <source>None</source>
-        <translation>هیچ‌کدام</translation>
-    </message>
-    <message>
-        <source>Keeps %1.</source>
-        <translation>%1 را نگه می‌دارد.</translation>
-    </message>
-    <message>
-        <source>Removes %1.</source>
-        <translation>%1 را حذف می‌کند.</translation>
-    </message>
-    <message numerus="yes">
-        <source>After each update, profiles whose exit country is unknown get an exit IP test, so the next update can test up to %n profile(s). On a large group this takes a while.</source>
-        <translation>
-            <numerusform>پس از هر به‌روزرسانی، برای نمایه‌هایی که کشور خروجی‌شان نامعلوم است تست IP خروجی انجام می‌شود، بنابراین به‌روزرسانی بعدی ممکن است تا %n نمایه را تست کند. در یک گروه بزرگ این کار مدتی طول می‌کشد.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>After each update, profiles whose exit country is unknown get an exit IP test. On a large subscription this takes a while.</source>
-        <translation>پس از هر به‌روزرسانی، برای نمایه‌هایی که کشور خروجی‌شان نامعلوم است تست IP خروجی انجام می‌شود. در یک اشتراک بزرگ این کار مدتی طول می‌کشد.</translation>
-    </message>
-    <message>
-        <source>Custom (JSON)</source>
-        <translation>سفارشی (JSON)</translation>
-    </message>
-    <message>
-        <source>AnyTLS</source>
-        <translation>AnyTLS</translation>
-    </message>
-    <message>
-        <source>DNSTT</source>
-        <translation>DNSTT</translation>
-    </message>
-    <message>
-        <source>HTTP</source>
-        <translation>HTTP</translation>
-    </message>
-    <message>
-        <source>Hysteria / Hysteria2</source>
-        <translation>Hysteria / Hysteria2</translation>
-    </message>
-    <message>
-        <source>MASQUE</source>
-        <translation>MASQUE</translation>
-    </message>
-    <message>
         <source>MASQUE IP</source>
         <translation>MASQUE IP</translation>
     </message>
     <message>
         <source>IKEv2</source>
         <translation>IKEv2</translation>
-    </message>
-    <message>
-        <source>MasterDNS</source>
-        <translation>MasterDNS</translation>
-    </message>
-    <message>
-        <source>Mieru</source>
-        <translation>Mieru</translation>
-    </message>
-    <message>
-        <source>NaiveProxy</source>
-        <translation>NaiveProxy</translation>
-    </message>
-    <message>
-        <source>OpenConnect</source>
-        <translation>OpenConnect</translation>
-    </message>
-    <message>
-        <source>OpenVPN</source>
-        <translation>OpenVPN</translation>
-    </message>
-    <message>
-        <source>SOCKS</source>
-        <translation>SOCKS</translation>
-    </message>
-    <message>
-        <source>SSH</source>
-        <translation>SSH</translation>
-    </message>
-    <message>
-        <source>ShadowTLS</source>
-        <translation>ShadowTLS</translation>
-    </message>
-    <message>
-        <source>Shadowsocks</source>
-        <translation>Shadowsocks</translation>
-    </message>
-    <message>
-        <source>Snell</source>
-        <translation>Snell</translation>
-    </message>
-    <message>
-        <source>TUIC</source>
-        <translation>TUIC</translation>
-    </message>
-    <message>
-        <source>Trojan</source>
-        <translation>Trojan</translation>
-    </message>
-    <message>
-        <source>TrustTunnel</source>
-        <translation>TrustTunnel</translation>
-    </message>
-    <message>
-        <source>VLESS</source>
-        <translation>VLESS</translation>
-    </message>
-    <message>
-        <source>VMess</source>
-        <translation>VMess</translation>
-    </message>
-    <message>
-        <source>WireGuard / AmneziaWG</source>
-        <translation>WireGuard / AmneziaWG</translation>
-    </message>
-    <message>
-        <source>Keep default</source>
-        <translation>نگه داری مقدار پیشفرض</translation>
     </message>
     <message>
         <source>Update</source>
@@ -2137,10 +2257,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
     <message>
         <source>Remove duplicate profiles</source>
         <translation>حذف پروفایل‌های تکراری</translation>
-    </message>
-    <message>
-        <source>Remove insecure profiles</source>
-        <translation>حذف نمایه‌های ناامن</translation>
     </message>
 </context>
 <context>
@@ -2576,14 +2692,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>سفارشی (%1 پیکربندی)</translation>
     </message>
     <message>
-        <source>Custom (Xray outbound)</source>
-        <translation>سفارشی (outbound مربوط به Xray)</translation>
-    </message>
-    <message>
-        <source>Custom (Xray config)</source>
-        <translation>سفارشی (کانفیگ Xray)</translation>
-    </message>
-    <message>
         <source>Multiplex</source>
         <translation>چندگانه‌سازی</translation>
     </message>
@@ -2632,14 +2740,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>هسته اضافی</translation>
     </message>
     <message>
-        <source>Set by %1.</source>
-        <translation>تنظیم‌شده توسط %1.</translation>
-    </message>
-    <message>
-        <source>Set by %1; the profile&apos;s own address is %2.</source>
-        <translation>تنظیم‌شده توسط %1؛ نشانی خود پروفایل %2 است.</translation>
-    </message>
-    <message>
         <source>This profile was deleted while you were editing it.</source>
         <translation>این نمایه در حین ویرایش شما حذف شد.</translation>
     </message>
@@ -2656,66 +2756,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>سرویس</translation>
     </message>
     <message>
-        <source>Finalmask</source>
-        <translation>Finalmask</translation>
-    </message>
-    <message>
-        <source>Custom</source>
-        <translation>سفارشی</translation>
-    </message>
-    <message>
-        <source>Configure</source>
-        <translation>پیکربندی</translation>
-    </message>
-    <message>
-        <source>Fragment</source>
-        <translation>Fragment</translation>
-    </message>
-    <message>
-        <source>Cipher Suites</source>
-        <translation>مجموعه‌های رمز</translation>
-    </message>
-    <message>
-        <source>Colon-separated TLS 1.2 cipher suites; only the &quot;unsafe&quot; fingerprint uses them.</source>
-        <translation>مجموعه‌های رمز TLS 1.2 با جداکنندهٔ دونقطه؛ فقط اثرانگشت «unsafe» از آن‌ها استفاده می‌کند.</translation>
-    </message>
-    <message>
-        <source>REALITY short ID, a single value.</source>
-        <translation>شناسهٔ کوتاه REALITY، یک مقدار واحد.</translation>
-    </message>
-    <message>
-        <source>Pinned Cert SHA256</source>
-        <translation>SHA256 گواهی پین‌شده</translation>
-    </message>
-    <message>
-        <source>pinnedPeerCertSha256: hex SHA-256 of the peer certificate, comma-separated.</source>
-        <translation>pinnedPeerCertSha256: SHA-256 گواهی طرف مقابل به صورت هگز، با جداکنندهٔ کاما.</translation>
-    </message>
-    <message>
-        <source>Verify Cert Name</source>
-        <translation>تأیید نام گواهی</translation>
-    </message>
-    <message>
-        <source>verifyPeerCertByName: verify the certificate against this name, not the SNI.</source>
-        <translation>verifyPeerCertByName: گواهی را با این نام بررسی کن، نه با SNI.</translation>
-    </message>
-    <message>
-        <source>ECH Config List</source>
-        <translation>فهرست پیکربندی ECH</translation>
-    </message>
-    <message>
-        <source>echConfigList: base64 ECHConfigList, or domain+https://dns/dns-query.</source>
-        <translation>echConfigList: ECHConfigList به صورت base64، یا domain+https://dns/dns-query.</translation>
-    </message>
-    <message>
-        <source>cipherSuites: colon-separated TLS 1.2 suites; needs the &quot;unsafe&quot; fingerprint.</source>
-        <translation>cipherSuites: مجموعه‌های TLS 1.2 با جداکنندهٔ دونقطه؛ به اثرانگشت «unsafe» نیاز دارد.</translation>
-    </message>
-    <message>
-        <source>Multi mode</source>
-        <translation>حالت چندگانه</translation>
-    </message>
-    <message>
         <source>Folder</source>
         <translation>پوشه</translation>
     </message>
@@ -2730,34 +2770,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
     <message>
         <source>Refresh Token</source>
         <translation>توکن تازه‌سازی</translation>
-    </message>
-    <message>
-        <source>Endpoint</source>
-        <translation>نقطهٔ پایانی</translation>
-    </message>
-    <message>
-        <source>Region</source>
-        <translation>منطقه</translation>
-    </message>
-    <message>
-        <source>Bucket</source>
-        <translation>Bucket</translation>
-    </message>
-    <message>
-        <source>Path-style addressing</source>
-        <translation>آدرس‌دهی به سبک مسیر</translation>
-    </message>
-    <message>
-        <source>Access Key ID</source>
-        <translation>شناسهٔ کلید دسترسی</translation>
-    </message>
-    <message>
-        <source>Secret Access Key</source>
-        <translation>کلید دسترسی محرمانه</translation>
-    </message>
-    <message>
-        <source>Session Token</source>
-        <translation>توکن نشست</translation>
     </message>
     <message>
         <source>Secrets</source>
@@ -2812,10 +2824,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>شناسهٔ پوشهٔ Google Drive</translation>
     </message>
     <message>
-        <source>Key prefix in the bucket</source>
-        <translation>پیشوند کلید در bucket</translation>
-    </message>
-    <message>
         <source>A directory path</source>
         <translation>مسیر یک پوشه</translation>
     </message>
@@ -2824,48 +2832,12 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>شناسهٔ کلاینت OAuth برای Google Drive.</translation>
     </message>
     <message>
-        <source>Where both ends exchange the stream: google-drive uses a Google Drive folder, s3 a bucket of any S3-compatible storage, template any HTTP storage API described by Template, local a folder on this machine.</source>
-        <translation>محل تبادل جریان بین دو سر: google-drive از یک پوشهٔ Google Drive، s3 از bucket هر فضای ذخیره‌سازی سازگار با S3، template از هر API ذخیره‌سازی HTTP که با Template توصیف شود، و local از یک پوشه روی همین دستگاه استفاده می‌کند.</translation>
-    </message>
-    <message>
-        <source>google-drive: the folder ID. s3: the key prefix inside the bucket. local: a directory path. template: read as {folder}.</source>
-        <translation>google-drive: شناسهٔ پوشه. s3: پیشوند کلید داخل bucket. local: مسیر یک پوشه. template: به صورت {folder} خوانده می‌شود.</translation>
-    </message>
-    <message>
         <source>The Google Drive OAuth client secret.</source>
         <translation>رمز کلاینت OAuth برای Google Drive.</translation>
     </message>
     <message>
         <source>The OAuth refresh token for the Google account that owns the folder.</source>
         <translation>توکن تازه‌سازی OAuth برای حساب Google که مالک پوشه است.</translation>
-    </message>
-    <message>
-        <source>The S3 API URL, such as https://s3.us-east-1.amazonaws.com or a MinIO or R2 endpoint.</source>
-        <translation>نشانی API مربوط به S3، مانند https://s3.us-east-1.amazonaws.com یا نقطهٔ پایانی MinIO یا R2.</translation>
-    </message>
-    <message>
-        <source>The region requests are signed for. Default: us-east-1.</source>
-        <translation>منطقه‌ای که درخواست‌ها برای آن امضا می‌شوند. پیش‌فرض: us-east-1.</translation>
-    </message>
-    <message>
-        <source>The bucket both ends share.</source>
-        <translation>bucketی که هر دو سر مشترکاً استفاده می‌کنند.</translation>
-    </message>
-    <message>
-        <source>Puts the bucket in the URL path. When off, the bucket becomes part of the endpoint&apos;s host name, which needs a DNS endpoint and a DNS-compatible bucket name. Default: on.</source>
-        <translation>bucket را در مسیر URL می‌گذارد. وقتی خاموش باشد، bucket بخشی از نام میزبان نقطهٔ پایانی می‌شود که به نقطهٔ پایانی DNS و نام bucket سازگار با DNS نیاز دارد. پیش‌فرض: روشن.</translation>
-    </message>
-    <message>
-        <source>The S3 access key ID.</source>
-        <translation>شناسهٔ کلید دسترسی S3.</translation>
-    </message>
-    <message>
-        <source>The S3 secret access key.</source>
-        <translation>کلید دسترسی محرمانهٔ S3.</translation>
-    </message>
-    <message>
-        <source>Optional: the session token of temporary credentials.</source>
-        <translation>اختیاری: توکن نشست اعتبارنامه‌های موقت.</translation>
     </message>
     <message>
         <source>Values the template reads as {secret0}, {secret1}, …, separated by commas.</source>
@@ -2996,32 +2968,12 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>%1: %2</translation>
     </message>
     <message>
-        <source>XHTTP mode; auto picks packet-up, or stream-one with REALITY.</source>
-        <translation>حالت XHTTP؛ حالت خودکار packet-up را انتخاب می‌کند، یا stream-one همراه با REALITY.</translation>
-    </message>
-    <message>
         <source>Extra</source>
         <translation>تنظیمات اضافی (Extra)</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>دست‌دهی</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>دست‌دهی + رکوردها</translation>
-    </message>
-    <message>
-        <source>Handshake splits the ClientHello into TCP segments, Records into TLS records. Keep default: Preset Settings.</source>
-        <translation>«دست‌دهی» پیام ClientHello را به قطعه‌های TCP و «رکوردها» آن را به رکوردهای TLS تقسیم می‌کند. «نگه داری مقدار پیشفرض»: مطابق تنظیمات از پیش‌تعیین‌شده.</translation>
-    </message>
-    <message>
         <source>No extra settings are set. Available keys:</source>
         <translation>هیچ تنظیم اضافه‌ای مشخص نشده است. کلیدهای موجود:</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>رکوردها</translation>
     </message>
     <message>
         <source>XHTTP extra settings as JSON: padding, upload tuning, session keys, xmux and downloadSettings.</source>
@@ -3038,6 +2990,158 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
     <message>
         <source>allowInsecure: skip the certificate check; a pinned certificate or name still applies.</source>
         <translation>allowInsecure: از بررسی گواهی صرف‌نظر می‌کند؛ گواهی پین‌شده یا نام همچنان اعمال می‌شود.</translation>
+    </message>
+    <message>
+        <source>How to split the ClientHello; Disorder needs a direct connection.</source>
+        <translation>نحوهٔ تقسیم ClientHello؛ «خارج از ترتیب» به اتصال مستقیم نیاز دارد.</translation>
+    </message>
+    <message>
+        <source>Custom (Xray outbound)</source>
+        <translation>سفارشی (outbound مربوط به Xray)</translation>
+    </message>
+    <message>
+        <source>Custom (Xray config)</source>
+        <translation>سفارشی (کانفیگ Xray)</translation>
+    </message>
+    <message>
+        <source>Set by %1.</source>
+        <translation>تنظیم‌شده توسط %1.</translation>
+    </message>
+    <message>
+        <source>Set by %1; the profile&apos;s own address is %2.</source>
+        <translation>تنظیم‌شده توسط %1؛ نشانی خود پروفایل %2 است.</translation>
+    </message>
+    <message>
+        <source>Finalmask</source>
+        <translation>Finalmask</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>سفارشی</translation>
+    </message>
+    <message>
+        <source>Configure</source>
+        <translation>پیکربندی</translation>
+    </message>
+    <message>
+        <source>Fragment</source>
+        <translation>Fragment</translation>
+    </message>
+    <message>
+        <source>Cipher Suites</source>
+        <translation>مجموعه‌های رمز</translation>
+    </message>
+    <message>
+        <source>Colon-separated TLS 1.2 cipher suites; only the &quot;unsafe&quot; fingerprint uses them.</source>
+        <translation>مجموعه‌های رمز TLS 1.2 با جداکنندهٔ دونقطه؛ فقط اثرانگشت «unsafe» از آن‌ها استفاده می‌کند.</translation>
+    </message>
+    <message>
+        <source>REALITY short ID, a single value.</source>
+        <translation>شناسهٔ کوتاه REALITY، یک مقدار واحد.</translation>
+    </message>
+    <message>
+        <source>Pinned Cert SHA256</source>
+        <translation>SHA256 گواهی پین‌شده</translation>
+    </message>
+    <message>
+        <source>pinnedPeerCertSha256: hex SHA-256 of the peer certificate, comma-separated.</source>
+        <translation>pinnedPeerCertSha256: SHA-256 گواهی طرف مقابل به صورت هگز، با جداکنندهٔ کاما.</translation>
+    </message>
+    <message>
+        <source>Verify Cert Name</source>
+        <translation>تأیید نام گواهی</translation>
+    </message>
+    <message>
+        <source>verifyPeerCertByName: verify the certificate against this name, not the SNI.</source>
+        <translation>verifyPeerCertByName: گواهی را با این نام بررسی کن، نه با SNI.</translation>
+    </message>
+    <message>
+        <source>ECH Config List</source>
+        <translation>فهرست پیکربندی ECH</translation>
+    </message>
+    <message>
+        <source>echConfigList: base64 ECHConfigList, or domain+https://dns/dns-query.</source>
+        <translation>echConfigList: ECHConfigList به صورت base64، یا domain+https://dns/dns-query.</translation>
+    </message>
+    <message>
+        <source>cipherSuites: colon-separated TLS 1.2 suites; needs the &quot;unsafe&quot; fingerprint.</source>
+        <translation>cipherSuites: مجموعه‌های TLS 1.2 با جداکنندهٔ دونقطه؛ به اثرانگشت «unsafe» نیاز دارد.</translation>
+    </message>
+    <message>
+        <source>Multi mode</source>
+        <translation>حالت چندگانه</translation>
+    </message>
+    <message>
+        <source>Endpoint</source>
+        <translation>نقطهٔ پایانی</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>منطقه</translation>
+    </message>
+    <message>
+        <source>Bucket</source>
+        <translation>Bucket</translation>
+    </message>
+    <message>
+        <source>Path-style addressing</source>
+        <translation>آدرس‌دهی به سبک مسیر</translation>
+    </message>
+    <message>
+        <source>Access Key ID</source>
+        <translation>شناسهٔ کلید دسترسی</translation>
+    </message>
+    <message>
+        <source>Secret Access Key</source>
+        <translation>کلید دسترسی محرمانه</translation>
+    </message>
+    <message>
+        <source>Session Token</source>
+        <translation>توکن نشست</translation>
+    </message>
+    <message>
+        <source>Key prefix in the bucket</source>
+        <translation>پیشوند کلید در bucket</translation>
+    </message>
+    <message>
+        <source>Where both ends exchange the stream: google-drive uses a Google Drive folder, s3 a bucket of any S3-compatible storage, template any HTTP storage API described by Template, local a folder on this machine.</source>
+        <translation>محل تبادل جریان بین دو سر: google-drive از یک پوشهٔ Google Drive، s3 از bucket هر فضای ذخیره‌سازی سازگار با S3، template از هر API ذخیره‌سازی HTTP که با Template توصیف شود، و local از یک پوشه روی همین دستگاه استفاده می‌کند.</translation>
+    </message>
+    <message>
+        <source>google-drive: the folder ID. s3: the key prefix inside the bucket. local: a directory path. template: read as {folder}.</source>
+        <translation>google-drive: شناسهٔ پوشه. s3: پیشوند کلید داخل bucket. local: مسیر یک پوشه. template: به صورت {folder} خوانده می‌شود.</translation>
+    </message>
+    <message>
+        <source>The S3 API URL, such as https://s3.us-east-1.amazonaws.com or a MinIO or R2 endpoint.</source>
+        <translation>نشانی API مربوط به S3، مانند https://s3.us-east-1.amazonaws.com یا نقطهٔ پایانی MinIO یا R2.</translation>
+    </message>
+    <message>
+        <source>The region requests are signed for. Default: us-east-1.</source>
+        <translation>منطقه‌ای که درخواست‌ها برای آن امضا می‌شوند. پیش‌فرض: us-east-1.</translation>
+    </message>
+    <message>
+        <source>The bucket both ends share.</source>
+        <translation>bucketی که هر دو سر مشترکاً استفاده می‌کنند.</translation>
+    </message>
+    <message>
+        <source>Puts the bucket in the URL path. When off, the bucket becomes part of the endpoint&apos;s host name, which needs a DNS endpoint and a DNS-compatible bucket name. Default: on.</source>
+        <translation>bucket را در مسیر URL می‌گذارد. وقتی خاموش باشد، bucket بخشی از نام میزبان نقطهٔ پایانی می‌شود که به نقطهٔ پایانی DNS و نام bucket سازگار با DNS نیاز دارد. پیش‌فرض: روشن.</translation>
+    </message>
+    <message>
+        <source>The S3 access key ID.</source>
+        <translation>شناسهٔ کلید دسترسی S3.</translation>
+    </message>
+    <message>
+        <source>The S3 secret access key.</source>
+        <translation>کلید دسترسی محرمانهٔ S3.</translation>
+    </message>
+    <message>
+        <source>Optional: the session token of temporary credentials.</source>
+        <translation>اختیاری: توکن نشست اعتبارنامه‌های موقت.</translation>
+    </message>
+    <message>
+        <source>XHTTP mode; auto picks packet-up, or stream-one with REALITY.</source>
+        <translation>حالت XHTTP؛ حالت خودکار packet-up را انتخاب می‌کند، یا stream-one همراه با REALITY.</translation>
     </message>
     <message>
         <source>The short ID has no effect without a Reality public key, so Reality stays off.</source>
@@ -3082,6 +3186,10 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
     <message>
         <source>Curves</source>
         <translation>منحنی‌ها</translation>
+    </message>
+    <message>
+        <source>Handshake</source>
+        <translation>دست‌دهی</translation>
     </message>
 </context>
 <context>
@@ -3162,20 +3270,12 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>کلید میانبر</translation>
     </message>
     <message>
-        <source>Open Routing Settings</source>
-        <translation>باز کردن تنظیمات مسیریابی</translation>
+        <source>Open Network Settings</source>
+        <translation>باز کردن تنظیمات شبکه</translation>
     </message>
     <message>
         <source>Manage groups</source>
         <translation>مدیریت گروه‌ها</translation>
-    </message>
-    <message>
-        <source>Integration Settings</source>
-        <translation>تنظیمات یکپارچه‌سازی</translation>
-    </message>
-    <message>
-        <source>Global Hotkeys</source>
-        <translation>میان‌برهای سراسری</translation>
     </message>
     <message>
         <source>Trigger main window</source>
@@ -3190,16 +3290,84 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>تغییر وضعیت پروکسی سیستم</translation>
     </message>
     <message>
+        <source>Shortcuts</source>
+        <translation>میانبرها</translation>
+    </message>
+    <message>
+        <source>Allow management from the local network</source>
+        <translation>اجازهٔ مدیریت از شبکهٔ محلی</translation>
+    </message>
+    <message>
+        <source>Let local devices import, delete, change settings, back up and restore.</source>
+        <translation>به دستگاه‌های شبکهٔ محلی اجازه می‌دهد وارد کنند، حذف کنند، تنظیمات را تغییر دهند، پشتیبان بگیرند و بازیابی کنند.</translation>
+    </message>
+    <message>
+        <source>Core APIs</source>
+        <translation>API هسته</translation>
+    </message>
+    <message>
+        <source>Listen Address</source>
+        <translation>آدرس درحال شنود</translation>
+    </message>
+    <message>
+        <source>Listen Port</source>
+        <translation>پورت شنود</translation>
+    </message>
+    <message>
+        <source>127.0.0.1 (default)</source>
+        <translation>127.0.0.1 (پیش‌فرض)</translation>
+    </message>
+    <message>
+        <source>Clash API</source>
+        <translation>Clash API</translation>
+    </message>
+    <message>
+        <source>DNS server</source>
+        <translation>سرور DNS</translation>
+    </message>
+    <message>
+        <source>Loopback only. Leave the port empty to keep the web dashboard off.</source>
+        <translation>فقط loopback. برای خاموش ماندن داشبورد وب، پورت را خالی بگذارید.</translation>
+    </message>
+    <message>
+        <source>Mixed inbound</source>
+        <translation>ورودی Mixed</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by: %2. Choose a different port.</source>
+        <translation>پورت %1 از قبل در اختیار %2 است. پورت دیگری انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>Regenerate secret</source>
+        <translation>ساخت دوبارهٔ کلید مخفی</translation>
+    </message>
+    <message>
+        <source>Secret</source>
+        <translation>کلید مخفی</translation>
+    </message>
+    <message>
+        <source>sing-box API</source>
+        <translation>API sing-box</translation>
+    </message>
+    <message>
+        <source>sing-box API / Dashboard</source>
+        <translation>API sing-box / داشبورد</translation>
+    </message>
+    <message>
+        <source>Integration Settings</source>
+        <translation>تنظیمات یکپارچه‌سازی</translation>
+    </message>
+    <message>
+        <source>Global Hotkeys</source>
+        <translation>میان‌برهای سراسری</translation>
+    </message>
+    <message>
         <source>Start/Stop Profile</source>
         <translation>شروع/توقف پروفایل</translation>
     </message>
     <message>
         <source>Toggle Tun mode</source>
         <translation>تغییر حالت Tun</translation>
-    </message>
-    <message>
-        <source>Shortcuts</source>
-        <translation>میانبرها</translation>
     </message>
     <message>
         <source>Devices on your network can control RebConnect with this key. Your firewall may ask to allow RebConnect.</source>
@@ -3228,14 +3396,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
     <message>
         <source>Any address, or e.g. 192.168.1.0/24, 10.0.0.5</source>
         <translation>هر نشانی، یا مثلاً 192.168.1.0/24، 10.0.0.5</translation>
-    </message>
-    <message>
-        <source>Allow management from the local network</source>
-        <translation>اجازهٔ مدیریت از شبکهٔ محلی</translation>
-    </message>
-    <message>
-        <source>Let local devices import, delete, change settings, back up and restore.</source>
-        <translation>به دستگاه‌های شبکهٔ محلی اجازه می‌دهد وارد کنند، حذف کنند، تنظیمات را تغییر دهند، پشتیبان بگیرند و بازیابی کنند.</translation>
     </message>
     <message>
         <source>RebConnect API</source>
@@ -3268,34 +3428,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
     <message>
         <source>Status</source>
         <translation>وضعیت</translation>
-    </message>
-    <message>
-        <source>Core APIs</source>
-        <translation>API هسته</translation>
-    </message>
-    <message>
-        <source>Listen Address</source>
-        <translation>آدرس درحال شنود</translation>
-    </message>
-    <message>
-        <source>Listen Port</source>
-        <translation>پورت شنود</translation>
-    </message>
-    <message>
-        <source>127.0.0.1 (default)</source>
-        <translation>127.0.0.1 (پیش‌فرض)</translation>
-    </message>
-    <message>
-        <source>Clash API</source>
-        <translation>Clash API</translation>
-    </message>
-    <message>
-        <source>DNS server</source>
-        <translation>سرور DNS</translation>
-    </message>
-    <message>
-        <source>Loopback only. Leave the port empty to keep the web dashboard off.</source>
-        <translation>فقط loopback. برای خاموش ماندن داشبورد وب، پورت را خالی بگذارید.</translation>
     </message>
     <message>
         <source>Global hotkeys can only be a single key combination.</source>
@@ -3334,32 +3466,8 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>اسکریپت‌هایی که از کلید فعلی استفاده می‌کنند از کار می‌افتند.</translation>
     </message>
     <message>
-        <source>Mixed inbound</source>
-        <translation>ورودی Mixed</translation>
-    </message>
-    <message>
-        <source>Port %1 is already used by: %2. Choose a different port.</source>
-        <translation>پورت %1 از قبل در اختیار %2 است. پورت دیگری انتخاب کنید.</translation>
-    </message>
-    <message>
         <source>These global hotkeys could not be registered:</source>
         <translation>این میان‌برهای سراسری ثبت نشدند:</translation>
-    </message>
-    <message>
-        <source>Regenerate secret</source>
-        <translation>ساخت دوبارهٔ کلید مخفی</translation>
-    </message>
-    <message>
-        <source>Secret</source>
-        <translation>کلید مخفی</translation>
-    </message>
-    <message>
-        <source>sing-box API</source>
-        <translation>API sing-box</translation>
-    </message>
-    <message>
-        <source>sing-box API / Dashboard</source>
-        <translation>API sing-box / داشبورد</translation>
     </message>
 </context>
 <context>
@@ -3536,16 +3644,16 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>به روز رسانی تمام اشتراک ها</translation>
     </message>
     <message>
-        <source>Groups</source>
-        <translation>گروه‌ها</translation>
-    </message>
-    <message>
         <source>Confirmation</source>
         <translation>تاییدیه</translation>
     </message>
     <message>
         <source>Update all subscriptions?</source>
         <translation>آیا همه اشتراک ها بروزرسانی شوند؟</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>گروه‌ها</translation>
     </message>
 </context>
 <context>
@@ -3579,6 +3687,228 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>سرور دی‌ان‌اس پیش‌فرض</translation>
     </message>
     <message>
+        <source>auto: direct for a profile that proxies only listed sites, otherwise remote.</source>
+        <translation>auto: برای نمایه‌ای که فقط سایت‌های فهرست‌شده را از پروکسی می‌فرستد direct، وگرنه remote.</translation>
+    </message>
+    <message>
+        <source>Routing Profiles</source>
+        <translation>نمایه‌های مسیریابی</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>جدید</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>از بین بردن</translation>
+    </message>
+    <message>
+        <source>Enable FakeIP</source>
+        <translation>فعال کردن IP جعلی</translation>
+    </message>
+    <message>
+        <source>Enable</source>
+        <translation>فعال کردن</translation>
+    </message>
+    <message>
+        <source>Clone</source>
+        <translation>همزادسازی</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>استخراج</translation>
+    </message>
+    <message>
+        <source>Invalid state</source>
+        <translation>وضعیت نامعتبر</translation>
+    </message>
+    <message>
+        <source>The list of routing profiles is empty, this should be an unreachable state, crashes may occur now</source>
+        <translation>فهرست نمایه‌های مسیریابی خالی است، این وضعیت غیرقابل دسترس است و ممکن است خرابی رخ دهد</translation>
+    </message>
+    <message>
+        <source>Invalid settings</source>
+        <translation>تنظیمات نادرست</translation>
+    </message>
+    <message>
+        <source>Routing profile cannot be empty</source>
+        <translation>نمایه مسیریابی نمی‌تواند خالی باشد</translation>
+    </message>
+    <message>
+        <source>Invalid operation</source>
+        <translation>عملیات نادرست</translation>
+    </message>
+    <message>
+        <source>Routing Profiles cannot be empty, try adding another profile or editing this one</source>
+        <translation>نمایه‌های مسیریابی نمی‌توانند خالی باشند، یک نمایه دیگر اضافه کنید یا این یکی را ویرایش کنید</translation>
+    </message>
+    <message>
+        <source>Remote Rule-set Mirror</source>
+        <translation>آینهٔ قاعده‌مجموعهٔ راه‌دور</translation>
+    </message>
+    <message>
+        <source>GitHub</source>
+        <translation>GitHub</translation>
+    </message>
+    <message>
+        <source>jsDelivr(Cloudflare)</source>
+        <translation>jsDelivr(Cloudflare)</translation>
+    </message>
+    <message>
+        <source>jsDelivr(Gcore)</source>
+        <translation>jsDelivr(Gcore)</translation>
+    </message>
+    <message>
+        <source>jsDelivr(Quantil)</source>
+        <translation>jsDelivr(Quantil)</translation>
+    </message>
+    <message>
+        <source>jsDelivr(Fastly)</source>
+        <translation>jsDelivr(Fastly)</translation>
+    </message>
+    <message>
+        <source>jsDelivr(CDN)</source>
+        <translation>jsDelivr(CDN)</translation>
+    </message>
+    <message>
+        <source>Resolver for DNS server names</source>
+        <translation>ریزالور نام سرورهای DNS</translation>
+    </message>
+    <message>
+        <source>%1 (updated by subscription &quot;%2&quot;)</source>
+        <translation>%1 (به‌روزشده توسط اشتراک «%2»)</translation>
+    </message>
+    <message>
+        <source>Each update of &quot;%1&quot; overwrites this profile&apos;s rules.</source>
+        <translation>هر به‌روزرسانی «%1» قوانین این نمایه را بازنویسی می‌کند.</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>پیشرفته</translation>
+    </message>
+    <message>
+        <source>Advanced WARP Settings</source>
+        <translation>تنظیمات پیشرفتهٔ WARP</translation>
+    </message>
+    <message>
+        <source>Registration</source>
+        <translation>ثبت‌نام</translation>
+    </message>
+    <message>
+        <source>Applies only when registration connects directly, not through a running profile.</source>
+        <translation>فقط وقتی اعمال می‌شود که ثبت‌نام مستقیم وصل شود، نه از طریق نمایهٔ در حال اجرا.</translation>
+    </message>
+    <message>
+        <source>Fragment TLS</source>
+        <translation>قطعه‌بندی TLS</translation>
+    </message>
+    <message>
+        <source>Fallback delay</source>
+        <translation>تأخیر جایگزین</translation>
+    </message>
+    <message>
+        <source>Domain Strategy</source>
+        <translation>استراتژی دامنه</translation>
+    </message>
+    <message>
+        <source>Config</source>
+        <translation>پیکربندی</translation>
+    </message>
+    <message>
+        <source>Interval (minute, invalid if less than 30)</source>
+        <translation>فاصله (به دقیقا ، اگر کمتر از ۳۰ باشد نادرست است)</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>تفکیک نام</translation>
+    </message>
+    <message>
+        <source>Routing</source>
+        <translation>مسیریابی</translation>
+    </message>
+    <message>
+        <source>Network Settings</source>
+        <translation>تنظیمات شبکه</translation>
+    </message>
+    <message>
+        <source>Routing profiles auto update</source>
+        <translation>به‌روزرسانی خودکار نمایه‌های مسیریابی</translation>
+    </message>
+    <message>
+        <source>Servers</source>
+        <translation>سرورها</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>به‌روزرسانی‌ها</translation>
+    </message>
+    <message>
+        <source>WARP runs over the selected profile.</source>
+        <translation>WARP روی نمایهٔ انتخاب‌شده اجرا می‌شود.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Its endpoints will be added as %n new profile(s) to the group &quot;%1&quot;.</source>
+        <translation>
+            <numerusform>نقاط پایانی آن به‌صورت %n نمایهٔ جدید به گروه «%1» افزوده می‌شوند.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>One entry per line, hosts-file syntax:
+
+127.0.0.1 localhost
+10.0.0.5 nas.lan files.lan
+::1 localhost6
+
+A domain listed with only one address family is answered NXDOMAIN for the other, so the override cannot be bypassed.</source>
+        <translation>هر خط یک مورد، با قالب فایل hosts:
+
+127.0.0.1 localhost
+10.0.0.5 nas.lan files.lan
+::1 localhost6
+
+دامنه‌ای که فقط با یک نوع نشانی (IPv4 یا IPv6) آمده باشد، برای نوع دیگر پاسخ NXDOMAIN می‌گیرد تا این جایگزینی دور زده نشود.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>لغو کردن</translation>
+    </message>
+    <message>
+        <source>Disable IPv6 for FakeIP</source>
+        <translation>غیرفعال کردن IPv6 برای IP جعلی</translation>
+    </message>
+    <message>
+        <source>Enable DNS routing</source>
+        <translation>فعال کردن مسیریابی DNS</translation>
+    </message>
+    <message>
+        <source>Enable WARP</source>
+        <translation>فعال‌سازی WARP</translation>
+    </message>
+    <message>
+        <source>%1 in Advanced</source>
+        <translation>%1 در «پیشرفته»</translation>
+    </message>
+    <message>
+        <source>Keys, MASQUE options, registration domains and TLS fragmentation</source>
+        <translation>کلیدها، گزینه‌های MASQUE، دامنه‌های ثبت‌نام و قطعه‌بندی TLS</translation>
+    </message>
+    <message>
+        <source>IP Lists</source>
+        <translation>فهرست‌های IP</translation>
+    </message>
+    <message>
+        <source>Address and resolver lists that profiles, groups and DNS tunnels use.</source>
+        <translation>فهرست‌های نشانی و ریزالور که نمایه‌ها، گروه‌ها و تونل‌های DNS به کار می‌برند.</translation>
+    </message>
+    <message>
+        <source>Manage IP lists</source>
+        <translation>مدیریت فهرست‌های IP</translation>
+    </message>
+    <message>
         <source>Strategy for resolving the domains of servers and DNS servers.</source>
         <translation>راهبرد حل‌کردن دامنهٔ سرورها و سرورهای DNS.</translation>
     </message>
@@ -3595,24 +3925,8 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>راهبرد حل دامنه</translation>
     </message>
     <message>
-        <source>Routing Profiles</source>
-        <translation>نمایه‌های مسیریابی</translation>
-    </message>
-    <message>
-        <source>New</source>
-        <translation>جدید</translation>
-    </message>
-    <message>
         <source>Import</source>
         <translation>ورود</translation>
-    </message>
-    <message>
-        <source>Edit</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>از بین بردن</translation>
     </message>
     <message>
         <source>Update the selected remote routing profile, or all of them</source>
@@ -3655,10 +3969,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>پاسخ‌های از پیش تعریف‌شده</translation>
     </message>
     <message>
-        <source>Enable FakeIP</source>
-        <translation>فعال کردن IP جعلی</translation>
-    </message>
-    <message>
         <source>WireGuard, AmneziaWG (adds junk packets) or MASQUE (HTTP/3 or HTTP/2).</source>
         <translation>WireGuard، AmneziaWG (بسته‌های زائد اضافه می‌کند) یا MASQUE (HTTP/3 یا HTTP/2).</translation>
     </message>
@@ -3681,26 +3991,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
     <message>
         <source>Generate WARP config</source>
         <translation>ساخت کانفیگ WARP</translation>
-    </message>
-    <message>
-        <source>Enable</source>
-        <translation>فعال کردن</translation>
-    </message>
-    <message>
-        <source>Clone</source>
-        <translation>همزادسازی</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation>استخراج</translation>
-    </message>
-    <message>
-        <source>Invalid state</source>
-        <translation>وضعیت نامعتبر</translation>
-    </message>
-    <message>
-        <source>The list of routing profiles is empty, this should be an unreachable state, crashes may occur now</source>
-        <translation>فهرست نمایه‌های مسیریابی خالی است، این وضعیت غیرقابل دسترس است و ممکن است خرابی رخ دهد</translation>
     </message>
     <message>
         <source>Put an IPv6 address in brackets, for example [2606:4700::1].</source>
@@ -3733,14 +4023,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
     <message>
         <source>Success!</source>
         <translation>موفق!</translation>
-    </message>
-    <message>
-        <source>Invalid settings</source>
-        <translation>تنظیمات نادرست</translation>
-    </message>
-    <message>
-        <source>Routing profile cannot be empty</source>
-        <translation>نمایه مسیریابی نمی‌تواند خالی باشد</translation>
     </message>
     <message>
         <source>Structured profile</source>
@@ -3819,74 +4101,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
     <message>
         <source>Imported with warnings</source>
         <translation>با هشدار وارد شد</translation>
-    </message>
-    <message>
-        <source>Invalid operation</source>
-        <translation>عملیات نادرست</translation>
-    </message>
-    <message>
-        <source>Routing Profiles cannot be empty, try adding another profile or editing this one</source>
-        <translation>نمایه‌های مسیریابی نمی‌توانند خالی باشند، یک نمایه دیگر اضافه کنید یا این یکی را ویرایش کنید</translation>
-    </message>
-    <message>
-        <source>Remote Rule-set Mirror</source>
-        <translation>آینهٔ قاعده‌مجموعهٔ راه‌دور</translation>
-    </message>
-    <message>
-        <source>GitHub</source>
-        <translation>GitHub</translation>
-    </message>
-    <message>
-        <source>jsDelivr(Cloudflare)</source>
-        <translation>jsDelivr(Cloudflare)</translation>
-    </message>
-    <message>
-        <source>jsDelivr(Gcore)</source>
-        <translation>jsDelivr(Gcore)</translation>
-    </message>
-    <message>
-        <source>jsDelivr(Quantil)</source>
-        <translation>jsDelivr(Quantil)</translation>
-    </message>
-    <message>
-        <source>jsDelivr(Fastly)</source>
-        <translation>jsDelivr(Fastly)</translation>
-    </message>
-    <message>
-        <source>jsDelivr(CDN)</source>
-        <translation>jsDelivr(CDN)</translation>
-    </message>
-    <message>
-        <source>Resolver for DNS server names</source>
-        <translation>ریزالور نام سرورهای DNS</translation>
-    </message>
-    <message>
-        <source>%1 (updated by subscription &quot;%2&quot;)</source>
-        <translation>%1 (به‌روزشده توسط اشتراک «%2»)</translation>
-    </message>
-    <message>
-        <source>Each update of &quot;%1&quot; overwrites this profile&apos;s rules.</source>
-        <translation>هر به‌روزرسانی «%1» قوانین این نمایه را بازنویسی می‌کند.</translation>
-    </message>
-    <message>
-        <source>Advanced</source>
-        <translation>پیشرفته</translation>
-    </message>
-    <message>
-        <source>Advanced WARP Settings</source>
-        <translation>تنظیمات پیشرفتهٔ WARP</translation>
-    </message>
-    <message>
-        <source>Registration</source>
-        <translation>ثبت‌نام</translation>
-    </message>
-    <message>
-        <source>Applies only when registration connects directly, not through a running profile.</source>
-        <translation>فقط وقتی اعمال می‌شود که ثبت‌نام مستقیم وصل شود، نه از طریق نمایهٔ در حال اجرا.</translation>
-    </message>
-    <message>
-        <source>Fragment TLS</source>
-        <translation>قطعه‌بندی TLS</translation>
     </message>
     <message>
         <source>It uses its own DNS servers: remote %1, direct %2.</source>
@@ -4041,10 +4255,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>خاموش</translation>
     </message>
     <message>
-        <source>Fallback delay</source>
-        <translation>تأخیر جایگزین</translation>
-    </message>
-    <message>
         <source>Paste a RebConnect route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
         <translation>یک پیوند مسیر RebConnect، یک پیوند remoteRoute، یک blob به صورت base64 یا یک آرایهٔ JSON از قاعده‌ها را بچسبانید</translation>
     </message>
@@ -4107,38 +4317,6 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
 %3</translation>
     </message>
     <message>
-        <source>Domain Strategy</source>
-        <translation>استراتژی دامنه</translation>
-    </message>
-    <message>
-        <source>Exit</source>
-        <translation>خروجی</translation>
-    </message>
-    <message>
-        <source>Exit through</source>
-        <translation>خروج از طریق</translation>
-    </message>
-    <message>
-        <source>Interval (minute, invalid if less than 30)</source>
-        <translation>فاصله (به دقیقا ، اگر کمتر از ۳۰ باشد نادرست است)</translation>
-    </message>
-    <message>
-        <source>Resolution</source>
-        <translation>تفکیک نام</translation>
-    </message>
-    <message>
-        <source>Routing</source>
-        <translation>مسیریابی</translation>
-    </message>
-    <message>
-        <source>Routing Settings</source>
-        <translation>تنظیمات مسیریابی</translation>
-    </message>
-    <message>
-        <source>Routing profiles auto update</source>
-        <translation>به‌روزرسانی خودکار نمایه‌های مسیریابی</translation>
-    </message>
-    <message>
         <source>Hand out no fake IPv6 addresses; AAAA queries are answered empty.</source>
         <translation>هیچ نشانی IPv6 جعلی نده؛ به پرسش‌های AAAA پاسخ خالی داده می‌شود.</translation>
     </message>
@@ -4159,102 +4337,44 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
         <translation>ویرایش شیء DNS</translation>
     </message>
     <message>
-        <source>Selected profile</source>
-        <translation>نمایهٔ انتخاب‌شده</translation>
-    </message>
-    <message>
-        <source>Servers</source>
-        <translation>سرورها</translation>
-    </message>
-    <message>
-        <source>Traffic leaves through the profile you started.</source>
-        <translation>ترافیک از نمایه‌ای که اجرا کرده‌اید خارج می‌شود.</translation>
-    </message>
-    <message>
-        <source>Updates</source>
-        <translation>به‌روزرسانی‌ها</translation>
-    </message>
-    <message>
         <source>Send traffic out through WARP, for services that block other VPNs.</source>
         <translation>ترافیک را از طریق WARP بفرست، برای سرویس‌هایی که VPNهای دیگر را مسدود می‌کنند.</translation>
     </message>
     <message>
-        <source>WARP runs over the selected profile.</source>
-        <translation>WARP روی نمایهٔ انتخاب‌شده اجرا می‌شود.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Its endpoints will be added as %n new profile(s) to the group &quot;%1&quot;.</source>
-        <translation>
-            <numerusform>نقاط پایانی آن به‌صورت %n نمایهٔ جدید به گروه «%1» افزوده می‌شوند.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>One entry per line, hosts-file syntax:
-
-127.0.0.1 localhost
-10.0.0.5 nas.lan files.lan
-::1 localhost6
-
-A domain listed with only one address family is answered NXDOMAIN for the other, so the override cannot be bypassed.</source>
-        <translation>هر خط یک مورد، با قالب فایل hosts:
-
-127.0.0.1 localhost
-10.0.0.5 nas.lan files.lan
-::1 localhost6
-
-دامنه‌ای که فقط با یک نوع نشانی (IPv4 یا IPv6) آمده باشد، برای نوع دیگر پاسخ NXDOMAIN می‌گیرد تا این جایگزینی دور زده نشود.</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>لغو کردن</translation>
-    </message>
-    <message>
-        <source>Disable IPv6 for FakeIP</source>
-        <translation>غیرفعال کردن IPv6 برای IP جعلی</translation>
-    </message>
-    <message>
-        <source>Enable DNS routing</source>
-        <translation>فعال کردن مسیریابی DNS</translation>
-    </message>
-    <message>
-        <source>Exit Through</source>
+        <source>Exit through</source>
         <translation>خروج از طریق</translation>
     </message>
     <message>
-        <source>%1 in Advanced</source>
-        <translation>%1 در «پیشرفته»</translation>
+        <source>Selected profile</source>
+        <translation>نمایهٔ انتخاب‌شده</translation>
     </message>
     <message>
         <source>Handshake</source>
         <translation>دست‌دهی</translation>
     </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>دست‌دهی + رکوردها</translation>
-    </message>
-    <message>
-        <source>Keys, MASQUE options, registration domains and TLS fragmentation</source>
-        <translation>کلیدها، گزینه‌های MASQUE، دامنه‌های ثبت‌نام و قطعه‌بندی TLS</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>رکوردها</translation>
-    </message>
-    <message>
-        <source>IP Lists</source>
-        <translation>فهرست‌های IP</translation>
-    </message>
-    <message>
-        <source>Address and resolver lists that profiles, groups and DNS tunnels use.</source>
-        <translation>فهرست‌های نشانی و ریزالور که نمایه‌ها، گروه‌ها و تونل‌های DNS به کار می‌برند.</translation>
-    </message>
-    <message>
-        <source>Manage IP lists</source>
-        <translation>مدیریت فهرست‌های IP</translation>
-    </message>
 </context>
 <context>
     <name>DialogOtpManager</name>
+    <message>
+        <source>All as JSON file</source>
+        <translation>همه به‌صورت فایل JSON</translation>
+    </message>
+    <message>
+        <source>Add manually</source>
+        <translation>افزودن دستی</translation>
+    </message>
+    <message>
+        <source>From link or text</source>
+        <translation>از پیوند یا متن</translation>
+    </message>
+    <message>
+        <source>From QR image file</source>
+        <translation>از فایل تصویر QR</translation>
+    </message>
+    <message>
+        <source>Scan QR code</source>
+        <translation>اسکن کد QR</translation>
+    </message>
     <message>
         <source>Unnamed secret</source>
         <translation>راز بی‌نام</translation>
@@ -4308,28 +4428,12 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>همه به صورت پیوند otpauth-migration:// و QR</translation>
     </message>
     <message>
-        <source>All as JSON file</source>
-        <translation>همه به‌صورت فایل JSON</translation>
-    </message>
-    <message>
-        <source>Add manually</source>
-        <translation>افزودن دستی</translation>
-    </message>
-    <message>
-        <source>From link or text</source>
-        <translation>از پیوند یا متن</translation>
-    </message>
-    <message>
         <source>Paste otpauth:// links, an otpauth-migration:// link, a JSON export, or just a base32 secret.</source>
         <translation>پیوندهای otpauth://، یک پیوند otpauth-migration://، یک خروجی JSON یا فقط یک راز base32 را بچسبانید.</translation>
     </message>
     <message>
         <source>From clipboard</source>
         <translation>از کلیپ‌بورد</translation>
-    </message>
-    <message>
-        <source>From QR image file</source>
-        <translation>از فایل تصویر QR</translation>
     </message>
     <message>
         <source>Unable to capture screen</source>
@@ -4417,21 +4521,9 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <source>Import</source>
         <translation>ورود</translation>
     </message>
-    <message>
-        <source>Scan QR code</source>
-        <translation>اسکن کد QR</translation>
-    </message>
 </context>
 <context>
     <name>DialogPresetSettings</name>
-    <message>
-        <source>Preset Settings</source>
-        <translation>تنظیمات از پیش تعیین‌شده</translation>
-    </message>
-    <message>
-        <source>Multiplex</source>
-        <translation>Multiplex</translation>
-    </message>
     <message>
         <source>Default on</source>
         <translation>به صورت پیشفرض فعال</translation>
@@ -4439,6 +4531,26 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Not applied to XHTTP, which pools connections itself.</source>
         <translation>برای XHTTP اعمال نمی‌شود، چون خودش اتصال‌ها را تجمیع می‌کند.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>How Segment splits: built-in (sing-box) or custom (Hiddify).</source>
+        <translation>نحوهٔ تقسیم «قطعه»: built-in (sing-box) یا custom (Hiddify).</translation>
+    </message>
+    <message>
+        <source>Method for profiles left on &quot;Keep default&quot;. Disorder needs a direct connection.</source>
+        <translation>روش برای پروفایل‌هایی که روی «نگه داری مقدار پیشفرض» مانده‌اند. «خارج از ترتیب» به اتصال مستقیم نیاز دارد.</translation>
+    </message>
+    <message>
+        <source>Preset Settings</source>
+        <translation>تنظیمات از پیش تعیین‌شده</translation>
+    </message>
+    <message>
+        <source>Multiplex</source>
+        <translation>Multiplex</translation>
     </message>
     <message>
         <source>Multiplex by default</source>
@@ -4594,6 +4706,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>مسدود کردن</translation>
     </message>
     <message>
+        <source>Block the rest (RebConnect)</source>
+        <translation>مسدود کردن بقیه (RebConnect)</translation>
+    </message>
+    <message>
         <source>Built with %1</source>
         <translation>ساخته‌شده با %1</translation>
     </message>
@@ -4612,6 +4728,14 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Could not build the configuration: %1</source>
         <translation>پیکربندی ساخته نشد: %1</translation>
+    </message>
+    <message>
+        <source>DNS hijack (RebConnect)</source>
+        <translation>ربایش DNS (RebConnect)</translation>
+    </message>
+    <message>
+        <source>DNS inbound guard (RebConnect)</source>
+        <translation>محافظ ورودی DNS (RebConnect)</translation>
     </message>
     <message>
         <source>Destination: %1</source>
@@ -4634,6 +4758,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>دامنه</translation>
     </message>
     <message>
+        <source>Domain resolve (RebConnect)</source>
+        <translation>حل دامنه (RebConnect)</translation>
+    </message>
+    <message>
         <source>Domain: %1</source>
         <translation>دامنه: %1</translation>
     </message>
@@ -4648,6 +4776,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Error: %1</source>
         <translation>خطا: %1</translation>
+    </message>
+    <message>
+        <source>Extra Core goes direct (RebConnect)</source>
+        <translation>اتصال مستقیم هستهٔ اضافی (RebConnect)</translation>
     </message>
     <message>
         <source>Found %1, domain %2</source>
@@ -4684,6 +4816,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>L3 bridge copy of %1</source>
         <translation>کپی پل L3 از %1</translation>
+    </message>
+    <message>
+        <source>L3 bridge direct (RebConnect)</source>
+        <translation>اتصال مستقیم پل L3 (RebConnect)</translation>
     </message>
     <message>
         <source>Matched %1</source>
@@ -4734,46 +4870,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>توسط %1 رد شد</translation>
     </message>
     <message>
-        <source>Xray bridge (RebConnect)</source>
-        <translation>پل Xray (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Extra Core goes direct (RebConnect)</source>
-        <translation>اتصال مستقیم هستهٔ اضافی (RebConnect)</translation>
-    </message>
-    <message>
-        <source>System DNS (RebConnect)</source>
-        <translation>DNS سیستم (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Sniff (RebConnect)</source>
-        <translation>پویش (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Domain resolve (RebConnect)</source>
-        <translation>حل دامنه (RebConnect)</translation>
-    </message>
-    <message>
-        <source>DNS hijack (RebConnect)</source>
-        <translation>ربایش DNS (RebConnect)</translation>
-    </message>
-    <message>
-        <source>DNS inbound guard (RebConnect)</source>
-        <translation>محافظ ورودی DNS (RebConnect)</translation>
-    </message>
-    <message>
-        <source>L3 bridge direct (RebConnect)</source>
-        <translation>اتصال مستقیم پل L3 (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Tunnel gate (RebConnect)</source>
-        <translation>دروازهٔ تونل (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Block the rest (RebConnect)</source>
-        <translation>مسدود کردن بقیه (RebConnect)</translation>
-    </message>
-    <message>
         <source>Resolve</source>
         <translation>حل دامنه</translation>
     </message>
@@ -4814,8 +4910,16 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>پویش</translation>
     </message>
     <message>
+        <source>Sniff (RebConnect)</source>
+        <translation>پویش (RebConnect)</translation>
+    </message>
+    <message>
         <source>Sniffed protocol</source>
         <translation>پروتکل پویش‌شده</translation>
+    </message>
+    <message>
+        <source>System DNS (RebConnect)</source>
+        <translation>DNS سیستم (RebConnect)</translation>
     </message>
     <message>
         <source>Test</source>
@@ -4846,12 +4950,20 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>تست ناموفق بود: %1</translation>
     </message>
     <message>
+        <source>Tunnel gate (RebConnect)</source>
+        <translation>دروازهٔ تونل (RebConnect)</translation>
+    </message>
+    <message>
         <source>Unknown outbound</source>
         <translation>خروجی ناشناخته</translation>
     </message>
     <message>
         <source>What a sniff rule finds in the connection&apos;s first packets.</source>
         <translation>آنچه قانون پویش در نخستین بسته‌های اتصال پیدا می‌کند.</translation>
+    </message>
+    <message>
+        <source>Xray bridge (RebConnect)</source>
+        <translation>پل Xray (RebConnect)</translation>
     </message>
     <message>
         <source>a protocol</source>
@@ -5126,16 +5238,28 @@ Close without saving?</source>
 <context>
     <name>DialogTrafficStats</name>
     <message>
+        <source>%1 exit</source>
+        <translation>خروجی %1</translation>
+    </message>
+    <message>
+        <source>App traffic route</source>
+        <translation>مسیر ترافیک برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>All traffic</source>
+        <translation>همهٔ ترافیک</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>پروکسی</translation>
+    </message>
+    <message>
         <source>Download: %1     Upload: %2     Total: %3</source>
         <translation>دانلود: %1     آپلود: %2     مجموع: %3</translation>
     </message>
     <message>
         <source>Direct</source>
         <translation>مستقیم</translation>
-    </message>
-    <message>
-        <source>%1 exit</source>
-        <translation>خروجی %1</translation>
     </message>
     <message>
         <source>Profile #%1 (deleted)</source>
@@ -5265,22 +5389,6 @@ Close without saving?</source>
         <translation>فعال کردن مسیریابی Tun</translation>
     </message>
     <message>
-        <source>Faster Tun routing with nftables; this machine can&apos;t act as a gateway.</source>
-        <translation>مسیریابی سریع‌تر Tun با nftables؛ این دستگاه نمی‌تواند به عنوان دروازه عمل کند.</translation>
-    </message>
-    <message>
-        <source>Auto redirect</source>
-        <translation>تغییر مسیر خودکار</translation>
-    </message>
-    <message>
-        <source>Forward bypassed UDP and ICMP straight out, keeping NAT intact for games.</source>
-        <translation>UDP و ICMP عبوردادهشده را مستقیم بفرست و NAT را برای بازی‌ها سالم نگه دار.</translation>
-    </message>
-    <message>
-        <source>L3 bridge bypass</source>
-        <translation>عبور L3 bridge</translation>
-    </message>
-    <message>
         <source>Tun Address</source>
         <translation>آدرس Tun</translation>
     </message>
@@ -5297,6 +5405,38 @@ Close without saving?</source>
         <translation>CIDR IPv6</translation>
     </message>
     <message>
+        <source>Restart core</source>
+        <translation>راه‌اندازی مجدد هسته</translation>
+    </message>
+    <message>
+        <source>Stop the running profile and restart the core, e.g. when Tun fails to start.</source>
+        <translation>توقف نمایه در حال اجرا و راه‌اندازی مجدد هسته، مثلاً وقتی Tun راه‌اندازی نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Bind core traffic to the default interface, ignoring other VPNs&apos; routes.</source>
+        <translation>ترافیک هسته را به رابط پیش‌فرض متصل می‌کند و مسیرهای VPNهای دیگر را نادیده می‌گیرد.</translation>
+    </message>
+    <message>
+        <source>Force auto detect interface</source>
+        <translation>اجبار تشخیص خودکار رابط</translation>
+    </message>
+    <message>
+        <source>Faster Tun routing with nftables; this machine can&apos;t act as a gateway.</source>
+        <translation>مسیریابی سریع‌تر Tun با nftables؛ این دستگاه نمی‌تواند به عنوان دروازه عمل کند.</translation>
+    </message>
+    <message>
+        <source>Auto redirect</source>
+        <translation>تغییر مسیر خودکار</translation>
+    </message>
+    <message>
+        <source>Forward bypassed UDP and ICMP straight out, keeping NAT intact for games.</source>
+        <translation>UDP و ICMP عبوردادهشده را مستقیم بفرست و NAT را برای بازی‌ها سالم نگه دار.</translation>
+    </message>
+    <message>
+        <source>L3 bridge bypass</source>
+        <translation>عبور L3 bridge</translation>
+    </message>
+    <message>
         <source>CIDRs that skip the core and go straight to the network card, one per line.</source>
         <translation>CIDRهایی که از هسته رد می‌شوند و مستقیم به کارت شبکه می‌روند، هر خط یکی.</translation>
     </message>
@@ -5309,14 +5449,6 @@ Close without saving?</source>
         <translation>بازیابی بازه‌های پیش‌فرض</translation>
     </message>
     <message>
-        <source>Restart core</source>
-        <translation>راه‌اندازی مجدد هسته</translation>
-    </message>
-    <message>
-        <source>Stop the running profile and restart the core, e.g. when Tun fails to start.</source>
-        <translation>توقف نمایه در حال اجرا و راه‌اندازی مجدد هسته، مثلاً وقتی Tun راه‌اندازی نمی‌شود.</translation>
-    </message>
-    <message>
         <source>IPv6 needs an MTU of at least %1; below that the system may drop IPv6 from the Tun.</source>
         <translation>IPv6 به MTU دست‌کم %1 نیاز دارد؛ کمتر از آن ممکن است سیستم IPv6 را از Tun حذف کند.</translation>
     </message>
@@ -5327,6 +5459,10 @@ Close without saving?</source>
 </context>
 <context>
     <name>DialogVpnAuth</name>
+    <message>
+        <source>Open in browser</source>
+        <translation>باز کردن در مرورگر</translation>
+    </message>
     <message>
         <source>Endpoint: %1</source>
         <translation>نقطهٔ پایانی: %1</translation>
@@ -5346,10 +5482,6 @@ Close without saving?</source>
     <message>
         <source>Finish signing in at the address shown below, then close this window. The connection continues on its own once the server accepts it.</source>
         <translation>ورود را در نشانی نمایش‌داده‌شده در زیر کامل کنید، سپس این پنجره را ببندید. پس از پذیرش سرور، اتصال خودش ادامه می‌یابد.</translation>
-    </message>
-    <message>
-        <source>Open in browser</source>
-        <translation>باز کردن در مرورگر</translation>
     </message>
     <message>
         <source>This server requires single sign-on in a browser, which RebConnect does not support yet. Cancel here and use a profile with direct credentials, or supply an authentication cookie in the profile&apos;s advanced settings.</source>
@@ -5533,6 +5665,78 @@ Close without saving?</source>
         <translation>TCP Fast Open</translation>
     </message>
     <message>
+        <source>TLS</source>
+        <translation>TLS</translation>
+    </message>
+    <message>
+        <source>Enable ECH</source>
+        <translation>فعال‌کردن ECH</translation>
+    </message>
+    <message>
+        <source>ECH Config</source>
+        <translation>پیکربندی ECH</translation>
+    </message>
+    <message>
+        <source>Certificate SHA256</source>
+        <translation>SHA256 گواهی</translation>
+    </message>
+    <message>
+        <source>Client Certificate</source>
+        <translation>گواهی کلاینت</translation>
+    </message>
+    <message>
+        <source>Client Key</source>
+        <translation>کلید کلاینت</translation>
+    </message>
+    <message>
+        <source>Disable SNI</source>
+        <translation>غیرفعال‌کردن SNI</translation>
+    </message>
+    <message>
+        <source>TLS Min Version</source>
+        <translation>کمینهٔ نسخهٔ TLS</translation>
+    </message>
+    <message>
+        <source>TLS Max Version</source>
+        <translation>بیشینهٔ نسخهٔ TLS</translation>
+    </message>
+    <message>
+        <source>Sends a decoy packet before each UDP flow to get past QUIC blocking.</source>
+        <translation>پیش از هر جریان UDP یک بستهٔ فریب می‌فرستد تا از مسدودسازی QUIC عبور کند.</translation>
+    </message>
+    <message>
+        <source>QUIC opener</source>
+        <translation>بازکنندهٔ QUIC</translation>
+    </message>
+    <message>
+        <source>Keep default</source>
+        <translation>نگه داری مقدار پیشفرض</translation>
+    </message>
+    <message>
+        <source>Use system interface</source>
+        <translation>استفاده از رابط سیستم</translation>
+    </message>
+    <message>
+        <source>Not set</source>
+        <translation>تنظیم نشده</translation>
+    </message>
+    <message>
+        <source>Fragment Fallback Delay</source>
+        <translation>تأخیر بازگشت قطعه‌بندی</translation>
+    </message>
+    <message>
+        <source>Randomizes the letter case of the SNI. Keep default: Preset Settings.</source>
+        <translation>حروف SNI را به‌طور تصادفی بزرگ و کوچک می‌کند. «نگه داری مقدار پیشفرض»: مطابق تنظیمات از پیش‌تعیین‌شده.</translation>
+    </message>
+    <message>
+        <source>TLS Tricks</source>
+        <translation>ترفندهای TLS</translation>
+    </message>
+    <message>
+        <source>Wait between segments when the round trip cannot be measured.</source>
+        <translation>فاصلهٔ زمانی بین قطعه‌ها وقتی زمان رفت‌وبرگشت قابل اندازه‌گیری نیست.</translation>
+    </message>
+    <message>
         <source>Server Address</source>
         <translation>نشانی سرور</translation>
     </message>
@@ -5559,14 +5763,6 @@ Close without saving?</source>
     <message>
         <source>IPv6 Bind Address</source>
         <translation>نشانی bind برای IPv6</translation>
-    </message>
-    <message>
-        <source>TLS</source>
-        <translation>TLS</translation>
-    </message>
-    <message>
-        <source>Enable ECH</source>
-        <translation>فعال‌کردن ECH</translation>
     </message>
     <message>
         <source>Inject a forged ClientHello. Keep default: Preset Settings.</source>
@@ -5613,16 +5809,8 @@ Close without saving?</source>
         <translation>دامنه یا دامنه+حل‌کننده</translation>
     </message>
     <message>
-        <source>ECH Config</source>
-        <translation>پیکربندی ECH</translation>
-    </message>
-    <message>
         <source>Base64 SHA-256 of the server certificate, one per line; replaces CA checks.</source>
         <translation>SHA-256 گواهی سرور به صورت base64، هر خط یکی؛ جایگزین بررسی CA می‌شود.</translation>
-    </message>
-    <message>
-        <source>Certificate SHA256</source>
-        <translation>SHA256 گواهی</translation>
     </message>
     <message>
         <source>Base64 SHA-256 of the server&apos;s public key, one per line; replaces CA checks.</source>
@@ -5631,14 +5819,6 @@ Close without saving?</source>
     <message>
         <source>Public Key SHA256</source>
         <translation>SHA256 کلید عمومی</translation>
-    </message>
-    <message>
-        <source>Client Certificate</source>
-        <translation>گواهی کلاینت</translation>
-    </message>
-    <message>
-        <source>Client Key</source>
-        <translation>کلید کلاینت</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Custom system interface name. A generated name is used by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -5685,30 +5865,6 @@ Close without saving?</source>
         <translation>بیشینهٔ NAT برای UDP</translation>
     </message>
     <message>
-        <source>Disable SNI</source>
-        <translation>غیرفعال‌کردن SNI</translation>
-    </message>
-    <message>
-        <source>TLS Min Version</source>
-        <translation>کمینهٔ نسخهٔ TLS</translation>
-    </message>
-    <message>
-        <source>TLS Max Version</source>
-        <translation>بیشینهٔ نسخهٔ TLS</translation>
-    </message>
-    <message>
-        <source>Sends a decoy packet before each UDP flow to get past QUIC blocking.</source>
-        <translation>پیش از هر جریان UDP یک بستهٔ فریب می‌فرستد تا از مسدودسازی QUIC عبور کند.</translation>
-    </message>
-    <message>
-        <source>QUIC opener</source>
-        <translation>بازکنندهٔ QUIC</translation>
-    </message>
-    <message>
-        <source>Keep default</source>
-        <translation>نگه داری مقدار پیشفرض</translation>
-    </message>
-    <message>
         <source>QUIC Parameters</source>
         <translation>پارامترهای QUIC</translation>
     </message>
@@ -5751,30 +5907,6 @@ Close without saving?</source>
     <message>
         <source>Use a system network interface instead of the internal stack; needs admin.</source>
         <translation>به جای پشتهٔ داخلی از یک رابط شبکهٔ سیستم استفاده کن؛ به دسترسی ادمین نیاز دارد.</translation>
-    </message>
-    <message>
-        <source>Use system interface</source>
-        <translation>استفاده از رابط سیستم</translation>
-    </message>
-    <message>
-        <source>Not set</source>
-        <translation>تنظیم نشده</translation>
-    </message>
-    <message>
-        <source>Fragment Fallback Delay</source>
-        <translation>تأخیر بازگشت قطعه‌بندی</translation>
-    </message>
-    <message>
-        <source>Randomizes the letter case of the SNI. Keep default: Preset Settings.</source>
-        <translation>حروف SNI را به‌طور تصادفی بزرگ و کوچک می‌کند. «نگه داری مقدار پیشفرض»: مطابق تنظیمات از پیش‌تعیین‌شده.</translation>
-    </message>
-    <message>
-        <source>TLS Tricks</source>
-        <translation>ترفندهای TLS</translation>
-    </message>
-    <message>
-        <source>Wait between handshake fragments when the round trip cannot be measured, e.g. on Windows without administrator rights.</source>
-        <translation>فاصلهٔ زمانی بین قطعه‌های دست‌دهی وقتی زمان رفت‌وبرگشت قابل اندازه‌گیری نیست، مثلاً در ویندوز بدون دسترسی مدیر.</translation>
     </message>
     <message>
         <source>AnyTLS does not support TCP Fast Open, so it is turned off when the profile starts.</source>
@@ -5935,10 +6067,6 @@ Close without saving?</source>
         <translation>سطح %1: %2</translation>
     </message>
     <message>
-        <source>, </source>
-        <translation>،</translation>
-    </message>
-    <message>
         <source>Too few profiles may run to cover every tier, so tier %1 runs none.</source>
         <translation>تعداد نمایه‌هایی که می‌توانند اجرا شوند برای پوشش همهٔ سطح‌ها کافی نیست، پس از سطح %1 هیچ نمایه‌ای اجرا نمی‌شود.</translation>
     </message>
@@ -5951,48 +6079,8 @@ Close without saving?</source>
         <translation>هر نامی</translation>
     </message>
     <message>
-        <source>Name cannot be empty.</source>
-        <translation>نام نمی‌تواند خالی باشد.</translation>
-    </message>
-    <message>
-        <source>Check at least one group for this auto selector to track.</source>
-        <translation>دست‌کم یک گروه را برای ردیابی این انتخاب‌گر خودکار تیک بزنید.</translation>
-    </message>
-    <message>
-        <source>%1 — chosen by you, so the selector stays on it while it works</source>
-        <translation>%1 — به انتخاب شما، پس تا وقتی کار می‌کند انتخاب‌گر روی آن می‌ماند</translation>
-    </message>
-    <message>
-        <source>%1 of %2 profiles in the checked groups can be used; %3 would run.</source>
-        <translation>%1 از %2 پروفایل در گروه‌های تیک‌خورده قابل استفاده است؛ %3 اجرا می‌شود.</translation>
-    </message>
-    <message>
         <source>everything else</source>
         <translation>سایر نمایه‌ها</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n tracked group(s) no longer exist and are ignored; saving removes them.</source>
-        <translation><numerusform>%n گروه ردیابی‌شده دیگر وجود ندارد و نادیده گرفته می‌شود؛ ذخیره‌کردن آن‌ها را حذف می‌کند.</numerusform></translation>
-    </message>
-    <message>
-        <source>%1 %2</source>
-        <translation>%1 %2</translation>
-    </message>
-    <message>
-        <source>Skipped: %1.</source>
-        <translation>رد شد: %1.</translation>
-    </message>
-    <message>
-        <source>More than %1 profiles match, so only the best-ranked ones are kept.</source>
-        <translation>بیش از %1 پروفایل منطبق است، پس فقط بهترین‌های رتبه‌بندی‌شده نگه داشته می‌شوند.</translation>
-    </message>
-    <message>
-        <source>%1 have a recent test result that will be reused.</source>
-        <translation>%1 نتیجهٔ آزمون اخیر دارند که دوباره استفاده می‌شود.</translation>
-    </message>
-    <message>
-        <source>The rest will be measured as the selector starts: it runs as soon as enough profiles work, and switches to the full ranking once all are measured.</source>
-        <translation>بقیه هنگام شروع انتخاب‌گر اندازه‌گیری می‌شوند: به محض کار کردن تعداد کافی پروفایل اجرا می‌شود و پس از اندازه‌گیری همه به رتبه‌بندی کامل می‌رود.</translation>
     </message>
     <message>
         <source>Missing group</source>
@@ -6025,6 +6113,102 @@ Close without saving?</source>
     <message>
         <source>Advanced ▾</source>
         <translation>پیشرفته ▾</translation>
+    </message>
+    <message>
+        <source>Exit countries from the exit IP test, e.g. DE,NL or !RU; untested profiles are skipped.</source>
+        <translation>کشورهای خروجی بر اساس تست IP خروجی، برای مثال DE,NL یا !RU؛ نمایه‌های تست‌نشده کنار گذاشته می‌شوند.</translation>
+    </message>
+    <message>
+        <source>How many profiles the running config holds for instant switching.</source>
+        <translation>تعداد نمایه‌هایی که پیکربندی در حال اجرا برای جابه‌جایی بی‌درنگ نگه می‌دارد.</translation>
+    </message>
+    <message>
+        <source>How many profiles to keep confirmed working, for failover and sharing.</source>
+        <translation>تعداد نمایه‌هایی که کارا بودنشان پیوسته تأیید می‌شود، برای جایگزینی هنگام خرابی و پخش ترافیک.</translation>
+    </message>
+    <message>
+        <source>How often the top-ranked profiles are measured again.</source>
+        <translation>نمایه‌های بالای رتبه‌بندی هر چند وقت یک بار دوباره اندازه‌گیری می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Another profile must be this much faster before the selector moves to it.</source>
+        <translation>نمایهٔ دیگر باید دست‌کم این‌قدر سریع‌تر باشد تا انتخابگر به آن برود.</translation>
+    </message>
+    <message>
+        <source>Fetched without the proxy to tell a dead internet connection from dead servers.</source>
+        <translation>بدون پروکسی دریافت می‌شود تا قطعی اینترنت از خرابی سرورها تشخیص داده شود.</translation>
+    </message>
+    <message>
+        <source>Rotate every %1 s</source>
+        <translation>چرخش هر %1 ثانیه</translation>
+    </message>
+    <message>
+        <source>Per connection</source>
+        <translation>برای هر اتصال</translation>
+    </message>
+    <message>
+        <source>New connections switch to the next ready profile every rotation.</source>
+        <translation>در هر چرخش، اتصال‌های جدید به نمایهٔ آمادهٔ بعدی می‌روند.</translation>
+    </message>
+    <message>
+        <source>Each new connection may use a different profile and exit IP.</source>
+        <translation>هر اتصال جدید ممکن است از نمایه و IP خروجی دیگری استفاده کند.</translation>
+    </message>
+    <message>
+        <source>Advanced ▴</source>
+        <translation>پیشرفته ▴</translation>
+    </message>
+    <message>
+        <source>Only reaching</source>
+        <translation>فقط با دسترسی به</translation>
+    </message>
+    <message>
+        <source>Judged by the last service check; unchecked profiles are skipped.</source>
+        <translation>بر اساس آخرین بررسی سرویس‌ها؛ نمایه‌های بررسی‌نشده کنار گذاشته می‌شوند.</translation>
+    </message>
+    <message>
+        <source>, </source>
+        <translation>،</translation>
+    </message>
+    <message>
+        <source>Name cannot be empty.</source>
+        <translation>نام نمی‌تواند خالی باشد.</translation>
+    </message>
+    <message>
+        <source>Check at least one group for this auto selector to track.</source>
+        <translation>دست‌کم یک گروه را برای ردیابی این انتخاب‌گر خودکار تیک بزنید.</translation>
+    </message>
+    <message>
+        <source>%1 — chosen by you, so the selector stays on it while it works</source>
+        <translation>%1 — به انتخاب شما، پس تا وقتی کار می‌کند انتخاب‌گر روی آن می‌ماند</translation>
+    </message>
+    <message>
+        <source>%1 of %2 profiles in the checked groups can be used; %3 would run.</source>
+        <translation>%1 از %2 پروفایل در گروه‌های تیک‌خورده قابل استفاده است؛ %3 اجرا می‌شود.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n tracked group(s) no longer exist and are ignored; saving removes them.</source>
+        <translation><numerusform>%n گروه ردیابی‌شده دیگر وجود ندارد و نادیده گرفته می‌شود؛ ذخیره‌کردن آن‌ها را حذف می‌کند.</numerusform></translation>
+    </message>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>Skipped: %1.</source>
+        <translation>رد شد: %1.</translation>
+    </message>
+    <message>
+        <source>More than %1 profiles match, so only the best-ranked ones are kept.</source>
+        <translation>بیش از %1 پروفایل منطبق است، پس فقط بهترین‌های رتبه‌بندی‌شده نگه داشته می‌شوند.</translation>
+    </message>
+    <message>
+        <source>%1 have a recent test result that will be reused.</source>
+        <translation>%1 نتیجهٔ آزمون اخیر دارند که دوباره استفاده می‌شود.</translation>
+    </message>
+    <message>
+        <source>The rest will be measured as the selector starts: it runs as soon as enough profiles work, and switches to the full ranking once all are measured.</source>
+        <translation>بقیه هنگام شروع انتخاب‌گر اندازه‌گیری می‌شوند: به محض کار کردن تعداد کافی پروفایل اجرا می‌شود و پس از اندازه‌گیری همه به رتبه‌بندی کامل می‌رود.</translation>
     </message>
     <message>
         <source>Profiles from</source>
@@ -6071,20 +6255,12 @@ Close without saving?</source>
         <translation>مثلاً DE,NL,FR یا !RU</translation>
     </message>
     <message>
-        <source>Exit countries from the exit IP test, e.g. DE,NL or !RU; untested profiles are skipped.</source>
-        <translation>کشورهای خروجی بر اساس تست IP خروجی، برای مثال DE,NL یا !RU؛ نمایه‌های تست‌نشده کنار گذاشته می‌شوند.</translation>
-    </message>
-    <message>
         <source>Run the best</source>
         <translation>اجرای بهترین</translation>
     </message>
     <message>
         <source> profiles</source>
         <translation> پروفایل</translation>
-    </message>
-    <message>
-        <source>How many profiles the running config holds for instant switching.</source>
-        <translation>تعداد نمایه‌هایی که پیکربندی در حال اجرا برای جابه‌جایی بی‌درنگ نگه می‌دارد.</translation>
     </message>
     <message>
         <source>Health Checks</source>
@@ -6095,20 +6271,12 @@ Close without saving?</source>
         <translation>آماده نگه‌دار</translation>
     </message>
     <message>
-        <source>How many profiles to keep confirmed working, for failover and sharing.</source>
-        <translation>تعداد نمایه‌هایی که کارا بودنشان پیوسته تأیید می‌شود، برای جایگزینی هنگام خرابی و پخش ترافیک.</translation>
-    </message>
-    <message>
         <source>Check interval</source>
         <translation>فاصلهٔ بررسی</translation>
     </message>
     <message>
         <source> s</source>
         <translation> ثانیه</translation>
-    </message>
-    <message>
-        <source>How often the top-ranked profiles are measured again.</source>
-        <translation>نمایه‌های بالای رتبه‌بندی هر چند وقت یک بار دوباره اندازه‌گیری می‌شوند.</translation>
     </message>
     <message>
         <source>Switching</source>
@@ -6121,10 +6289,6 @@ Close without saving?</source>
     <message>
         <source> ms</source>
         <translation> میلی‌ثانیه</translation>
-    </message>
-    <message>
-        <source>Another profile must be this much faster before the selector moves to it.</source>
-        <translation>نمایهٔ دیگر باید دست‌کم این‌قدر سریع‌تر باشد تا انتخابگر به آن برود.</translation>
     </message>
     <message>
         <source>Maximum latency</source>
@@ -6163,30 +6327,6 @@ Close without saving?</source>
         <translation>اختیاری — از URL آزمون مستقیم ارث می‌برد</translation>
     </message>
     <message>
-        <source>Fetched without the proxy to tell a dead internet connection from dead servers.</source>
-        <translation>بدون پروکسی دریافت می‌شود تا قطعی اینترنت از خرابی سرورها تشخیص داده شود.</translation>
-    </message>
-    <message>
-        <source>Rotate every %1 s</source>
-        <translation>چرخش هر %1 ثانیه</translation>
-    </message>
-    <message>
-        <source>Per connection</source>
-        <translation>برای هر اتصال</translation>
-    </message>
-    <message>
-        <source>New connections switch to the next ready profile every rotation.</source>
-        <translation>در هر چرخش، اتصال‌های جدید به نمایهٔ آمادهٔ بعدی می‌روند.</translation>
-    </message>
-    <message>
-        <source>Each new connection may use a different profile and exit IP.</source>
-        <translation>هر اتصال جدید ممکن است از نمایه و IP خروجی دیگری استفاده کند.</translation>
-    </message>
-    <message>
-        <source>Advanced ▴</source>
-        <translation>پیشرفته ▴</translation>
-    </message>
-    <message>
         <source>Could not change the profile: %1</source>
         <translation>پروفایل تغییر نکرد: %1</translation>
     </message>
@@ -6218,38 +6358,6 @@ Close without saving?</source>
         <translation>آزمایش هاپ‌ها</translation>
     </message>
     <message>
-        <source>A custom %1 config cannot be a hop; only custom outbounds can.</source>
-        <translation>کانفیگ سفارشی %1 نمی‌تواند یک گام باشد؛ فقط outboundهای سفارشی می‌توانند.</translation>
-    </message>
-    <message>
-        <source>Only one Extra Core profile can be in a chain.</source>
-        <translation>فقط یک پروفایل Extra Core می‌تواند در یک زنجیره باشد.</translation>
-    </message>
-    <message>
-        <source>Only one custom Xray config can be in a chain.</source>
-        <translation>فقط یک کانفیگ سفارشی Xray می‌تواند در یک زنجیره باشد.</translation>
-    </message>
-    <message>
-        <source>An Extra Core profile and a custom Xray config cannot be in the same chain.</source>
-        <translation>یک پروفایل Extra Core و یک کانفیگ سفارشی Xray نمی‌توانند در یک زنجیره باشند.</translation>
-    </message>
-    <message>
-        <source>A custom Xray config cannot share a chain with other Xray profiles.</source>
-        <translation>کانفیگ سفارشی Xray نمی‌تواند با پروفایل‌های دیگر Xray در یک زنجیره باشد.</translation>
-    </message>
-    <message>
-        <source>An Extra Core profile can only be the final hop; move it to the top of the list.</source>
-        <translation>پروفایل Extra Core فقط می‌تواند گام آخر باشد؛ آن را به بالای فهرست ببرید.</translation>
-    </message>
-    <message>
-        <source>A custom Xray config can only be the final hop; move it to the top of the list.</source>
-        <translation>کانفیگ سفارشی Xray فقط می‌تواند گام آخر باشد؛ آن را به بالای فهرست ببرید.</translation>
-    </message>
-    <message>
-        <source>The chain switches between %1 and Xray too often; keep the Xray hops together, between %1 hops.</source>
-        <translation>زنجیره بیش از حد بین %1 و Xray جابه‌جا می‌شود؛ گام‌های Xray را کنار هم و بین گام‌های %1 نگه دارید.</translation>
-    </message>
-    <message>
         <source>A chain can hold only one auto selector.</source>
         <translation>یک زنجیره فقط می‌تواند یک انتخابگر خودکار داشته باشد.</translation>
     </message>
@@ -6260,6 +6368,10 @@ Close without saving?</source>
     <message>
         <source>Connect OK</source>
         <translation>اتصال موفق</translation>
+    </message>
+    <message>
+        <source>Stalls</source>
+        <translation>گیر می‌کند</translation>
     </message>
     <message>
         <source>%1 ms</source>
@@ -6288,6 +6400,10 @@ Close without saving?</source>
     <message>
         <source>Works through every hop above it.</source>
         <translation>از طریق همهٔ هاپ‌های بالای خود کار می‌کند.</translation>
+    </message>
+    <message>
+        <source>Passes the test, but freezes once data flows.</source>
+        <translation>تست را می‌گذراند، اما با شروع انتقال داده گیر می‌کند.</translation>
     </message>
     <message>
         <source>Not reached</source>
@@ -6338,24 +6454,12 @@ Close without saving?</source>
         <translation>همهٔ هاپ‌ها کار می‌کنند، اما پروکسی خروجی گروه در دسترس نیست.</translation>
     </message>
     <message>
+        <source>Every hop works, but the group&apos;s landing proxy stalls.</source>
+        <translation>همهٔ هاپ‌ها کار می‌کنند، اما پروکسی خروجی گروه گیر می‌کند.</translation>
+    </message>
+    <message>
         <source>Every hop works through the ones above it.</source>
         <translation>هر هاپ از طریق هاپ‌های بالای خود کار می‌کند.</translation>
-    </message>
-    <message>
-        <source>Hops</source>
-        <translation>گام‌ها</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n hop(s) no longer exist or cannot be hops, so they were left out; saving removes them.</source>
-        <translation><numerusform>%n گام دیگر وجود ندارد یا نمی‌تواند گام باشد، پس کنار گذاشته شد؛ ذخیره‌کردن آن‌ها را حذف می‌کند.</numerusform></translation>
-    </message>
-    <message>
-        <source>Hop %1 no longer exists; replace or remove it.</source>
-        <translation>گام %1 دیگر وجود ندارد؛ آن را جایگزین یا حذف کنید.</translation>
-    </message>
-    <message>
-        <source>Add at least one profile to the chain.</source>
-        <translation>دست‌کم یک پروفایل به زنجیره اضافه کنید.</translation>
     </message>
     <message>
         <source>Testing…</source>
@@ -6373,6 +6477,66 @@ Close without saving?</source>
         <source>Another test is running; try again when it finishes.</source>
         <translation>آزمایش دیگری در حال اجراست؛ پس از پایان آن دوباره تلاش کنید.</translation>
     </message>
+    <message>
+        <source>A chain cannot be a hop of another chain.</source>
+        <translation>یک زنجیره نمی‌تواند هاپ زنجیرهٔ دیگری باشد.</translation>
+    </message>
+    <message>
+        <source>An auto selector cannot be used as a hop; it is not a fixed server.</source>
+        <translation>انتخابگر خودکار را نمی‌توان به‌عنوان هاپ به کار برد؛ سرور ثابتی نیست.</translation>
+    </message>
+    <message>
+        <source>A Direct profile can only be the final hop; move it to the top of the list.</source>
+        <translation>نمایهٔ مستقیم فقط می‌تواند آخرین هاپ باشد؛ آن را به بالای فهرست ببرید.</translation>
+    </message>
+    <message>
+        <source>A custom %1 config cannot be a hop; only custom outbounds can.</source>
+        <translation>کانفیگ سفارشی %1 نمی‌تواند یک گام باشد؛ فقط outboundهای سفارشی می‌توانند.</translation>
+    </message>
+    <message>
+        <source>Only one Extra Core profile can be in a chain.</source>
+        <translation>فقط یک پروفایل Extra Core می‌تواند در یک زنجیره باشد.</translation>
+    </message>
+    <message>
+        <source>Only one custom Xray config can be in a chain.</source>
+        <translation>فقط یک کانفیگ سفارشی Xray می‌تواند در یک زنجیره باشد.</translation>
+    </message>
+    <message>
+        <source>An Extra Core profile and a custom Xray config cannot be in the same chain.</source>
+        <translation>یک پروفایل Extra Core و یک کانفیگ سفارشی Xray نمی‌توانند در یک زنجیره باشند.</translation>
+    </message>
+    <message>
+        <source>A custom Xray config cannot share a chain with other Xray profiles.</source>
+        <translation>کانفیگ سفارشی Xray نمی‌تواند با پروفایل‌های دیگر Xray در یک زنجیره باشد.</translation>
+    </message>
+    <message>
+        <source>An Extra Core profile can only be the final hop; move it to the top of the list.</source>
+        <translation>پروفایل Extra Core فقط می‌تواند گام آخر باشد؛ آن را به بالای فهرست ببرید.</translation>
+    </message>
+    <message>
+        <source>A custom Xray config can only be the final hop; move it to the top of the list.</source>
+        <translation>کانفیگ سفارشی Xray فقط می‌تواند گام آخر باشد؛ آن را به بالای فهرست ببرید.</translation>
+    </message>
+    <message>
+        <source>The chain switches between %1 and Xray too often; keep the Xray hops together, between %1 hops.</source>
+        <translation>زنجیره بیش از حد بین %1 و Xray جابه‌جا می‌شود؛ گام‌های Xray را کنار هم و بین گام‌های %1 نگه دارید.</translation>
+    </message>
+    <message>
+        <source>Hops</source>
+        <translation>گام‌ها</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n hop(s) no longer exist or cannot be hops, so they were left out; saving removes them.</source>
+        <translation><numerusform>%n گام دیگر وجود ندارد یا نمی‌تواند گام باشد، پس کنار گذاشته شد؛ ذخیره‌کردن آن‌ها را حذف می‌کند.</numerusform></translation>
+    </message>
+    <message>
+        <source>Hop %1 no longer exists; replace or remove it.</source>
+        <translation>گام %1 دیگر وجود ندارد؛ آن را جایگزین یا حذف کنید.</translation>
+    </message>
+    <message>
+        <source>Add at least one profile to the chain.</source>
+        <translation>دست‌کم یک پروفایل به زنجیره اضافه کنید.</translation>
+    </message>
 </context>
 <context>
     <name>EditCustom</name>
@@ -6389,20 +6553,20 @@ Close without saving?</source>
         <translation>JSON خروجی، لطفاً مستندات را بخوانید.</translation>
     </message>
     <message>
-        <source>Xray outbound JSON, please read the Xray documentation.</source>
-        <translation>JSON مربوط به outbound در Xray؛ لطفاً مستندات Xray را بخوانید.</translation>
-    </message>
-    <message>
-        <source>Xray full config (RebConnect adds a socks inbound and uses sing-box for tun/routing).</source>
-        <translation>کانفیگ کامل Xray (RebConnect یک inbound از نوع socks اضافه می‌کند و برای tun/مسیریابی از sing-box استفاده می‌کند).</translation>
-    </message>
-    <message>
         <source>Please fill the complete config.</source>
         <translation>لطفاً پیکربندی کامل را پر کنید.</translation>
     </message>
     <message>
         <source>Name cannot be empty.</source>
         <translation>نام نمیتواند خالی باشد</translation>
+    </message>
+    <message>
+        <source>Xray outbound JSON, please read the Xray documentation.</source>
+        <translation>JSON مربوط به outbound در Xray؛ لطفاً مستندات Xray را بخوانید.</translation>
+    </message>
+    <message>
+        <source>Xray full config (RebConnect adds a socks inbound and uses sing-box for tun/routing).</source>
+        <translation>کانفیگ کامل Xray (RebConnect یک inbound از نوع socks اضافه می‌کند و برای tun/مسیریابی از sing-box استفاده می‌کند).</translation>
     </message>
     <message>
         <source>Config</source>
@@ -6617,6 +6781,14 @@ Close without saving?</source>
         <translation>گذرواژه</translation>
     </message>
     <message>
+        <source>Connection Rotation Interval</source>
+        <translation>بازهٔ چرخش اتصال</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>پس از این مدت، برای جریان‌های تازه اتصال تازه‌ای باز می‌شود؛ مثلاً 10m.</translation>
+    </message>
+    <message>
         <source>Advanced</source>
         <translation>پیشرفته</translation>
     </message>
@@ -6652,6 +6824,46 @@ Close without saving?</source>
         <translation>دانلود Mbps</translation>
     </message>
     <message>
+        <source>Hop Interval</source>
+        <translation>فاصلهٔ پرش</translation>
+    </message>
+    <message>
+        <source>Server Ports</source>
+        <translation>پورت‌های سرور</translation>
+    </message>
+    <message>
+        <source>Authentication Type</source>
+        <translation>نوع احراز هویت</translation>
+    </message>
+    <message>
+        <source>Up Mbps</source>
+        <translation>آپلود Mbps</translation>
+    </message>
+    <message>
+        <source>Authentication Payload</source>
+        <translation>بار احراز هویت</translation>
+    </message>
+    <message>
+        <source>Obfuscation Password</source>
+        <translation>گذرواژهٔ مبهم‌سازی</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>گذرواژه</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>هیچ‌کدام</translation>
+    </message>
+    <message>
+        <source>Obfuscation needs a password; without one, it is off.</source>
+        <translation>مبهم‌سازی به کلمه عبور نیاز دارد؛ بدون آن خاموش است.</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>پیشرفته</translation>
+    </message>
+    <message>
         <source>Stop making the QUIC handshake look like Chrome&apos;s.</source>
         <translation>دیگر دست‌دادن QUIC را شبیه Chrome نکن.</translation>
     </message>
@@ -6670,10 +6882,6 @@ Close without saving?</source>
     <message>
         <source>Realm options</source>
         <translation>گزینه‌های Realm</translation>
-    </message>
-    <message>
-        <source>Hop Interval</source>
-        <translation>فاصلهٔ پرش</translation>
     </message>
     <message>
         <source>Hop Interval Max</source>
@@ -6700,44 +6908,8 @@ Close without saving?</source>
         <translation>بیشینهٔ اندازهٔ بسته</translation>
     </message>
     <message>
-        <source>Server Ports</source>
-        <translation>پورت‌های سرور</translation>
-    </message>
-    <message>
-        <source>Authentication Type</source>
-        <translation>نوع احراز هویت</translation>
-    </message>
-    <message>
-        <source>Up Mbps</source>
-        <translation>آپلود Mbps</translation>
-    </message>
-    <message>
-        <source>Authentication Payload</source>
-        <translation>بار احراز هویت</translation>
-    </message>
-    <message>
         <source>Obfuscation</source>
         <translation>مبهم‌سازی</translation>
-    </message>
-    <message>
-        <source>Obfuscation Password</source>
-        <translation>گذرواژهٔ مبهم‌سازی</translation>
-    </message>
-    <message>
-        <source>Password</source>
-        <translation>گذرواژه</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>هیچ‌کدام</translation>
-    </message>
-    <message>
-        <source>Obfuscation needs a password; without one, it is off.</source>
-        <translation>مبهم‌سازی به کلمه عبور نیاز دارد؛ بدون آن خاموش است.</translation>
-    </message>
-    <message>
-        <source>Advanced</source>
-        <translation>پیشرفته</translation>
     </message>
 </context>
 <context>
@@ -7072,6 +7244,14 @@ Close without saving?</source>
 <context>
     <name>EditMasque</name>
     <message>
+        <source>Find WARP endpoint</source>
+        <translation>یافتن نقطهٔ پایانی WARP</translation>
+    </message>
+    <message>
+        <source>Search for a WARP endpoint that works on this network.</source>
+        <translation>یک نقطهٔ پایانی WARP پیدا کنید که در این شبکه کار کند.</translation>
+    </message>
+    <message>
         <source>Base64 DER of the enrolled ECDSA P-256 key.</source>
         <translation>DER به صورت base64 از کلید ECDSA P-256 ثبت‌شده.</translation>
     </message>
@@ -7124,14 +7304,6 @@ Close without saving?</source>
         <translation>ساخت هویت WARP</translation>
     </message>
     <message>
-        <source>Find WARP endpoint</source>
-        <translation>یافتن نقطهٔ پایانی WARP</translation>
-    </message>
-    <message>
-        <source>Search for a WARP endpoint that works on this network.</source>
-        <translation>یک نقطهٔ پایانی WARP پیدا کنید که در این شبکه کار کند.</translation>
-    </message>
-    <message>
         <source>Generating identity...</source>
         <translation>در حال ساخت هویت...</translation>
     </message>
@@ -7146,6 +7318,14 @@ Close without saving?</source>
 </context>
 <context>
     <name>EditMasqueClient</name>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>بازهٔ چرخش اتصال</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>پس از این مدت، برای جریان‌های تازه اتصال تازه‌ای باز می‌شود؛ مثلاً 10m.</translation>
+    </message>
     <message>
         <source>Username</source>
         <translation>نام کاربری</translation>
@@ -7385,6 +7565,14 @@ Close without saving?</source>
         <translation>NO_WAIT داده‌ها را همراه دست‌دهی می‌فرستد و یک رفت‌وبرگشت کم می‌کند.</translation>
     </message>
     <message>
+        <source>Preset</source>
+        <translation>پیش‌تنظیم</translation>
+    </message>
+    <message>
+        <source>UDP only, 1280 to 1500. Empty: mieru&apos;s default.</source>
+        <translation>فقط UDP، از 1280 تا 1500. خالی: مقدار پیش‌فرض mieru.</translation>
+    </message>
+    <message>
         <source>Username</source>
         <translation>نام کاربری</translation>
     </message>
@@ -7408,17 +7596,41 @@ Close without saving?</source>
         <source>Traffic Pattern</source>
         <translation>الگوی ترافیک</translation>
     </message>
-    <message>
-        <source>Preset</source>
-        <translation>پیش‌تنظیم</translation>
-    </message>
-    <message>
-        <source>UDP only, 1280 to 1500. Empty: mieru&apos;s default.</source>
-        <translation>فقط UDP، از 1280 تا 1500. خالی: مقدار پیش‌فرض mieru.</translation>
-    </message>
 </context>
 <context>
     <name>EditNaive</name>
+    <message>
+        <source>Advanced</source>
+        <translation>پیشرفته</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>Stream Receive Window</source>
+        <translation>پنجرهٔ دریافت جریان</translation>
+    </message>
+    <message>
+        <source>Connection Receive Window</source>
+        <translation>پنجرهٔ دریافت اتصال</translation>
+    </message>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>بازهٔ چرخش اتصال</translation>
+    </message>
+    <message>
+        <source>Flow-control window per stream, such as 8m. Empty: default.</source>
+        <translation>پنجرهٔ کنترل جریان برای هر جریان، مثلاً 8m. خالی: پیش‌فرض.</translation>
+    </message>
+    <message>
+        <source>Flow-control window per connection, such as 16m. Empty: default.</source>
+        <translation>پنجرهٔ کنترل جریان برای هر اتصال، مثلاً 16m. خالی: پیش‌فرض.</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>پس از این مدت، برای جریان‌های تازه اتصال تازه‌ای باز می‌شود؛ مثلاً 10m.</translation>
+    </message>
     <message>
         <source>Username</source>
         <translation>نام کاربری</translation>
@@ -7430,10 +7642,6 @@ Close without saving?</source>
     <message>
         <source>QUIC</source>
         <translation>QUIC</translation>
-    </message>
-    <message>
-        <source>Advanced</source>
-        <translation>پیشرفته</translation>
     </message>
     <message>
         <source>Extra Headers</source>
@@ -7459,13 +7667,17 @@ Close without saving?</source>
         <source>Congestion Control</source>
         <translation>کنترل ازدحام</translation>
     </message>
-    <message>
-        <source>Default</source>
-        <translation>پیش‌فرض</translation>
-    </message>
 </context>
 <context>
     <name>EditOpenConnect</name>
+    <message>
+        <source>Advanced</source>
+        <translation>پیشرفته</translation>
+    </message>
+    <message>
+        <source>Not set</source>
+        <translation>تنظیم نشده</translation>
+    </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;OpenConnect protocol flavor. Leave empty to use the core default (anyconnect).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;نوع پروتکل OpenConnect. برای استفاده از پیش‌فرض هسته (anyconnect) خالی بگذارید.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
@@ -7535,10 +7747,6 @@ Close without saving?</source>
         <translation>DNS تونل</translation>
     </message>
     <message>
-        <source>Advanced</source>
-        <translation>پیشرفته</translation>
-    </message>
-    <message>
         <source>TLS</source>
         <translation>TLS</translation>
     </message>
@@ -7565,10 +7773,6 @@ Close without saving?</source>
     <message>
         <source>CA Certificate</source>
         <translation>گواهی CA</translation>
-    </message>
-    <message>
-        <source>Not set</source>
-        <translation>تنظیم نشده</translation>
     </message>
     <message>
         <source>Client Certificate</source>
@@ -7621,6 +7825,10 @@ Close without saving?</source>
 </context>
 <context>
     <name>EditOpenConnectAdvanced</name>
+    <message>
+        <source>Not set</source>
+        <translation>تنظیم نشده</translation>
+    </message>
     <message>
         <source>OpenConnect Advanced</source>
         <translation>OpenConnect پیشرفته</translation>
@@ -7748,10 +7956,6 @@ Close without saving?</source>
     <message>
         <source>Peer Fingerprint</source>
         <translation>اثرانگشت همتا</translation>
-    </message>
-    <message>
-        <source>Not set</source>
-        <translation>تنظیم نشده</translation>
     </message>
     <message>
         <source>Trust only your CA certificate or peer fingerprints, not the system&apos;s.</source>
@@ -8141,6 +8345,34 @@ Close without saving?</source>
 <context>
     <name>EditOpenVPN</name>
     <message>
+        <source>Advanced</source>
+        <translation>پیشرفته</translation>
+    </message>
+    <message>
+        <source>Not set</source>
+        <translation>تنظیم نشده</translation>
+    </message>
+    <message>
+        <source>No advanced options are set. Available keys:</source>
+        <translation>هیچ گزینهٔ پیشرفته‌ای تنظیم نشده است. کلیدهای موجود:</translation>
+    </message>
+    <message>
+        <source>OpenVPN Advanced</source>
+        <translation>تنظیمات پیشرفتهٔ OpenVPN</translation>
+    </message>
+    <message>
+        <source>OpenVPN options not on this page, edited as JSON.</source>
+        <translation>گزینه‌های OpenVPN که در این صفحه نیستند، به صورت JSON ویرایش می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Set &quot;%1&quot; on the profile page.</source>
+        <translation>«%1» را در صفحهٔ پروفایل تنظیم کنید.</translation>
+    </message>
+    <message>
+        <source>Static key mode does not use the credentials, certificates or control channel wrap on the profile page; clear them there.</source>
+        <translation>حالت کلید ایستا از اعتبارنامه‌ها، گواهی‌ها یا پوشش کانال کنترل در صفحهٔ پروفایل استفاده نمی‌کند؛ آن‌ها را همان‌جا پاک کنید.</translation>
+    </message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Default transport network. Leave empty to use the core default (udp).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;شبکهٔ انتقال پیش‌فرض. برای استفاده از پیش‌فرض هسته (udp) خالی بگذارید.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -8201,14 +8433,6 @@ Close without saving?</source>
         <translation>DNS تونل</translation>
     </message>
     <message>
-        <source>Advanced</source>
-        <translation>پیشرفته</translation>
-    </message>
-    <message>
-        <source>Not set</source>
-        <translation>تنظیم نشده</translation>
-    </message>
-    <message>
         <source>TLS</source>
         <translation>TLS</translation>
     </message>
@@ -8251,26 +8475,6 @@ Close without saving?</source>
     <message>
         <source>Direction</source>
         <translation>جهت</translation>
-    </message>
-    <message>
-        <source>No advanced options are set. Available keys:</source>
-        <translation>هیچ گزینهٔ پیشرفته‌ای تنظیم نشده است. کلیدهای موجود:</translation>
-    </message>
-    <message>
-        <source>OpenVPN Advanced</source>
-        <translation>تنظیمات پیشرفتهٔ OpenVPN</translation>
-    </message>
-    <message>
-        <source>OpenVPN options not on this page, edited as JSON.</source>
-        <translation>گزینه‌های OpenVPN که در این صفحه نیستند، به صورت JSON ویرایش می‌شوند.</translation>
-    </message>
-    <message>
-        <source>Set &quot;%1&quot; on the profile page.</source>
-        <translation>«%1» را در صفحهٔ پروفایل تنظیم کنید.</translation>
-    </message>
-    <message>
-        <source>Static key mode does not use the credentials, certificates or control channel wrap on the profile page; clear them there.</source>
-        <translation>حالت کلید ایستا از اعتبارنامه‌ها، گواهی‌ها یا پوشش کانال کنترل در صفحهٔ پروفایل استفاده نمی‌کند؛ آن‌ها را همان‌جا پاک کنید.</translation>
     </message>
     <message>
         <source>None</source>
@@ -8349,6 +8553,13 @@ Close without saving?</source>
     </message>
 </context>
 <context>
+    <name>EditSSTP</name>
+    <message>
+        <source>Host header of the SSTP request. Empty: the TLS server name or address.</source>
+        <translation>سرآیند Host درخواست SSTP. خالی: نام سرور TLS یا نشانی.</translation>
+    </message>
+</context>
+<context>
     <name>EditShadowSocks</name>
     <message>
         <source>Plugin Args</source>
@@ -8389,6 +8600,10 @@ Close without saving?</source>
 <context>
     <name>EditSnell</name>
     <message>
+        <source>Snell v6 traffic shaping, as set on the server; unsafe-raw is unencrypted.</source>
+        <translation>شکل‌دهی ترافیک Snell v6، مطابق تنظیمات سرور؛ unsafe-raw رمزگذاری نمی‌شود.</translation>
+    </message>
+    <message>
         <source>Version</source>
         <translation>نسخه</translation>
     </message>
@@ -8419,10 +8634,6 @@ Close without saving?</source>
     <message>
         <source>Obfuscation Host</source>
         <translation>میزبان مبهم‌سازی</translation>
-    </message>
-    <message>
-        <source>Snell v6 traffic shaping, as set on the server; unsafe-raw is unencrypted.</source>
-        <translation>شکل‌دهی ترافیک Snell v6، مطابق تنظیمات سرور؛ unsafe-raw رمزگذاری نمی‌شود.</translation>
     </message>
     <message>
         <source>Mode</source>
@@ -8491,10 +8702,6 @@ Close without saving?</source>
         <translation>موقت</translation>
     </message>
     <message>
-        <source>Exit node allow LAN access</source>
-        <translation>اجازهٔ دسترسی LAN به گره خروجی</translation>
-    </message>
-    <message>
         <source>Advertise exit node</source>
         <translation>اعلام گره خروجی</translation>
     </message>
@@ -8503,20 +8710,52 @@ Close without saving?</source>
         <translation>گره خروجی</translation>
     </message>
     <message>
-        <source>Subnets to advertise, comma-separated.</source>
-        <translation>زیرشبکه‌هایی که اعلام می‌شوند، با جداکنندهٔ کاما.</translation>
-    </message>
-    <message>
         <source>Advertise routes</source>
         <translation>اعلام مسیرها</translation>
     </message>
     <message>
-        <source>Use Tailscale DNS as the remote DNS.</source>
-        <translation>از DNS تیل‌اسکیل به عنوان DNS راه‌دور استفاده کن.</translation>
-    </message>
-    <message>
         <source>Global DNS</source>
         <translation>DNS سراسری</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>پیشرفته</translation>
+    </message>
+    <message>
+        <source>ID of the relay region to use. Empty: the nearest one.</source>
+        <translation>شناسهٔ منطقهٔ رله. خالی: نزدیک‌ترین منطقه.</translation>
+    </message>
+    <message>
+        <source>DERP region</source>
+        <translation>منطقهٔ DERP</translation>
+    </message>
+    <message>
+        <source>Your own relay servers as host or host:port, comma-separated.</source>
+        <translation>سرورهای رلهٔ خودتان به شکل host یا host:port، جداشده با ویرگول.</translation>
+    </message>
+    <message>
+        <source>DERP servers</source>
+        <translation>سرورهای DERP</translation>
+    </message>
+    <message>
+        <source>Never relay through the servers the control server lists.</source>
+        <translation>هرگز از سرورهای فهرست سرور کنترل برای رله استفاده نشود.</translation>
+    </message>
+    <message>
+        <source>Ignore the control server&apos;s DERP servers</source>
+        <translation>نادیده گرفتن سرورهای DERP سرور کنترل</translation>
+    </message>
+    <message>
+        <source>Exit node allow LAN access</source>
+        <translation>اجازهٔ دسترسی LAN به گره خروجی</translation>
+    </message>
+    <message>
+        <source>Subnets to advertise, comma-separated.</source>
+        <translation>زیرشبکه‌هایی که اعلام می‌شوند، با جداکنندهٔ کاما.</translation>
+    </message>
+    <message>
+        <source>Use Tailscale DNS as the remote DNS.</source>
+        <translation>از DNS تیل‌اسکیل به عنوان DNS راه‌دور استفاده کن.</translation>
     </message>
 </context>
 <context>
@@ -8536,6 +8775,26 @@ Close without saving?</source>
 </context>
 <context>
     <name>EditTrustTunnel</name>
+    <message>
+        <source>Client Random Key</source>
+        <translation>کلید Client Random</translation>
+    </message>
+    <message>
+        <source>Hex key of the server&apos;s client_random_auth_key rule; use instead of Client Random</source>
+        <translation>کلید هگز قاعدهٔ client_random_auth_key سرور؛ به جای Client Random به کار می‌رود</translation>
+    </message>
+    <message>
+        <source>QUIC</source>
+        <translation>QUIC</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>پیشرفته</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>پیش‌فرض</translation>
+    </message>
     <message>
         <source>Username</source>
         <translation>نام کاربری</translation>
@@ -8569,32 +8828,12 @@ Close without saving?</source>
         <translation>پیشوند[/ماسک] (هگز)، مثلاً a0b0/f0f0</translation>
     </message>
     <message>
-        <source>Client Random Key</source>
-        <translation>کلید Client Random</translation>
-    </message>
-    <message>
-        <source>Hex key of the server&apos;s client_random_auth_key rule; use instead of Client Random</source>
-        <translation>کلید هگز قاعدهٔ client_random_auth_key سرور؛ به جای Client Random به کار می‌رود</translation>
-    </message>
-    <message>
         <source>Health check</source>
         <translation>بررسی سلامت</translation>
     </message>
     <message>
-        <source>QUIC</source>
-        <translation>QUIC</translation>
-    </message>
-    <message>
-        <source>Advanced</source>
-        <translation>پیشرفته</translation>
-    </message>
-    <message>
         <source>Congestion Control</source>
         <translation>کنترل ازدحام</translation>
-    </message>
-    <message>
-        <source>Default</source>
-        <translation>پیش‌فرض</translation>
     </message>
 </context>
 <context>
@@ -8612,14 +8851,6 @@ Close without saving?</source>
         <translation>گذرواژه</translation>
     </message>
     <message>
-        <source>UDP over stream</source>
-        <translation>UDP روی stream</translation>
-    </message>
-    <message>
-        <source>Zero RTT handshake</source>
-        <translation>دست‌دادن Zero RTT</translation>
-    </message>
-    <message>
         <source>UUID</source>
         <translation>UUID</translation>
     </message>
@@ -8634,6 +8865,14 @@ Close without saving?</source>
     <message>
         <source>Default</source>
         <translation>پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>UDP over stream</source>
+        <translation>UDP روی stream</translation>
+    </message>
+    <message>
+        <source>Zero RTT handshake</source>
+        <translation>دست‌دادن Zero RTT</translation>
     </message>
 </context>
 <context>
@@ -8721,10 +8960,6 @@ Close without saving?</source>
         <translation>کلید خصوصی</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;persistent_keepalive_interval in seconds, or an AmneziaWG range such as 22-30&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;persistent_keepalive_interval به ثانیه، یا یک بازهٔ AmneziaWG مانند 22-30&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
         <source>MTU</source>
         <translation>MTU</translation>
     </message>
@@ -8739,6 +8974,22 @@ Close without saving?</source>
     <message>
         <source>Persistent Keepalive</source>
         <translation>نگه‌داری پایدار</translation>
+    </message>
+    <message>
+        <source>Find WARP endpoint</source>
+        <translation>یافتن نقطهٔ پایانی WARP</translation>
+    </message>
+    <message>
+        <source>Search for a WARP endpoint that works on this network.</source>
+        <translation>یک نقطهٔ پایانی WARP پیدا کنید که در این شبکه کار کند.</translation>
+    </message>
+    <message>
+        <source>Only for Cloudflare WARP profiles.</source>
+        <translation>فقط برای نمایه‌های Cloudflare WARP.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;persistent_keepalive_interval in seconds, or an AmneziaWG range such as 22-30&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;persistent_keepalive_interval به ثانیه، یا یک بازهٔ AmneziaWG مانند 22-30&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Enable Amnezia</source>
@@ -8761,10 +9012,6 @@ Close without saving?</source>
         <translation>ساخت کانفیگ WARP</translation>
     </message>
     <message>
-        <source>Find WARP endpoint</source>
-        <translation>یافتن نقطهٔ پایانی WARP</translation>
-    </message>
-    <message>
         <source>Generating config...</source>
         <translation>در حال ساخت کانفیگ...</translation>
     </message>
@@ -8779,14 +9026,6 @@ Close without saving?</source>
     <message>
         <source>Open Amnezia Options and fix %1: %2</source>
         <translation>گزینه‌های Amnezia را باز کنید و %1 را درست کنید: %2</translation>
-    </message>
-    <message>
-        <source>Search for a WARP endpoint that works on this network.</source>
-        <translation>یک نقطهٔ پایانی WARP پیدا کنید که در این شبکه کار کند.</translation>
-    </message>
-    <message>
-        <source>Only for Cloudflare WARP profiles.</source>
-        <translation>فقط برای نمایه‌های Cloudflare WARP.</translation>
     </message>
 </context>
 <context>
@@ -9031,6 +9270,18 @@ Close without saving?</source>
 <context>
     <name>GlobalHotkeys</name>
     <message>
+        <source>The connection to the Wayland compositor was lost.</source>
+        <translation>ارتباط با کامپوزیتور Wayland قطع شد.</translation>
+    </message>
+    <message>
+        <source>The desktop doesn&apos;t allow this key.</source>
+        <translation>محیط میزکار اجازهٔ استفاده از این کلید را نمی‌دهد.</translation>
+    </message>
+    <message>
+        <source>The desktop doesn&apos;t allow this key: %1</source>
+        <translation>محیط میزکار اجازهٔ استفاده از این کلید را نمی‌دهد: %1</translation>
+    </message>
+    <message>
         <source>Global hotkeys are not supported in this desktop session.</source>
         <translation>میان‌برهای سراسری در این نشست دسکتاپ پشتیبانی نمی‌شوند.</translation>
     </message>
@@ -9086,6 +9337,10 @@ Close without saving?</source>
         <translation>آخرین به‌روزرسانی : %1</translation>
     </message>
     <message>
+        <source>This group was deleted while you were editing it.</source>
+        <translation>این گروه در حین ویرایش شما حذف شد.</translation>
+    </message>
+    <message>
         <source>Confirmation</source>
         <translation>تایید</translation>
     </message>
@@ -9093,20 +9348,16 @@ Close without saving?</source>
         <source>Remove %1?</source>
         <translation>حذف %1?</translation>
     </message>
-    <message>
-        <source>This group was deleted while you were editing it.</source>
-        <translation>این گروه در حین ویرایش شما حذف شد.</translation>
-    </message>
 </context>
 <context>
     <name>GuiStartup</name>
     <message>
-        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use rebctl.</source>
-        <translation>یک RebConnect پس‌زمینه (PID %1) در این رایانه در حال اجراست (پوشهٔ داده: %2). تا وقتی اجراست، حالت Tun در اینجا در دسترس نیست؛ آن را متوقف کنید یا از rebctl استفاده کنید.</translation>
-    </message>
-    <message>
         <source>RebConnect is running in the background</source>
         <translation>RebConnect در پس‌زمینه در حال اجراست</translation>
+    </message>
+    <message>
+        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use rebctl.</source>
+        <translation>یک RebConnect پس‌زمینه (PID %1) در این رایانه در حال اجراست (پوشهٔ داده: %2). تا وقتی اجراست، حالت Tun در اینجا در دسترس نیست؛ آن را متوقف کنید یا از rebctl استفاده کنید.</translation>
     </message>
 </context>
 <context>
@@ -9291,26 +9542,6 @@ Close without saving?</source>
         <translation>تغییر ترتیب ستون‌ها</translation>
     </message>
     <message>
-        <source>Exit IP of %1: %2</source>
-        <translation>IP خروجی %1: %2</translation>
-    </message>
-    <message>
-        <source>Group</source>
-        <translation>گروه</translation>
-    </message>
-    <message>
-        <source>Listening on all interfaces (%1)</source>
-        <translation>گوش دادن روی همهٔ رابط‌ها (%1)</translation>
-    </message>
-    <message>
-        <source>Double-click or press Enter to pick a profile; Esc to cancel.</source>
-        <translation>برای انتخاب یک پروفایل دوبار کلیک کنید یا Enter بزنید؛ Esc برای لغو.</translation>
-    </message>
-    <message>
-        <source>Kill switch: not active</source>
-        <translation>کیل‌سوییچ: غیرفعال</translation>
-    </message>
-    <message>
         <source>Drag the columns into the order you want.</source>
         <translation>ستون‌ها را به ترتیب دلخواه بکشید و رها کنید.</translation>
     </message>
@@ -9323,72 +9554,12 @@ Close without saving?</source>
         <translation>آزمایش تأخیر</translation>
     </message>
     <message>
-        <source>Filter profiles</source>
-        <translation>فیلتر پروفایل‌ها</translation>
-    </message>
-    <message>
-        <source>Status</source>
-        <translation>وضعیت</translation>
-    </message>
-    <message>
-        <source>Profile Groups</source>
-        <translation>گروه‌های پروفایل</translation>
-    </message>
-    <message>
-        <source>Status and Logs</source>
-        <translation>وضعیت و لاگ‌ها</translation>
-    </message>
-    <message>
-        <source>Search logs</source>
-        <translation>جستجوی لاگ‌ها</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n remote rule-set(s) refreshed</source>
-        <translation><numerusform>%n قاعده‌مجموعهٔ راه‌دور تازه شد</numerusform></translation>
-    </message>
-    <message>
         <source>Test exit IP</source>
         <translation>آزمایش IP خروجی</translation>
     </message>
     <message>
         <source>Test speed</source>
         <translation>آزمایش سرعت</translation>
-    </message>
-    <message>
-        <source>Type</source>
-        <translation>نوع</translation>
-    </message>
-    <message>
-        <source>Security</source>
-        <translation>امنیت</translation>
-    </message>
-    <message>
-        <source>Could not update the autostart entry:</source>
-        <translation>ورودی شروع خودکار به‌روز نشد:</translation>
-    </message>
-    <message>
-        <source>Update all subscriptions?</source>
-        <translation>همهٔ اشتراک‌ها به‌روز شوند؟</translation>
-    </message>
-    <message>
-        <source> Test result(s) copied to clipboard!</source>
-        <translation> نتیجهٔ آزمون در کلیپ‌بورد کپی شد!</translation>
-    </message>
-    <message>
-        <source>All files (*)</source>
-        <translation>همه فایل‌ها (*)</translation>
-    </message>
-    <message>
-        <source>Config files (*.json *.conf *.txt *.yaml *.yml *.ini *.ovpn *.xml)</source>
-        <translation>فایل‌های کانفیگ (*.json *.conf *.txt *.yaml *.yml *.ini *.ovpn *.xml)</translation>
-    </message>
-    <message>
-        <source>QR code images (*.png *.jpg *.jpeg *.bmp *.gif *.webp)</source>
-        <translation>تصاویر کد QR (*.png *.jpg *.jpeg *.bmp *.gif *.webp)</translation>
-    </message>
-    <message>
-        <source>Select profile files</source>
-        <translation>انتخاب فایل‌های پروفایل</translation>
     </message>
     <message>
         <source>Connect</source>
@@ -9443,8 +9614,8 @@ Close without saving?</source>
         <translation>متوقف کردن</translation>
     </message>
     <message>
-        <source>Routing Settings</source>
-        <translation>تنظیمات مسیریابی</translation>
+        <source>Network Settings</source>
+        <translation>تنظیمات شبکه</translation>
     </message>
     <message>
         <source>Paste from clipboard</source>
@@ -9475,38 +9646,6 @@ Close without saving?</source>
         <translation>پاکسازی</translation>
     </message>
     <message>
-        <source>Home</source>
-        <translation>خانه</translation>
-    </message>
-    <message>
-        <source>Config</source>
-        <translation>کانفیگ</translation>
-    </message>
-    <message>
-        <source>Data</source>
-        <translation>داده</translation>
-    </message>
-    <message>
-        <source>Tools</source>
-        <translation>ابزارها</translation>
-    </message>
-    <message>
-        <source>Filter logs</source>
-        <translation>فیلتر لاگ‌ها</translation>
-    </message>
-    <message>
-        <source>Match case</source>
-        <translation>حساس به حروف</translation>
-    </message>
-    <message>
-        <source>Regular expression</source>
-        <translation>عبارت منظم</translation>
-    </message>
-    <message>
-        <source>Runtime Stats</source>
-        <translation>آمار زمان اجرا</translation>
-    </message>
-    <message>
         <source>Remove duplicates</source>
         <translation>حذف موارد تکراری</translation>
     </message>
@@ -9525,10 +9664,6 @@ Close without saving?</source>
     <message>
         <source>Remove unavailable</source>
         <translation>حذف موارد غیرقابل دسترس</translation>
-    </message>
-    <message>
-        <source>Integration Settings</source>
-        <translation>تنظیمات یکپارچه‌سازی</translation>
     </message>
     <message>
         <source>Select all</source>
@@ -9551,18 +9686,6 @@ Close without saving?</source>
         <translation>اشتراک را به روز کنید</translation>
     </message>
     <message>
-        <source>Preset Settings</source>
-        <translation>تنظیمات از پیش تعیین‌شده</translation>
-    </message>
-    <message>
-        <source>OTP Manager</source>
-        <translation>مدیر OTP</translation>
-    </message>
-    <message>
-        <source>Open web dashboard</source>
-        <translation>باز کردن داشبورد وب</translation>
-    </message>
-    <message>
         <source>Resolve domain</source>
         <translation>دامنه را حل کنید</translation>
     </message>
@@ -9583,50 +9706,6 @@ Close without saving?</source>
         <translation>IP خروجی</translation>
     </message>
     <message>
-        <source>Provider: %1</source>
-        <translation>ارائه‌دهنده: %1</translation>
-    </message>
-    <message>
-        <source>Type: Subscription</source>
-        <translation>نوع: اشتراک</translation>
-    </message>
-    <message>
-        <source>Profiles: %1</source>
-        <translation>نمایه‌ها: %1</translation>
-    </message>
-    <message>
-        <source>Last updated</source>
-        <translation>آخرین به‌روزرسانی</translation>
-    </message>
-    <message>
-        <source>Auto-update: every %1</source>
-        <translation>به‌روزرسانی خودکار: هر %1</translation>
-    </message>
-    <message>
-        <source>Used</source>
-        <translation>مصرف‌شده</translation>
-    </message>
-    <message>
-        <source>Remaining</source>
-        <translation>باقی‌مانده</translation>
-    </message>
-    <message>
-        <source>Expires</source>
-        <translation>انقضا</translation>
-    </message>
-    <message>
-        <source>Support</source>
-        <translation>پشتیبانی</translation>
-    </message>
-    <message>
-        <source>Portal</source>
-        <translation>پرتال</translation>
-    </message>
-    <message>
-        <source>Announcement</source>
-        <translation>اطلاعیه</translation>
-    </message>
-    <message>
         <source>Error</source>
         <translation>خطا</translation>
     </message>
@@ -9639,64 +9718,8 @@ Close without saving?</source>
         <translation>Tun را مجدداً راه اندازی کنید تا اعمال شود.</translation>
     </message>
     <message>
-        <source>routing profiles</source>
-        <translation>پروفایل‌های مسیریابی</translation>
-    </message>
-    <message>
-        <source>Subscriptions</source>
-        <translation>اشتراک‌ها</translation>
-    </message>
-    <message>
-        <source>Groups hold your configs. A subscription group refreshes itself from a link.</source>
-        <translation>گروه‌ها کانفیگ‌های شما را نگه می‌دارند. یک گروه اشتراک خودش را از یک پیوند تازه می‌کند.</translation>
-    </message>
-    <message>
-        <source>Update all</source>
-        <translation>به‌روزرسانی همه</translation>
-    </message>
-    <message>
-        <source>Updating all subscriptions…</source>
-        <translation>در حال به‌روزرسانی همهٔ اشتراک‌ها…</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>افزودن</translation>
-    </message>
-    <message>
-        <source>Subscription (from a link)</source>
-        <translation>اشتراک (از یک پیوند)</translation>
-    </message>
-    <message>
-        <source>Empty group</source>
-        <translation>گروه خالی</translation>
-    </message>
-    <message>
-        <source>Default</source>
-        <translation>پیش‌فرض</translation>
-    </message>
-    <message>
-        <source>Update now</source>
-        <translation>به‌روزرسانی اکنون</translation>
-    </message>
-    <message>
-        <source>Copy subscription link</source>
-        <translation>کپی پیوند اشتراک</translation>
-    </message>
-    <message>
-        <source>Show configs</source>
-        <translation>نمایش کانفیگ‌ها</translation>
-    </message>
-    <message>
         <source>Confirmation</source>
         <translation>تائیدیه</translation>
-    </message>
-    <message>
-        <source>Update interval, request options and notifications</source>
-        <translation>بازهٔ به‌روزرسانی، گزینه‌های درخواست و اعلان‌ها</translation>
-    </message>
-    <message>
-        <source>Subscription settings</source>
-        <translation>تنظیمات اشتراک</translation>
     </message>
     <message>
         <source>Imported %1 profile(s)</source>
@@ -9727,26 +9750,6 @@ Close without saving?</source>
         <translation>کد QR یافت نشد</translation>
     </message>
     <message>
-        <source>No insecure profiles found.</source>
-        <translation>پروفایل ناامنی پیدا نشد.</translation>
-    </message>
-    <message>
-        <source>Remove %1 insecure profile(s)?</source>
-        <translation>%1 پروفایل ناامن حذف شود؟</translation>
-    </message>
-    <message>
-        <source>Failed to resolve domains: %1</source>
-        <translation>حل دامنه‌ها ناموفق بود: %1</translation>
-    </message>
-    <message>
-        <source>the core did not answer</source>
-        <translation>هسته پاسخ نداد</translation>
-    </message>
-    <message>
-        <source>Failed to resolve %1: %2</source>
-        <translation>حل %1 ناموفق بود: %2</translation>
-    </message>
-    <message>
         <source>Clear</source>
         <translation>پاک کردن</translation>
     </message>
@@ -9761,6 +9764,10 @@ Close without saving?</source>
     <message>
         <source>Unavailable</source>
         <translation>غیرقایل دسترسی</translation>
+    </message>
+    <message>
+        <source>Stalls</source>
+        <translation>گیر می‌کند</translation>
     </message>
     <message>
         <source>Starting profile %1</source>
@@ -9847,8 +9854,8 @@ Error: %1</source>
         <translation>رفتن به نمایهٔ در حال اجرا</translation>
     </message>
     <message>
-        <source>All groups</source>
-        <translation>همه گروه‌ها</translation>
+        <source>Right-click for all groups</source>
+        <translation>برای همه گروه‌ها کلیک راست کنید</translation>
     </message>
     <message>
         <source>Filter groups</source>
@@ -9907,30 +9914,6 @@ Error: %1</source>
         <translation>لطفاً به هسته دسترسی ریشه بدهید</translation>
     </message>
     <message>
-        <source>The core did not get administrator rights, although they were granted. The log shows why.
-
-Restart RebConnect as administrator to use Tun mode and the kill switch.</source>
-        <translation>هسته با وجود اعطای دسترسی، با دسترسی مدیر اجرا نشد. علت در گزارش آمده است.
-
-برای استفاده از حالت Tun و کیل سوییچ، RebConnect را با دسترسی مدیر دوباره اجرا کنید.</translation>
-    </message>
-    <message>
-        <source>Tun mode and the kill switch need the core to run with administrator rights.
-
-Grant them once with a Windows confirmation; RebConnect itself keeps running as a standard user.</source>
-        <translation>حالت Tun و کیل سوییچ نیاز دارند که هسته با دسترسی مدیر اجرا شود.
-
-یک بار با تأیید ویندوز این دسترسی را بدهید؛ خود RebConnect همچنان به‌عنوان کاربر عادی اجرا می‌شود.</translation>
-    </message>
-    <message>
-        <source>RebConnect can restart as administrator instead.</source>
-        <translation>به‌جای آن می‌توانید RebConnect را با دسترسی مدیر دوباره اجرا کنید.</translation>
-    </message>
-    <message>
-        <source>Please run RebConnect as admin</source>
-        <translation>لطفاً RebConnect را با دسترسی ادمین اجرا کنید</translation>
-    </message>
-    <message>
         <source>Requesting permission</source>
         <translation>درخواست دسترسی</translation>
     </message>
@@ -9975,40 +9958,8 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>توقف تست‌ها ناموفق بود</translation>
     </message>
     <message>
-        <source>[%1] Exit IP test error: %2</source>
-        <translation>[%1] خطای آزمون IP خروجی: %2</translation>
-    </message>
-    <message>
-        <source>[%1] Exit IP test: %2 %3</source>
-        <translation>[%1] آزمون IP خروجی: %2 %3</translation>
-    </message>
-    <message>
-        <source>[%1] service check finished</source>
-        <translation>[%1] بررسی سرویس تمام شد</translation>
-    </message>
-    <message>
-        <source>a tested profile</source>
-        <translation>یک پروفایل آزمون‌شده</translation>
-    </message>
-    <message>
-        <source>[%1] URL test: %2 ms</source>
-        <translation>[%1] آزمون URL: %2 ms</translation>
-    </message>
-    <message>
-        <source>[%1] URL test: connected (no latency)</source>
-        <translation>[%1] آزمون URL: متصل شد (بدون تأخیر)</translation>
-    </message>
-    <message>
-        <source>Exit IP test finished!</source>
-        <translation>آزمون IP خروجی تمام شد!</translation>
-    </message>
-    <message>
         <source>Failed to build test config for batch: </source>
         <translation>ساخت کانفیگ آزمون برای دسته ناموفق بود:</translation>
-    </message>
-    <message>
-        <source>Failed to build batch test config: </source>
-        <translation>ساخت کانفیگ آزمون دسته‌ای ناموفق بود:</translation>
     </message>
     <message>
         <source>BuildConfig return error</source>
@@ -10019,16 +9970,8 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>نمایه دیگری در حال راه‌اندازی است...</translation>
     </message>
     <message>
-        <source>[Kill switch] Not starting %1: the kill switch is not active.</source>
-        <translation>[کیل‌سوییچ] %1 شروع نمی‌شود: کیل‌سوییچ فعال نیست.</translation>
-    </message>
-    <message>
         <source>Another profile is stopping...</source>
         <translation>نمایه دیگری در حال توقف است...</translation>
-    </message>
-    <message>
-        <source>[Kill switch] The extra core %1 could not be allowed through the kill switch.</source>
-        <translation>[کیل‌سوییچ] اجازهٔ عبور هستهٔ اضافی %1 از کیل‌سوییچ داده نشد.</translation>
     </message>
     <message>
         <source>Stop requested; the profile stops once its start finishes.</source>
@@ -10039,14 +9982,6 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>تلاش برای شروع پیکربندی، اما هسته به پورت RPC گوش نداده است، بنابراین آن را دوباره راه‌اندازی کنید...</translation>
     </message>
     <message>
-        <source>[Kill switch] Restarting the core so that its own traffic passes the kill switch...</source>
-        <translation>[کیل‌سوییچ] هسته دوباره راه‌اندازی می‌شود تا ترافیک خودش از کیل‌سوییچ بگذرد...</translation>
-    </message>
-    <message>
-        <source>Stop return error</source>
-        <translation>خطای بازگشت توقف</translation>
-    </message>
-    <message>
         <source>Copy</source>
         <translation>کپی</translation>
     </message>
@@ -10055,48 +9990,8 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>کپی شد</translation>
     </message>
     <message>
-        <source>Restart as administrator was cancelled, RebConnect keeps running</source>
-        <translation>اجرای دوباره به عنوان ادمین لغو شد، RebConnect به کار خود ادامه می‌دهد</translation>
-    </message>
-    <message>
-        <source>The update was cancelled, RebConnect keeps running</source>
-        <translation>به‌روزرسانی لغو شد، RebConnect به کار خود ادامه می‌دهد</translation>
-    </message>
-    <message>
-        <source>Turn off the kill switch? Traffic that does not go through RebConnect will no longer be blocked.</source>
-        <translation>کیل‌سوییچ خاموش شود؟ ترافیکی که از RebConnect نمی‌گذرد دیگر مسدود نخواهد شد.</translation>
-    </message>
-    <message>
-        <source>Start a profile first; the dashboard is served by the running core.</source>
-        <translation>ابتدا یک پروفایل را شروع کنید؛ داشبورد را هستهٔ در حال اجرا ارائه می‌دهد.</translation>
-    </message>
-    <message>
-        <source>Web dashboard</source>
-        <translation>داشبورد وب</translation>
-    </message>
-    <message>
-        <source>The dashboard is not installed yet. Download it now?</source>
-        <translation>داشبورد هنوز نصب نشده است. اکنون دانلود شود؟</translation>
-    </message>
-    <message>
         <source>Cannot start</source>
         <translation>نمی‌توان شروع کرد</translation>
-    </message>
-    <message>
-        <source>A dashboard download is already running</source>
-        <translation>یک دانلود داشبورد از قبل در حال اجراست</translation>
-    </message>
-    <message>
-        <source>The core did not answer.</source>
-        <translation>هسته پاسخ نداد.</translation>
-    </message>
-    <message>
-        <source>Failed to install the dashboard</source>
-        <translation>نصب داشبورد ناموفق بود</translation>
-    </message>
-    <message>
-        <source>Update is unavailable while a background RebConnect (PID %1) runs from this installation; stop it first.</source>
-        <translation>تا زمانی که یک RebConnect پس‌زمینه (PID %1) از همین نصب اجرا می‌شود، به‌روزرسانی در دسترس نیست؛ ابتدا آن را متوقف کنید.</translation>
     </message>
     <message>
         <source>Last download request has not finished yet</source>
@@ -10127,10 +10022,6 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>تست سرعت نمایه لغو شد</translation>
     </message>
     <message>
-        <source>[%1] speed test: down %2, up %3</source>
-        <translation>[%1] آزمون سرعت: دانلود %2، آپلود %3</translation>
-    </message>
-    <message>
         <source>[%1] speed test error: %2</source>
         <translation>خطای تست سرعت [%1]: %2</translation>
     </message>
@@ -10139,12 +10030,12 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>کاربر درخواست دسترسی را غیرفعال کرده است، برخی ویژگی‌ها ممکن است کار نکنند</translation>
     </message>
     <message>
-        <source>System proxy: %1</source>
-        <translation>پراکسی سیستم: %1</translation>
-    </message>
-    <message>
         <source>Unable to capture screen</source>
         <translation>ناتوانی در ضبط صفحه</translation>
+    </message>
+    <message>
+        <source>Please run RebConnect as admin</source>
+        <translation>لطفاً RebConnect را با دسترسی ادمین اجرا کنید</translation>
     </message>
     <message>
         <source>Hide window</source>
@@ -10183,10 +10074,6 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>این گروه در حین ویرایش شما حذف شد.</translation>
     </message>
     <message>
-        <source>a required category</source>
-        <translation>یک دستهٔ لازم</translation>
-    </message>
-    <message>
         <source>The Xray config &quot;%1&quot; needs &quot;%2&quot;, but the installed %3 does not contain it.</source>
         <translation>پیکربندی Xray «%1» به «%2» نیاز دارد، اما %3 نصب‌شده آن را ندارد.</translation>
     </message>
@@ -10195,12 +10082,12 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>پیکربندی Xray «%1» به داده‌های جغرافیایی نصب‌نشده نیاز دارد: %2. آن‌ها را از «تنظیمات پایه &gt; هسته &gt; هسته Xray» دانلود کنید.</translation>
     </message>
     <message>
-        <source>Downloaded Xray geo asset files.</source>
-        <translation>فایل‌های دارایی geo مربوط به Xray دانلود شد.</translation>
-    </message>
-    <message>
         <source>Geo asset files are already being downloaded.</source>
         <translation>فایل‌های داده‌های جغرافیایی در حال دانلود هستند.</translation>
+    </message>
+    <message>
+        <source>Update is unavailable while a background RebConnect (PID %1) runs from this installation; stop it first.</source>
+        <translation>تا زمانی که یک RebConnect پس‌زمینه (PID %1) از همین نصب اجرا می‌شود، به‌روزرسانی در دسترس نیست؛ ابتدا آن را متوقف کنید.</translation>
     </message>
     <message>
         <source>Kill switch is blocking traffic</source>
@@ -10213,6 +10100,932 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
     <message>
         <source>About</source>
         <translation>درباره</translation>
+    </message>
+    <message>
+        <source>The current routing profile is updated by the subscription &quot;%1&quot;.</source>
+        <translation>نمایه مسیریابی فعلی توسط اشتراک «%1» به‌روز می‌شود.</translation>
+    </message>
+    <message>
+        <source>The group &quot;%1&quot; uses its own routing profile, so the running profile keeps it.</source>
+        <translation>گروه «%1» از نمایه مسیریابی خودش استفاده می‌کند، بنابراین نمایه در حال اجرا همان را نگه می‌دارد.</translation>
+    </message>
+    <message>
+        <source>[Auto selector] Every running profile stopped working through the hops in front of it — rebuilding with the next candidates.</source>
+        <translation>[انتخابگر خودکار] همهٔ نمایه‌های در حال اجرا از طریق هاپ‌های جلوی آن از کار افتادند — ساخت دوباره با نامزدهای بعدی.</translation>
+    </message>
+    <message>
+        <source>The core did not answer the test</source>
+        <translation>هسته به آزمایش پاسخ نداد</translation>
+    </message>
+    <message>
+        <source>Tun mode and the kill switch need the core to run with administrator rights.
+
+Grant them once with a Windows confirmation; RebConnect itself keeps running as a standard user.</source>
+        <translation>حالت Tun و کیل سوییچ نیاز دارند که هسته با دسترسی مدیر اجرا شود.
+
+یک بار با تأیید ویندوز این دسترسی را بدهید؛ خود RebConnect همچنان به‌عنوان کاربر عادی اجرا می‌شود.</translation>
+    </message>
+    <message>
+        <source>The update was cancelled, RebConnect keeps running</source>
+        <translation>به‌روزرسانی لغو شد، RebConnect به کار خود ادامه می‌دهد</translation>
+    </message>
+    <message>
+        <source>Service check</source>
+        <translation>بررسی سرویس‌ها</translation>
+    </message>
+    <message>
+        <source>A service check can test up to 100 profiles at a time. Select fewer profiles.</source>
+        <translation>بررسی سرویس‌ها هر بار حداکثر 100 نمایه را بررسی می‌کند. نمایه‌های کمتری انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>This checks %1 profiles. Each one sends about 20 requests to the checked services. Continue?</source>
+        <translation>%1 نمایه بررسی می‌شود. هر نمایه حدود 20 درخواست به سرویس‌های بررسی‌شده می‌فرستد. ادامه می‌دهید؟</translation>
+    </message>
+    <message>
+        <source>Service check finished!</source>
+        <translation>بررسی سرویس‌ها به پایان رسید!</translation>
+    </message>
+    <message>
+        <source>[%1] service check error: %2</source>
+        <translation>[%1] خطای بررسی سرویس‌ها: %2</translation>
+    </message>
+    <message>
+        <source>Service check failed: %1</source>
+        <translation>بررسی سرویس‌ها ناموفق بود: %1</translation>
+    </message>
+    <message>
+        <source>The core did not get administrator rights, although they were granted. The log shows why.
+
+Start the core again, or restart RebConnect as administrator to use Tun mode and the kill switch.</source>
+        <translation>هسته با وجود اعطای دسترسی، با دسترسی مدیر اجرا نشد. علت در گزارش آمده است.
+
+هسته را دوباره اجرا کنید، یا برای استفاده از حالت Tun و کیل سوییچ، RebConnect را با دسترسی مدیر دوباره اجرا کنید.</translation>
+    </message>
+    <message>
+        <source>RebConnect can restart as administrator instead.</source>
+        <translation>به‌جای آن می‌توانید RebConnect را با دسترسی مدیر دوباره اجرا کنید.</translation>
+    </message>
+    <message>
+        <source>Restart as administrator</source>
+        <translation>اجرای دوباره با دسترسی مدیر</translation>
+    </message>
+    <message>
+        <source>Start core again</source>
+        <translation>اجرای دوباره هسته</translation>
+    </message>
+    <message>
+        <source>Grant privileges</source>
+        <translation>اعطای دسترسی</translation>
+    </message>
+    <message>
+        <source>Pin to top</source>
+        <translation>سنجاق به بالا</translation>
+    </message>
+    <message>
+        <source>Unpin</source>
+        <translation>برداشتن سنجاق</translation>
+    </message>
+    <message>
+        <source>Deep link</source>
+        <translation>پیوند عمیق</translation>
+    </message>
+    <message>
+        <source>The sing-box API is disabled. Set a listen port in Settings &gt; Integration Settings &gt; Core APIs.</source>
+        <translation>API sing-box غیرفعال است. یک پورت شنود در «تنظیمات &gt; تنظیمات یکپارچه‌سازی &gt; API هسته» تعیین کنید.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Its endpoints will be added as %n new profile(s) to the group &quot;%1&quot;.</source>
+        <translation>
+            <numerusform>نقاط پایانی آن به‌صورت %n نمایهٔ جدید به گروه «%1» افزوده می‌شوند.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>A settings window is open; close it and try again.</source>
+        <translation>یک پنجرهٔ تنظیمات باز است؛ آن را ببندید و دوباره تلاش کنید.</translation>
+    </message>
+    <message>
+        <source>Network Settings is open; close it and try again.</source>
+        <translation>تنظیمات شبکه باز است؛ آن را ببندید و دوباره تلاش کنید.</translation>
+    </message>
+    <message>
+        <source>One of the profiles to delete is open in an editor. Close it first.</source>
+        <translation>یکی از نمایه‌هایی که حذف می‌شوند در ویرایشگر باز است. ابتدا آن را ببندید.</translation>
+    </message>
+    <message>
+        <source>WARP has no config yet: click Generate WARP config in Network Settings &gt; WARP.</source>
+        <translation>WARP هنوز پیکربندی ندارد: در «تنظیمات شبکه &gt; WARP» روی «Generate WARP config» کلیک کنید.</translation>
+    </message>
+    <message>
+        <source>Add this routing profile?
+
+Name: %1</source>
+        <translation>این نمایهٔ مسیریابی افزوده شود؟
+
+نام: %1</translation>
+    </message>
+    <message>
+        <source>Add this subscription?
+
+Name: %1
+URL: %2</source>
+        <translation>این اشتراک افزوده شود؟
+
+نام: %1
+URL: %2</translation>
+    </message>
+    <message>
+        <source>Another test is still running. Wait for it to finish, or stop it first.</source>
+        <translation>تست دیگری هنوز در حال اجراست. صبر کنید تا تمام شود، یا ابتدا آن را متوقف کنید.</translation>
+    </message>
+    <message>
+        <source>China</source>
+        <translation>چین</translation>
+    </message>
+    <message>
+        <source>Close Network Settings before switching the routing profile.</source>
+        <translation>پیش از تغییر نمایهٔ مسیریابی، «تنظیمات شبکه» را ببندید.</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>غیرفعال</translation>
+    </message>
+    <message>
+        <source>Geo assets were downloaded successfully.
+
+Please try again.</source>
+        <translation>داده‌های جغرافیایی با موفقیت دانلود شدند.
+
+لطفاً دوباره تلاش کنید.</translation>
+    </message>
+    <message>
+        <source>Exit IP test failed: %1</source>
+        <translation>تست IP خروجی ناموفق بود: %1</translation>
+    </message>
+    <message>
+        <source>Iran</source>
+        <translation>ایران</translation>
+    </message>
+    <message>
+        <source>Mixed: %1</source>
+        <translation>Mixed: %1</translation>
+    </message>
+    <message>
+        <source>Running exit IP test</source>
+        <translation>در حال اجرای تست IP خروجی</translation>
+    </message>
+    <message>
+        <source>Running speed test</source>
+        <translation>در حال اجرای تست سرعت</translation>
+    </message>
+    <message>
+        <source>Running speed test: %1</source>
+        <translation>در حال اجرای تست سرعت: %1</translation>
+    </message>
+    <message>
+        <source>Running URL test</source>
+        <translation>در حال اجرای تست نشانی</translation>
+    </message>
+    <message>
+        <source>Checking for stalls</source>
+        <translation>در حال بررسی گیر کردن سرورها</translation>
+    </message>
+    <message>
+        <source>Running service check</source>
+        <translation>در حال بررسی سرویس‌ها</translation>
+    </message>
+    <message>
+        <source>Russia</source>
+        <translation>روسیه</translation>
+    </message>
+    <message>
+        <source>Server: %1%2, %3</source>
+        <translation>سرور: %1%2، %3</translation>
+    </message>
+    <message>
+        <source>Downloading %1</source>
+        <translation>در حال دانلود %1</translation>
+    </message>
+    <message>
+        <source>Stopping</source>
+        <translation>در حال توقف</translation>
+    </message>
+    <message>
+        <source>%1 ok</source>
+        <translation>%1 موفق</translation>
+    </message>
+    <message>
+        <source>%1 stall</source>
+        <translation>%1 گیرکرده</translation>
+    </message>
+    <message>
+        <source>%1 failed</source>
+        <translation>%1 ناموفق</translation>
+    </message>
+    <message>
+        <source>%1 under 100 ms · %2 under 300 ms · %3 slower · %4 failed</source>
+        <translation>%1 زیر 100 میلی‌ثانیه · %2 زیر 300 میلی‌ثانیه · %3 کندتر · %4 ناموفق</translation>
+    </message>
+    <message>
+        <source>%1 under 100 ms · %2 under 300 ms · %3 slower · %4 stall · %5 failed</source>
+        <translation>%1 زیر 100 میلی‌ثانیه · %2 زیر 300 میلی‌ثانیه · %3 کندتر · %4 گیرکرده · %5 ناموفق</translation>
+    </message>
+    <message>
+        <source>URL test done</source>
+        <translation>تست نشانی به پایان رسید</translation>
+    </message>
+    <message>
+        <source>URL test stopped</source>
+        <translation>تست نشانی متوقف شد</translation>
+    </message>
+    <message>
+        <source>Exit IP test done</source>
+        <translation>تست IP خروجی به پایان رسید</translation>
+    </message>
+    <message>
+        <source>Exit IP test stopped</source>
+        <translation>تست IP خروجی متوقف شد</translation>
+    </message>
+    <message>
+        <source>Service check done</source>
+        <translation>بررسی سرویس‌ها به پایان رسید</translation>
+    </message>
+    <message>
+        <source>Service check stopped</source>
+        <translation>بررسی سرویس‌ها متوقف شد</translation>
+    </message>
+    <message>
+        <source>Speed test done</source>
+        <translation>تست سرعت به پایان رسید</translation>
+    </message>
+    <message>
+        <source>Speed test stopped</source>
+        <translation>تست سرعت متوقف شد</translation>
+    </message>
+    <message>
+        <source>%1 tested</source>
+        <translation>%1 نمایه تست شد</translation>
+    </message>
+    <message>
+        <source>fastest</source>
+        <translation>سریع‌ترین</translation>
+    </message>
+    <message>
+        <source>Speed test failed: %1</source>
+        <translation>تست سرعت ناموفق بود: %1</translation>
+    </message>
+    <message>
+        <source>The Xray config &quot;%1&quot; needs &quot;%2&quot;, but the installed %3 does not contain it.
+
+Re-downloading from the same source will not fix this — the data file does not include that category. Set the GeoIP/GeoSite asset URL in Settings to a source that provides &quot;%2&quot;, then delete %3 from the app folder and download it again.</source>
+        <translation>پیکربندی Xray «%1» به «%2» نیاز دارد، اما %3 نصب‌شده آن را ندارد.
+
+دانلود دوباره از همان منبع این مشکل را حل نمی‌کند — فایل داده این دسته را ندارد. در تنظیمات، URL فایل GeoIP/GeoSite را روی منبعی تنظیم کنید که «%2» را ارائه می‌دهد، سپس %3 را از پوشهٔ برنامه حذف کنید و دوباره دانلود کنید.</translation>
+    </message>
+    <message>
+        <source>The Xray config &quot;%1&quot; uses geoip/geosite routing rules, but the required data files (geoip.dat / geosite.dat) are not installed.
+
+Download them now?</source>
+        <translation>پیکربندی Xray «%1» از قوانین مسیریابی geoip/geosite استفاده می‌کند، اما فایل‌های دادهٔ لازم (geoip.dat / geosite.dat) نصب نشده‌اند.
+
+هم‌اکنون دانلود شوند؟</translation>
+    </message>
+    <message>
+        <source>URL test failed: %1</source>
+        <translation>تست نشانی ناموفق بود: %1</translation>
+    </message>
+    <message>
+        <source>Windows could not enable strict routing. Open Tun Settings, disable Strict route, and start the profile again.
+
+Disabling Strict route may cause DNS leaks.
+
+Error: %1</source>
+        <translation>ویندوز نتوانست مسیریابی سخت‌گیرانه را فعال کند. «تنظیمات Tun» را باز کنید، «مسیر سخت‌گیرانه» را غیرفعال کنید و نمایه را دوباره راه‌اندازی کنید.
+
+غیرفعال کردن «مسیر سخت‌گیرانه» ممکن است باعث نشت DNS شود.
+
+خطا: %1</translation>
+    </message>
+    <message>
+        <source>[VPN] %1: %2</source>
+        <translation>[VPN] %1: %2</translation>
+    </message>
+    <message>
+        <source>Errors %1</source>
+        <translation>خطاها %1</translation>
+    </message>
+    <message>
+        <source>Warnings %1</source>
+        <translation>هشدارها %1</translation>
+    </message>
+    <message>
+        <source>Info %1</source>
+        <translation>اطلاعات %1</translation>
+    </message>
+    <message>
+        <source>Debug %1</source>
+        <translation>اشکال‌زدایی %1</translation>
+    </message>
+    <message>
+        <source>Resolve domains</source>
+        <translation>حل دامنه‌ها</translation>
+    </message>
+    <message>
+        <source>Copy test result</source>
+        <translation>کپی نتیجه تست</translation>
+    </message>
+    <message>
+        <source>Remove insecure profiles</source>
+        <translation>حذف نمایه‌های ناامن</translation>
+    </message>
+    <message>
+        <source>Manage groups</source>
+        <translation>مدیریت گروه‌ها</translation>
+    </message>
+    <message>
+        <source>Route lookup</source>
+        <translation>جستجوی مسیر</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>تست</translation>
+    </message>
+    <message>
+        <source>Move to group</source>
+        <translation>انتقال به گروه</translation>
+    </message>
+    <message>
+        <source>Add subscription</source>
+        <translation>افزودن اشتراک</translation>
+    </message>
+    <message>
+        <source>Enable ad blocker</source>
+        <translation>فعال‌سازی مسدودکنندهٔ تبلیغات</translation>
+    </message>
+    <message>
+        <source>Edit current profile</source>
+        <translation>ویرایش نمایهٔ فعلی</translation>
+    </message>
+    <message>
+        <source>Download routing profile</source>
+        <translation>دانلود نمایهٔ مسیریابی</translation>
+    </message>
+    <message>
+        <source>Choose profile:</source>
+        <translation>انتخاب نمایه:</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>بیشتر</translation>
+    </message>
+    <message>
+        <source>Update rule-sets</source>
+        <translation>به‌روزرسانی مجموعه‌قوانین</translation>
+    </message>
+    <message>
+        <source>%1 (downloading)</source>
+        <translation>%1 (در حال دانلود)</translation>
+    </message>
+    <message>
+        <source>Connected · %1</source>
+        <translation>متصل · %1</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>متصل نیست</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>نمایه: %1</translation>
+    </message>
+    <message>
+        <source>Routing: %1</source>
+        <translation>مسیریابی: %1</translation>
+    </message>
+    <message>
+        <source>System proxy</source>
+        <translation>پروکسی سیستمی</translation>
+    </message>
+    <message>
+        <source>Tun mode</source>
+        <translation>حالت Tun</translation>
+    </message>
+    <message>
+        <source>OTP codes</source>
+        <translation>کدهای OTP</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>راه‌اندازی مجدد</translation>
+    </message>
+    <message>
+        <source>Enable WARP</source>
+        <translation>فعال‌سازی WARP</translation>
+    </message>
+    <message>
+        <source>A selected profile is open in an editor. Close it first.</source>
+        <translation>یکی از نمایه‌های انتخاب‌شده در ویرایشگر باز است. ابتدا آن را ببندید.</translation>
+    </message>
+    <message>
+        <source>Select profile</source>
+        <translation>انتخاب نمایه</translation>
+    </message>
+    <message>
+        <source>No services are selected for the service check. Choose them in Basic Settings.</source>
+        <translation>هیچ سرویسی برای بررسی سرویس‌ها انتخاب نشده است. آن‌ها را در تنظیمات پایه انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>Bypass WARP</source>
+        <translation>دور زدن WARP</translation>
+    </message>
+    <message>
+        <source>[VPN] %1 rejected its sign-in; it stays down until the profile restarts.</source>
+        <translation>[VPN] %1 ورود را رد کرد؛ تا راه‌اندازی مجدد نمایه قطع می‌ماند.</translation>
+    </message>
+    <message>
+        <source>The server refused the credentials saved with this profile. Enter the ones to use for this session; the profile itself is left unchanged. Reconnecting restarts the running profile and drops its open connections.</source>
+        <translation>سرور اعتبارنامه‌های ذخیره‌شده در این نمایه را رد کرد. اعتبارنامه‌های این نشست را وارد کنید؛ خود نمایه تغییری نمی‌کند. اتصال مجدد، نمایه در حال اجرا را دوباره راه‌اندازی می‌کند و اتصال‌های باز آن را قطع می‌کند.</translation>
+    </message>
+    <message>
+        <source>VPN sign-in refused</source>
+        <translation>ورود VPN رد شد</translation>
+    </message>
+    <message>
+        <source>%1 refused its sign-in, so traffic routed through it fails. Restarting the profile signs it in again with a new one-time code, but drops every open connection.
+
+Error: %2</source>
+        <translation>%1 ورود را رد کرد، بنابراین ترافیکی که از آن مسیریابی می‌شود از کار می‌افتد. راه‌اندازی مجدد نمایه با یک کد یکبارمصرف جدید دوباره وارد می‌شود، اما همهٔ اتصال‌های باز را قطع می‌کند.
+
+خطا: %2</translation>
+    </message>
+    <message>
+        <source>Restart profile</source>
+        <translation>راه‌اندازی مجدد نمایه</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>فعلاً نه</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>مسدود کردن</translation>
+    </message>
+    <message>
+        <source>Export Config</source>
+        <translation>استخراج پیکربندی</translation>
+    </message>
+    <message>
+        <source>Open Network Settings</source>
+        <translation>باز کردن تنظیمات شبکه</translation>
+    </message>
+    <message>
+        <source>Proxy mode</source>
+        <translation>حالت پروکسی</translation>
+    </message>
+    <message>
+        <source>Search profiles</source>
+        <translation>جست‌وجوی نمایه‌ها</translation>
+    </message>
+    <message>
+        <source>Toggle system proxy</source>
+        <translation>تغییر وضعیت پروکسی سیستم</translation>
+    </message>
+    <message>
+        <source>Refresh column widths</source>
+        <translation>بازنشانی عرض ستون‌ها</translation>
+    </message>
+    <message>
+        <source>Connection list options</source>
+        <translation>گزینه‌های فهرست اتصال‌ها</translation>
+    </message>
+    <message>
+        <source>Show recently closed connections</source>
+        <translation>نمایش اتصال‌های اخیراً بسته‌شده</translation>
+    </message>
+    <message>
+        <source>Graph options</source>
+        <translation>گزینه‌های نمودار</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 دقیقه</translation>
+    </message>
+    <message>
+        <source>Show other outbounds</source>
+        <translation>نمایش خروجی‌های دیگر</translation>
+    </message>
+    <message>
+        <source>Lists route-rule and VPN outbounds; click one to draw its line.</source>
+        <translation>خروجی‌های قوانین مسیریابی و VPN را فهرست می‌کند؛ برای رسم خط هر کدام روی آن کلیک کنید.</translation>
+    </message>
+    <message>
+        <source>Time range</source>
+        <translation>بازه زمانی</translation>
+    </message>
+    <message>
+        <source>Find WARP endpoint</source>
+        <translation>یافتن نقطهٔ پایانی WARP</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is open in an editor; close it and try again.</source>
+        <translation>«%1» در ویرایشگر باز است؛ آن را ببندید و دوباره تلاش کنید.</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is no longer a WARP profile.</source>
+        <translation>«%1» دیگر نمایهٔ WARP نیست.</translation>
+    </message>
+    <message>
+        <source>The profile was deleted meanwhile.</source>
+        <translation>نمایه در این فاصله حذف شد.</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>نامشخص</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n profile(s) could not be tested because the network was unavailable.</source>
+        <translation>
+            <numerusform>%n نمایه به دلیل در دسترس نبودن شبکه تست نشد.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Compound test</source>
+        <translation>تست ترکیبی</translation>
+    </message>
+    <message>
+        <source>Choose at least one service for the compound test&apos;s service check.</source>
+        <translation>برای بررسی سرویس‌ها در تست ترکیبی دست‌کم یک سرویس انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>Compound test: %1 of %2 profiles passed the URL test.</source>
+        <translation>تست ترکیبی: %1 از %2 نمایه تست نشانی را گذراندند.</translation>
+    </message>
+    <message>
+        <source>Compound test: only the %1 fastest of %2 profiles go on to the service check.</source>
+        <translation>تست ترکیبی: فقط %1 نمایهٔ سریع‌تر از میان %2 نمایه به بررسی سرویس‌ها می‌روند.</translation>
+    </message>
+    <message>
+        <source>None of the compound test&apos;s services are in the current service list.</source>
+        <translation>هیچ‌یک از سرویس‌های تست ترکیبی در فهرست کنونی سرویس‌ها نیست.</translation>
+    </message>
+    <message>
+        <source>Compound test: %1 of %2 profiles reach the chosen services.</source>
+        <translation>تست ترکیبی: %1 از %2 نمایه به سرویس‌های انتخاب‌شده دسترسی دارند.</translation>
+    </message>
+    <message>
+        <source>Compound test finished!</source>
+        <translation>تست ترکیبی به پایان رسید!</translation>
+    </message>
+    <message>
+        <source>Traffic resets on %1</source>
+        <translation>بازنشانی ترافیک در %1</translation>
+    </message>
+    <message>
+        <source>Profiles: %1</source>
+        <translation>نمایه‌ها: %1</translation>
+    </message>
+    <message>
+        <source>The core did not answer.</source>
+        <translation>هسته پاسخ نداد.</translation>
+    </message>
+    <message>
+        <source>Domains are already being resolved; try again when that finishes.</source>
+        <translation>حل دامنه‌ها در حال انجام است؛ پس از پایان آن دوباره تلاش کنید.</translation>
+    </message>
+    <message>
+        <source>The %1 list is turned off in this routing profile; turn it on and try again.</source>
+        <translation>فهرست «%1» در این نمایهٔ مسیریابی خاموش است؛ آن را فعال کنید و دوباره تلاش کنید.</translation>
+    </message>
+    <message>
+        <source>Exit IP of %1: %2</source>
+        <translation>IP خروجی %1: %2</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>گروه</translation>
+    </message>
+    <message>
+        <source>Listening on all interfaces (%1)</source>
+        <translation>گوش دادن روی همهٔ رابط‌ها (%1)</translation>
+    </message>
+    <message>
+        <source>Double-click or press Enter to pick a profile; Esc to cancel.</source>
+        <translation>برای انتخاب یک پروفایل دوبار کلیک کنید یا Enter بزنید؛ Esc برای لغو.</translation>
+    </message>
+    <message>
+        <source>Kill switch: not active</source>
+        <translation>کیل‌سوییچ: غیرفعال</translation>
+    </message>
+    <message>
+        <source>Filter profiles</source>
+        <translation>فیلتر پروفایل‌ها</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>وضعیت</translation>
+    </message>
+    <message>
+        <source>Profile Groups</source>
+        <translation>گروه‌های پروفایل</translation>
+    </message>
+    <message>
+        <source>Status and Logs</source>
+        <translation>وضعیت و لاگ‌ها</translation>
+    </message>
+    <message>
+        <source>Search logs</source>
+        <translation>جستجوی لاگ‌ها</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n remote rule-set(s) refreshed</source>
+        <translation><numerusform>%n قاعده‌مجموعهٔ راه‌دور تازه شد</numerusform></translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>نوع</translation>
+    </message>
+    <message>
+        <source>Security</source>
+        <translation>امنیت</translation>
+    </message>
+    <message>
+        <source>Could not update the autostart entry:</source>
+        <translation>ورودی شروع خودکار به‌روز نشد:</translation>
+    </message>
+    <message>
+        <source>Update all subscriptions?</source>
+        <translation>همهٔ اشتراک‌ها به‌روز شوند؟</translation>
+    </message>
+    <message>
+        <source> Test result(s) copied to clipboard!</source>
+        <translation> نتیجهٔ آزمون در کلیپ‌بورد کپی شد!</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>همه فایل‌ها (*)</translation>
+    </message>
+    <message>
+        <source>Config files (*.json *.conf *.txt *.yaml *.yml *.ini *.ovpn *.xml)</source>
+        <translation>فایل‌های کانفیگ (*.json *.conf *.txt *.yaml *.yml *.ini *.ovpn *.xml)</translation>
+    </message>
+    <message>
+        <source>QR code images (*.png *.jpg *.jpeg *.bmp *.gif *.webp)</source>
+        <translation>تصاویر کد QR (*.png *.jpg *.jpeg *.bmp *.gif *.webp)</translation>
+    </message>
+    <message>
+        <source>Select profile files</source>
+        <translation>انتخاب فایل‌های پروفایل</translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation>خانه</translation>
+    </message>
+    <message>
+        <source>Config</source>
+        <translation>کانفیگ</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>داده</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>ابزارها</translation>
+    </message>
+    <message>
+        <source>Filter logs</source>
+        <translation>فیلتر لاگ‌ها</translation>
+    </message>
+    <message>
+        <source>Match case</source>
+        <translation>حساس به حروف</translation>
+    </message>
+    <message>
+        <source>Regular expression</source>
+        <translation>عبارت منظم</translation>
+    </message>
+    <message>
+        <source>Runtime Stats</source>
+        <translation>آمار زمان اجرا</translation>
+    </message>
+    <message>
+        <source>Integration Settings</source>
+        <translation>تنظیمات یکپارچه‌سازی</translation>
+    </message>
+    <message>
+        <source>Preset Settings</source>
+        <translation>تنظیمات از پیش تعیین‌شده</translation>
+    </message>
+    <message>
+        <source>OTP Manager</source>
+        <translation>مدیر OTP</translation>
+    </message>
+    <message>
+        <source>Open web dashboard</source>
+        <translation>باز کردن داشبورد وب</translation>
+    </message>
+    <message>
+        <source>Provider: %1</source>
+        <translation>ارائه‌دهنده: %1</translation>
+    </message>
+    <message>
+        <source>Type: Subscription</source>
+        <translation>نوع: اشتراک</translation>
+    </message>
+    <message>
+        <source>Last updated</source>
+        <translation>آخرین به‌روزرسانی</translation>
+    </message>
+    <message>
+        <source>Auto-update: every %1</source>
+        <translation>به‌روزرسانی خودکار: هر %1</translation>
+    </message>
+    <message>
+        <source>Used</source>
+        <translation>مصرف‌شده</translation>
+    </message>
+    <message>
+        <source>Remaining</source>
+        <translation>باقی‌مانده</translation>
+    </message>
+    <message>
+        <source>Expires</source>
+        <translation>انقضا</translation>
+    </message>
+    <message>
+        <source>Support</source>
+        <translation>پشتیبانی</translation>
+    </message>
+    <message>
+        <source>Portal</source>
+        <translation>پرتال</translation>
+    </message>
+    <message>
+        <source>Announcement</source>
+        <translation>اطلاعیه</translation>
+    </message>
+    <message>
+        <source>routing profiles</source>
+        <translation>پروفایل‌های مسیریابی</translation>
+    </message>
+    <message>
+        <source>Subscriptions</source>
+        <translation>اشتراک‌ها</translation>
+    </message>
+    <message>
+        <source>Groups hold your configs. A subscription group refreshes itself from a link.</source>
+        <translation>گروه‌ها کانفیگ‌های شما را نگه می‌دارند. یک گروه اشتراک خودش را از یک پیوند تازه می‌کند.</translation>
+    </message>
+    <message>
+        <source>Update all</source>
+        <translation>به‌روزرسانی همه</translation>
+    </message>
+    <message>
+        <source>Updating all subscriptions…</source>
+        <translation>در حال به‌روزرسانی همهٔ اشتراک‌ها…</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Subscription (from a link)</source>
+        <translation>اشتراک (از یک پیوند)</translation>
+    </message>
+    <message>
+        <source>Empty group</source>
+        <translation>گروه خالی</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>Update now</source>
+        <translation>به‌روزرسانی اکنون</translation>
+    </message>
+    <message>
+        <source>Copy subscription link</source>
+        <translation>کپی پیوند اشتراک</translation>
+    </message>
+    <message>
+        <source>Show configs</source>
+        <translation>نمایش کانفیگ‌ها</translation>
+    </message>
+    <message>
+        <source>Update interval, request options and notifications</source>
+        <translation>بازهٔ به‌روزرسانی، گزینه‌های درخواست و اعلان‌ها</translation>
+    </message>
+    <message>
+        <source>Subscription settings</source>
+        <translation>تنظیمات اشتراک</translation>
+    </message>
+    <message>
+        <source>No insecure profiles found.</source>
+        <translation>پروفایل ناامنی پیدا نشد.</translation>
+    </message>
+    <message>
+        <source>Remove %1 insecure profile(s)?</source>
+        <translation>%1 پروفایل ناامن حذف شود؟</translation>
+    </message>
+    <message>
+        <source>Failed to resolve domains: %1</source>
+        <translation>حل دامنه‌ها ناموفق بود: %1</translation>
+    </message>
+    <message>
+        <source>the core did not answer</source>
+        <translation>هسته پاسخ نداد</translation>
+    </message>
+    <message>
+        <source>Failed to resolve %1: %2</source>
+        <translation>حل %1 ناموفق بود: %2</translation>
+    </message>
+    <message>
+        <source>[%1] Exit IP test error: %2</source>
+        <translation>[%1] خطای آزمون IP خروجی: %2</translation>
+    </message>
+    <message>
+        <source>[%1] Exit IP test: %2 %3</source>
+        <translation>[%1] آزمون IP خروجی: %2 %3</translation>
+    </message>
+    <message>
+        <source>[%1] service check finished</source>
+        <translation>[%1] بررسی سرویس تمام شد</translation>
+    </message>
+    <message>
+        <source>a tested profile</source>
+        <translation>یک پروفایل آزمون‌شده</translation>
+    </message>
+    <message>
+        <source>[%1] URL test: %2 ms</source>
+        <translation>[%1] آزمون URL: %2 ms</translation>
+    </message>
+    <message>
+        <source>[%1] URL test: connected (no latency)</source>
+        <translation>[%1] آزمون URL: متصل شد (بدون تأخیر)</translation>
+    </message>
+    <message>
+        <source>Exit IP test finished!</source>
+        <translation>آزمون IP خروجی تمام شد!</translation>
+    </message>
+    <message>
+        <source>[Kill switch] Not starting %1: the kill switch is not active.</source>
+        <translation>[کیل‌سوییچ] %1 شروع نمی‌شود: کیل‌سوییچ فعال نیست.</translation>
+    </message>
+    <message>
+        <source>[Kill switch] The extra core %1 could not be allowed through the kill switch.</source>
+        <translation>[کیل‌سوییچ] اجازهٔ عبور هستهٔ اضافی %1 از کیل‌سوییچ داده نشد.</translation>
+    </message>
+    <message>
+        <source>[Kill switch] Restarting the core so that its own traffic passes the kill switch...</source>
+        <translation>[کیل‌سوییچ] هسته دوباره راه‌اندازی می‌شود تا ترافیک خودش از کیل‌سوییچ بگذرد...</translation>
+    </message>
+    <message>
+        <source>Restart as administrator was cancelled, RebConnect keeps running</source>
+        <translation>اجرای دوباره به عنوان ادمین لغو شد، RebConnect به کار خود ادامه می‌دهد</translation>
+    </message>
+    <message>
+        <source>Turn off the kill switch? Traffic that does not go through RebConnect will no longer be blocked.</source>
+        <translation>کیل‌سوییچ خاموش شود؟ ترافیکی که از RebConnect نمی‌گذرد دیگر مسدود نخواهد شد.</translation>
+    </message>
+    <message>
+        <source>Start a profile first; the dashboard is served by the running core.</source>
+        <translation>ابتدا یک پروفایل را شروع کنید؛ داشبورد را هستهٔ در حال اجرا ارائه می‌دهد.</translation>
+    </message>
+    <message>
+        <source>Web dashboard</source>
+        <translation>داشبورد وب</translation>
+    </message>
+    <message>
+        <source>The dashboard is not installed yet. Download it now?</source>
+        <translation>داشبورد هنوز نصب نشده است. اکنون دانلود شود؟</translation>
+    </message>
+    <message>
+        <source>A dashboard download is already running</source>
+        <translation>یک دانلود داشبورد از قبل در حال اجراست</translation>
+    </message>
+    <message>
+        <source>Failed to install the dashboard</source>
+        <translation>نصب داشبورد ناموفق بود</translation>
+    </message>
+    <message>
+        <source>[%1] speed test: down %2, up %3</source>
+        <translation>[%1] آزمون سرعت: دانلود %2، آپلود %3</translation>
+    </message>
+    <message>
+        <source>System proxy: %1</source>
+        <translation>پراکسی سیستم: %1</translation>
+    </message>
+    <message>
+        <source>a required category</source>
+        <translation>یک دستهٔ لازم</translation>
+    </message>
+    <message>
+        <source>Downloaded Xray geo asset files.</source>
+        <translation>فایل‌های دارایی geo مربوط به Xray دانلود شد.</translation>
     </message>
     <message>
         <source>Enable Filter</source>
@@ -10273,10 +11086,6 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
     <message>
         <source>The current routing profile auto-updates from a URL.</source>
         <translation>پروفایل مسیریابی فعلی خودش را از یک URL به‌روز می‌کند.</translation>
-    </message>
-    <message>
-        <source>The current routing profile is updated by the subscription &quot;%1&quot;.</source>
-        <translation>نمایه مسیریابی فعلی توسط اشتراک «%1» به‌روز می‌شود.</translation>
     </message>
     <message>
         <source>Removed %1 from the %2 rules of &quot;%3&quot;</source>
@@ -10409,10 +11218,6 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>بستن همهٔ اتصال‌های «%1» (%2)</translation>
     </message>
     <message>
-        <source>The group &quot;%1&quot; uses its own routing profile, so the running profile keeps it.</source>
-        <translation>گروه «%1» از نمایه مسیریابی خودش استفاده می‌کند، بنابراین نمایه در حال اجرا همان را نگه می‌دارد.</translation>
-    </message>
-    <message>
         <source>[Auto selector] Running the best %1 of %2 ranked profiles.</source>
         <translation>[انتخاب‌گر خودکار] بهترین %1 از %2 پروفایل رتبه‌بندی‌شده در حال اجراست.</translation>
     </message>
@@ -10441,44 +11246,8 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>[انتخاب‌گر خودکار] اشتراک پروفایل‌هایی را که روی آن‌ها اجرا می‌شد جایگزین کرد — از نو ساخته می‌شود.</translation>
     </message>
     <message>
-        <source>[Auto selector] Every running profile stopped working through the hops in front of it — rebuilding with the next candidates.</source>
-        <translation>[انتخابگر خودکار] همهٔ نمایه‌های در حال اجرا از طریق هاپ‌های جلوی آن از کار افتادند — ساخت دوباره با نامزدهای بعدی.</translation>
-    </message>
-    <message>
         <source>[Auto selector] Every running profile stopped working — rebuilding from the next best candidates.</source>
         <translation>[انتخاب‌گر خودکار] همهٔ پروفایل‌های در حال اجرا از کار افتادند — از بهترین گزینه‌های بعدی از نو ساخته می‌شود.</translation>
-    </message>
-    <message>
-        <source>The core did not answer the test</source>
-        <translation>هسته به آزمایش پاسخ نداد</translation>
-    </message>
-    <message>
-        <source>Service check</source>
-        <translation>بررسی سرویس‌ها</translation>
-    </message>
-    <message>
-        <source>A service check can test up to 100 profiles at a time. Select fewer profiles.</source>
-        <translation>بررسی سرویس‌ها هر بار حداکثر 100 نمایه را بررسی می‌کند. نمایه‌های کمتری انتخاب کنید.</translation>
-    </message>
-    <message>
-        <source>This checks %1 profiles. Each one sends about 20 requests to the checked services. Continue?</source>
-        <translation>%1 نمایه بررسی می‌شود. هر نمایه حدود 20 درخواست به سرویس‌های بررسی‌شده می‌فرستد. ادامه می‌دهید؟</translation>
-    </message>
-    <message>
-        <source>Service check finished!</source>
-        <translation>بررسی سرویس‌ها به پایان رسید!</translation>
-    </message>
-    <message>
-        <source>[%1] service check error: %2</source>
-        <translation>[%1] خطای بررسی سرویس‌ها: %2</translation>
-    </message>
-    <message>
-        <source>Service check failed: %1</source>
-        <translation>بررسی سرویس‌ها ناموفق بود: %1</translation>
-    </message>
-    <message>
-        <source>Restart as administrator</source>
-        <translation>اجرای دوباره با دسترسی مدیر</translation>
     </message>
     <message>
         <source>Geo asset missing category</source>
@@ -10499,10 +11268,6 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
     <message>
         <source>Kill switch is not active</source>
         <translation>کیل‌سوییچ فعال نیست</translation>
-    </message>
-    <message>
-        <source>Grant privileges</source>
-        <translation>اعطای دسترسی</translation>
     </message>
     <message>
         <source>Retry</source>
@@ -10527,44 +11292,6 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
     <message>
         <source>This installation cannot grant the core privileges by itself.</source>
         <translation>این نصب نمی‌تواند خودش امتیازهای لازم را به هسته بدهد.</translation>
-    </message>
-    <message>
-        <source>Pin to top</source>
-        <translation>سنجاق به بالا</translation>
-    </message>
-    <message>
-        <source>Unpin</source>
-        <translation>برداشتن سنجاق</translation>
-    </message>
-    <message>
-        <source>Deep link</source>
-        <translation>پیوند عمیق</translation>
-    </message>
-    <message>
-        <source>The sing-box API is disabled. Set a listen port in Settings &gt; Integration Settings &gt; Core APIs.</source>
-        <translation>API sing-box غیرفعال است. یک پورت شنود در «تنظیمات &gt; تنظیمات یکپارچه‌سازی &gt; API هسته» تعیین کنید.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Its endpoints will be added as %n new profile(s) to the group &quot;%1&quot;.</source>
-        <translation>
-            <numerusform>نقاط پایانی آن به‌صورت %n نمایهٔ جدید به گروه «%1» افزوده می‌شوند.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>A settings window is open; close it and try again.</source>
-        <translation>یک پنجرهٔ تنظیمات باز است؛ آن را ببندید و دوباره تلاش کنید.</translation>
-    </message>
-    <message>
-        <source>Routing Settings is open; close it and try again.</source>
-        <translation>تنظیمات مسیریابی باز است؛ آن را ببندید و دوباره تلاش کنید.</translation>
-    </message>
-    <message>
-        <source>One of the profiles to delete is open in an editor. Close it first.</source>
-        <translation>یکی از نمایه‌هایی که حذف می‌شوند در ویرایشگر باز است. ابتدا آن را ببندید.</translation>
-    </message>
-    <message>
-        <source>WARP has no config yet: click Generate WARP config in Routing Settings &gt; Exit.</source>
-        <translation>WARP هنوز پیکربندی ندارد: در «تنظیمات مسیریابی &gt; خروجی» روی «Generate WARP config» کلیک کنید.</translation>
     </message>
     <message>
         <source>%1: cannot be opened</source>
@@ -10605,14 +11332,6 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>پروفایل واردشده</translation>
     </message>
     <message>
-        <source>Add this routing profile?
-
-Name: %1</source>
-        <translation>این نمایهٔ مسیریابی افزوده شود؟
-
-نام: %1</translation>
-    </message>
-    <message>
         <source>Note:</source>
         <translation>توجه:</translation>
     </message>
@@ -10635,188 +11354,6 @@ Name: %1</source>
     <message>
         <source>The link did not contain a subscription URL.</source>
         <translation>پیوند هیچ URL اشتراکی نداشت.</translation>
-    </message>
-    <message>
-        <source>Add this subscription?
-
-Name: %1
-URL: %2</source>
-        <translation>این اشتراک افزوده شود؟
-
-نام: %1
-URL: %2</translation>
-    </message>
-    <message>
-        <source>Another test is still running. Wait for it to finish, or stop it first.</source>
-        <translation>تست دیگری هنوز در حال اجراست. صبر کنید تا تمام شود، یا ابتدا آن را متوقف کنید.</translation>
-    </message>
-    <message>
-        <source>China</source>
-        <translation>چین</translation>
-    </message>
-    <message>
-        <source>Close Routing Settings before switching the routing profile.</source>
-        <translation>پیش از تغییر نمایهٔ مسیریابی، «تنظیمات مسیریابی» را ببندید.</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation>غیرفعال</translation>
-    </message>
-    <message>
-        <source>Geo assets were downloaded successfully.
-
-Please try again.</source>
-        <translation>داده‌های جغرافیایی با موفقیت دانلود شدند.
-
-لطفاً دوباره تلاش کنید.</translation>
-    </message>
-    <message>
-        <source>Exit IP test failed: %1</source>
-        <translation>تست IP خروجی ناموفق بود: %1</translation>
-    </message>
-    <message>
-        <source>Iran</source>
-        <translation>ایران</translation>
-    </message>
-    <message>
-        <source>Mixed: %1</source>
-        <translation>Mixed: %1</translation>
-    </message>
-    <message>
-        <source>Running exit IP test</source>
-        <translation>در حال اجرای تست IP خروجی</translation>
-    </message>
-    <message>
-        <source>Running speed test</source>
-        <translation>در حال اجرای تست سرعت</translation>
-    </message>
-    <message>
-        <source>Running speed test: %1</source>
-        <translation>در حال اجرای تست سرعت: %1</translation>
-    </message>
-    <message>
-        <source>Running URL test</source>
-        <translation>در حال اجرای تست نشانی</translation>
-    </message>
-    <message>
-        <source>Running service check</source>
-        <translation>در حال بررسی سرویس‌ها</translation>
-    </message>
-    <message>
-        <source>Russia</source>
-        <translation>روسیه</translation>
-    </message>
-    <message>
-        <source>Server: %1%2, %3</source>
-        <translation>سرور: %1%2، %3</translation>
-    </message>
-    <message>
-        <source>Downloading %1</source>
-        <translation>در حال دانلود %1</translation>
-    </message>
-    <message>
-        <source>Stopping</source>
-        <translation>در حال توقف</translation>
-    </message>
-    <message>
-        <source>%1 ok</source>
-        <translation>%1 موفق</translation>
-    </message>
-    <message>
-        <source>%1 failed</source>
-        <translation>%1 ناموفق</translation>
-    </message>
-    <message>
-        <source>%1 under 100 ms · %2 under 300 ms · %3 slower · %4 failed</source>
-        <translation>%1 زیر 100 میلی‌ثانیه · %2 زیر 300 میلی‌ثانیه · %3 کندتر · %4 ناموفق</translation>
-    </message>
-    <message>
-        <source>URL test done</source>
-        <translation>تست نشانی به پایان رسید</translation>
-    </message>
-    <message>
-        <source>URL test stopped</source>
-        <translation>تست نشانی متوقف شد</translation>
-    </message>
-    <message>
-        <source>Exit IP test done</source>
-        <translation>تست IP خروجی به پایان رسید</translation>
-    </message>
-    <message>
-        <source>Exit IP test stopped</source>
-        <translation>تست IP خروجی متوقف شد</translation>
-    </message>
-    <message>
-        <source>Service check done</source>
-        <translation>بررسی سرویس‌ها به پایان رسید</translation>
-    </message>
-    <message>
-        <source>Service check stopped</source>
-        <translation>بررسی سرویس‌ها متوقف شد</translation>
-    </message>
-    <message>
-        <source>Speed test done</source>
-        <translation>تست سرعت به پایان رسید</translation>
-    </message>
-    <message>
-        <source>Speed test stopped</source>
-        <translation>تست سرعت متوقف شد</translation>
-    </message>
-    <message>
-        <source>%1 tested</source>
-        <translation>%1 نمایه تست شد</translation>
-    </message>
-    <message>
-        <source>fastest</source>
-        <translation>سریع‌ترین</translation>
-    </message>
-    <message>
-        <source>Speed test failed: %1</source>
-        <translation>تست سرعت ناموفق بود: %1</translation>
-    </message>
-    <message>
-        <source>The Xray config &quot;%1&quot; needs &quot;%2&quot;, but the installed %3 does not contain it.
-
-Re-downloading from the same source will not fix this — the data file does not include that category. Set the GeoIP/GeoSite asset URL in Settings to a source that provides &quot;%2&quot;, then delete %3 from the app folder and download it again.</source>
-        <translation>پیکربندی Xray «%1» به «%2» نیاز دارد، اما %3 نصب‌شده آن را ندارد.
-
-دانلود دوباره از همان منبع این مشکل را حل نمی‌کند — فایل داده این دسته را ندارد. در تنظیمات، URL فایل GeoIP/GeoSite را روی منبعی تنظیم کنید که «%2» را ارائه می‌دهد، سپس %3 را از پوشهٔ برنامه حذف کنید و دوباره دانلود کنید.</translation>
-    </message>
-    <message>
-        <source>The Xray config &quot;%1&quot; uses geoip/geosite routing rules, but the required data files (geoip.dat / geosite.dat) are not installed.
-
-Download them now?</source>
-        <translation>پیکربندی Xray «%1» از قوانین مسیریابی geoip/geosite استفاده می‌کند، اما فایل‌های دادهٔ لازم (geoip.dat / geosite.dat) نصب نشده‌اند.
-
-هم‌اکنون دانلود شوند؟</translation>
-    </message>
-    <message>
-        <source>URL test failed: %1</source>
-        <translation>تست نشانی ناموفق بود: %1</translation>
-    </message>
-    <message>
-        <source>Windows could not enable strict routing. Open Tun Settings, disable Strict route, and start the profile again.
-
-Disabling Strict route may cause DNS leaks.
-
-Error: %1</source>
-        <translation>ویندوز نتوانست مسیریابی سخت‌گیرانه را فعال کند. «تنظیمات Tun» را باز کنید، «مسیر سخت‌گیرانه» را غیرفعال کنید و نمایه را دوباره راه‌اندازی کنید.
-
-غیرفعال کردن «مسیر سخت‌گیرانه» ممکن است باعث نشت DNS شود.
-
-خطا: %1</translation>
-    </message>
-    <message>
-        <source>[VPN] %1: %2</source>
-        <translation>[VPN] %1: %2</translation>
-    </message>
-    <message>
-        <source>Errors %1</source>
-        <translation>خطاها %1</translation>
-    </message>
-    <message>
-        <source>Warnings %1</source>
-        <translation>هشدارها %1</translation>
     </message>
     <message>
         <source>All</source>
@@ -10863,36 +11400,12 @@ Error: %1</source>
         <translation>غیرفعال‌کردن فیلتر</translation>
     </message>
     <message>
-        <source>Info %1</source>
-        <translation>اطلاعات %1</translation>
-    </message>
-    <message>
         <source>Jump to latest</source>
         <translation>پرش به جدیدترین</translation>
     </message>
     <message>
         <source>Jump to latest (%1 new)</source>
         <translation>پرش به جدیدترین (%1 جدید)</translation>
-    </message>
-    <message>
-        <source>Debug %1</source>
-        <translation>اشکال‌زدایی %1</translation>
-    </message>
-    <message>
-        <source>Resolve domains</source>
-        <translation>حل دامنه‌ها</translation>
-    </message>
-    <message>
-        <source>Copy test result</source>
-        <translation>کپی نتیجه تست</translation>
-    </message>
-    <message>
-        <source>Remove insecure profiles</source>
-        <translation>حذف نمایه‌های ناامن</translation>
-    </message>
-    <message>
-        <source>Manage groups</source>
-        <translation>مدیریت گروه‌ها</translation>
     </message>
     <message>
         <source>Update all subscriptions</source>
@@ -10905,110 +11418,6 @@ Error: %1</source>
     <message>
         <source>Traffic Statistics</source>
         <translation>آمار ترافیک</translation>
-    </message>
-    <message>
-        <source>Route lookup</source>
-        <translation>جستجوی مسیر</translation>
-    </message>
-    <message>
-        <source>Edit</source>
-        <translation>ویرایش</translation>
-    </message>
-    <message>
-        <source>Test</source>
-        <translation>تست</translation>
-    </message>
-    <message>
-        <source>Move to group</source>
-        <translation>انتقال به گروه</translation>
-    </message>
-    <message>
-        <source>Add subscription</source>
-        <translation>افزودن اشتراک</translation>
-    </message>
-    <message>
-        <source>Selected profile</source>
-        <translation>نمایهٔ انتخاب‌شده</translation>
-    </message>
-    <message>
-        <source>Block ads</source>
-        <translation>مسدودسازی تبلیغات</translation>
-    </message>
-    <message>
-        <source>Edit current profile</source>
-        <translation>ویرایش نمایهٔ فعلی</translation>
-    </message>
-    <message>
-        <source>Download routing profile</source>
-        <translation>دانلود نمایهٔ مسیریابی</translation>
-    </message>
-    <message>
-        <source>Choose profile:</source>
-        <translation>انتخاب نمایه:</translation>
-    </message>
-    <message>
-        <source>More</source>
-        <translation>بیشتر</translation>
-    </message>
-    <message>
-        <source>Update rule-sets</source>
-        <translation>به‌روزرسانی مجموعه‌قوانین</translation>
-    </message>
-    <message>
-        <source>%1 (downloading)</source>
-        <translation>%1 (در حال دانلود)</translation>
-    </message>
-    <message>
-        <source>Connected · %1</source>
-        <translation>متصل · %1</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>متصل نیست</translation>
-    </message>
-    <message>
-        <source>Profile: %1</source>
-        <translation>نمایه: %1</translation>
-    </message>
-    <message>
-        <source>Routing: %1</source>
-        <translation>مسیریابی: %1</translation>
-    </message>
-    <message>
-        <source>System proxy</source>
-        <translation>پروکسی سیستمی</translation>
-    </message>
-    <message>
-        <source>Tun mode</source>
-        <translation>حالت Tun</translation>
-    </message>
-    <message>
-        <source>OTP codes</source>
-        <translation>کدهای OTP</translation>
-    </message>
-    <message>
-        <source>Restart</source>
-        <translation>راه‌اندازی مجدد</translation>
-    </message>
-    <message>
-        <source>Toggle WARP</source>
-        <translation>روشن/خاموش کردن WARP</translation>
-    </message>
-    <message>
-        <source>A selected profile is open in an editor. Close it first.</source>
-        <translation>یکی از نمایه‌های انتخاب‌شده در ویرایشگر باز است. ابتدا آن را ببندید.</translation>
-    </message>
-    <message>
-        <source>Select profile</source>
-        <translation>انتخاب نمایه</translation>
-    </message>
-    <message>
-        <source>No services are selected for the service check. Choose them in Basic Settings.</source>
-        <translation>هیچ سرویسی برای بررسی سرویس‌ها انتخاب نشده است. آن‌ها را در تنظیمات پایه انتخاب کنید.</translation>
-    </message>
-    <message>
-        <source>Bypass WARP</source>
-        <translation>دور زدن WARP</translation>
     </message>
     <message>
         <source>VPN endpoint problem</source>
@@ -11035,56 +11444,16 @@ Error: %1</source>
         <translation>[VPN] %1 اعتبارنامه‌های ذخیره‌شده را رد کرد؛ پروفایل با یک کد یک‌بارمصرف تازه دوباره شروع می‌شود.</translation>
     </message>
     <message>
-        <source>[VPN] %1 rejected its sign-in; it stays down until the profile restarts.</source>
-        <translation>[VPN] %1 ورود را رد کرد؛ تا راه‌اندازی مجدد نمایه قطع می‌ماند.</translation>
-    </message>
-    <message>
         <source>The server refused the credentials saved with this profile. Enter the ones to use for this session; the profile itself is left unchanged.</source>
         <translation>سرور اعتبارنامه‌های ذخیره‌شده با این پروفایل را رد کرد. مواردی را که برای این نشست استفاده می‌شود وارد کنید؛ خود پروفایل بدون تغییر می‌ماند.</translation>
-    </message>
-    <message>
-        <source>The server refused the credentials saved with this profile. Enter the ones to use for this session; the profile itself is left unchanged. Reconnecting restarts the running profile and drops its open connections.</source>
-        <translation>سرور اعتبارنامه‌های ذخیره‌شده در این نمایه را رد کرد. اعتبارنامه‌های این نشست را وارد کنید؛ خود نمایه تغییری نمی‌کند. اتصال مجدد، نمایه در حال اجرا را دوباره راه‌اندازی می‌کند و اتصال‌های باز آن را قطع می‌کند.</translation>
     </message>
     <message>
         <source>[VPN] %1 rejected the saved credentials.</source>
         <translation>[VPN] %1 اعتبارنامه‌های ذخیره‌شده را رد کرد.</translation>
     </message>
     <message>
-        <source>VPN sign-in refused</source>
-        <translation>ورود VPN رد شد</translation>
-    </message>
-    <message>
-        <source>%1 refused its sign-in, so traffic routed through it fails. Restarting the profile signs it in again with a new one-time code, but drops every open connection.
-
-Error: %2</source>
-        <translation>%1 ورود را رد کرد، بنابراین ترافیکی که از آن مسیریابی می‌شود از کار می‌افتد. راه‌اندازی مجدد نمایه با یک کد یکبارمصرف جدید دوباره وارد می‌شود، اما همهٔ اتصال‌های باز را قطع می‌کند.
-
-خطا: %2</translation>
-    </message>
-    <message>
-        <source>Restart profile</source>
-        <translation>راه‌اندازی مجدد نمایه</translation>
-    </message>
-    <message>
-        <source>Not now</source>
-        <translation>فعلاً نه</translation>
-    </message>
-    <message>
-        <source>Block</source>
-        <translation>مسدود کردن</translation>
-    </message>
-    <message>
-        <source>Export Config</source>
-        <translation>استخراج پیکربندی</translation>
-    </message>
-    <message>
         <source>Trigger main window</source>
         <translation>فعال‌کردن پنجرهٔ اصلی</translation>
-    </message>
-    <message>
-        <source>Open Routing Settings</source>
-        <translation>باز کردن تنظیمات مسیریابی</translation>
     </message>
     <message>
         <source>Start/Stop Profile</source>
@@ -11097,100 +11466,6 @@ Error: %2</source>
     <message>
         <source>Global hotkey not registered: %1</source>
         <translation>میان‌بر سراسری ثبت نشد: %1</translation>
-    </message>
-    <message>
-        <source>Proxy mode</source>
-        <translation>حالت پروکسی</translation>
-    </message>
-    <message>
-        <source>Search profiles</source>
-        <translation>جست‌وجوی نمایه‌ها</translation>
-    </message>
-    <message>
-        <source>Toggle system proxy</source>
-        <translation>تغییر وضعیت پروکسی سیستم</translation>
-    </message>
-    <message>
-        <source>Refresh column widths</source>
-        <translation>بازنشانی عرض ستون‌ها</translation>
-    </message>
-    <message>
-        <source>Graph options</source>
-        <translation>گزینه‌های نمودار</translation>
-    </message>
-    <message>
-        <source>%1 min</source>
-        <translation>%1 دقیقه</translation>
-    </message>
-    <message>
-        <source>Show other outbounds</source>
-        <translation>نمایش خروجی‌های دیگر</translation>
-    </message>
-    <message>
-        <source>Lists route-rule and VPN outbounds; click one to draw its line.</source>
-        <translation>خروجی‌های قوانین مسیریابی و VPN را فهرست می‌کند؛ برای رسم خط هر کدام روی آن کلیک کنید.</translation>
-    </message>
-    <message>
-        <source>Time range</source>
-        <translation>بازه زمانی</translation>
-    </message>
-    <message>
-        <source>Find WARP endpoint</source>
-        <translation>یافتن نقطهٔ پایانی WARP</translation>
-    </message>
-    <message>
-        <source>&quot;%1&quot; is open in an editor; close it and try again.</source>
-        <translation>«%1» در ویرایشگر باز است؛ آن را ببندید و دوباره تلاش کنید.</translation>
-    </message>
-    <message>
-        <source>&quot;%1&quot; is no longer a WARP profile.</source>
-        <translation>«%1» دیگر نمایهٔ WARP نیست.</translation>
-    </message>
-    <message>
-        <source>The profile was deleted meanwhile.</source>
-        <translation>نمایه در این فاصله حذف شد.</translation>
-    </message>
-    <message>
-        <source>Unknown</source>
-        <translation>نامشخص</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n profile(s) could not be tested because the network was unavailable.</source>
-        <translation>
-            <numerusform>%n نمایه به دلیل در دسترس نبودن شبکه تست نشد.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Compound test</source>
-        <translation>تست ترکیبی</translation>
-    </message>
-    <message>
-        <source>Choose at least one service for the compound test&apos;s service check.</source>
-        <translation>برای بررسی سرویس‌ها در تست ترکیبی دست‌کم یک سرویس انتخاب کنید.</translation>
-    </message>
-    <message>
-        <source>Compound test: %1 of %2 profiles passed the URL test.</source>
-        <translation>تست ترکیبی: %1 از %2 نمایه تست نشانی را گذراندند.</translation>
-    </message>
-    <message>
-        <source>Compound test: only the %1 fastest of %2 profiles go on to the service check.</source>
-        <translation>تست ترکیبی: فقط %1 نمایهٔ سریع‌تر از میان %2 نمایه به بررسی سرویس‌ها می‌روند.</translation>
-    </message>
-    <message>
-        <source>None of the compound test&apos;s services are in the current service list.</source>
-        <translation>هیچ‌یک از سرویس‌های تست ترکیبی در فهرست کنونی سرویس‌ها نیست.</translation>
-    </message>
-    <message>
-        <source>Compound test: %1 of %2 profiles reach the chosen services.</source>
-        <translation>تست ترکیبی: %1 از %2 نمایه به سرویس‌های انتخاب‌شده دسترسی دارند.</translation>
-    </message>
-    <message>
-        <source>Compound test finished!</source>
-        <translation>تست ترکیبی به پایان رسید!</translation>
-    </message>
-    <message>
-        <source>Traffic resets on %1</source>
-        <translation>بازنشانی ترافیک در %1</translation>
     </message>
     <message>
         <source>Failed to close connections: %1</source>
@@ -11524,6 +11799,14 @@ Error: %2</source>
         <source>A route is broken and needs repair: %1</source>
         <translation>یکی از مسیرها خراب است و باید تعمیر شود: %1</translation>
     </message>
+    <message>
+        <source>Routing Settings is open; close it and try again.</source>
+        <translation>تنظیمات مسیریابی باز است؛ آن را ببندید و دوباره تلاش کنید.</translation>
+    </message>
+    <message>
+        <source>Selected profile</source>
+        <translation>نمایهٔ انتخاب‌شده</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -11605,6 +11888,29 @@ Error: %2</source>
     <message>
         <source>%1s</source>
         <translation>%1 ثانیه</translation>
+    </message>
+</context>
+<context>
+    <name>PemDialog</name>
+    <message>
+        <source>Choose file</source>
+        <translation>انتخاب پرونده</translation>
+    </message>
+    <message>
+        <source>Certificates and keys (*.pem *.crt *.cer *.der *.key);;All files (*)</source>
+        <translation>گواهی‌ها و کلیدها (*.pem *.crt *.cer *.der *.key);;همهٔ فایل‌ها (*)</translation>
+    </message>
+    <message>
+        <source>This file holds no certificate.</source>
+        <translation>این پرونده گواهی ندارد.</translation>
+    </message>
+    <message>
+        <source>This file holds no private key.</source>
+        <translation>این پرونده کلید خصوصی ندارد.</translation>
+    </message>
+    <message>
+        <source>This file holds no OpenVPN key.</source>
+        <translation>این پرونده کلید OpenVPN ندارد.</translation>
     </message>
 </context>
 <context>
@@ -11813,6 +12119,14 @@ Error: %2</source>
 <context>
     <name>ProfilesTableFilterHeader</name>
     <message>
+        <source>Filter by country or service...</source>
+        <translation>فیلتر بر اساس کشور یا سرویس...</translation>
+    </message>
+    <message>
+        <source>Countries or working services, e.g. &quot;!RU gemini+US&quot; (Gemini sees US); &quot;=netflix&quot; skips partial; &quot;!netflix&quot; finds refusals.</source>
+        <translation>کشورها یا سرویس‌های فعال، مثلاً «!RU gemini+US» (Gemini منطقه را US می‌بیند)؛ «=netflix» موارد نسبی را کنار می‌گذارد؛ «!netflix» موارد ردشده را می‌یابد.</translation>
+    </message>
+    <message>
         <source>Filter...</source>
         <translation>فیلتر...</translation>
     </message>
@@ -11829,16 +12143,8 @@ Error: %2</source>
         <translation>فیلتر بر اساس نام</translation>
     </message>
     <message>
-        <source>Filter by country or service...</source>
-        <translation>فیلتر بر اساس کشور یا سرویس...</translation>
-    </message>
-    <message>
         <source>Filter by test result</source>
         <translation>فیلتر بر اساس نتیجهٔ آزمون</translation>
-    </message>
-    <message>
-        <source>Countries or working services, e.g. &quot;!RU gemini+US&quot; (Gemini sees US); &quot;!netflix&quot; finds refusals.</source>
-        <translation>کشورها یا سرویس‌های فعال، مثلاً «!RU gemini+US» (Gemini منطقه را US می‌بیند)؛ «!netflix» موارد ردشده را می‌یابد.</translation>
     </message>
     <message>
         <source>Disable Filter</source>
@@ -11851,14 +12157,6 @@ Error: %2</source>
 </context>
 <context>
     <name>ProfilesTableModel</name>
-    <message>
-        <source>Certificate checks off: &quot;Skip TLS certificate authentication&quot; is set.</source>
-        <translation>بررسی گواهی خاموش است: «رد کردن احراز هویت گواهی TLS» تنظیم شده است.</translation>
-    </message>
-    <message>
-        <source>This config&apos;s traffic is not properly protected.</source>
-        <translation>ترافیک این کانفیگ به درستی محافظت نمی‌شود.</translation>
-    </message>
     <message>
         <source>Type</source>
         <translation>نوع</translation>
@@ -11890,6 +12188,18 @@ Error: %2</source>
     <message>
         <source>The network was down during the test, so it says nothing about this profile.</source>
         <translation>هنگام تست شبکه قطع بود، پس نتیجه چیزی درباره این نمایه نمی‌گوید.</translation>
+    </message>
+    <message>
+        <source>Passes the test, but freezes once data flows.</source>
+        <translation>تست را می‌گذراند، اما با شروع انتقال داده گیر می‌کند.</translation>
+    </message>
+    <message>
+        <source>Certificate checks off: &quot;Skip TLS certificate authentication&quot; is set.</source>
+        <translation>بررسی گواهی خاموش است: «رد کردن احراز هویت گواهی TLS» تنظیم شده است.</translation>
+    </message>
+    <message>
+        <source>This config&apos;s traffic is not properly protected.</source>
+        <translation>ترافیک این کانفیگ به درستی محافظت نمی‌شود.</translation>
     </message>
 </context>
 <context>
@@ -11992,6 +12302,146 @@ Error: %2</source>
 </context>
 <context>
     <name>QObject</name>
+    <message>
+        <source>Used: %1 Remain: %2 Expire: %3</source>
+        <translation>استفاده‌شده: %1 باقی‌مانده: %2 انقضا: %3</translation>
+    </message>
+    <message>
+        <source>Proxy Chain</source>
+        <translation>زنجیرهٔ پروکسی</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>پیش فرض</translation>
+    </message>
+    <message>
+        <source>Choose the DNS tunnel profile to find resolvers for</source>
+        <translation>نمایهٔ تونل DNS را که برایش ریزالور پیدا می‌شود انتخاب کنید</translation>
+    </message>
+    <message>
+        <source>Only DNSTT, MasterDNS and XDNS profiles can be used to find resolvers</source>
+        <translation>فقط نمایه‌های DNSTT، MasterDNS و XDNS را می‌توان برای یافتن ریزالور به کار برد</translation>
+    </message>
+    <message>
+        <source>The profile could not be copied for the scan</source>
+        <translation>نمایه برای اسکن کپی نشد</translation>
+    </message>
+    <message>
+        <source>A WARP scan needs a WARP profile: WireGuard, AmneziaWG or MASQUE</source>
+        <translation>اسکن WARP به یک نمایهٔ WARP نیاز دارد: WireGuard، AmneziaWG یا MASQUE</translation>
+    </message>
+    <message>
+        <source>The WARP profile could not be built</source>
+        <translation>پیکربندی نمایهٔ WARP ساخته نشد</translation>
+    </message>
+    <message>
+        <source>%1: the resolver &quot;%2&quot; is invalid: %3</source>
+        <translation>%1: ریزالور «%2» نامعتبر است: %3</translation>
+    </message>
+    <message>
+        <source>the resolver IP list no longer exists</source>
+        <translation>فهرست IP ریزالورها دیگر وجود ندارد</translation>
+    </message>
+    <message>
+        <source>the resolver IP list &quot;%1&quot; is empty</source>
+        <translation>فهرست IP ریزالورها «%1» خالی است</translation>
+    </message>
+    <message>
+        <source>the resolver IP list &quot;%1&quot; holds more than %2 entries; the rest were skipped</source>
+        <translation>فهرست IP ریزالورها «%1» بیش از %2 ورودی دارد؛ بقیه نادیده گرفته شدند</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n entries of the resolver IP list &quot;%1&quot; were skipped: ranges too large or past the resolver limit</source>
+        <translation>
+            <numerusform>%n ورودی از فهرست IP ریزالورها «%1» نادیده گرفته شد: بازه‌های بیش از حد بزرگ یا فراتر از سقف ریزالورها</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Encrypted</source>
+        <translation>رمزگذاری‌شده</translation>
+    </message>
+    <message>
+        <source>Raw</source>
+        <translation>خام</translation>
+    </message>
+    <message>
+        <source>Plaintext Replies</source>
+        <translation>پاسخ‌های رمزنشده</translation>
+    </message>
+    <message>
+        <source>Weak Cipher</source>
+        <translation>رمز ضعیف</translation>
+    </message>
+    <message numerus="yes">
+        <source>[Auto selector] Left out %n profile(s) that cannot be reached through the hops in front of the selector (Direct profiles, custom Xray configs, or too many switches between %1 and Xray).</source>
+        <translation>
+            <numerusform>[انتخابگر خودکار] %n نمایه که از طریق هاپ‌های جلوی انتخابگر قابل دسترسی نیستند کنار گذاشته شد (نمایه‌های مستقیم، پیکربندی‌های سفارشی Xray، یا جابه‌جایی بیش از حد بین %1 و Xray).</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>A chain can hold only one auto selector</source>
+        <translation>یک زنجیره فقط می‌تواند یک انتخابگر خودکار داشته باشد</translation>
+    </message>
+    <message>
+        <source>Extra Core profiles and custom configs cannot share a chain with an auto selector</source>
+        <translation>نمایه‌های هسته اضافی و پیکربندی‌های سفارشی نمی‌توانند با انتخابگر خودکار در یک زنجیره باشند</translation>
+    </message>
+    <message>
+        <source>An auto selector&apos;s group cannot use an Extra Core profile or a custom config as its front or landing proxy</source>
+        <translation>گروه انتخابگر خودکار نمی‌تواند از نمایهٔ هستهٔ اضافی یا پیکربندی سفارشی به‌عنوان پروکسی front یا پروکسی مقصد استفاده کند</translation>
+    </message>
+    <message>
+        <source>Chains with an auto selector cannot be tested hop by hop; test its members instead</source>
+        <translation>زنجیره‌های دارای انتخابگر خودکار را نمی‌توان هاپ به هاپ آزمایش کرد؛ به‌جای آن اعضای آن را آزمایش کنید</translation>
+    </message>
+    <message>
+        <source>The group&apos;s front or landing proxy is not valid; the log has the details</source>
+        <translation>پروکسی جلویی یا خروجی گروه معتبر نیست؛ جزئیات در گزارش آمده است</translation>
+    </message>
+    <message>
+        <source>Auto selector paused — no network connection, or the chain hops in front of it are down (%1 profiles held)</source>
+        <translation>انتخابگر خودکار متوقف شد — اتصال شبکه وجود ندارد، یا هاپ‌های زنجیره در جلوی آن از کار افتاده‌اند (%1 نمایه نگه داشته شد)</translation>
+    </message>
+    <message>
+        <source>Filters of %1: %2</source>
+        <translation>فیلترهای %1: %2</translation>
+    </message>
+    <message>
+        <source>The filters of %1 remove all %2 profiles of the subscription, so the group was left unchanged.</source>
+        <translation>فیلترهای %1 همهٔ %2 نمایهٔ اشتراک را حذف می‌کنند، بنابراین گروه بدون تغییر ماند.</translation>
+    </message>
+    <message>
+        <source>Filtered out %1 profiles.</source>
+        <translation>%1 نمایه فیلتر شد.</translation>
+    </message>
+    <message>
+        <source>The country rules accept none of the %1 tested profiles, so none were removed.</source>
+        <translation>قوانین کشور هیچ‌یک از %1 نمایهٔ آزمایش‌شده را نمی‌پذیرند، بنابراین هیچ نمایه‌ای حذف نشد.</translation>
+    </message>
+    <message>
+        <source>Removed %1 profiles outside the country rules:</source>
+        <translation>%1 نمایهٔ خارج از قوانین کشور حذف شد:</translation>
+    </message>
+    <message>
+        <source>Testing the exit country of %1 profiles of %2 for its country rules. On a large group this takes a while.</source>
+        <translation>در حال آزمایش کشور خروجی %1 نمایه از %2 برای قوانین کشور آن. در یک گروه بزرگ این کار مدتی طول می‌کشد.</translation>
+    </message>
+    <message>
+        <source>%1 profiles without a test result were kept; the next update tests them again.</source>
+        <translation>%1 نمایهٔ بدون نتیجهٔ آزمایش نگه داشته شد؛ به‌روزرسانی بعدی دوباره آن‌ها را آزمایش می‌کند.</translation>
+    </message>
+    <message>
+        <source>After the country test of %1:</source>
+        <translation>پس از آزمایش کشور %1:</translation>
+    </message>
+    <message>
+        <source>SOCKS profiles that use the network gateway have no fixed server to scan</source>
+        <translation>نمایه‌های SOCKS که از درگاه شبکه استفاده می‌کنند سرور ثابتی برای اسکن ندارند</translation>
+    </message>
+    <message>
+        <source>SOCKS profiles that use the network gateway have no fixed server address to replace</source>
+        <translation>نمایه‌های SOCKS که از درگاه شبکه استفاده می‌کنند نشانی سرور ثابتی برای جایگزینی ندارند</translation>
+    </message>
     <message>
         <source>Request with proxy but no profile started.</source>
         <translation>درخواست با پراکسی اما هیچ پروفایلی شروع نشده است.</translation>
@@ -12923,104 +13373,12 @@ To fix this, share the hotspot from the rebconnect-tun adapter instead of &quot;
         <translation>هیچ</translation>
     </message>
     <message>
-        <source>Used: %1 Remain: %2 Expire: %3</source>
-        <translation>استفاده‌شده: %1 باقی‌مانده: %2 انقضا: %3</translation>
-    </message>
-    <message>
         <source>Auto-update: every %1</source>
         <translation>به‌روزرسانی خودکار: هر %1</translation>
     </message>
     <message>
-        <source>Proxy Chain</source>
-        <translation>زنجیرهٔ پروکسی</translation>
-    </message>
-    <message>
-        <source>Default</source>
-        <translation>پیش فرض</translation>
-    </message>
-    <message>
-        <source>Choose the DNS tunnel profile to find resolvers for</source>
-        <translation>نمایهٔ تونل DNS را که برایش ریزالور پیدا می‌شود انتخاب کنید</translation>
-    </message>
-    <message>
-        <source>Only DNSTT, MasterDNS and XDNS profiles can be used to find resolvers</source>
-        <translation>فقط نمایه‌های DNSTT، MasterDNS و XDNS را می‌توان برای یافتن ریزالور به کار برد</translation>
-    </message>
-    <message>
-        <source>The profile could not be copied for the scan</source>
-        <translation>نمایه برای اسکن کپی نشد</translation>
-    </message>
-    <message>
-        <source>A WARP scan needs a WARP profile: WireGuard, AmneziaWG or MASQUE</source>
-        <translation>اسکن WARP به یک نمایهٔ WARP نیاز دارد: WireGuard، AmneziaWG یا MASQUE</translation>
-    </message>
-    <message>
-        <source>The WARP profile could not be built</source>
-        <translation>پیکربندی نمایهٔ WARP ساخته نشد</translation>
-    </message>
-    <message>
-        <source>%1: the resolver &quot;%2&quot; is invalid: %3</source>
-        <translation>%1: ریزالور «%2» نامعتبر است: %3</translation>
-    </message>
-    <message>
-        <source>the resolver IP list no longer exists</source>
-        <translation>فهرست IP ریزالورها دیگر وجود ندارد</translation>
-    </message>
-    <message>
-        <source>the resolver IP list &quot;%1&quot; is empty</source>
-        <translation>فهرست IP ریزالورها «%1» خالی است</translation>
-    </message>
-    <message>
-        <source>the resolver IP list &quot;%1&quot; holds more than %2 entries; the rest were skipped</source>
-        <translation>فهرست IP ریزالورها «%1» بیش از %2 ورودی دارد؛ بقیه نادیده گرفته شدند</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n entries of the resolver IP list &quot;%1&quot; were skipped: ranges too large or past the resolver limit</source>
-        <translation>
-            <numerusform>%n ورودی از فهرست IP ریزالورها «%1» نادیده گرفته شد: بازه‌های بیش از حد بزرگ یا فراتر از سقف ریزالورها</numerusform>
-        </translation>
-    </message>
-    <message>
         <source>Insecure TLS</source>
         <translation>TLS ناامن</translation>
-    </message>
-    <message>
-        <source>Encrypted</source>
-        <translation>رمزگذاری‌شده</translation>
-    </message>
-    <message>
-        <source>Raw</source>
-        <translation>خام</translation>
-    </message>
-    <message>
-        <source>Plaintext Replies</source>
-        <translation>پاسخ‌های رمزنشده</translation>
-    </message>
-    <message>
-        <source>Weak Cipher</source>
-        <translation>رمز ضعیف</translation>
-    </message>
-    <message>
-        <source>The routing profile sends traffic to %1, which holds an auto selector; such a chain can only be started, not used in routing rules</source>
-        <translation>نمایهٔ مسیریابی ترافیک را به %1 می‌فرستد که یک انتخابگر خودکار دارد؛ چنین زنجیره‌ای فقط قابل اجراست و نمی‌توان آن را در قوانین مسیریابی به کار برد</translation>
-    </message>
-    <message numerus="yes">
-        <source>[Auto selector] Left out %n profile(s) that cannot be reached through the hops in front of the selector (custom Xray configs, or too many switches between %1 and Xray).</source>
-        <translation>
-            <numerusform>[انتخابگر خودکار] %n نمایه که از طریق هاپ‌های جلوی انتخابگر قابل دسترسی نیستند کنار گذاشته شد (پیکربندی‌های سفارشی Xray، یا جابه‌جایی بیش از حد بین %1 و Xray).</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>A chain can hold only one auto selector</source>
-        <translation>یک زنجیره فقط می‌تواند یک انتخابگر خودکار داشته باشد</translation>
-    </message>
-    <message>
-        <source>Extra Core profiles and custom configs cannot share a chain with an auto selector</source>
-        <translation>نمایه‌های هسته اضافی و پیکربندی‌های سفارشی نمی‌توانند با انتخابگر خودکار در یک زنجیره باشند</translation>
-    </message>
-    <message>
-        <source>An auto selector&apos;s group cannot use an Extra Core profile or a custom config as its front or landing proxy</source>
-        <translation>گروه انتخابگر خودکار نمی‌تواند از نمایهٔ هستهٔ اضافی یا پیکربندی سفارشی به‌عنوان پروکسی front یا پروکسی مقصد استفاده کند</translation>
     </message>
     <message>
         <source>The profile no longer exists</source>
@@ -13047,44 +13405,12 @@ To fix this, share the hotspot from the rebconnect-tun adapter instead of &quot;
         <translation>زنجیره هیچ گامی ندارد</translation>
     </message>
     <message>
-        <source>The group&apos;s front or landing proxy no longer exists</source>
-        <translation>پروکسی جلویی یا خروجی گروه دیگر وجود ندارد</translation>
-    </message>
-    <message>
         <source>A hop of the chain no longer exists</source>
         <translation>یکی از گام‌های زنجیره دیگر وجود ندارد</translation>
     </message>
     <message>
         <source>Chains with an extra-core or Xray full config hop cannot be tested</source>
         <translation>زنجیره‌هایی که گام هستهٔ اضافی یا کانفیگ کامل Xray دارند قابل آزمون نیستند</translation>
-    </message>
-    <message>
-        <source>Chains with an auto selector cannot be tested hop by hop; test its members instead</source>
-        <translation>زنجیره‌های دارای انتخابگر خودکار را نمی‌توان هاپ به هاپ آزمایش کرد؛ به‌جای آن اعضای آن را آزمایش کنید</translation>
-    </message>
-    <message>
-        <source>The group&apos;s front or landing proxy is not valid; the log has the details</source>
-        <translation>پروکسی جلویی یا خروجی گروه معتبر نیست؛ جزئیات در گزارش آمده است</translation>
-    </message>
-    <message>
-        <source>Auto selector paused — no network connection, or the chain hops in front of it are down (%1 profiles held)</source>
-        <translation>انتخابگر خودکار متوقف شد — اتصال شبکه وجود ندارد، یا هاپ‌های زنجیره در جلوی آن از کار افتاده‌اند (%1 نمایه نگه داشته شد)</translation>
-    </message>
-    <message>
-        <source>Filters of %1: %2</source>
-        <translation>فیلترهای %1: %2</translation>
-    </message>
-    <message>
-        <source>The filters of %1 remove all %2 profiles of the subscription, so the group was left unchanged.</source>
-        <translation>فیلترهای %1 همهٔ %2 نمایهٔ اشتراک را حذف می‌کنند، بنابراین گروه بدون تغییر ماند.</translation>
-    </message>
-    <message>
-        <source>Filtered out %1 profiles.</source>
-        <translation>%1 نمایه فیلتر شد.</translation>
-    </message>
-    <message>
-        <source>The country rules accept none of the %1 tested profiles, so none were removed.</source>
-        <translation>قوانین کشور هیچ‌یک از %1 نمایهٔ آزمایش‌شده را نمی‌پذیرند، بنابراین هیچ نمایه‌ای حذف نشد.</translation>
     </message>
     <message>
         <source>Announcement from %1: %2</source>
@@ -13113,10 +13439,6 @@ To fix this, share the hotspot from the rebconnect-tun adapter instead of &quot;
     <message>
         <source>Removed %1 unavailable profiles:</source>
         <translation>%1 پروفایل در دسترس‌نبودنی حذف شد:</translation>
-    </message>
-    <message>
-        <source>Removed %1 profiles outside the country rules:</source>
-        <translation>%1 نمایهٔ خارج از قوانین کشور حذف شد:</translation>
     </message>
     <message>
         <source>Subscription update already queued: %1</source>
@@ -13173,18 +13495,6 @@ Deleted %5 Profiles:
         <translation>تغییر %1</translation>
     </message>
     <message>
-        <source>Testing the exit country of %1 profiles of %2 for its country rules. On a large group this takes a while.</source>
-        <translation>در حال آزمایش کشور خروجی %1 نمایه از %2 برای قوانین کشور آن. در یک گروه بزرگ این کار مدتی طول می‌کشد.</translation>
-    </message>
-    <message>
-        <source>%1 profiles without a test result were kept; the next update tests them again.</source>
-        <translation>%1 نمایهٔ بدون نتیجهٔ آزمایش نگه داشته شد؛ به‌روزرسانی بعدی دوباره آن‌ها را آزمایش می‌کند.</translation>
-    </message>
-    <message>
-        <source>After the country test of %1:</source>
-        <translation>پس از آزمایش کشور %1:</translation>
-    </message>
-    <message>
         <source>After the URL test of %1:</source>
         <translation>پس از آزمون URL مربوط به %1:</translation>
     </message>
@@ -13199,10 +13509,6 @@ Deleted %5 Profiles:
     <message>
         <source>Hysteria2 realm profiles have no fixed server to scan</source>
         <translation>پروفایل‌های realm در Hysteria2 سرور ثابتی برای اسکن ندارند</translation>
-    </message>
-    <message>
-        <source>SOCKS profiles that use the network gateway have no fixed server to scan</source>
-        <translation>نمایه‌های SOCKS که از درگاه شبکه استفاده می‌کنند سرور ثابتی برای اسکن ندارند</translation>
     </message>
     <message>
         <source>The IP list no longer exists</source>
@@ -13223,10 +13529,6 @@ Deleted %5 Profiles:
     <message>
         <source>Hysteria2 realm profiles have no fixed server address to replace</source>
         <translation>پروفایل‌های realm در Hysteria2 نشانی سرور ثابتی برای جایگزینی ندارند</translation>
-    </message>
-    <message>
-        <source>SOCKS profiles that use the network gateway have no fixed server address to replace</source>
-        <translation>نمایه‌های SOCKS که از درگاه شبکه استفاده می‌کنند نشانی سرور ثابتی برای جایگزینی ندارند</translation>
     </message>
     <message>
         <source>Enter the WebDAV server URL in the WebDAV settings.</source>
@@ -13981,10 +14283,6 @@ Deleted %5 Profiles:
         <translation>خاموش: در نمایه می‌ماند اما در پیکربندی نمی‌آید.</translation>
     </message>
     <message>
-        <source>Nothing here yet. Add a domain, IP range, app or rule-set below.</source>
-        <translation>هنوز چیزی اینجا نیست. در زیر یک دامنه، بازهٔ IP، برنامه یا قاعده‌مجموعه اضافه کنید.</translation>
-    </message>
-    <message>
         <source>example.com, 10.0.0.0/8, app.exe or ruleset:name</source>
         <translation>example.com، 10.0.0.0/8، app.exe یا ruleset:name</translation>
     </message>
@@ -14035,6 +14333,10 @@ Deleted %5 Profiles:
     <message>
         <source>Edit %1 as text</source>
         <translation>ویرایش %1 به‌صورت متن</translation>
+    </message>
+    <message>
+        <source>Nothing here yet. Add a domain, IP range, app or rule-set below.</source>
+        <translation>هنوز چیزی اینجا نیست. در زیر یک دامنه، بازهٔ IP، برنامه یا قاعده‌مجموعه اضافه کنید.</translation>
     </message>
 </context>
 <context>
@@ -14114,6 +14416,22 @@ Deleted %5 Profiles:
 <context>
     <name>RawRouteItem</name>
     <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Format JSON</source>
+        <translation>فرمت JSON</translation>
+    </message>
+    <message>
+        <source>Cannot create routing profile with empty name</source>
+        <translation>نمی‌توان نمایهٔ مسیریابی با نام خالی ایجاد کرد</translation>
+    </message>
+    <message>
+        <source>Use the route object as written; RebConnect adds only the rules that Xray profiles and endpoints need.</source>
+        <translation>شیء route همان‌طور که نوشته شده به کار می‌رود؛ RebConnect فقط قوانینی را اضافه می‌کند که نمایه‌های Xray و نقاط پایانی لازم دارند.</translation>
+    </message>
+    <message>
         <source>Raw Routing Profile</source>
         <translation>پروفایل مسیریابی خام</translation>
     </message>
@@ -14126,10 +14444,6 @@ Deleted %5 Profiles:
         <translation>مسیر</translation>
     </message>
     <message>
-        <source>DNS</source>
-        <translation>DNS</translation>
-    </message>
-    <message>
         <source>Prevent modifications</source>
         <translation>جلوگیری از تغییر</translation>
     </message>
@@ -14138,20 +14452,12 @@ Deleted %5 Profiles:
         <translation>شیء مسیر را همان‌طور که نوشته شده، بدون افزوده‌های DNS و Xray مربوط به RebConnect استفاده کن.</translation>
     </message>
     <message>
-        <source>Format JSON</source>
-        <translation>فرمت JSON</translation>
-    </message>
-    <message>
         <source>Raw routing profile</source>
         <translation>پروفایل مسیریابی خام</translation>
     </message>
     <message>
         <source>The route must be a valid JSON object</source>
         <translation>مسیر باید یک شیء JSON معتبر باشد</translation>
-    </message>
-    <message>
-        <source>Cannot create routing profile with empty name</source>
-        <translation>نمی‌توان نمایهٔ مسیریابی با نام خالی ایجاد کرد</translation>
     </message>
     <message>
         <source>Invalid operation</source>
@@ -14341,16 +14647,16 @@ Deleted %5 Profiles:
 <context>
     <name>RouteDnsEditor</name>
     <message>
-        <source>The resolver for DNS server names, the hosts file, predefined answers and the advanced DNS settings always come from Routing Settings &gt; DNS.</source>
-        <translation>ریزالور نام سرورهای DNS، فایل hosts، پاسخ‌های از پیش تعریف‌شده و تنظیمات پیشرفتهٔ DNS همیشه از «تنظیمات مسیریابی &gt; DNS» گرفته می‌شوند.</translation>
+        <source>The resolver for DNS server names, the hosts file, predefined answers and the advanced DNS settings always come from Network Settings &gt; DNS.</source>
+        <translation>ریزالور نام سرورهای DNS، فایل hosts، پاسخ‌های از پیش تعریف‌شده و تنظیمات پیشرفتهٔ DNS همیشه از «تنظیمات شبکه &gt; DNS» گرفته می‌شوند.</translation>
     </message>
     <message>
         <source>Use the global DNS settings</source>
         <translation>استفاده از تنظیمات سراسری DNS</translation>
     </message>
     <message>
-        <source>The servers set in Routing Settings &gt; DNS.</source>
-        <translation>سرورهایی که در تنظیمات مسیریابی &gt; DNS تعیین شده‌اند.</translation>
+        <source>The servers set in Network Settings &gt; DNS.</source>
+        <translation>سرورهایی که در تنظیمات شبکه &gt; DNS تعیین شده‌اند.</translation>
     </message>
     <message>
         <source>Use custom DNS settings</source>
@@ -14361,8 +14667,8 @@ Deleted %5 Profiles:
         <translation>تا وقتی این نمایهٔ مسیریابی در حال استفاده است، این سرورها جای سرورهای سراسری را می‌گیرند.</translation>
     </message>
     <message>
-        <source>Routing Settings use a custom DNS object, so that object applies instead of the values below.</source>
-        <translation>تنظیمات مسیریابی از یک شیء DNS سفارشی استفاده می‌کند، پس همان شیء به‌جای مقادیر زیر اعمال می‌شود.</translation>
+        <source>Network Settings use a custom DNS object, so that object applies instead of the values below.</source>
+        <translation>تنظیمات شبکه از یک شیء DNS سفارشی استفاده می‌کند، پس همان شیء به‌جای مقادیر زیر اعمال می‌شود.</translation>
     </message>
     <message>
         <source>DNS servers, e.g. tls://8.8.8.8, https://domain/path or localhost.</source>
@@ -14387,6 +14693,10 @@ Deleted %5 Profiles:
     <message>
         <source>Default DNS server</source>
         <translation>سرور دی‌ان‌اس پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>auto: direct for a profile that proxies only listed sites, otherwise remote.</source>
+        <translation>auto: برای نمایه‌ای که فقط سایت‌های فهرست‌شده را از پروکسی می‌فرستد direct، وگرنه remote.</translation>
     </message>
     <message>
         <source>Enable DNS routing</source>
@@ -14628,10 +14938,6 @@ Deleted %5 Profiles:
         <translation>اتصال</translation>
     </message>
     <message>
-        <source>Wi-Fi</source>
-        <translation>Wi-Fi</translation>
-    </message>
-    <message>
         <source>any private address</source>
         <translation>هر نشانی خصوصی</translation>
     </message>
@@ -14654,6 +14960,22 @@ Deleted %5 Profiles:
     <message>
         <source>Fragment TLS</source>
         <translation>قطعه‌بندی TLS</translation>
+    </message>
+    <message>
+        <source>Gateway MAC</source>
+        <translation>MAC دروازه</translation>
+    </message>
+    <message>
+        <source>Local network</source>
+        <translation>شبکهٔ محلی</translation>
+    </message>
+    <message>
+        <source>Only for rule matching</source>
+        <translation>فقط برای تطبیق قوانین</translation>
+    </message>
+    <message>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
     </message>
 </context>
 <context>
@@ -14726,16 +15048,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>ادامهٔ ویرایش</translation>
     </message>
     <message>
-        <source>Final Exit</source>
-        <translation>خروجی نهایی</translation>
+        <source>Default outbound</source>
+        <translation>خروجی پیش‌فرض</translation>
     </message>
     <message>
         <source>Remote profile</source>
         <translation>نمایهٔ راه دور</translation>
-    </message>
-    <message>
-        <source>https://... (rebconnect://route link, base64, or JSON)</source>
-        <translation>https://... (پیوند rebconnect://route، base64 یا JSON)</translation>
     </message>
     <message>
         <source>Re-fetch this profile from the URL when subscriptions auto-update.</source>
@@ -14748,10 +15066,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Each update replaces the rules that came from the URL, so edits to them last until the next one. Rules added here are kept.</source>
         <translation>هر به‌روزرسانی قوانینی را که از URL آمده‌اند جایگزین می‌کند، پس تغییرات شما در آن‌ها تا به‌روزرسانی بعدی می‌مانند. قوانینی که اینجا اضافه می‌کنید حفظ می‌شوند.</translation>
-    </message>
-    <message>
-        <source>OpenVPN, OpenConnect and IKEv2 profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
-        <translation>نمایه‌های OpenVPN، OpenConnect و IKEv2 که همراه این نمایهٔ مسیریابی اجرا می‌شوند. هر کدام یک قانون نقطهٔ پایانی به فهرست اضافه می‌کند که می‌توانید جابه‌جایش کنید اما نمی‌توانید ویرایشش کنید.</translation>
     </message>
     <message>
         <source>Choose a profile</source>
@@ -14814,10 +15128,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>اجازهٔ مسیریابی به هاپ‌های داخلی</translation>
     </message>
     <message>
-        <source>Add a rule for each OpenVPN, OpenConnect or IKEv2 hop behind this exit.</source>
-        <translation>برای هر هاپ OpenVPN، OpenConnect یا IKEv2 پشت این خروجی یک قانون اضافه می‌کند.</translation>
-    </message>
-    <message>
         <source>Remove</source>
         <translation>حذف</translation>
     </message>
@@ -14836,6 +15146,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>URL</source>
         <translation>URL</translation>
+    </message>
+    <message>
+        <source>https://... (rebconnect://route link, base64, or JSON)</source>
+        <translation>https://... (پیوند rebconnect://route، base64 یا JSON)</translation>
     </message>
     <message>
         <source>Auto update</source>
@@ -14860,6 +15174,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Endpoint rule</source>
         <translation>قانون نقطهٔ پایانی</translation>
+    </message>
+    <message>
+        <source>Add a rule for each OpenVPN, OpenConnect, IKEv2 or SSTP hop behind this exit.</source>
+        <translation>برای هر هاپ OpenVPN، OpenConnect، IKEv2 یا SSTP پشت این خروجی یک قانون اضافه می‌کند.</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2 and SSTP profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
+        <translation>نمایه‌های OpenVPN، OpenConnect، IKEv2 و SSTP که همراه این نمایهٔ مسیریابی اجرا می‌شوند. هر کدام یک قانون نقطهٔ پایانی به فهرست اضافه می‌کند که می‌توانید جابه‌جایش کنید اما نمی‌توانید ویرایشش کنید.</translation>
     </message>
 </context>
 <context>
@@ -14961,22 +15283,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>نمایهٔ این قانون دیگر وجود ندارد. برای دیدن JSON نمایهٔ دیگری انتخاب کنید.</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>دست‌دهی</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>دست‌دهی + رکوردها</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>خاموش</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>رکوردها</translation>
-    </message>
-    <message>
         <source>Done</source>
         <translation>انجام شد</translation>
     </message>
@@ -15009,6 +15315,18 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Copy all values</source>
         <translation>کپی همه مقادیر</translation>
+    </message>
+    <message>
+        <source>Outbounds that take domains still get the domain, not the resolved address.</source>
+        <translation>خروجی‌هایی که دامنه می‌پذیرند همچنان خود دامنه را می‌گیرند، نه نشانی حل‌شده را.</translation>
+    </message>
+    <message>
+        <source>Handshake</source>
+        <translation>دست‌دهی</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
     </message>
 </context>
 <context>
@@ -15084,6 +15402,12 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Select a rule to edit it.</source>
         <translation>برای ویرایش، یک قانون انتخاب کنید.</translation>
     </message>
+    <message numerus="yes">
+        <source>%n rules selected</source>
+        <translation>
+            <numerusform>%n قانون انتخاب شده</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Rule %1 &quot;%2&quot;</source>
         <translation>قانون %1 «%2»</translation>
@@ -15115,20 +15439,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>%1 copy</source>
         <translation>%1 (رونوشت)</translation>
-    </message>
-    <message>
-        <source>Delete rule</source>
-        <translation>حذف قانون</translation>
-    </message>
-    <message>
-        <source>Delete the rule &quot;%1&quot;?</source>
-        <translation>قانون «%1» حذف شود؟</translation>
-    </message>
-    <message numerus="yes">
-        <source>Remove all %n entries from the %1 list?</source>
-        <translation>
-            <numerusform>همهٔ %n مورد از فهرست «%1» حذف شود؟</numerusform>
-        </translation>
     </message>
     <message>
         <source>Move to top</source>
@@ -15207,14 +15517,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>در حال بررسی…</translation>
     </message>
     <message>
-        <source>CPU</source>
-        <translation>CPU</translation>
-    </message>
-    <message>
-        <source>RAM</source>
-        <translation>RAM</translation>
-    </message>
-    <message>
         <source>Checked just now</source>
         <translation>همین الان بررسی شد</translation>
     </message>
@@ -15225,6 +15527,38 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Process</source>
         <translation>فرآیند</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>پروکسی</translation>
+    </message>
+    <message>
+        <source>Exit IP</source>
+        <translation>IP خروجی</translation>
+    </message>
+    <message>
+        <source>Admin</source>
+        <translation>سرپرست</translation>
+    </message>
+    <message>
+        <source>capabilities</source>
+        <translation>قابلیت‌ها</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>نامشخص</translation>
+    </message>
+    <message>
+        <source>Show in the profile list</source>
+        <translation>نمایش در فهرست نمایه‌ها</translation>
+    </message>
+    <message>
+        <source>CPU</source>
+        <translation>CPU</translation>
+    </message>
+    <message>
+        <source>RAM</source>
+        <translation>RAM</translation>
     </message>
     <message>
         <source>Core</source>
@@ -15263,10 +15597,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>اتصال‌ها</translation>
     </message>
     <message>
-        <source>Proxy</source>
-        <translation>پروکسی</translation>
-    </message>
-    <message>
         <source>Direct</source>
         <translation>مستقیم</translation>
     </message>
@@ -15289,18 +15619,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Next remote routing profile update</source>
         <translation>به‌روزرسانی بعدی پروفایل مسیریابی راه‌دور</translation>
-    </message>
-    <message>
-        <source>Exit IP</source>
-        <translation>IP خروجی</translation>
-    </message>
-    <message>
-        <source>Admin</source>
-        <translation>سرپرست</translation>
-    </message>
-    <message>
-        <source>capabilities</source>
-        <translation>قابلیت‌ها</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -15327,20 +15645,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>%1 فعال   ·   %2 TCP   ·   %3 UDP</translation>
     </message>
     <message>
-        <source>Unknown</source>
-        <translation>نامشخص</translation>
-    </message>
-    <message>
         <source>Unavailable</source>
         <translation>غیرقابل دسترسی</translation>
     </message>
     <message>
         <source>N/A</source>
         <translation>ندارد</translation>
-    </message>
-    <message>
-        <source>Show in the profile list</source>
-        <translation>نمایش در فهرست نمایه‌ها</translation>
     </message>
 </context>
 <context>
@@ -15928,16 +16238,20 @@ Remove that endpoint from this routing profile as well?</source>
 <context>
     <name>StartStopButton</name>
     <message>
+        <source>Connecting… click to stop</source>
+        <translation>در حال اتصال… برای توقف کلیک کنید</translation>
+    </message>
+    <message>
+        <source>Kill switch is blocking traffic</source>
+        <translation>Kill switch در حال مسدود کردن ترافیک است</translation>
+    </message>
+    <message>
         <source>Start</source>
         <translation>شروع</translation>
     </message>
     <message>
         <source>Select a profile to start</source>
         <translation>یک پروفایل را برای شروع انتخاب کنید</translation>
-    </message>
-    <message>
-        <source>Connecting… click to stop</source>
-        <translation>در حال اتصال… برای توقف کلیک کنید</translation>
     </message>
     <message>
         <source>Connecting</source>
@@ -15966,10 +16280,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Kill switch: on</source>
         <translation>کیل‌سوییچ: روشن</translation>
-    </message>
-    <message>
-        <source>Kill switch is blocking traffic</source>
-        <translation>Kill switch در حال مسدود کردن ترافیک است</translation>
     </message>
     <message>
         <source>Kill switch is not active</source>
@@ -16045,10 +16355,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>جزئیات اشتراک</translation>
     </message>
     <message>
-        <source>Subscription traffic usage</source>
-        <translation>مصرف ترافیک اشتراک</translation>
-    </message>
-    <message>
         <source>Subscription details (new announcement)</source>
         <translation>جزئیات اشتراک (اطلاعیهٔ جدید)</translation>
     </message>
@@ -16089,10 +16395,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>وب‌سایت</translation>
     </message>
     <message>
-        <source>Edit group</source>
-        <translation>ویرایش گروه</translation>
-    </message>
-    <message>
         <source>Hide card</source>
         <translation>پنهان کردن کارت</translation>
     </message>
@@ -16107,6 +16409,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Traffic resets on %1</source>
         <translation>بازنشانی ترافیک در %1</translation>
+    </message>
+    <message>
+        <source>Subscription traffic usage</source>
+        <translation>مصرف ترافیک اشتراک</translation>
+    </message>
+    <message>
+        <source>Edit group</source>
+        <translation>ویرایش گروه</translation>
     </message>
 </context>
 <context>
@@ -16202,6 +16512,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>کیل سوییچ نیاز دارد هسته با دسترسی مدیر اجرا شود.</translation>
     </message>
     <message>
+        <source>RebConnect was updated: grant the core administrator rights again to turn the kill switch back on.</source>
+        <translation>RebConnect به‌روزرسانی شد: برای روشن شدن دوباره‌ی کیل سوییچ، دسترسی مدیر را دوباره به هسته بدهید.</translation>
+    </message>
+    <message>
         <source>The kill switch needs the core to have root privileges.</source>
         <translation>کیل‌سوییچ به دسترسی root برای هسته نیاز دارد.</translation>
     </message>
@@ -16236,10 +16550,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>[Kill switch] Warning: %1</source>
         <translation>[کیل‌سوییچ] هشدار: %1</translation>
-    </message>
-    <message>
-        <source>RebConnect was updated: grant the core administrator rights again to turn the kill switch back on.</source>
-        <translation>RebConnect به‌روزرسانی شد: برای روشن شدن دوباره‌ی کیل سوییچ، دسترسی مدیر را دوباره به هسته بدهید.</translation>
     </message>
     <message>
         <source>[Kill switch] On: only traffic through RebConnect can leave this device.</source>
@@ -16291,6 +16601,101 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
 </context>
 <context>
+    <name>TrafficAddDialog</name>
+    <message>
+        <source>Add to Traffic Map</source>
+        <translation>افزودن به نقشهٔ ترافیک</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>سایت‌ها</translation>
+    </message>
+    <message>
+        <source>Add typed</source>
+        <translation>افزودن نوشته</translation>
+    </message>
+    <message>
+        <source>Choose file...</source>
+        <translation>انتخاب فایل…</translation>
+    </message>
+    <message>
+        <source>Add to:</source>
+        <translation>افزودن به:</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>وی‌پی‌ان</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>مستقیم</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>مسدود</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>خودکار</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>حالت Tun را روشن کنید: برنامه‌هایی مثل بازی‌ها پراکسی سیستم را نادیده می‌گیرند و کارتشان فقط با Tun کار می‌کند.</translation>
+    </message>
+    <message>
+        <source>Apply now (reconnects)</source>
+        <translation>همین حالا اعمال شود (اتصال دوباره)</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Search, or type a program name and press Enter</source>
+        <translation>جست‌وجو کنید، یا نام برنامه را بنویسید و Enter بزنید</translation>
+    </message>
+    <message>
+        <source>Search, or type a site and press Enter</source>
+        <translation>جست‌وجو کنید، یا نشانی سایت را بنویسید و Enter بزنید</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>کارت تازه</translation>
+    </message>
+    <message>
+        <source>on card &quot;%1&quot;</source>
+        <translation>روی کارت «%1»</translation>
+    </message>
+    <message>
+        <source>used by %1</source>
+        <translation>استفاده‌شده توسط %1</translation>
+    </message>
+    <message>
+        <source>Connected now</source>
+        <translation>الان متصل</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*)</source>
+        <translation>برنامه‌ها (*.exe);;همهٔ فایل‌ها (*)</translation>
+    </message>
+    <message>
+        <source>Applications (*.app);;All files (*)</source>
+        <translation>برنامه‌ها (*.app);;همهٔ فایل‌ها (*)</translation>
+    </message>
+    <message>
+        <source>Choose a program</source>
+        <translation>انتخاب برنامه</translation>
+    </message>
+    <message>
+        <source>Add (%1)</source>
+        <translation>افزودن (%1)</translation>
+    </message>
+</context>
+<context>
     <name>TrafficChartWidget</name>
     <message>
         <source>No traffic recorded for this period</source>
@@ -16303,6 +16708,444 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Upload</source>
         <translation>آپلود</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapPage</name>
+    <message>
+        <source>Traffic Map</source>
+        <translation>نقشهٔ ترافیک</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>Add sites</source>
+        <translation>افزودن سایت</translation>
+    </message>
+    <message>
+        <source>Add apps</source>
+        <translation>افزودن برنامه</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>اعمال</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Add a card, or click one to change it. You can also drag its dot onto a way or an adapter.</source>
+        <translation>سایت‌ها یا برنامه‌های دلخواه را از VPN رد کنید یا دور بزنید و کارت شبکهٔ هر کدام را انتخاب کنید.
+
+یک کارت اضافه کنید یا برای تغییر روی آن کلیک کنید. می‌توانید نقطهٔ آن را هم روی یک مسیر یا کارت شبکه بکشید.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>نام</translation>
+    </message>
+    <message>
+        <source>Use this card</source>
+        <translation>این کارت فعال باشد</translation>
+    </message>
+    <message>
+        <source>Choose apps...</source>
+        <translation>انتخاب برنامه…</translation>
+    </message>
+    <message>
+        <source>Remove selected</source>
+        <translation>حذف انتخاب‌شده</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>چطور عبور کند</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>مستقیم</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>مسدود</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>خروج از</translation>
+    </message>
+    <message>
+        <source>Move up: the upper card wins when two match</source>
+        <translation>بالا بردن: اگر دو کارت منطبق باشند، کارت بالاتر اعمال می‌شود</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>پایین بردن</translation>
+    </message>
+    <message>
+        <source>Delete card</source>
+        <translation>حذف کارت</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>سایت‌ها</translation>
+    </message>
+    <message>
+        <source>Empty card</source>
+        <translation>کارت خالی</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Restart the running profile with these cards</source>
+        <translation>راه‌اندازی دوبارهٔ پروفایل فعال با این کارت‌ها</translation>
+    </message>
+    <message>
+        <source>Takes effect the next time you connect</source>
+        <translation>از اتصال بعدی اعمال می‌شود</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>حالت Tun را روشن کنید: برنامه‌هایی مثل بازی‌ها پروکسی سیستم را نادیده می‌گیرند و کارت آن‌ها فقط با Tun کار می‌کند.</translation>
+    </message>
+    <message>
+        <source>This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.</source>
+        <translation>این پروفایل را نمی‌توان به یک کارت شبکه محدود کرد: کارت‌های VPN آن از مسیر خودکار خارج می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges</source>
+        <translation>سایت‌ها و بازه‌های IP</translation>
+    </message>
+    <message>
+        <source>%1, then Enter</source>
+        <translation>%1 و سپس Enter</translation>
+    </message>
+    <message>
+        <source>youtube.com, then Enter</source>
+        <translation>youtube.com و سپس Enter</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>خودکار</translation>
+    </message>
+    <message>
+        <source>%1 (not connected)</source>
+        <translation>%1 (متصل نیست)</translation>
+    </message>
+    <message>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Cable</source>
+        <translation>کابل</translation>
+    </message>
+    <message>
+        <source>Virtual</source>
+        <translation>مجازی</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>برگرداندن</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Click a card to change it, right-click for everything else. Drag a card up or down to reorder it, or onto a way or an adapter to rewire it.</source>
+        <translation>سایت‌ها یا برنامه‌های دلخواه را از وی‌پی‌ان یا بیرون از آن رد کنید و کارت‌شبکهٔ هرکدام را انتخاب کنید.
+
+برای تغییر کارت روی آن کلیک کنید و برای بقیهٔ کارها راست‌کلیک کنید. کارت را بالا و پایین بکشید تا ترتیبش عوض شود، یا روی یک مسیر یا کارت‌شبکه رها کنید.</translation>
+    </message>
+    <message>
+        <source>From list...</source>
+        <translation>از فهرست…</translation>
+    </message>
+    <message>
+        <source>Add apps to this card...</source>
+        <translation>افزودن برنامه به این کارت…</translation>
+    </message>
+    <message>
+        <source>Add sites to this card...</source>
+        <translation>افزودن سایت به این کارت…</translation>
+    </message>
+    <message>
+        <source>Move to</source>
+        <translation>انتقال به</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>کارت تازه</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Turn off</source>
+        <translation>خاموش کردن</translation>
+    </message>
+    <message>
+        <source>Turn on</source>
+        <translation>روشن کردن</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>بالا بردن</translation>
+    </message>
+    <message>
+        <source>Load balance</source>
+        <translation>لودبالانس</translation>
+    </message>
+    <message>
+        <source>Connections take turns over the chosen adapters, in Tun and system proxy mode. One connection stays on one adapter, so the speeds add up when there are several: browsing, downloads in parts, torrents.</source>
+        <translation>اتصال‌ها در حالت Tun و پروکسی سیستم نوبتی بین کارت‌شبکه‌های انتخابی تقسیم می‌شوند. هر اتصال روی یک کارت می‌ماند، پس سرعت‌ها وقتی جمع می‌شوند که چند اتصال باز باشد: وب‌گردی، دانلود چندتکه، تورنت.</translation>
+    </message>
+    <message>
+        <source>Adapters...</source>
+        <translation>کارت‌شبکه‌ها…</translation>
+    </message>
+    <message>
+        <source>Add %1 to a card...</source>
+        <translation>افزودن %1 به کارت…</translation>
+    </message>
+    <message>
+        <source>Load balancing needs two connected adapters. Choose them with the Adapters button.</source>
+        <translation>لودبالانس به دو کارت‌شبکهٔ متصل نیاز دارد. با دکمهٔ «کارت‌شبکه‌ها» انتخابشان کنید.</translation>
+    </message>
+    <message>
+        <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
+        <translation>این پروفایل نمی‌تواند هم‌زمان از دو کارت‌شبکه استفاده کند: فقط ترافیک مستقیم تقسیم می‌شود.</translation>
+    </message>
+    <message>
+        <source>Copy address</source>
+        <translation>کپی نشانی</translation>
+    </message>
+    <message>
+        <source>Direct through %1</source>
+        <translation>مستقیم از %1</translation>
+    </message>
+    <message>
+        <source>VPN through %1</source>
+        <translation>وی‌پی‌ان از %1</translation>
+    </message>
+    <message>
+        <source>Another location...</source>
+        <translation>لوکیشن دیگر…</translation>
+    </message>
+    <message>
+        <source>Deleted config</source>
+        <translation>کانفیگ حذف‌شده</translation>
+    </message>
+    <message>
+        <source>Add location</source>
+        <translation>افزودن لوکیشن</translation>
+    </message>
+    <message>
+        <source>Search your configs</source>
+        <translation>جست‌وجو در کانفیگ‌ها</translation>
+    </message>
+    <message>
+        <source>Remove this location</source>
+        <translation>حذف این لوکیشن</translation>
+    </message>
+    <message>
+        <source>Remove this way</source>
+        <translation>حذف این مسیر</translation>
+    </message>
+    <message>
+        <source>%1 is not connected, so the traffic wired to it cannot leave.</source>
+        <translation>%1 وصل نیست، پس ترافیکی که به آن سیم‌کشی شده بیرون نمی‌رود.</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges, only for %1</source>
+        <translation>سایت‌ها و بازه‌های IP، فقط برای %1</translation>
+    </message>
+    <message>
+        <source>The core has to restart for your changes to take effect. Open connections drop for a moment.</source>
+        <translation>برای اعمال تغییرات باید هسته ریستارت شود. کانکشن‌های باز برای لحظه‌ای قطع می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Restart core</source>
+        <translation>ریستارت هسته</translation>
+    </message>
+    <message>
+        <source>Ping all</source>
+        <translation>پینگ همه</translation>
+    </message>
+    <message>
+        <source>Press the lightning on a group or a config to measure its ping.</source>
+        <translation>برای گرفتن پینگ، روی آیکون صاعقهٔ گروه یا کانفیگ بزنید.</translation>
+    </message>
+    <message>
+        <source>Quick start</source>
+        <translation>شروع سریع</translation>
+    </message>
+    <message>
+        <source>Send a site another way</source>
+        <translation>یک سایت را از مسیر دیگری بفرست</translation>
+    </message>
+    <message>
+        <source>Send an app another way</source>
+        <translation>یک برنامه را از مسیر دیگری بفرست</translation>
+    </message>
+    <message>
+        <source>Add a second location</source>
+        <translation>افزودن لوکیشن دوم</translation>
+    </message>
+    <message>
+        <source>1. Click a program to see its connections.</source>
+        <translation>۱. روی یک برنامه کلیک کنید تا کانکشن‌هایش را ببینید.</translation>
+    </message>
+    <message>
+        <source>2. Drag a program or one connection onto a way, or press VPN, Direct or Block.</source>
+        <translation>۲. برنامه یا یک کانکشن را روی یک مسیر بکشید، یا VPN، مستقیم یا مسدود را بزنید.</translation>
+    </message>
+    <message>
+        <source>3. Press Restart core when you are done.</source>
+        <translation>۳. در پایان «ریستارت هسته» را بزنید.</translation>
+    </message>
+    <message>
+        <source>Card settings</source>
+        <translation>تنظیمات کارت</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>بستن</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapView</name>
+    <message>
+        <source>Traffic</source>
+        <translation>ترافیک</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>چطور عبور کند</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>خروج از</translation>
+    </message>
+    <message>
+        <source>Nothing added yet</source>
+        <translation>هنوز چیزی اضافه نشده</translation>
+    </message>
+    <message>
+        <source>Off · %1</source>
+        <translation>خاموش · %1</translation>
+    </message>
+    <message>
+        <source>Everything else</source>
+        <translation>بقیهٔ ترافیک</translation>
+    </message>
+    <message>
+        <source>Follows the Routing page</source>
+        <translation>طبق صفحهٔ مسیریابی</translation>
+    </message>
+    <message>
+        <source>Through VPN</source>
+        <translation>از طریق VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>مستقیم</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>مسدود</translation>
+    </message>
+    <message>
+        <source>only via %1</source>
+        <translation>فقط از %1</translation>
+    </message>
+    <message>
+        <source>the running profile</source>
+        <translation>پروفایل فعال</translation>
+    </message>
+    <message>
+        <source>no VPN</source>
+        <translation>بدون VPN</translation>
+    </message>
+    <message>
+        <source>never leaves</source>
+        <translation>خارج نمی‌شود</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>خودکار</translation>
+    </message>
+    <message>
+        <source>whatever Windows prefers</source>
+        <translation>هر کدام که Windows ترجیح دهد</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>متصل نیست</translation>
+    </message>
+    <message>
+        <source>Add apps or sites</source>
+        <translation>افزودن برنامه یا سایت</translation>
+    </message>
+    <message>
+        <source>whatever the system prefers</source>
+        <translation>هرچه سیستم ترجیح دهد</translation>
+    </message>
+    <message>
+        <source>Happening now</source>
+        <translation>همین حالا</translation>
+    </message>
+    <message>
+        <source>No open connections</source>
+        <translation>اتصال بازی نیست</translation>
+    </message>
+    <message>
+        <source>All of it is on your cards</source>
+        <translation>همه‌اش روی کارت‌های شماست</translation>
+    </message>
+    <message>
+        <source>Unknown program</source>
+        <translation>برنامهٔ ناشناس</translation>
+    </message>
+    <message>
+        <source>%1 · connections: %2</source>
+        <translation>%1 · اتصال‌ها: %2</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>وی‌پی‌ان</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>مسدود</translation>
+    </message>
+    <message>
+        <source>All of this program</source>
+        <translation>کل این برنامه</translation>
+    </message>
+    <message>
+        <source>+%1 more on the Connections page</source>
+        <translation>+%1 مورد دیگر در صفحهٔ Connections</translation>
+    </message>
+    <message>
+        <source>Not responding</source>
+        <translation>پاسخ نمی‌دهد</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>لوکیشن</translation>
+    </message>
+    <message>
+        <source>Add way</source>
+        <translation>افزودن مسیر</translation>
+    </message>
+    <message>
+        <source>Blocked: %1</source>
+        <translation>مسدود: %1</translation>
     </message>
 </context>
 <context>
@@ -16413,108 +17256,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>پیکربندی کامل Xray در یک قانون مسیریابی نمی‌تواند پروکسی ورودی یا خروجی گروه داشته باشد.</translation>
     </message>
     <message>
-        <source>Remote DNS &quot;%1&quot;: %2</source>
-        <translation>DNS راه‌دور «%1»: %2</translation>
-    </message>
-    <message>
-        <source>Direct DNS &quot;%1&quot;: %2</source>
-        <translation>DNS مستقیم «%1»: %2</translation>
-    </message>
-    <message>
-        <source>The default DNS server must be remote or direct, not &quot;%1&quot;.</source>
-        <translation>سرور DNS پیش‌فرض باید راه‌دور یا مستقیم باشد، نه «%1».</translation>
-    </message>
-    <message>
-        <source>The profile&apos;s own DNS settings were dropped, so it uses the global ones: %1</source>
-        <translation>تنظیمات DNS خود پروفایل کنار گذاشته شد، پس از تنظیمات سراسری استفاده می‌کند: %1</translation>
-    </message>
-    <message>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
-    </message>
-    <message>
-        <source>%1 (&quot;%2&quot;): %3</source>
-        <translation>%1 («%2»): %3</translation>
-    </message>
-    <message>
-        <source>Rule &quot;%1&quot;: %2</source>
-        <translation>قاعدهٔ «%1»: %2</translation>
-    </message>
-    <message>
-        <source>Rule &quot;%1&quot; was dropped: %2</source>
-        <translation>قاعدهٔ «%1» کنار گذاشته شد: %2</translation>
-    </message>
-    <message>
-        <source>Rule &quot;%1&quot;: removed the item %2</source>
-        <translation>قاعدهٔ «%1»: مورد %2 حذف شد</translation>
-    </message>
-    <message>
-        <source>Rule &quot;%1&quot; now uses the proxy outbound: %2</source>
-        <translation>قاعدهٔ «%1» اکنون از outbound پراکسی استفاده می‌کند: %2</translation>
-    </message>
-    <message>
-        <source>Rule &quot;%1&quot;: %2 was cleared: %3</source>
-        <translation>قاعدهٔ «%1»: %2 پاک شد: %3</translation>
-    </message>
-    <message>
-        <source>Rule &quot;%1&quot;: the outbound is neither a profile name nor an id, so it uses proxy.</source>
-        <translation>قاعدهٔ «%1»: outbound نه نام پروفایل است و نه شناسه، پس از پراکسی استفاده می‌کند.</translation>
-    </message>
-    <message>
-        <source>Rule &quot;%1&quot; was dropped: %2 holds something other than text, numbers or booleans.</source>
-        <translation>قاعدهٔ «%1» کنار گذاشته شد: %2 چیزی غیر از متن، عدد یا boolean دارد.</translation>
-    </message>
-    <message>
-        <source>Rule &quot;%1&quot;: %2 holds something other than text, numbers or booleans, so it was ignored.</source>
-        <translation>قاعدهٔ «%1»: %2 چیزی غیر از متن، عدد یا boolean دارد، پس نادیده گرفته شد.</translation>
-    </message>
-    <message>
-        <source>Rule &quot;%1&quot;: %2 takes one value, so only &quot;%3&quot; was kept.</source>
-        <translation>قاعدهٔ «%1»: %2 یک مقدار می‌گیرد، پس فقط «%3» نگه داشته شد.</translation>
-    </message>
-    <message>
-        <source>Could not be parsed.</source>
-        <translation>تجزیه نشد.</translation>
-    </message>
-    <message>
-        <source>%1 Shared endpoints arrive without their keys and passwords.</source>
-        <translation>%1 نقطه‌های پایانی اشتراکی بدون کلید و گذرواژه می‌رسند.</translation>
-    </message>
-    <message>
-        <source>The shared endpoint %1 was not imported: %2</source>
-        <translation>نقطهٔ پایانی اشتراکی %1 وارد نشد: %2</translation>
-    </message>
-    <message>
-        <source>The shared endpoint %1 was imported with a warning: %2</source>
-        <translation>نقطهٔ پایانی اشتراکی %1 با هشدار وارد شد: %2</translation>
-    </message>
-    <message>
-        <source>The default outbound &quot;%1&quot; is unknown, so proxy is used.</source>
-        <translation>outbound پیش‌فرض «%1» ناشناخته است، پس از پراکسی استفاده می‌شود.</translation>
-    </message>
-    <message>
-        <source>Rule #%1 is not a JSON object and was skipped.</source>
-        <translation>قاعدهٔ شمارهٔ %1 یک شیء JSON نیست و رد شد.</translation>
-    </message>
-    <message>
-        <source>Line %1 of the %2 rules (&quot;%3&quot;): %4</source>
-        <translation>خط %1 از قاعده‌های %2 («%3»): %4</translation>
-    </message>
-    <message>
-        <source>Start the line with domain:, suffix:, keyword:, regex:, ruleset:, ip:, processName: or processPath:.</source>
-        <translation>خط را با domain:، suffix:، keyword:، regex:، ruleset:، ip:، processName: یا processPath: شروع کنید.</translation>
-    </message>
-    <message>
-        <source>Add a value after &quot;%1:&quot;.</source>
-        <translation>پس از «%1:» یک مقدار اضافه کنید.</translation>
-    </message>
-    <message>
-        <source>Start the line with domain:, suffix:, keyword:, regex:, ruleset: or ip:.</source>
-        <translation>خط را با domain:، suffix:، keyword:، regex:، ruleset: یا ip: شروع کنید.</translation>
-    </message>
-    <message>
-        <source>Start the line with processName: or processPath:.</source>
-        <translation>خط را با processName: یا processPath: شروع کنید.</translation>
     </message>
     <message>
         <source>Xray does not know the mKCP header type &quot;%1&quot;, so it was ignored.</source>
@@ -16537,26 +17280,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Xray گزینهٔ brutal را فقط برای Hysteria می‌پذیرد؛ از force-brutal، bbr یا reno استفاده کنید.</translation>
     </message>
     <message>
-        <source>The download leg must use XHTTP too: write &quot;network&quot;: &quot;xhttp&quot;.</source>
-        <translation>بخش دانلود هم باید از XHTTP استفاده کند: &quot;network&quot;: &quot;xhttp&quot; را بنویسید.</translation>
-    </message>
-    <message>
-        <source>Add the download server&apos;s address, for example &quot;address&quot;: &quot;dl.example.com&quot;.</source>
-        <translation>نشانی سرور دانلود را اضافه کنید، مثلاً &quot;address&quot;: &quot;dl.example.com&quot;.</translation>
-    </message>
-    <message>
-        <source>Must be a port number from 1 to 65535, written without quotes, for example &quot;port&quot;: 443.</source>
-        <translation>باید شمارهٔ پورتی از 1 تا 65535 و بدون گیومه باشد، مثلاً &quot;port&quot;: 443.</translation>
-    </message>
-    <message>
-        <source>The headers must alternate names and values separated by |, for example User-Agent|curl, so they were ignored.</source>
-        <translation>هدرها باید نام‌ها و مقدارها را به نوبت و با جداکنندهٔ | بیاورند، مثلاً User-Agent|curl، پس نادیده گرفته شدند.</translation>
-    </message>
-    <message>
-        <source>The extra value is not a valid JSON object, so it was ignored.</source>
-        <translation>مقدار extra یک شیء JSON معتبر نیست، پس نادیده گرفته شد.</translation>
-    </message>
-    <message>
         <source>Set &quot;serverName&quot; in tlsConfig: over HTTP/2 Xray does not take it from the URL, so the TLS handshake fails.</source>
         <translation>&quot;serverName&quot; را در tlsConfig تنظیم کنید: روی HTTP/2، Xray آن را از URL نمی‌گیرد و دست‌دهی TLS شکست می‌خورد.</translation>
     </message>
@@ -16569,22 +17292,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>از پیکربندی واردشده حذف شد: روی این رایانه پرونده‌ای را در مسیری که فرستنده انتخاب کرده می‌نوشت.</translation>
     </message>
     <message>
-        <source>The finalmask value is not valid JSON (%1), so it was ignored.</source>
-        <translation>مقدار finalmask JSON معتبر نیست (%1)، پس نادیده گرفته شد.</translation>
-    </message>
-    <message>
-        <source>The finalmask value must be a JSON object, so it was ignored.</source>
-        <translation>مقدار finalmask باید یک شیء JSON باشد، پس نادیده گرفته شد.</translation>
-    </message>
-    <message>
-        <source>This transport has no share-link format. Import the JSON configuration instead.</source>
-        <translation>این انتقال قالب پیوند اشتراک‌گذاری ندارد. به جای آن پیکربندی JSON را وارد کنید.</translation>
-    </message>
-    <message>
-        <source>XDRIVE has no share-link format. Import the server&apos;s JSON configuration instead.</source>
-        <translation>XDRIVE قالب پیوند اشتراک‌گذاری ندارد. به جای آن پیکربندی JSON سرور را وارد کنید.</translation>
-    </message>
-    <message>
         <source>List items that are not text were ignored.</source>
         <translation>موارد غیرمتنی فهرست نادیده گرفته شدند.</translation>
     </message>
@@ -16593,164 +17300,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>فهرست IP ریزالورها به نصب دیگری تعلق دارد، بنابراین وارد نشد.</translation>
     </message>
     <message>
-        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.</source>
-        <translation>RebConnect از انتقال Xray «%1» پشتیبانی نمی‌کند. از raw، xhttp، ws، httpupgrade، grpc، kcp، xdrive، hysteria یا masque استفاده کنید.</translation>
-    </message>
-    <message>
-        <source>Xray does not support the security &quot;%1&quot;. Use none, tls or reality.</source>
-        <translation>Xray از امنیت «%1» پشتیبانی نمی‌کند. از none، tls یا reality استفاده کنید.</translation>
-    </message>
-    <message>
-        <source>REALITY works only with the raw, xhttp or grpc transport.</source>
-        <translation>REALITY فقط با انتقال raw، xhttp یا grpc کار می‌کند.</translation>
-    </message>
-    <message>
-        <source>REALITY cannot use the hellogolang fingerprint; choose another one.</source>
-        <translation>REALITY نمی‌تواند از اثرانگشت hellogolang استفاده کند؛ دیگری را انتخاب کنید.</translation>
-    </message>
-    <message>
-        <source>Xray does not know the fingerprint &quot;%1&quot;. Use chrome, firefox, safari, ios, android, edge, 360, qq, random, randomized or unsafe.</source>
-        <translation>Xray اثرانگشت «%1» را نمی‌شناسد. از chrome، firefox، safari، ios، android، edge، 360، qq، random، randomized یا unsafe استفاده کنید.</translation>
-    </message>
-    <message>
-        <source>Xray ignores the unknown cipher suite &quot;%1&quot;.</source>
-        <translation>Xray مجموعهٔ رمز ناشناختهٔ «%1» را نادیده می‌گیرد.</translation>
-    </message>
-    <message>
-        <source>Cipher suites only take effect with the unsafe fingerprint.</source>
-        <translation>مجموعه‌های رمز فقط با اثرانگشت unsafe اثر دارند.</translation>
-    </message>
-    <message>
-        <source>Must be a SHA-256 in hexadecimal (64 characters, colons allowed).</source>
-        <translation>باید SHA-256 به صورت هگزادسیمال باشد (۶۴ نویسه، دونقطه مجاز است).</translation>
-    </message>
-    <message>
-        <source>Must be a base64 ECHConfigList, or domain+https://dns/dns-query to fetch it over DNS.</source>
-        <translation>باید یک ECHConfigList به صورت base64 باشد، یا domain+https://dns/dns-query برای دریافت آن از طریق DNS.</translation>
-    </message>
-    <message>
-        <source>Fetching ECH over DNS needs a domain SNI; otherwise write it as domain+https://dns/dns-query.</source>
-        <translation>دریافت ECH از طریق DNS به SNI از نوع دامنه نیاز دارد؛ در غیر این صورت آن را به صورت domain+https://dns/dns-query بنویسید.</translation>
-    </message>
-    <message>
-        <source>Must start with /, for example /search?q=1.</source>
-        <translation>باید با / شروع شود، مثلاً /search?q=1.</translation>
-    </message>
-    <message>
-        <source>Remove the Host header and put the host in the Host field instead.</source>
-        <translation>هدر Host را حذف کنید و به جای آن میزبان را در فیلد Host بگذارید.</translation>
-    </message>
-    <message>
-        <source>Both bounds must be greater than 0, for example 100-1000.</source>
-        <translation>هر دو کران باید بزرگ‌تر از 0 باشند، مثلاً 100-1000.</translation>
-    </message>
-    <message>
-        <source>Cookie and header placement need the packet-up mode.</source>
-        <translation>قرار دادن کوکی و هدر به حالت packet-up نیاز دارد.</translation>
-    </message>
-    <message>
-        <source>GET uploads need the packet-up mode.</source>
-        <translation>آپلودهای GET به حالت packet-up نیاز دارند.</translation>
-    </message>
-    <message>
-        <source>Set a session ID length that starts above 0, for example 8-16.</source>
-        <translation>طول شناسهٔ نشست را طوری تنظیم کنید که از بالای 0 شروع شود، مثلاً 8-16.</translation>
-    </message>
-    <message>
-        <source>The table and length allow too few session IDs; use a longer length (for example 8-16) or a larger table.</source>
-        <translation>جدول و طول شناسه‌های نشست بسیار کمی اجازه می‌دهند؛ طول بیشتر (مثلاً 8-16) یا جدول بزرگ‌تری استفاده کنید.</translation>
-    </message>
-    <message>
-        <source>The table must contain only ASCII characters.</source>
-        <translation>جدول فقط باید نویسه‌های ASCII داشته باشد.</translation>
-    </message>
-    <message>
-        <source>Set either Max Connections or Max Concurrency, not both.</source>
-        <translation>یا بیشینهٔ اتصال‌ها یا بیشینهٔ همزمانی را تنظیم کنید، نه هر دو.</translation>
-    </message>
-    <message>
-        <source>Must be a whole number or a range like 10-20.</source>
-        <translation>باید یک عدد صحیح یا یک بازه مانند 10-20 باشد.</translation>
-    </message>
-    <message>
-        <source>Must be a whole number.</source>
-        <translation>باید یک عدد صحیح باشد.</translation>
-    </message>
-    <message>
-        <source>Must be a JSON object.</source>
-        <translation>باید یک شیء JSON باشد.</translation>
-    </message>
-    <message>
-        <source>Must be google-drive, s3, template or local.</source>
-        <translation>باید google-drive، s3، template یا local باشد.</translation>
-    </message>
-    <message>
-        <source>Enter the key prefix both ends share in the bucket.</source>
-        <translation>پیشوند کلیدی را که هر دو سر در bucket به اشتراک می‌گذارند وارد کنید.</translation>
-    </message>
-    <message>
-        <source>The key prefix must be relative, without empty, &quot;.&quot; or &quot;..&quot; parts, backslashes or control characters.</source>
-        <translation>پیشوند کلید باید نسبی باشد، بدون بخش‌های خالی، «.» یا «..»، بک‌اسلش یا نویسهٔ کنترلی.</translation>
-    </message>
-    <message>
-        <source>Enter the directory both ends share.</source>
-        <translation>پوشه‌ای را که هر دو سر به اشتراک می‌گذارند وارد کنید.</translation>
-    </message>
-    <message>
-        <source>Enter the ID of the Google Drive folder both ends share.</source>
-        <translation>شناسهٔ پوشهٔ Google Drive را که هر دو سر به اشتراک می‌گذارند وارد کنید.</translation>
-    </message>
-    <message>
-        <source>S3 needs the access key ID and the secret access key; the session token is optional.</source>
-        <translation>S3 به شناسهٔ کلید دسترسی و کلید دسترسی محرمانه نیاز دارد؛ توکن نشست اختیاری است.</translation>
-    </message>
-    <message>
-        <source>The S3 keys cannot contain control characters.</source>
-        <translation>کلیدهای S3 نمی‌توانند نویسهٔ کنترلی داشته باشند.</translation>
-    </message>
-    <message>
-        <source>The access key ID cannot contain spaces, commas or slashes.</source>
-        <translation>شناسهٔ کلید دسترسی نمی‌تواند فاصله، کاما یا اسلش داشته باشد.</translation>
-    </message>
-    <message>
-        <source>Google Drive needs the client ID, client secret and refresh token.</source>
-        <translation>Google Drive به شناسهٔ کلاینت، راز کلاینت و refresh token نیاز دارد.</translation>
-    </message>
-    <message>
-        <source>The template service needs a template describing the storage API.</source>
-        <translation>سرویس template به یک الگو برای توصیف API ذخیره‌سازی نیاز دارد.</translation>
-    </message>
-    <message>
-        <source>Enter the S3 endpoint URL, such as https://s3.example.com.</source>
-        <translation>نشانی URL نقطهٔ پایانی S3 را وارد کنید، مثلاً https://s3.example.com.</translation>
-    </message>
-    <message>
-        <source>The endpoint must be an http or https URL without credentials, query or fragment.</source>
-        <translation>نقطهٔ پایانی باید یک URL از نوع http یا https بدون اعتبارنامه، query یا fragment باشد.</translation>
-    </message>
-    <message>
-        <source>The signing region cannot contain spaces, commas, slashes or control characters.</source>
-        <translation>منطقهٔ امضا نمی‌تواند فاصله، کاما، اسلش یا نویسهٔ کنترلی داشته باشد.</translation>
-    </message>
-    <message>
-        <source>Enter the bucket both ends share.</source>
-        <translation>bucketی را که هر دو سر به اشتراک می‌گذارند وارد کنید.</translation>
-    </message>
-    <message>
-        <source>The bucket name cannot be &quot;.&quot; or &quot;..&quot;, nor contain slashes, backslashes or control characters.</source>
-        <translation>نام bucket نمی‌تواند «.» یا «..» باشد و اسلش، بک‌اسلش یا نویسهٔ کنترلی هم نمی‌تواند داشته باشد.</translation>
-    </message>
-    <message>
-        <source>Virtual-hosted addressing needs a DNS-compatible bucket name: lowercase letters, digits, dots and hyphens.</source>
-        <translation>آدرس‌دهی virtual-hosted به نام bucket سازگار با DNS نیاز دارد: حروف کوچک، ارقام، نقطه و خط تیره.</translation>
-    </message>
-    <message>
-        <source>Virtual-hosted addressing needs a DNS endpoint, not an IP address. Turn on path-style addressing instead.</source>
-        <translation>آدرس‌دهی virtual-hosted به نقطهٔ پایانی DNS نیاز دارد، نه نشانی IP. به جای آن آدرس‌دهی path-style را روشن کنید.</translation>
-    </message>
-    <message>
-        <source>The front port is used only together with a front address.</source>
-        <translation>پورت جلویی فقط همراه با نشانی جلویی استفاده می‌شود.</translation>
+        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp or xdrive.</source>
+        <translation>RebConnect از روش انتقال Xray «%1» پشتیبانی نمی‌کند. از raw، xhttp، ws، httpupgrade، grpc، kcp یا xdrive استفاده کنید.</translation>
     </message>
     <message>
         <source>Must be at least the MTU (%1).</source>
@@ -16803,10 +17354,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Use an IP address with an optional port, or a udp://, tcp:// or https:// address.</source>
         <translation>یک نشانی IP با پورت اختیاری، یا یک نشانی udp://، tcp:// یا https:// به کار ببرید.</translation>
-    </message>
-    <message>
-        <source>Unknown fingerprint &quot;%1&quot;. Use chrome, firefox, safari, ios, android, edge, 360, qq, random, randomized or unsafe.</source>
-        <translation>اثرانگشت ناشناختهٔ «%1». از chrome، firefox، safari، ios، android، edge، 360، qq، random، randomized یا unsafe استفاده کنید.</translation>
     </message>
     <message>
         <source>Only https:// addresses take a path.</source>
@@ -17001,10 +17548,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>کد دوحرفی کشور نیست، نادیده گرفته شد: %1</translation>
     </message>
     <message>
-        <source>Use 1 to 32 bytes in hex, optionally followed by /mask of the same length, for example a0b0/f0f0.</source>
-        <translation>۱ تا ۳۲ بایت به هگز استفاده کنید، و در صورت تمایل پس از آن /mask با همان طول، مثلاً a0b0/f0f0.</translation>
-    </message>
-    <message>
         <source>Use either Client Random or Client Random Key, not both.</source>
         <translation>فقط یکی از Client Random یا کلید Client Random را تنظیم کنید، نه هر دو.</translation>
     </message>
@@ -17019,6 +17562,860 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Client Random Key needs a domain name as the SNI; set Custom SNI or the TLS server name.</source>
         <translation>کلید Client Random به یک نام دامنه به عنوان SNI نیاز دارد؛ SNI سفارشی یا نام سرور TLS را تنظیم کنید.</translation>
+    </message>
+    <message numerus="yes">
+        <source>…and %n more</source>
+        <translation>
+            <numerusform>…و %n مورد دیگر</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n more line(s) have problems.</source>
+        <translation>
+            <numerusform>%n خط دیگر هم مشکل دارد.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Add at least one tier to choose in priority order.</source>
+        <translation>برای انتخاب به ترتیب اولویت، دست‌کم یک سطح اضافه کنید.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Only the first server of %n was imported.</source>
+        <translation>
+            <numerusform>از %n سرور، فقط نخستین سرور وارد شد.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Only the first user of %n was imported.</source>
+        <translation>
+            <numerusform>از %n کاربر، فقط نخستین کاربر وارد شد.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Pick a group or enter a name pattern for this tier.</source>
+        <translation>برای این سطح یک گروه انتخاب کنید یا الگوی نام وارد کنید.</translation>
+    </message>
+    <message>
+        <source>Server %1 (&quot;%2&quot;): %3</source>
+        <translation>سرور %1 («%2»): %3</translation>
+    </message>
+    <message>
+        <source>The core reports this path as %1 and compares it letter for letter, case included, so this never matches.</source>
+        <translation>هسته این مسیر را به‌صورت %1 گزارش می‌کند و آن را حرف‌به‌حرف و با حساسیت به بزرگی و کوچکی حروف مقایسه می‌کند، پس این مقدار هرگز منطبق نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>The core reports this program as %1 and compares names letter for letter, case included, so this never matches.</source>
+        <translation>هسته این برنامه را به‌صورت %1 گزارش می‌کند و نام‌ها را حرف‌به‌حرف و با حساسیت به بزرگی و کوچکی حروف مقایسه می‌کند، پس این مقدار هرگز منطبق نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Windows reports program paths with \, so a path written with / never matches.</source>
+        <translation>ویندوز مسیر برنامه‌ها را با \ گزارش می‌کند، پس مسیری که با / نوشته شود هرگز منطبق نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Write only the domain, without a scheme such as https://; as written, this never matches.</source>
+        <translation>فقط دامنه را بنویسید، بدون طرحی مثل https://؛ به این شکل هرگز تطبیق پیدا نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>Put the padding parts before the keys.</source>
+        <translation>بخش‌های padding را پیش از کلیدها بگذارید.</translation>
+    </message>
+    <message>
+        <source>A 1184-byte key in the string is not a valid ML-KEM-768 key: copy the string from the server again.</source>
+        <translation>کلید 1184 بایتی در رشته یک کلید معتبر ML-KEM-768 نیست: رشته را دوباره از سرور کپی کنید.</translation>
+    </message>
+    <message>
+        <source>The string has no key: copy the whole string the server gives.</source>
+        <translation>رشته هیچ کلیدی ندارد: کل رشته‌ای را که سرور می‌دهد کپی کنید.</translation>
+    </message>
+    <message>
+        <source>Each padding part must be three numbers joined by dashes, like 100-111-1111.</source>
+        <translation>هر بخش padding باید سه عدد باشد که با خط تیره به هم وصل شده‌اند، مانند 100-111-1111.</translation>
+    </message>
+    <message>
+        <source>The first padding part needs a chance of at least 100 and lengths of at least 35, like 100-111-1111.</source>
+        <translation>بخش نخست padding باید احتمالی دست‌کم 100 و طول‌هایی دست‌کم 35 داشته باشد، مانند 100-111-1111.</translation>
+    </message>
+    <message>
+        <source>The padding lengths can add up to more than 65553 bytes.</source>
+        <translation>مجموع طول‌های padding می‌تواند از 65553 بایت بیشتر شود.</translation>
+    </message>
+    <message>
+        <source>Must be a string.</source>
+        <translation>باید یک رشته باشد.</translation>
+    </message>
+    <message>
+        <source>Unknown rule-set. Use a built-in name such as geosite-google, or an http(s) URL of a .srs or .json rule-set file.</source>
+        <translation>مجموعه قوانین ناشناخته است. از یک نام داخلی مانند geosite-google یا نشانی http(s) یک فایل مجموعه قوانین .srs یا .json استفاده کنید.</translation>
+    </message>
+    <message>
+        <source>Expected text; ignored.</source>
+        <translation>متن انتظار می‌رفت؛ نادیده گرفته شد.</translation>
+    </message>
+    <message>
+        <source>Must not contain line breaks.</source>
+        <translation>نباید شکست خط داشته باشد.</translation>
+    </message>
+    <message>
+        <source>Not a sing-box, Xray, SIP008 or Clash config.</source>
+        <translation>پیکربندی sing-box، Xray، SIP008 یا Clash نیست.</translation>
+    </message>
+    <message>
+        <source>Unknown network, so no transport is used. Use tcp, ws, http, h2 or grpc.</source>
+        <translation>شبکهٔ ناشناخته، بنابراین هیچ انتقالی استفاده نمی‌شود. از tcp، ws، http، h2 یا grpc استفاده کنید.</translation>
+    </message>
+    <message>
+        <source>Xray reads only host, path and mode next to extra, so these keys were ignored.</source>
+        <translation>Xray در کنار extra فقط host، path و mode را می‌خواند، بنابراین این کلیدها نادیده گرفته شدند.</translation>
+    </message>
+    <message>
+        <source>sing-box cannot send the raw TCP HTTP header over TLS, and RebConnect runs %1 only on sing-box.</source>
+        <translation>sing-box نمی‌تواند سرآیند خام HTTP روی TCP را از طریق TLS بفرستد، و RebConnect پروتکل %1 را فقط روی sing-box اجرا می‌کند.</translation>
+    </message>
+    <message>
+        <source>sing-box&apos;s SOCKS outbound cannot run over TLS.</source>
+        <translation>خروجی SOCKS در sing-box نمی‌تواند روی TLS اجرا شود.</translation>
+    </message>
+    <message>
+        <source>%1 blocked this device, so the group was left unchanged.</source>
+        <translation>%1 این دستگاه را مسدود کرد، بنابراین گروه بدون تغییر ماند.</translation>
+    </message>
+    <message>
+        <source>%1 did not accept this device&apos;s ID (HWID), so the group was left unchanged.</source>
+        <translation>%1 شناسهٔ این دستگاه (HWID) را نپذیرفت، بنابراین گروه بدون تغییر ماند.</translation>
+    </message>
+    <message>
+        <source>%1 refused this device because the subscription&apos;s device limit is reached, so the group was left unchanged. Remove a device in your provider&apos;s panel or bot, then update the group.</source>
+        <translation>%1 این دستگاه را رد کرد، چون سقف تعداد دستگاه‌های اشتراک پر شده است؛ بنابراین گروه بدون تغییر ماند. یک دستگاه را در پنل یا ربات ارائه‌دهنده حذف کنید، سپس گروه را به‌روزرسانی کنید.</translation>
+    </message>
+    <message>
+        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. RebConnect sends it only for the subscriptions you allow.</source>
+        <translation>%1 نمایه‌هایش را فقط به برنامه‌هایی می‌دهد که شناسهٔ این دستگاه (HWID) را بفرستند، بنابراین گروه بدون تغییر ماند. RebConnect آن را فقط برای اشتراک‌هایی می‌فرستد که شما اجازه داده‌اید.</translation>
+    </message>
+    <message>
+        <source>A realm link carries the Hysteria password in its auth parameter, and it is missing.</source>
+        <translation>پیوند realm کلمه عبور Hysteria را در پارامتر auth خود دارد، و این پارامتر وجود ندارد.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Add %n linked subscription(s)</source>
+        <translation>
+            <numerusform>افزودن %n اشتراک مرتبط</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Add the server&apos;s base64 ECH config here: Xray cannot look it up the way mihomo does.</source>
+        <translation>پیکربندی ECH سرور را به‌صورت base64 اینجا اضافه کنید: Xray نمی‌تواند مانند mihomo آن را پیدا کند.</translation>
+    </message>
+    <message>
+        <source>AnyTLS inside ShadowTLS, Restls or JLS is not supported.</source>
+        <translation>AnyTLS درون ShadowTLS، Restls یا JLS پشتیبانی نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>ECH looks its config up by domain name, and the server name is an IP address. Add query-server-name or an ECH config.</source>
+        <translation>ECH پیکربندی‌اش را با نام دامنه پیدا می‌کند، اما نام سرور یک نشانی IP است. query-server-name یا یک پیکربندی ECH اضافه کنید.</translation>
+    </message>
+    <message>
+        <source>Each query would carry %1 bytes, fewer than the %2 the tunnel needs: use a shorter domain.</source>
+        <translation>هر پرس‌وجو %1 بایت حمل می‌کرد، کمتر از %2 بایتی که تونل نیاز دارد: از دامنهٔ کوتاه‌تر استفاده کنید.</translation>
+    </message>
+    <message>
+        <source>Ignored; RebConnect opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
+        <translation>نادیده گرفته شد؛ RebConnect تونل WARP را با درخواست خود Cloudflare و بدون سرآیند، میزبان یا مسیر سفارشی باز می‌کند.</translation>
+    </message>
+    <message>
+        <source>Its packetSize turns the link&apos;s salamander obfuscation into gecko, as Xray runs it.</source>
+        <translation>packetSize آن، مبهم‌سازی salamander پیوند را به gecko تبدیل می‌کند، همان‌طور که Xray اجرا می‌کند.</translation>
+    </message>
+    <message>
+        <source>Locked SlipNet profiles cannot be imported.</source>
+        <translation>نمایه‌های قفل‌شدهٔ SlipNet را نمی‌توان وارد کرد.</translation>
+    </message>
+    <message>
+        <source>Most Xray servers refuse TCP sent through Multiplex over XHTTP, which pools connections itself.</source>
+        <translation>بیشتر سرورهای Xray ترافیک TCP فرستاده‌شده از طریق چندگانه‌سازی روی XHTTP را رد می‌کنند؛ XHTTP خودش اتصال‌ها را تجمیع می‌کند.</translation>
+    </message>
+    <message>
+        <source>Must be 32 different letters or digits, the same as on the server; leave it out for the default.</source>
+        <translation>باید 32 حرف یا رقم متفاوت و همانند سرور باشد؛ برای مقدار پیش‌فرض آن را حذف کنید.</translation>
+    </message>
+    <message>
+        <source>Not a JSON object, so the AmneziaWG settings in it cannot be read.</source>
+        <translation>یک شیء JSON نیست، بنابراین تنظیمات AmneziaWG درون آن خوانده نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Not a number of seconds such as 30, or a range such as 30-60.</source>
+        <translation>نه عددی از ثانیه‌ها مانند 30 است و نه بازه‌ای مانند 30-60.</translation>
+    </message>
+    <message>
+        <source>Not a speed such as 100 Mbps.</source>
+        <translation>سرعتی مانند 100 Mbps نیست.</translation>
+    </message>
+    <message>
+        <source>Not supported for the realm server, so it was ignored.</source>
+        <translation>برای سرور realm پشتیبانی نمی‌شود، بنابراین نادیده گرفته شد.</translation>
+    </message>
+    <message>
+        <source>Only Snell versions 4, 5 and 6 are supported.</source>
+        <translation>فقط نسخه‌های 4، 5 و 6 از Snell پشتیبانی می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Only one of the %1 [Peer] sections is used.</source>
+        <translation>از %1 بخش [Peer] فقط یکی استفاده می‌شود.</translation>
+    </message>
+    <message>
+        <source>Only tls:// and https:// addresses take options.</source>
+        <translation>فقط نشانی‌های tls:// و https:// گزینه می‌پذیرند.</translation>
+    </message>
+    <message>
+        <source>Removed the Tailscale state folder from the imported configuration: it could reuse the Tailscale device of another profile. The default state folder is used instead.</source>
+        <translation>پوشهٔ وضعیت Tailscale از پیکربندی واردشده حذف شد: ممکن بود دستگاه Tailscale نمایهٔ دیگری را دوباره به کار ببرد. به‌جای آن از پوشهٔ وضعیت پیش‌فرض استفاده می‌شود.</translation>
+    </message>
+    <message>
+        <source>Send HWID for this subscription</source>
+        <translation>ارسال HWID برای این اشتراک</translation>
+    </message>
+    <message>
+        <source>The &lt;c&gt; counter tag became &lt;r 4&gt;, four random bytes: the core has no counter, and the server does not check these packets.</source>
+        <translation>برچسب شمارندهٔ &lt;c&gt; به &lt;r 4&gt;، یعنی چهار بایت تصادفی، تبدیل شد: هسته شمارنده ندارد و سرور این بسته‌ها را بررسی نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>The ECH config is not valid base64.</source>
+        <translation>پیکربندی ECH یک base64 معتبر نیست.</translation>
+    </message>
+    <message>
+        <source>The SOCKS5 dialer was not imported; chain a SOCKS5 profile in front instead.</source>
+        <translation>dialer از نوع SOCKS5 وارد نشد؛ به‌جای آن، یک نمایهٔ SOCKS5 را در زنجیره جلوی این نمایه بگذارید.</translation>
+    </message>
+    <message>
+        <source>The SSH key passphrase in the link could not be read; it was ignored.</source>
+        <translation>گذرواژه کلید SSH در پیوند خوانده نشد؛ نادیده گرفته شد.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The configuration has %n more profile(s); only the active one was imported.</source>
+        <translation>
+            <numerusform>پیکربندی %n نمایهٔ دیگر هم دارد؛ فقط نمایهٔ فعال وارد شد.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The configuration holds only a hashed password; RebConnect needs the password itself.</source>
+        <translation>پیکربندی فقط هش کلمه عبور را دارد؛ RebConnect به خود کلمه عبور نیاز دارد.</translation>
+    </message>
+    <message>
+        <source>The link has no WARP device key. Create a MASQUE profile and use Generate WARP identity instead.</source>
+        <translation>پیوند کلید دستگاه WARP ندارد. به‌جای آن، یک نمایهٔ MASQUE بسازید و از «Generate WARP identity» استفاده کنید.</translation>
+    </message>
+    <message>
+        <source>The link lets the app pick a WARP endpoint; RebConnect uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
+        <translation>پیوند انتخاب نقطهٔ پایانی WARP را به برنامه می‌سپارد؛ RebConnect از %1:%2 استفاده می‌کند. اگر وصل نشد، در ویرایشگر از «یافتن نقطهٔ پایانی WARP» استفاده کنید.</translation>
+    </message>
+    <message>
+        <source>The mode is used only by Snell v6; set the version to 6 or remove the mode.</source>
+        <translation>این حالت فقط در Snell v6 استفاده می‌شود؛ نسخه را روی 6 بگذارید یا حالت را حذف کنید.</translation>
+    </message>
+    <message>
+        <source>The option &quot;%1&quot; appears more than once.</source>
+        <translation>گزینهٔ «%1» بیش از یک بار آمده است.</translation>
+    </message>
+    <message>
+        <source>The private key is neither a PEM block nor base64 of one, so it was ignored.</source>
+        <translation>کلید خصوصی نه یک بلوک PEM است و نه base64 آن، بنابراین نادیده گرفته شد.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The profile lists %n more server(s); only the first one was imported.</source>
+        <translation>
+            <numerusform>نمایه %n سرور دیگر هم دارد؛ فقط سرور نخست وارد شد.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The proxy-provider &quot;%1&quot; was not downloaded; add it as a subscription: %2</source>
+        <translation>proxy-provider «%1» دانلود نشد؛ آن را به‌عنوان اشتراک اضافه کنید: %2</translation>
+    </message>
+    <message>
+        <source>The proxy-provider &quot;%1&quot; was not read.</source>
+        <translation>proxy-provider «%1» خوانده نشد.</translation>
+    </message>
+    <message>
+        <source>The realm name must be a single path segment.</source>
+        <translation>نام realm باید فقط یک بخش از مسیر باشد.</translation>
+    </message>
+    <message>
+        <source>The realm token before &apos;@&apos; is missing.</source>
+        <translation>توکن realm پیش از «@» وجود ندارد.</translation>
+    </message>
+    <message>
+        <source>The server blocked this device.</source>
+        <translation>سرور این دستگاه را مسدود کرد.</translation>
+    </message>
+    <message>
+        <source>The server did not accept this device&apos;s ID (HWID).</source>
+        <translation>سرور شناسهٔ این دستگاه (HWID) را نپذیرفت.</translation>
+    </message>
+    <message>
+        <source>The server refused this device because the subscription&apos;s device limit is reached.</source>
+        <translation>سرور این دستگاه را رد کرد، چون سقف تعداد دستگاه‌های اشتراک پر شده است.</translation>
+    </message>
+    <message>
+        <source>The server serves its profiles only to apps that send this device&apos;s ID (HWID). Add the URL as a subscription, then allow Send HWID for it.</source>
+        <translation>سرور نمایه‌هایش را فقط به برنامه‌هایی می‌دهد که شناسهٔ این دستگاه (HWID) را بفرستند. نشانی را به‌عنوان اشتراک اضافه کنید، سپس «Send HWID» را برای آن روشن کنید.</translation>
+    </message>
+    <message>
+        <source>This %1:// link carries no http or https subscription URL.</source>
+        <translation>این پیوند %1:// هیچ نشانی اشتراک http یا https ندارد.</translation>
+    </message>
+    <message>
+        <source>This %1:// link is encrypted for that app, so RebConnect cannot read it. Ask your provider for the plain subscription URL.</source>
+        <translation>این پیوند %1:// برای همان برنامه رمزگذاری شده است، بنابراین RebConnect نمی‌تواند آن را بخواند. نشانی سادهٔ اشتراک را از ارائه‌دهنده‌تان بخواهید.</translation>
+    </message>
+    <message>
+        <source>This finalmask entry has no mask type, so it was ignored.</source>
+        <translation>این مورد finalmask نوع ماسک ندارد، بنابراین نادیده گرفته شد.</translation>
+    </message>
+    <message>
+        <source>This finalmask layer must be a list of masks, so it was ignored.</source>
+        <translation>این لایهٔ finalmask باید فهرستی از ماسک‌ها باشد، بنابراین نادیده گرفته شد.</translation>
+    </message>
+    <message>
+        <source>This link adds a subscription in another app; it was not added here.</source>
+        <translation>این پیوند در برنامهٔ دیگری اشتراک اضافه می‌کند؛ اینجا اضافه نشد.</translation>
+    </message>
+    <message>
+        <source>This link has no WARP key: the app it was made for registers a WARP device itself. Create a WireGuard profile and use Generate WARP config instead.</source>
+        <translation>این پیوند کلید WARP ندارد: برنامه‌ای که پیوند برای آن ساخته شده، خودش یک دستگاه WARP ثبت می‌کند. به‌جای آن، یک نمایهٔ WireGuard بسازید و از «Generate WARP config» استفاده کنید.</translation>
+    </message>
+    <message>
+        <source>This link holds only a subscription address; add that address as a subscription, or ask your provider for a full link.</source>
+        <translation>این پیوند فقط نشانی اشتراک را دارد؛ آن نشانی را به‌عنوان اشتراک اضافه کنید یا پیوند کامل را از ارائه‌دهنده‌تان بخواهید.</translation>
+    </message>
+    <message>
+        <source>This link is for a MASQUE server that signs in with an Authorization header. Add it as a MASQUE IP profile with the header under Extra Headers.</source>
+        <translation>این پیوند برای سرور MASQUE است که با سرآیند Authorization وارد می‌شود. آن را به‌صورت نمایه MASQUE IP اضافه کنید و سرآیند را در «سرآیندهای اضافی» بگذارید.</translation>
+    </message>
+    <message>
+        <source>This noise mode is not available, so it was ignored.</source>
+        <translation>این حالت نویز در دسترس نیست، بنابراین نادیده گرفته شد.</translation>
+    </message>
+    <message>
+        <source>This profile connects to the server directly, not through &quot;%1&quot;. To keep that, build a chain profile with &quot;%1&quot; first and this profile last.</source>
+        <translation>این نمایه مستقیماً به سرور وصل می‌شود، نه از طریق «%1». برای حفظ آن، یک نمایهٔ زنجیره بسازید که «%1» اول و این نمایه آخر باشد.</translation>
+    </message>
+    <message>
+        <source>RebConnect always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
+        <translation>RebConnect همیشه تونل را در https://cloudflareaccess.com باز می‌کند، بنابراین سروری که به این نشانی نیاز دارد اتصال را رد می‌کند.</translation>
+    </message>
+    <message>
+        <source>RebConnect cannot build this masquerade packet, so none is sent; the server does not need it.</source>
+        <translation>RebConnect نمی‌تواند این بستهٔ استتار را بسازد، بنابراین هیچ بسته‌ای فرستاده نمی‌شود؛ سرور به آن نیازی ندارد.</translation>
+    </message>
+    <message>
+        <source>RebConnect cannot store these settings, so they were ignored: %1.</source>
+        <translation>RebConnect نمی‌تواند این تنظیمات را ذخیره کند، بنابراین نادیده گرفته شدند: %1.</translation>
+    </message>
+    <message>
+        <source>RebConnect has no OpenSSL fingerprint, so the default one is used.</source>
+        <translation>RebConnect اثر انگشت OpenSSL ندارد، بنابراین از اثر انگشت پیش‌فرض استفاده می‌شود.</translation>
+    </message>
+    <message>
+        <source>RebConnect has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
+        <translation>RebConnect حالت پروکسی فقط برای TCP ندارد، بنابراین این نمایه به‌صورت یک تونل کامل MASQUE، همراه با UDP، اجرا می‌شود.</translation>
+    </message>
+    <message>
+        <source>RebConnect runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
+        <translation>RebConnect اجرای Shadowsocks روی ShadowTLS را به‌صورت زنجیره انجام می‌دهد: یک نمایهٔ ShadowTLS برای این سرور اضافه کنید، سپس یک زنجیره بسازید که نخست آن نمایه و دوم یک نمایهٔ Shadowsocks با همین روش رمزگذاری و کلمه عبور باشد.</translation>
+    </message>
+    <message>
+        <source>RebConnect sends at most five special packets, as I1 to I5; the rest were ignored.</source>
+        <translation>RebConnect حداکثر پنج بستهٔ ویژه، یعنی I1 تا I5، می‌فرستد؛ بقیه نادیده گرفته شدند.</translation>
+    </message>
+    <message>
+        <source>RebConnect&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
+        <translation>TrustTunnel در RebConnect گزینهٔ cwnd یا bbr-profile ندارد، بنابراین از مقادیر پیش‌فرض هسته استفاده می‌شود.</translation>
+    </message>
+    <message>
+        <source>TrustTunnel subscription</source>
+        <translation>اشتراک TrustTunnel</translation>
+    </message>
+    <message>
+        <source>Unknown TLS profile.</source>
+        <translation>پروفایل TLS ناشناخته است.</translation>
+    </message>
+    <message>
+        <source>Unknown UDP over TCP version, so version 2 was used. Use 1 or 2.</source>
+        <translation>نسخهٔ UDP روی TCP ناشناخته است، بنابراین نسخهٔ 2 استفاده شد. از 1 یا 2 استفاده کنید.</translation>
+    </message>
+    <message>
+        <source>Unknown UDP over TCP version. Use 1 or 2.</source>
+        <translation>نسخهٔ UDP روی TCP ناشناخته است. از 1 یا 2 استفاده کنید.</translation>
+    </message>
+    <message>
+        <source>Unknown Xray mask, which the server may need. Import the server&apos;s Xray configuration instead.</source>
+        <translation>ماسک ناشناختهٔ Xray که شاید سرور به آن نیاز داشته باشد. به‌جای آن، پیکربندی Xray سرور را وارد کنید.</translation>
+    </message>
+    <message>
+        <source>Unknown obfuscation, ignored; the server may not accept the connection without it.</source>
+        <translation>مبهم‌سازی ناشناخته نادیده گرفته شد؛ ممکن است سرور بدون آن اتصال را نپذیرد.</translation>
+    </message>
+    <message>
+        <source>Unknown option &quot;%1&quot;: use sni, insecure, fp or alpn.</source>
+        <translation>گزینهٔ ناشناختهٔ «%1»: از sni، insecure، fp یا alpn استفاده کنید.</translation>
+    </message>
+    <message>
+        <source>Unsupported TLS mode; a VMess link can use only tls, reality or none.</source>
+        <translation>حالت TLS پشتیبانی نمی‌شود؛ پیوند VMess فقط می‌تواند از tls، reality یا none استفاده کند.</translation>
+    </message>
+    <message>
+        <source>With skip-cert-verify on, the certificate is not checked at all. Turn off Allow insecure to check it against this name.</source>
+        <translation>با روشن بودن skip-cert-verify، گواهی اصلاً بررسی نمی‌شود. برای بررسی آن با این نام، «اجازه ناامن بودن» را خاموش کنید.</translation>
+    </message>
+    <message>
+        <source>Without a server address and port, this profile works only as the last hop of a chain, after a ShadowTLS profile.</source>
+        <translation>بدون نشانی و پورت سرور، این نمایه فقط به‌عنوان آخرین هاپ یک زنجیره، پس از یک نمایهٔ ShadowTLS، کار می‌کند.</translation>
+    </message>
+    <message>
+        <source>Write /TCP or /UDP after the port.</source>
+        <translation>پس از پورت، /TCP یا /UDP بنویسید.</translation>
+    </message>
+    <message>
+        <source>Xray always multiplexes XDRIVE, so Off has no effect.</source>
+        <translation>Xray همیشه XDRIVE را چندگانه‌سازی می‌کند، بنابراین «خاموش» اثری ندارد.</translation>
+    </message>
+    <message>
+        <source>Xray does not know this xdns domain setting, so it ignores it.</source>
+        <translation>Xray این تنظیم دامنهٔ xdns را نمی‌شناسد، بنابراین آن را نادیده می‌گیرد.</translation>
+    </message>
+    <message>
+        <source>sing-box cannot check the certificate against these names, so it checks it against the server name instead.</source>
+        <translation>sing-box نمی‌تواند گواهی را با این نام‌ها بررسی کند، بنابراین به‌جای آن، گواهی را با نام سرور بررسی می‌کند.</translation>
+    </message>
+    <message>
+        <source>sing-box cannot check the certificate against this name, and with skip-cert-verify on it does not check the certificate at all.</source>
+        <translation>sing-box نمی‌تواند گواهی را با این نام بررسی کند و با روشن بودن skip-cert-verify اصلاً گواهی را بررسی نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>sing-box cannot check the certificate against this name, so it checks it against the server name instead.</source>
+        <translation>sing-box نمی‌تواند گواهی را با این نام بررسی کند، بنابراین به‌جای آن، گواهی را با نام سرور بررسی می‌کند.</translation>
+    </message>
+    <message>
+        <source>sing-box cannot dial a custom gRPC path (a service name starting with /), so the connection will fail.</source>
+        <translation>sing-box نمی‌تواند با مسیر سفارشی gRPC (نام سرویسی که با / شروع می‌شود) وصل شود، بنابراین اتصال شکست می‌خورد.</translation>
+    </message>
+    <message>
+        <source>sing-box cannot pick the local UDP port, so the system chooses one.</source>
+        <translation>sing-box نمی‌تواند پورت UDP محلی را انتخاب کند، بنابراین سیستم یکی را انتخاب می‌کند.</translation>
+    </message>
+    <message>
+        <source>sing-box cannot run this Xray mask, and the server needs it. Import the server&apos;s Xray configuration instead.</source>
+        <translation>sing-box نمی‌تواند این ماسک Xray را اجرا کند و سرور به آن نیاز دارد. به‌جای آن، پیکربندی Xray سرور را وارد کنید.</translation>
+    </message>
+    <message>
+        <source>sing-box does not read Xray&apos;s QUIC settings, so they were dropped.</source>
+        <translation>sing-box تنظیمات QUIC مربوط به Xray را نمی‌خواند، بنابراین کنار گذاشته شدند.</translation>
+    </message>
+    <message>
+        <source>sing-box does not run this Xray mask, so it was dropped; the server accepts the connection without it.</source>
+        <translation>sing-box این ماسک Xray را اجرا نمی‌کند، بنابراین کنار گذاشته شد؛ سرور بدون آن هم اتصال را می‌پذیرد.</translation>
+    </message>
+    <message>
+        <source>sing-box has no Reno congestion control, so BBR is used.</source>
+        <translation>sing-box کنترل ازدحام Reno ندارد، بنابراین از BBR استفاده می‌شود.</translation>
+    </message>
+    <message>
+        <source>sing-box has no TCP-only multiplex, so UDP goes through the multiplex too instead of the protocol&apos;s own UDP.</source>
+        <translation>sing-box چندگانه‌سازی فقط برای TCP ندارد، بنابراین UDP هم به‌جای UDP خود پروتکل از چندگانه‌سازی عبور می‌کند.</translation>
+    </message>
+    <message>
+        <source>sing-box has no such TLS fingerprint, so the default one is sent.</source>
+        <translation>sing-box چنین اثر انگشت TLS ندارد، بنابراین اثر انگشت پیش‌فرض فرستاده می‌شود.</translation>
+    </message>
+    <message>
+        <source>sing-box hops between ports only, so these addresses were dropped.</source>
+        <translation>sing-box فقط بین پورت‌ها پرش می‌کند، بنابراین این نشانی‌ها کنار گذاشته شدند.</translation>
+    </message>
+    <message>
+        <source>sing-box ignores multiplex while UDP over TCP is on.</source>
+        <translation>تا وقتی UDP روی TCP روشن است، sing-box چندگانه‌سازی را نادیده می‌گیرد.</translation>
+    </message>
+    <message>
+        <source>sing-box&apos;s Shadowsocks has no Xray transports or TLS. Import the server&apos;s Xray configuration instead.</source>
+        <translation>Shadowsocks در sing-box روش‌های انتقال Xray یا TLS ندارد. به‌جای آن، پیکربندی Xray سرور را وارد کنید.</translation>
+    </message>
+    <message>
+        <source>sing-box&apos;s v2ray-plugin always checks the certificate, so a self-signed one fails.</source>
+        <translation>v2ray-plugin در sing-box همیشه گواهی را بررسی می‌کند، بنابراین گواهی خودامضا رد می‌شود.</translation>
+    </message>
+    <message>
+        <source>sing-box&apos;s v2ray-plugin cannot check the certificate against this name, so it checks it against the server name instead.</source>
+        <translation>v2ray-plugin در sing-box نمی‌تواند گواهی را با این نام بررسی کند، بنابراین به‌جای آن، گواهی را با نام سرور بررسی می‌کند.</translation>
+    </message>
+    <message>
+        <source>sing-box&apos;s v2ray-plugin cannot pin the certificate, so it checks it against the system&apos;s CAs instead; a self-signed one fails.</source>
+        <translation>v2ray-plugin در sing-box نمی‌تواند گواهی را پین کند، بنابراین به‌جای آن، گواهی را با CAهای سیستم بررسی می‌کند؛ گواهی خودامضا رد می‌شود.</translation>
+    </message>
+    <message>
+        <source>sing-box&apos;s v2ray-plugin cannot run HTTPUpgrade, which this server uses.</source>
+        <translation>v2ray-plugin در sing-box نمی‌تواند HTTPUpgrade را اجرا کند، در حالی که این سرور از آن استفاده می‌کند.</translation>
+    </message>
+    <message>
+        <source>sing-box&apos;s v2ray-plugin cannot send a client certificate, which this server asks for.</source>
+        <translation>v2ray-plugin در sing-box نمی‌تواند گواهی کلاینت بفرستد، در حالی که این سرور آن را درخواست می‌کند.</translation>
+    </message>
+    <message>
+        <source>sing-box&apos;s v2ray-plugin cannot use ECH, so the server name would be sent in the clear.</source>
+        <translation>v2ray-plugin در sing-box نمی‌تواند از ECH استفاده کند، بنابراین نام سرور به‌صورت آشکار فرستاده می‌شد.</translation>
+    </message>
+    <message>
+        <source>sing-box&apos;s v2ray-plugin sends no headers but Host, so these were dropped.</source>
+        <translation>v2ray-plugin در sing-box به‌جز Host هیچ سرآیندی نمی‌فرستد، بنابراین این‌ها کنار گذاشته شدند.</translation>
+    </message>
+    <message>
+        <source>unsafe-raw does not encrypt traffic; anyone on the path can read or change it.</source>
+        <translation>unsafe-raw ترافیک را رمزگذاری نمی‌کند؛ هر کسی در مسیر می‌تواند آن را بخواند یا تغییر دهد.</translation>
+    </message>
+    <message>
+        <source>RebConnect runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
+        <translation>RebConnect اجرای %1 روی ShadowTLS را به‌صورت زنجیره انجام می‌دهد: یک نمایهٔ ShadowTLS برای این سرور اضافه کنید، سپس یک زنجیره بسازید که نخست آن نمایه و دوم یک نمایهٔ %1 با TLS خاموش باشد.</translation>
+    </message>
+    <message>
+        <source>%1 inside %2 is not supported.</source>
+        <translation>%1 درون %2 پشتیبانی نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Connection rotation needs HTTP/2 or HTTP/3.</source>
+        <translation>چرخش اتصال به HTTP/2 یا HTTP/3 نیاز دارد.</translation>
+    </message>
+    <message>
+        <source>These DERP server options are not supported and were ignored: %1.</source>
+        <translation>این گزینه‌های سرور DERP پشتیبانی نمی‌شوند و نادیده گرفته شدند: %1.</translation>
+    </message>
+    <message>
+        <source>A DERP region is one of the control server&apos;s; clear it to use your own servers.</source>
+        <translation>منطقهٔ DERP متعلق به سرور کنترل است؛ برای استفاده از سرورهای خودتان آن را پاک کنید.</translation>
+    </message>
+    <message>
+        <source>Routing rules cannot use the chain &quot;%1&quot;. %2</source>
+        <translation>قوانین مسیریابی نمی‌توانند از زنجیرهٔ «%1» استفاده کنند. %2</translation>
+    </message>
+    <message>
+        <source>Xray cannot send a client certificate, so a server that needs one refuses the connection.</source>
+        <translation>Xray نمی‌تواند گواهی کلاینت بفرستد، بنابراین سروری که به آن نیاز دارد اتصال را رد می‌کند.</translation>
+    </message>
+    <message>
+        <source>This looks like a subscription address, so it was not added as a profile.</source>
+        <translation>این شبیه نشانی اشتراک است، پس به‌عنوان نمایه اضافه نشد.</translation>
+    </message>
+    <message>
+        <source>Xray needs the ECH configuration or a DNS server to look it up, so ECH was left off.</source>
+        <translation>Xray به پیکربندی ECH یا یک سرور DNS برای پیدا کردن آن نیاز دارد، بنابراین ECH خاموش ماند.</translation>
+    </message>
+    <message>
+        <source>This chain connects without &quot;%1&quot;, which is not in the imported text. To keep it, import the whole config.</source>
+        <translation>این زنجیره بدون «%1» وصل می‌شود، چون در متن واردشده نیست. برای حفظ آن، کل پیکربندی را وارد کنید.</translation>
+    </message>
+    <message>
+        <source>XTLS Vision cannot be used with the raw TCP HTTP header; clear the flow.</source>
+        <translation>XTLS Vision را نمی‌توان با سرآیند خام HTTP روی TCP به کار برد؛ مقدار flow را پاک کنید.</translation>
+    </message>
+    <message>
+        <source>Remote DNS &quot;%1&quot;: %2</source>
+        <translation>DNS راه‌دور «%1»: %2</translation>
+    </message>
+    <message>
+        <source>Direct DNS &quot;%1&quot;: %2</source>
+        <translation>DNS مستقیم «%1»: %2</translation>
+    </message>
+    <message>
+        <source>The default DNS server must be remote or direct, not &quot;%1&quot;.</source>
+        <translation>سرور DNS پیش‌فرض باید راه‌دور یا مستقیم باشد، نه «%1».</translation>
+    </message>
+    <message>
+        <source>The profile&apos;s own DNS settings were dropped, so it uses the global ones: %1</source>
+        <translation>تنظیمات DNS خود پروفایل کنار گذاشته شد، پس از تنظیمات سراسری استفاده می‌کند: %1</translation>
+    </message>
+    <message>
+        <source>%1 (&quot;%2&quot;): %3</source>
+        <translation>%1 («%2»): %3</translation>
+    </message>
+    <message>
+        <source>Rule &quot;%1&quot;: %2</source>
+        <translation>قاعدهٔ «%1»: %2</translation>
+    </message>
+    <message>
+        <source>Rule &quot;%1&quot; was dropped: %2</source>
+        <translation>قاعدهٔ «%1» کنار گذاشته شد: %2</translation>
+    </message>
+    <message>
+        <source>Rule &quot;%1&quot;: removed the item %2</source>
+        <translation>قاعدهٔ «%1»: مورد %2 حذف شد</translation>
+    </message>
+    <message>
+        <source>Rule &quot;%1&quot; now uses the proxy outbound: %2</source>
+        <translation>قاعدهٔ «%1» اکنون از outbound پراکسی استفاده می‌کند: %2</translation>
+    </message>
+    <message>
+        <source>Rule &quot;%1&quot;: %2 was cleared: %3</source>
+        <translation>قاعدهٔ «%1»: %2 پاک شد: %3</translation>
+    </message>
+    <message>
+        <source>Rule &quot;%1&quot;: the outbound is neither a profile name nor an id, so it uses proxy.</source>
+        <translation>قاعدهٔ «%1»: outbound نه نام پروفایل است و نه شناسه، پس از پراکسی استفاده می‌کند.</translation>
+    </message>
+    <message>
+        <source>Rule &quot;%1&quot; was dropped: %2 holds something other than text, numbers or booleans.</source>
+        <translation>قاعدهٔ «%1» کنار گذاشته شد: %2 چیزی غیر از متن، عدد یا boolean دارد.</translation>
+    </message>
+    <message>
+        <source>Rule &quot;%1&quot;: %2 holds something other than text, numbers or booleans, so it was ignored.</source>
+        <translation>قاعدهٔ «%1»: %2 چیزی غیر از متن، عدد یا boolean دارد، پس نادیده گرفته شد.</translation>
+    </message>
+    <message>
+        <source>Rule &quot;%1&quot;: %2 takes one value, so only &quot;%3&quot; was kept.</source>
+        <translation>قاعدهٔ «%1»: %2 یک مقدار می‌گیرد، پس فقط «%3» نگه داشته شد.</translation>
+    </message>
+    <message>
+        <source>Could not be parsed.</source>
+        <translation>تجزیه نشد.</translation>
+    </message>
+    <message>
+        <source>%1 Shared endpoints arrive without their keys and passwords.</source>
+        <translation>%1 نقطه‌های پایانی اشتراکی بدون کلید و گذرواژه می‌رسند.</translation>
+    </message>
+    <message>
+        <source>The shared endpoint %1 was not imported: %2</source>
+        <translation>نقطهٔ پایانی اشتراکی %1 وارد نشد: %2</translation>
+    </message>
+    <message>
+        <source>The shared endpoint %1 was imported with a warning: %2</source>
+        <translation>نقطهٔ پایانی اشتراکی %1 با هشدار وارد شد: %2</translation>
+    </message>
+    <message>
+        <source>The default outbound &quot;%1&quot; is unknown, so proxy is used.</source>
+        <translation>outbound پیش‌فرض «%1» ناشناخته است، پس از پراکسی استفاده می‌شود.</translation>
+    </message>
+    <message>
+        <source>Rule #%1 is not a JSON object and was skipped.</source>
+        <translation>قاعدهٔ شمارهٔ %1 یک شیء JSON نیست و رد شد.</translation>
+    </message>
+    <message>
+        <source>Line %1 of the %2 rules (&quot;%3&quot;): %4</source>
+        <translation>خط %1 از قاعده‌های %2 («%3»): %4</translation>
+    </message>
+    <message>
+        <source>Start the line with domain:, suffix:, keyword:, regex:, ruleset:, ip:, processName: or processPath:.</source>
+        <translation>خط را با domain:، suffix:، keyword:، regex:، ruleset:، ip:، processName: یا processPath: شروع کنید.</translation>
+    </message>
+    <message>
+        <source>Add a value after &quot;%1:&quot;.</source>
+        <translation>پس از «%1:» یک مقدار اضافه کنید.</translation>
+    </message>
+    <message>
+        <source>Start the line with domain:, suffix:, keyword:, regex:, ruleset: or ip:.</source>
+        <translation>خط را با domain:، suffix:، keyword:، regex:، ruleset: یا ip: شروع کنید.</translation>
+    </message>
+    <message>
+        <source>Start the line with processName: or processPath:.</source>
+        <translation>خط را با processName: یا processPath: شروع کنید.</translation>
+    </message>
+    <message>
+        <source>The download leg must use XHTTP too: write &quot;network&quot;: &quot;xhttp&quot;.</source>
+        <translation>بخش دانلود هم باید از XHTTP استفاده کند: &quot;network&quot;: &quot;xhttp&quot; را بنویسید.</translation>
+    </message>
+    <message>
+        <source>Add the download server&apos;s address, for example &quot;address&quot;: &quot;dl.example.com&quot;.</source>
+        <translation>نشانی سرور دانلود را اضافه کنید، مثلاً &quot;address&quot;: &quot;dl.example.com&quot;.</translation>
+    </message>
+    <message>
+        <source>Must be a port number from 1 to 65535, written without quotes, for example &quot;port&quot;: 443.</source>
+        <translation>باید شمارهٔ پورتی از 1 تا 65535 و بدون گیومه باشد، مثلاً &quot;port&quot;: 443.</translation>
+    </message>
+    <message>
+        <source>The headers must alternate names and values separated by |, for example User-Agent|curl, so they were ignored.</source>
+        <translation>هدرها باید نام‌ها و مقدارها را به نوبت و با جداکنندهٔ | بیاورند، مثلاً User-Agent|curl، پس نادیده گرفته شدند.</translation>
+    </message>
+    <message>
+        <source>The extra value is not a valid JSON object, so it was ignored.</source>
+        <translation>مقدار extra یک شیء JSON معتبر نیست، پس نادیده گرفته شد.</translation>
+    </message>
+    <message>
+        <source>The finalmask value is not valid JSON (%1), so it was ignored.</source>
+        <translation>مقدار finalmask JSON معتبر نیست (%1)، پس نادیده گرفته شد.</translation>
+    </message>
+    <message>
+        <source>The finalmask value must be a JSON object, so it was ignored.</source>
+        <translation>مقدار finalmask باید یک شیء JSON باشد، پس نادیده گرفته شد.</translation>
+    </message>
+    <message>
+        <source>This transport has no share-link format. Import the JSON configuration instead.</source>
+        <translation>این انتقال قالب پیوند اشتراک‌گذاری ندارد. به جای آن پیکربندی JSON را وارد کنید.</translation>
+    </message>
+    <message>
+        <source>XDRIVE has no share-link format. Import the server&apos;s JSON configuration instead.</source>
+        <translation>XDRIVE قالب پیوند اشتراک‌گذاری ندارد. به جای آن پیکربندی JSON سرور را وارد کنید.</translation>
+    </message>
+    <message>
+        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.</source>
+        <translation>RebConnect از انتقال Xray «%1» پشتیبانی نمی‌کند. از raw، xhttp، ws، httpupgrade، grpc، kcp، xdrive، hysteria یا masque استفاده کنید.</translation>
+    </message>
+    <message>
+        <source>Xray does not support the security &quot;%1&quot;. Use none, tls or reality.</source>
+        <translation>Xray از امنیت «%1» پشتیبانی نمی‌کند. از none، tls یا reality استفاده کنید.</translation>
+    </message>
+    <message>
+        <source>REALITY works only with the raw, xhttp or grpc transport.</source>
+        <translation>REALITY فقط با انتقال raw، xhttp یا grpc کار می‌کند.</translation>
+    </message>
+    <message>
+        <source>REALITY cannot use the hellogolang fingerprint; choose another one.</source>
+        <translation>REALITY نمی‌تواند از اثرانگشت hellogolang استفاده کند؛ دیگری را انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>Xray does not know the fingerprint &quot;%1&quot;. Use chrome, firefox, safari, ios, android, edge, 360, qq, random, randomized or unsafe.</source>
+        <translation>Xray اثرانگشت «%1» را نمی‌شناسد. از chrome، firefox، safari، ios، android، edge، 360، qq، random، randomized یا unsafe استفاده کنید.</translation>
+    </message>
+    <message>
+        <source>Xray ignores the unknown cipher suite &quot;%1&quot;.</source>
+        <translation>Xray مجموعهٔ رمز ناشناختهٔ «%1» را نادیده می‌گیرد.</translation>
+    </message>
+    <message>
+        <source>Cipher suites only take effect with the unsafe fingerprint.</source>
+        <translation>مجموعه‌های رمز فقط با اثرانگشت unsafe اثر دارند.</translation>
+    </message>
+    <message>
+        <source>Must be a SHA-256 in hexadecimal (64 characters, colons allowed).</source>
+        <translation>باید SHA-256 به صورت هگزادسیمال باشد (۶۴ نویسه، دونقطه مجاز است).</translation>
+    </message>
+    <message>
+        <source>Must be a base64 ECHConfigList, or domain+https://dns/dns-query to fetch it over DNS.</source>
+        <translation>باید یک ECHConfigList به صورت base64 باشد، یا domain+https://dns/dns-query برای دریافت آن از طریق DNS.</translation>
+    </message>
+    <message>
+        <source>Fetching ECH over DNS needs a domain SNI; otherwise write it as domain+https://dns/dns-query.</source>
+        <translation>دریافت ECH از طریق DNS به SNI از نوع دامنه نیاز دارد؛ در غیر این صورت آن را به صورت domain+https://dns/dns-query بنویسید.</translation>
+    </message>
+    <message>
+        <source>Must start with /, for example /search?q=1.</source>
+        <translation>باید با / شروع شود، مثلاً /search?q=1.</translation>
+    </message>
+    <message>
+        <source>Remove the Host header and put the host in the Host field instead.</source>
+        <translation>هدر Host را حذف کنید و به جای آن میزبان را در فیلد Host بگذارید.</translation>
+    </message>
+    <message>
+        <source>Both bounds must be greater than 0, for example 100-1000.</source>
+        <translation>هر دو کران باید بزرگ‌تر از 0 باشند، مثلاً 100-1000.</translation>
+    </message>
+    <message>
+        <source>Cookie and header placement need the packet-up mode.</source>
+        <translation>قرار دادن کوکی و هدر به حالت packet-up نیاز دارد.</translation>
+    </message>
+    <message>
+        <source>GET uploads need the packet-up mode.</source>
+        <translation>آپلودهای GET به حالت packet-up نیاز دارند.</translation>
+    </message>
+    <message>
+        <source>Set a session ID length that starts above 0, for example 8-16.</source>
+        <translation>طول شناسهٔ نشست را طوری تنظیم کنید که از بالای 0 شروع شود، مثلاً 8-16.</translation>
+    </message>
+    <message>
+        <source>The table and length allow too few session IDs; use a longer length (for example 8-16) or a larger table.</source>
+        <translation>جدول و طول شناسه‌های نشست بسیار کمی اجازه می‌دهند؛ طول بیشتر (مثلاً 8-16) یا جدول بزرگ‌تری استفاده کنید.</translation>
+    </message>
+    <message>
+        <source>The table must contain only ASCII characters.</source>
+        <translation>جدول فقط باید نویسه‌های ASCII داشته باشد.</translation>
+    </message>
+    <message>
+        <source>Set either Max Connections or Max Concurrency, not both.</source>
+        <translation>یا بیشینهٔ اتصال‌ها یا بیشینهٔ همزمانی را تنظیم کنید، نه هر دو.</translation>
+    </message>
+    <message>
+        <source>Must be a whole number or a range like 10-20.</source>
+        <translation>باید یک عدد صحیح یا یک بازه مانند 10-20 باشد.</translation>
+    </message>
+    <message>
+        <source>Must be a whole number.</source>
+        <translation>باید یک عدد صحیح باشد.</translation>
+    </message>
+    <message>
+        <source>Must be a JSON object.</source>
+        <translation>باید یک شیء JSON باشد.</translation>
+    </message>
+    <message>
+        <source>Must be google-drive, s3, template or local.</source>
+        <translation>باید google-drive، s3، template یا local باشد.</translation>
+    </message>
+    <message>
+        <source>Enter the key prefix both ends share in the bucket.</source>
+        <translation>پیشوند کلیدی را که هر دو سر در bucket به اشتراک می‌گذارند وارد کنید.</translation>
+    </message>
+    <message>
+        <source>The key prefix must be relative, without empty, &quot;.&quot; or &quot;..&quot; parts, backslashes or control characters.</source>
+        <translation>پیشوند کلید باید نسبی باشد، بدون بخش‌های خالی، «.» یا «..»، بک‌اسلش یا نویسهٔ کنترلی.</translation>
+    </message>
+    <message>
+        <source>Enter the directory both ends share.</source>
+        <translation>پوشه‌ای را که هر دو سر به اشتراک می‌گذارند وارد کنید.</translation>
+    </message>
+    <message>
+        <source>Enter the ID of the Google Drive folder both ends share.</source>
+        <translation>شناسهٔ پوشهٔ Google Drive را که هر دو سر به اشتراک می‌گذارند وارد کنید.</translation>
+    </message>
+    <message>
+        <source>S3 needs the access key ID and the secret access key; the session token is optional.</source>
+        <translation>S3 به شناسهٔ کلید دسترسی و کلید دسترسی محرمانه نیاز دارد؛ توکن نشست اختیاری است.</translation>
+    </message>
+    <message>
+        <source>The S3 keys cannot contain control characters.</source>
+        <translation>کلیدهای S3 نمی‌توانند نویسهٔ کنترلی داشته باشند.</translation>
+    </message>
+    <message>
+        <source>The access key ID cannot contain spaces, commas or slashes.</source>
+        <translation>شناسهٔ کلید دسترسی نمی‌تواند فاصله، کاما یا اسلش داشته باشد.</translation>
+    </message>
+    <message>
+        <source>Google Drive needs the client ID, client secret and refresh token.</source>
+        <translation>Google Drive به شناسهٔ کلاینت، راز کلاینت و refresh token نیاز دارد.</translation>
+    </message>
+    <message>
+        <source>The template service needs a template describing the storage API.</source>
+        <translation>سرویس template به یک الگو برای توصیف API ذخیره‌سازی نیاز دارد.</translation>
+    </message>
+    <message>
+        <source>Enter the S3 endpoint URL, such as https://s3.example.com.</source>
+        <translation>نشانی URL نقطهٔ پایانی S3 را وارد کنید، مثلاً https://s3.example.com.</translation>
+    </message>
+    <message>
+        <source>The endpoint must be an http or https URL without credentials, query or fragment.</source>
+        <translation>نقطهٔ پایانی باید یک URL از نوع http یا https بدون اعتبارنامه، query یا fragment باشد.</translation>
+    </message>
+    <message>
+        <source>The signing region cannot contain spaces, commas, slashes or control characters.</source>
+        <translation>منطقهٔ امضا نمی‌تواند فاصله، کاما، اسلش یا نویسهٔ کنترلی داشته باشد.</translation>
+    </message>
+    <message>
+        <source>Enter the bucket both ends share.</source>
+        <translation>bucketی را که هر دو سر به اشتراک می‌گذارند وارد کنید.</translation>
+    </message>
+    <message>
+        <source>The bucket name cannot be &quot;.&quot; or &quot;..&quot;, nor contain slashes, backslashes or control characters.</source>
+        <translation>نام bucket نمی‌تواند «.» یا «..» باشد و اسلش، بک‌اسلش یا نویسهٔ کنترلی هم نمی‌تواند داشته باشد.</translation>
+    </message>
+    <message>
+        <source>Virtual-hosted addressing needs a DNS-compatible bucket name: lowercase letters, digits, dots and hyphens.</source>
+        <translation>آدرس‌دهی virtual-hosted به نام bucket سازگار با DNS نیاز دارد: حروف کوچک، ارقام، نقطه و خط تیره.</translation>
+    </message>
+    <message>
+        <source>Virtual-hosted addressing needs a DNS endpoint, not an IP address. Turn on path-style addressing instead.</source>
+        <translation>آدرس‌دهی virtual-hosted به نقطهٔ پایانی DNS نیاز دارد، نه نشانی IP. به جای آن آدرس‌دهی path-style را روشن کنید.</translation>
+    </message>
+    <message>
+        <source>The front port is used only together with a front address.</source>
+        <translation>پورت جلویی فقط همراه با نشانی جلویی استفاده می‌شود.</translation>
+    </message>
+    <message>
+        <source>Unknown fingerprint &quot;%1&quot;. Use chrome, firefox, safari, ios, android, edge, 360, qq, random, randomized or unsafe.</source>
+        <translation>اثرانگشت ناشناختهٔ «%1». از chrome، firefox، safari، ios، android، edge، 360، qq، random، randomized یا unsafe استفاده کنید.</translation>
+    </message>
+    <message>
+        <source>Use 1 to 32 bytes in hex, optionally followed by /mask of the same length, for example a0b0/f0f0.</source>
+        <translation>۱ تا ۳۲ بایت به هگز استفاده کنید، و در صورت تمایل پس از آن /mask با همان طول، مثلاً a0b0/f0f0.</translation>
     </message>
     <message>
         <source>TrustTunnel needs both a username and a password.</source>
@@ -17049,28 +18446,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation><numerusform>پیوند %n نشانی سرور دیگر هم دارد؛ فقط اولی وارد شد.</numerusform></translation>
     </message>
     <message>
-        <source>RebConnect has no OpenSSL fingerprint, so the default one is used.</source>
-        <translation>RebConnect اثر انگشت OpenSSL ندارد، بنابراین از اثر انگشت پیش‌فرض استفاده می‌شود.</translation>
-    </message>
-    <message>
-        <source>RebConnect&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
-        <translation>TrustTunnel در RebConnect گزینهٔ cwnd یا bbr-profile ندارد، بنابراین از مقادیر پیش‌فرض هسته استفاده می‌شود.</translation>
-    </message>
-    <message numerus="yes">
-        <source>…and %n more</source>
-        <translation>
-            <numerusform>…و %n مورد دیگر</numerusform>
-        </translation>
-    </message>
-    <message>
         <source>Line %1 (&quot;%2&quot;): %3</source>
         <translation>خط %1 («%2»): %3</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n more line(s) have problems.</source>
-        <translation>
-            <numerusform>%n خط دیگر هم مشکل دارد.</numerusform>
-        </translation>
     </message>
     <message>
         <source>Fix these before saving:</source>
@@ -17087,10 +18464,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Use two-letter country codes separated by commas, for example DE,NL,FR; put ! before a code to exclude that country, for example !RU.</source>
         <translation>کدهای دوحرفی کشور را با کاما جدا کنید، مثلاً DE,NL,FR؛ برای کنار گذاشتن یک کشور پیش از کد ! بگذارید، مثلاً !RU.</translation>
-    </message>
-    <message>
-        <source>Add at least one tier to choose in priority order.</source>
-        <translation>برای انتخاب به ترتیب اولویت، دست‌کم یک سطح اضافه کنید.</translation>
     </message>
     <message>
         <source>Not valid JSON: %1 at line %2, column %3.</source>
@@ -17167,22 +18540,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>MASQUE does not run over REALITY, so its settings were ignored.</source>
         <translation>MASQUE روی REALITY اجرا نمی‌شود، پس تنظیماتش نادیده گرفته شد.</translation>
-    </message>
-    <message>
-        <source>RebConnect cannot store these settings, so they were ignored: %1.</source>
-        <translation>RebConnect نمی‌تواند این تنظیمات را ذخیره کند، بنابراین نادیده گرفته شدند: %1.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Only the first server of %n was imported.</source>
-        <translation>
-            <numerusform>از %n سرور، فقط نخستین سرور وارد شد.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Only the first user of %n was imported.</source>
-        <translation>
-            <numerusform>از %n کاربر، فقط نخستین کاربر وارد شد.</numerusform>
-        </translation>
     </message>
     <message>
         <source>A VLESS profile cannot store this setting, so it was ignored. Such an outbound is kept as written only when nothing else in it needs fixing.</source>
@@ -17289,14 +18646,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>در پیوند vpn:// پروفایل قابل‌واردکردنی پیدا نشد.</translation>
     </message>
     <message>
-        <source>This %1:// link is encrypted for that app, so RebConnect cannot read it. Ask your provider for the plain subscription URL.</source>
-        <translation>این پیوند %1:// برای همان برنامه رمزگذاری شده است، بنابراین RebConnect نمی‌تواند آن را بخواند. نشانی سادهٔ اشتراک را از ارائه‌دهنده‌تان بخواهید.</translation>
-    </message>
-    <message>
-        <source>Pick a group or enter a name pattern for this tier.</source>
-        <translation>برای این سطح یک گروه انتخاب کنید یا الگوی نام وارد کنید.</translation>
-    </message>
-    <message>
         <source>The DNS address is empty.</source>
         <translation>نشانی DNS خالی است.</translation>
     </message>
@@ -17353,18 +18702,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>«%1» پورت معتبری نیست؛ عددی از 1 تا 65535 استفاده کنید.</translation>
     </message>
     <message>
-        <source>Server %1 (&quot;%2&quot;): %3</source>
-        <translation>سرور %1 («%2»): %3</translation>
-    </message>
-    <message>
-        <source>The core reports this path as %1 and compares it letter for letter, case included, so this never matches.</source>
-        <translation>هسته این مسیر را به‌صورت %1 گزارش می‌کند و آن را حرف‌به‌حرف و با حساسیت به بزرگی و کوچکی حروف مقایسه می‌کند، پس این مقدار هرگز منطبق نمی‌شود.</translation>
-    </message>
-    <message>
-        <source>The core reports this program as %1 and compares names letter for letter, case included, so this never matches.</source>
-        <translation>هسته این برنامه را به‌صورت %1 گزارش می‌کند و نام‌ها را حرف‌به‌حرف و با حساسیت به بزرگی و کوچکی حروف مقایسه می‌کند، پس این مقدار هرگز منطبق نمی‌شود.</translation>
-    </message>
-    <message>
         <source>A domain has no spaces in it, so this never matches.</source>
         <translation>دامنه فاصله ندارد، پس این هرگز منطبق نمی‌شود.</translation>
     </message>
@@ -17411,10 +18748,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Write the full path, such as C:\Program Files\App\app.exe or /usr/bin/app.</source>
         <translation>مسیر کامل را بنویسید، مانند C:\Program Files\App\app.exe یا /usr/bin/app.</translation>
-    </message>
-    <message>
-        <source>Windows reports program paths with \, so a path written with / never matches.</source>
-        <translation>ویندوز مسیر برنامه‌ها را با \ گزارش می‌کند، پس مسیری که با / نوشته شود هرگز منطبق نمی‌شود.</translation>
     </message>
     <message>
         <source>Not a valid outbound; pick another one.</source>
@@ -17465,10 +18798,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>این قاعده شرط تطبیقی ندارد، پس با همهٔ ترافیک منطبق می‌شود.</translation>
     </message>
     <message>
-        <source>Write only the domain, without a scheme such as https://; as written, this never matches.</source>
-        <translation>فقط دامنه را بنویسید، بدون طرحی مثل https://؛ به این شکل هرگز تطبیق پیدا نمی‌کند.</translation>
-    </message>
-    <message>
         <source>Write none when the server does not use VLESS encryption.</source>
         <translation>وقتی سرور از رمزنگاری VLESS استفاده نمی‌کند none بنویسید.</translation>
     </message>
@@ -17485,20 +18814,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>بخش بعد از mode باید 1rtt یا 0rtt باشد.</translation>
     </message>
     <message>
-        <source>Put the padding parts before the keys.</source>
-        <translation>بخش‌های padding را پیش از کلیدها بگذارید.</translation>
-    </message>
-    <message>
         <source>Each key in the string must be URL-safe base64 of 32 or 1184 bytes, without padding.</source>
         <translation>هر کلید در رشته باید base64 امن برای URL با ۳۲ یا ۱۱۸۴ بایت و بدون padding باشد.</translation>
-    </message>
-    <message>
-        <source>A 1184-byte key in the string is not a valid ML-KEM-768 key: copy the string from the server again.</source>
-        <translation>کلید 1184 بایتی در رشته یک کلید معتبر ML-KEM-768 نیست: رشته را دوباره از سرور کپی کنید.</translation>
-    </message>
-    <message>
-        <source>The string has no key: copy the whole string the server gives.</source>
-        <translation>رشته هیچ کلیدی ندارد: کل رشته‌ای را که سرور می‌دهد کپی کنید.</translation>
     </message>
     <message>
         <source>XTLS Vision needs the raw network with TLS or REALITY, or VLESS encryption: change the network or security, or clear the flow.</source>
@@ -17513,44 +18830,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>XDRIVE از flow پشتیبانی نمی‌کند؛ آن را پاک کنید.</translation>
     </message>
     <message>
-        <source>Each padding part must be three numbers joined by dashes, like 100-111-1111.</source>
-        <translation>هر بخش padding باید سه عدد باشد که با خط تیره به هم وصل شده‌اند، مانند 100-111-1111.</translation>
-    </message>
-    <message>
-        <source>The first padding part needs a chance of at least 100 and lengths of at least 35, like 100-111-1111.</source>
-        <translation>بخش نخست padding باید احتمالی دست‌کم 100 و طول‌هایی دست‌کم 35 داشته باشد، مانند 100-111-1111.</translation>
-    </message>
-    <message>
-        <source>The padding lengths can add up to more than 65553 bytes.</source>
-        <translation>مجموع طول‌های padding می‌تواند از 65553 بایت بیشتر شود.</translation>
-    </message>
-    <message>
-        <source>Must be a string.</source>
-        <translation>باید یک رشته باشد.</translation>
-    </message>
-    <message>
-        <source>Unknown rule-set. Use a built-in name such as geosite-google, or an http(s) URL of a .srs or .json rule-set file.</source>
-        <translation>مجموعه قوانین ناشناخته است. از یک نام داخلی مانند geosite-google یا نشانی http(s) یک فایل مجموعه قوانین .srs یا .json استفاده کنید.</translation>
-    </message>
-    <message>
-        <source>Expected text; ignored.</source>
-        <translation>متن انتظار می‌رفت؛ نادیده گرفته شد.</translation>
-    </message>
-    <message>
         <source>Ignored; RebConnect sends all traffic of this profile through the tunnel.</source>
         <translation>نادیده گرفته شد؛ RebConnect تمام ترافیک این پروفایل را از تونل می‌فرستد.</translation>
     </message>
     <message>
-        <source>RebConnect sends at most five special packets, as I1 to I5; the rest were ignored.</source>
-        <translation>RebConnect حداکثر پنج بستهٔ ویژه، یعنی I1 تا I5، می‌فرستد؛ بقیه نادیده گرفته شدند.</translation>
-    </message>
-    <message>
         <source>Unknown setting, ignored.</source>
         <translation>تنظیم ناشناخته، نادیده گرفته شد.</translation>
-    </message>
-    <message>
-        <source>The link lets the app pick a WARP endpoint; RebConnect uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
-        <translation>پیوند انتخاب نقطهٔ پایانی WARP را به برنامه می‌سپارد؛ RebConnect از %1:%2 استفاده می‌کند. اگر وصل نشد، در ویرایشگر از «یافتن نقطهٔ پایانی WARP» استفاده کنید.</translation>
     </message>
     <message>
         <source>Use three numbers from 0 to 255, for example 12,34,56.</source>
@@ -17567,10 +18852,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Jmin is larger than Jmax, so every junk packet will be Jmin bytes.</source>
         <translation>Jmin از Jmax بزرگ‌تر است، پس هر بستهٔ زائد Jmin بایت خواهد بود.</translation>
-    </message>
-    <message>
-        <source>Must not contain line breaks.</source>
-        <translation>نباید شکست خط داشته باشد.</translation>
     </message>
     <message>
         <source>A tag is missing its closing &gt;.</source>
@@ -17601,24 +18882,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>فقط اولین همتا از %1 همتا استفاده می‌شود.</translation>
     </message>
     <message>
-        <source>RebConnect cannot build this masquerade packet, so none is sent; the server does not need it.</source>
-        <translation>RebConnect نمی‌تواند این بستهٔ استتار را بسازد، بنابراین هیچ بسته‌ای فرستاده نمی‌شود؛ سرور به آن نیازی ندارد.</translation>
-    </message>
-    <message>
         <source>The server address is missing.</source>
         <translation>نشانی سرور وجود ندارد.</translation>
     </message>
     <message>
         <source>At least one local address is required, for example 10.0.0.2/32.</source>
         <translation>دست‌کم یک نشانی محلی لازم است، مثلاً 10.0.0.2/32.</translation>
-    </message>
-    <message>
-        <source>Not a sing-box, Xray, SIP008 or Clash config.</source>
-        <translation>پیکربندی sing-box، Xray، SIP008 یا Clash نیست.</translation>
-    </message>
-    <message>
-        <source>Unknown network, so no transport is used. Use tcp, ws, http, h2 or grpc.</source>
-        <translation>شبکهٔ ناشناخته، بنابراین هیچ انتقالی استفاده نمی‌شود. از tcp، ws، http، h2 یا grpc استفاده کنید.</translation>
     </message>
     <message>
         <source>sing-box does not support the transport &quot;%1&quot;. Use ws, httpupgrade, http, grpc or quic.</source>
@@ -17637,20 +18906,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>uTLS با انتقال QUIC استفاده نمی‌شود.</translation>
     </message>
     <message>
-        <source>Xray reads only host, path and mode next to extra, so these keys were ignored.</source>
-        <translation>Xray در کنار extra فقط host، path و mode را می‌خواند، بنابراین این کلیدها نادیده گرفته شدند.</translation>
-    </message>
-    <message>
         <source>Unknown security, so auto was used. Use auto, none, zero, aes-128-gcm, chacha20-poly1305 or aes-128-cfb.</source>
         <translation>امنیت ناشناخته، پس auto استفاده شد. از auto، none، zero، aes-128-gcm، chacha20-poly1305 یا aes-128-cfb استفاده کنید.</translation>
-    </message>
-    <message>
-        <source>sing-box cannot send the raw TCP HTTP header over TLS, and RebConnect runs %1 only on sing-box.</source>
-        <translation>sing-box نمی‌تواند سرآیند خام HTTP روی TCP را از طریق TLS بفرستد، و RebConnect پروتکل %1 را فقط روی sing-box اجرا می‌کند.</translation>
-    </message>
-    <message>
-        <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. RebConnect runs %1 only on sing-box.</source>
-        <translation>sing-box نمی‌تواند کلید REALITY ML-DSA-65 را تأیید کند و نادیده گرفتن آن بررسی سرور را ضعیف می‌کند. RebConnect پروتکل %1 را فقط روی sing-box اجرا می‌کند.</translation>
     </message>
     <message>
         <source>Unknown SOCKS version, so SOCKS5 was used. Use 4, 4a or 5.</source>
@@ -17667,22 +18924,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Enter a user name too; without one the password is not sent.</source>
         <translation>نام کاربری هم وارد کنید؛ بدون آن گذرواژه فرستاده نمی‌شود.</translation>
-    </message>
-    <message>
-        <source>sing-box&apos;s SOCKS outbound cannot run over TLS.</source>
-        <translation>خروجی SOCKS در sing-box نمی‌تواند روی TLS اجرا شود.</translation>
-    </message>
-    <message>
-        <source>%1 blocked this device, so the group was left unchanged.</source>
-        <translation>%1 این دستگاه را مسدود کرد، بنابراین گروه بدون تغییر ماند.</translation>
-    </message>
-    <message>
-        <source>%1 did not accept this device&apos;s ID (HWID), so the group was left unchanged.</source>
-        <translation>%1 شناسهٔ این دستگاه (HWID) را نپذیرفت، بنابراین گروه بدون تغییر ماند.</translation>
-    </message>
-    <message>
-        <source>%1 refused this device because the subscription&apos;s device limit is reached, so the group was left unchanged. Remove a device in your provider&apos;s panel or bot, then update the group.</source>
-        <translation>%1 این دستگاه را رد کرد، چون سقف تعداد دستگاه‌های اشتراک پر شده است؛ بنابراین گروه بدون تغییر ماند. یک دستگاه را در پنل یا ربات ارائه‌دهنده حذف کنید، سپس گروه را به‌روزرسانی کنید.</translation>
     </message>
     <message>
         <source>Could not download the subscription: %1</source>
@@ -17793,10 +19034,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>باید شمارهٔ پورتی از 1 تا 65535 باشد.</translation>
     </message>
     <message>
-        <source>A realm link carries the Hysteria password in its auth parameter, and it is missing.</source>
-        <translation>پیوند realm کلمه عبور Hysteria را در پارامتر auth خود دارد، و این پارامتر وجود ندارد.</translation>
-    </message>
-    <message>
         <source>The certificate pin must be a SHA-256 hash in hex (64 characters) or base64 (44 characters).</source>
         <translation>پین گواهی باید هش SHA-256 به صورت هگز (۶۴ نویسه) یا base64 (۴۴ نویسه) باشد.</translation>
     </message>
@@ -17808,75 +19045,9 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Item %1 (&quot;%2&quot;): %3</source>
         <translation>مورد %1 («%2»): %3</translation>
     </message>
-    <message numerus="yes">
-        <source>Add %n linked subscription(s)</source>
-        <translation>
-            <numerusform>افزودن %n اشتراک مرتبط</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Add the server&apos;s base64 ECH config here: Xray cannot look it up the way mihomo does.</source>
-        <translation>پیکربندی ECH سرور را به‌صورت base64 اینجا اضافه کنید: Xray نمی‌تواند مانند mihomo آن را پیدا کند.</translation>
-    </message>
-    <message>
-        <source>AnyTLS inside ShadowTLS, Restls or JLS is not supported.</source>
-        <translation>AnyTLS درون ShadowTLS، Restls یا JLS پشتیبانی نمی‌شود.</translation>
-    </message>
-    <message>
-        <source>ECH looks its config up by domain name, and the server name is an IP address. Add query-server-name or an ECH config.</source>
-        <translation>ECH پیکربندی‌اش را با نام دامنه پیدا می‌کند، اما نام سرور یک نشانی IP است. query-server-name یا یک پیکربندی ECH اضافه کنید.</translation>
-    </message>
-    <message>
-        <source>Each query would carry %1 bytes, fewer than the %2 the tunnel needs: use a shorter domain.</source>
-        <translation>هر پرس‌وجو %1 بایت حمل می‌کرد، کمتر از %2 بایتی که تونل نیاز دارد: از دامنهٔ کوتاه‌تر استفاده کنید.</translation>
-    </message>
     <message>
         <source>Must be the base64 key from WARP registration (standard base64 with = padding).</source>
         <translation>باید کلید base64 ثبت WARP باشد (base64 استاندارد با padding از نوع =).</translation>
-    </message>
-    <message>
-        <source>This link is for a MASQUE server that signs in with an Authorization header. Add it as a MASQUE IP profile with the header under Extra Headers.</source>
-        <translation>این پیوند برای سرور MASQUE است که با سرآیند Authorization وارد می‌شود. آن را به‌صورت نمایه MASQUE IP اضافه کنید و سرآیند را در «سرآیندهای اضافی» بگذارید.</translation>
-    </message>
-    <message>
-        <source>Ignored; RebConnect opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
-        <translation>نادیده گرفته شد؛ RebConnect تونل WARP را با درخواست خود Cloudflare و بدون سرآیند، میزبان یا مسیر سفارشی باز می‌کند.</translation>
-    </message>
-    <message>
-        <source>RebConnect has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
-        <translation>RebConnect حالت پروکسی فقط برای TCP ندارد، بنابراین این نمایه به‌صورت یک تونل کامل MASQUE، همراه با UDP، اجرا می‌شود.</translation>
-    </message>
-    <message>
-        <source>RebConnect always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
-        <translation>RebConnect همیشه تونل را در https://cloudflareaccess.com باز می‌کند، بنابراین سروری که به این نشانی نیاز دارد اتصال را رد می‌کند.</translation>
-    </message>
-    <message>
-        <source>Its packetSize turns the link&apos;s salamander obfuscation into gecko, as Xray runs it.</source>
-        <translation>packetSize آن، مبهم‌سازی salamander پیوند را به gecko تبدیل می‌کند، همان‌طور که Xray اجرا می‌کند.</translation>
-    </message>
-    <message>
-        <source>Locked SlipNet profiles cannot be imported.</source>
-        <translation>نمایه‌های قفل‌شدهٔ SlipNet را نمی‌توان وارد کرد.</translation>
-    </message>
-    <message>
-        <source>Most Xray servers refuse TCP sent through Multiplex over XHTTP, which pools connections itself.</source>
-        <translation>بیشتر سرورهای Xray ترافیک TCP فرستاده‌شده از طریق چندگانه‌سازی روی XHTTP را رد می‌کنند؛ XHTTP خودش اتصال‌ها را تجمیع می‌کند.</translation>
-    </message>
-    <message>
-        <source>Must be 32 different letters or digits, the same as on the server; leave it out for the default.</source>
-        <translation>باید 32 حرف یا رقم متفاوت و همانند سرور باشد؛ برای مقدار پیش‌فرض آن را حذف کنید.</translation>
-    </message>
-    <message>
-        <source>Not a JSON object, so the AmneziaWG settings in it cannot be read.</source>
-        <translation>یک شیء JSON نیست، بنابراین تنظیمات AmneziaWG درون آن خوانده نمی‌شود.</translation>
-    </message>
-    <message>
-        <source>Not a number of seconds such as 30, or a range such as 30-60.</source>
-        <translation>نه عددی از ثانیه‌ها مانند 30 است و نه بازه‌ای مانند 30-60.</translation>
-    </message>
-    <message>
-        <source>Not a speed such as 100 Mbps.</source>
-        <translation>سرعتی مانند 100 Mbps نیست.</translation>
     </message>
     <message>
         <source>TCP Brutal only works with a custom multiplex. Set Multiplex to Custom.</source>
@@ -17885,14 +19056,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>TCP Brutal needs both speeds; a missing one is sent as 1 Mbps.</source>
         <translation>TCP Brutal به هر دو سرعت نیاز دارد؛ مقدار گم‌شده به صورت 1 Mbps فرستاده می‌شود.</translation>
-    </message>
-    <message>
-        <source>Not supported for the realm server, so it was ignored.</source>
-        <translation>برای سرور realm پشتیبانی نمی‌شود، بنابراین نادیده گرفته شد.</translation>
-    </message>
-    <message>
-        <source>Only Snell versions 4, 5 and 6 are supported.</source>
-        <translation>فقط نسخه‌های 4، 5 و 6 از Snell پشتیبانی می‌شوند.</translation>
     </message>
     <message>
         <source>Unsupported obfuscation; Snell can use only none, http or tls.</source>
@@ -17913,14 +19076,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>The mode is used only by Snell v6, so it is ignored.</source>
         <translation>حالت فقط توسط Snell v6 استفاده می‌شود، پس نادیده گرفته شد.</translation>
-    </message>
-    <message>
-        <source>Only one of the %1 [Peer] sections is used.</source>
-        <translation>از %1 بخش [Peer] فقط یکی استفاده می‌شود.</translation>
-    </message>
-    <message>
-        <source>Only tls:// and https:// addresses take options.</source>
-        <translation>فقط نشانی‌های tls:// و https:// گزینه می‌پذیرند.</translation>
     </message>
     <message>
         <source>Removed the Tor executable path from the imported configuration; add it back only if you trust that program.</source>
@@ -17953,10 +19108,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Removed the Taildrop folder from the imported configuration: devices on that tailnet could place files there. Received files now go to the default folder.</source>
         <translation>پوشهٔ Taildrop از پیکربندی واردشده حذف شد: دستگاه‌های آن tailnet می‌توانستند در آن فایل بگذارند. فایل‌های دریافتی اکنون به پوشهٔ پیش‌فرض می‌روند.</translation>
-    </message>
-    <message>
-        <source>Removed the Tailscale state folder from the imported configuration: it could reuse the Tailscale device of another profile. The default state folder is used instead.</source>
-        <translation>پوشهٔ وضعیت Tailscale از پیکربندی واردشده حذف شد: ممکن بود دستگاه Tailscale نمایهٔ دیگری را دوباره به کار ببرد. به‌جای آن از پوشهٔ وضعیت پیش‌فرض استفاده می‌شود.</translation>
     </message>
     <message>
         <source>Removed from the imported configuration: it would open a port on this computer that other devices could reach.</source>
@@ -18015,26 +19166,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>نباید فاصله داشته باشد.</translation>
     </message>
     <message>
-        <source>Send HWID for this subscription</source>
-        <translation>ارسال HWID برای این اشتراک</translation>
-    </message>
-    <message>
-        <source>The &lt;c&gt; counter tag became &lt;r 4&gt;, four random bytes: the core has no counter, and the server does not check these packets.</source>
-        <translation>برچسب شمارندهٔ &lt;c&gt; به &lt;r 4&gt;، یعنی چهار بایت تصادفی، تبدیل شد: هسته شمارنده ندارد و سرور این بسته‌ها را بررسی نمی‌کند.</translation>
-    </message>
-    <message>
-        <source>The ECH config is not valid base64.</source>
-        <translation>پیکربندی ECH یک base64 معتبر نیست.</translation>
-    </message>
-    <message>
-        <source>The SOCKS5 dialer was not imported; chain a SOCKS5 profile in front instead.</source>
-        <translation>dialer از نوع SOCKS5 وارد نشد؛ به‌جای آن، یک نمایهٔ SOCKS5 را در زنجیره جلوی این نمایه بگذارید.</translation>
-    </message>
-    <message>
-        <source>The SSH key passphrase in the link could not be read; it was ignored.</source>
-        <translation>گذرواژه کلید SSH در پیوند خوانده نشد؛ نادیده گرفته شد.</translation>
-    </message>
-    <message>
         <source>Ports must be from 1 to 65535.</source>
         <translation>پورت‌ها باید از 1 تا 65535 باشند.</translation>
     </message>
@@ -18042,35 +19173,9 @@ Remove that endpoint from this routing profile as well?</source>
         <source>The range starts after it ends; write it as %1-%2.</source>
         <translation>بازه بعد از پایانش شروع می‌شود؛ آن را به صورت %1-%2 بنویسید.</translation>
     </message>
-    <message numerus="yes">
-        <source>The configuration has %n more profile(s); only the active one was imported.</source>
-        <translation>
-            <numerusform>پیکربندی %n نمایهٔ دیگر هم دارد؛ فقط نمایهٔ فعال وارد شد.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>The configuration holds only a hashed password; RebConnect needs the password itself.</source>
-        <translation>پیکربندی فقط هش کلمه عبور را دارد؛ RebConnect به خود کلمه عبور نیاز دارد.</translation>
-    </message>
     <message>
         <source>The = padding at the end is missing; copy the whole pattern.</source>
         <translation>padding انتهایی = وجود ندارد؛ کل الگو را کپی کنید.</translation>
-    </message>
-    <message>
-        <source>The link has no WARP device key. Create a MASQUE profile and use Generate WARP identity instead.</source>
-        <translation>پیوند کلید دستگاه WARP ندارد. به‌جای آن، یک نمایهٔ MASQUE بسازید و از «Generate WARP identity» استفاده کنید.</translation>
-    </message>
-    <message>
-        <source>The mode is used only by Snell v6; set the version to 6 or remove the mode.</source>
-        <translation>این حالت فقط در Snell v6 استفاده می‌شود؛ نسخه را روی 6 بگذارید یا حالت را حذف کنید.</translation>
-    </message>
-    <message>
-        <source>The option &quot;%1&quot; appears more than once.</source>
-        <translation>گزینهٔ «%1» بیش از یک بار آمده است.</translation>
-    </message>
-    <message>
-        <source>The private key is neither a PEM block nor base64 of one, so it was ignored.</source>
-        <translation>کلید خصوصی نه یک بلوک PEM است و نه base64 آن، بنابراین نادیده گرفته شد.</translation>
     </message>
     <message>
         <source>An entry that is not valid base64 was ignored.</source>
@@ -18104,52 +19209,6 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Both a pasted key and a key file are set; the pasted key is used.</source>
         <translation>هم کلید چسبانده‌شده و هم فایل کلید تنظیم شده‌اند؛ کلید چسبانده‌شده استفاده می‌شود.</translation>
     </message>
-    <message numerus="yes">
-        <source>The profile lists %n more server(s); only the first one was imported.</source>
-        <translation>
-            <numerusform>نمایه %n سرور دیگر هم دارد؛ فقط سرور نخست وارد شد.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>The proxy-provider &quot;%1&quot; was not downloaded; add it as a subscription: %2</source>
-        <translation>proxy-provider «%1» دانلود نشد؛ آن را به‌عنوان اشتراک اضافه کنید: %2</translation>
-    </message>
-    <message>
-        <source>The proxy-provider &quot;%1&quot; was not read.</source>
-        <translation>proxy-provider «%1» خوانده نشد.</translation>
-    </message>
-    <message>
-        <source>The realm name must be a single path segment.</source>
-        <translation>نام realm باید فقط یک بخش از مسیر باشد.</translation>
-    </message>
-    <message>
-        <source>The realm token before &apos;@&apos; is missing.</source>
-        <translation>توکن realm پیش از «@» وجود ندارد.</translation>
-    </message>
-    <message>
-        <source>The server blocked this device.</source>
-        <translation>سرور این دستگاه را مسدود کرد.</translation>
-    </message>
-    <message>
-        <source>The server did not accept this device&apos;s ID (HWID).</source>
-        <translation>سرور شناسهٔ این دستگاه (HWID) را نپذیرفت.</translation>
-    </message>
-    <message>
-        <source>The server refused this device because the subscription&apos;s device limit is reached.</source>
-        <translation>سرور این دستگاه را رد کرد، چون سقف تعداد دستگاه‌های اشتراک پر شده است.</translation>
-    </message>
-    <message>
-        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. RebConnect sends it only for the subscriptions you allow.</source>
-        <translation>%1 نمایه‌هایش را فقط به برنامه‌هایی می‌دهد که شناسهٔ این دستگاه (HWID) را بفرستند، بنابراین گروه بدون تغییر ماند. RebConnect آن را فقط برای اشتراک‌هایی می‌فرستد که شما اجازه داده‌اید.</translation>
-    </message>
-    <message>
-        <source>The server serves its profiles only to apps that send this device&apos;s ID (HWID). Add the URL as a subscription, then allow Send HWID for it.</source>
-        <translation>سرور نمایه‌هایش را فقط به برنامه‌هایی می‌دهد که شناسهٔ این دستگاه (HWID) را بفرستند. نشانی را به‌عنوان اشتراک اضافه کنید، سپس «Send HWID» را برای آن روشن کنید.</translation>
-    </message>
-    <message>
-        <source>This %1:// link carries no http or https subscription URL.</source>
-        <translation>این پیوند %1:// هیچ نشانی اشتراک http یا https ندارد.</translation>
-    </message>
     <message>
         <source>%1 The value was ignored.</source>
         <translation>%1 مقدار نادیده گرفته شد.</translation>
@@ -18169,90 +19228,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Enter only the domain name, without a port.</source>
         <translation>فقط نام دامنه را بدون پورت وارد کنید.</translation>
-    </message>
-    <message>
-        <source>This finalmask entry has no mask type, so it was ignored.</source>
-        <translation>این مورد finalmask نوع ماسک ندارد، بنابراین نادیده گرفته شد.</translation>
-    </message>
-    <message>
-        <source>This finalmask layer must be a list of masks, so it was ignored.</source>
-        <translation>این لایهٔ finalmask باید فهرستی از ماسک‌ها باشد، بنابراین نادیده گرفته شد.</translation>
-    </message>
-    <message>
-        <source>This link adds a subscription in another app; it was not added here.</source>
-        <translation>این پیوند در برنامهٔ دیگری اشتراک اضافه می‌کند؛ اینجا اضافه نشد.</translation>
-    </message>
-    <message>
-        <source>This link has no WARP key: the app it was made for registers a WARP device itself. Create a WireGuard profile and use Generate WARP config instead.</source>
-        <translation>این پیوند کلید WARP ندارد: برنامه‌ای که پیوند برای آن ساخته شده، خودش یک دستگاه WARP ثبت می‌کند. به‌جای آن، یک نمایهٔ WireGuard بسازید و از «Generate WARP config» استفاده کنید.</translation>
-    </message>
-    <message>
-        <source>This link holds only a subscription address; add that address as a subscription, or ask your provider for a full link.</source>
-        <translation>این پیوند فقط نشانی اشتراک را دارد؛ آن نشانی را به‌عنوان اشتراک اضافه کنید یا پیوند کامل را از ارائه‌دهنده‌تان بخواهید.</translation>
-    </message>
-    <message>
-        <source>This noise mode is not available, so it was ignored.</source>
-        <translation>این حالت نویز در دسترس نیست، بنابراین نادیده گرفته شد.</translation>
-    </message>
-    <message>
-        <source>This profile connects to the server directly, not through &quot;%1&quot;. To keep that, build a chain profile with &quot;%1&quot; first and this profile last.</source>
-        <translation>این نمایه مستقیماً به سرور وصل می‌شود، نه از طریق «%1». برای حفظ آن، یک نمایهٔ زنجیره بسازید که «%1» اول و این نمایه آخر باشد.</translation>
-    </message>
-    <message>
-        <source>TrustTunnel subscription</source>
-        <translation>اشتراک TrustTunnel</translation>
-    </message>
-    <message>
-        <source>Unknown TLS profile.</source>
-        <translation>پروفایل TLS ناشناخته است.</translation>
-    </message>
-    <message>
-        <source>Unknown UDP over TCP version, so version 2 was used. Use 1 or 2.</source>
-        <translation>نسخهٔ UDP روی TCP ناشناخته است، بنابراین نسخهٔ 2 استفاده شد. از 1 یا 2 استفاده کنید.</translation>
-    </message>
-    <message>
-        <source>Unknown UDP over TCP version. Use 1 or 2.</source>
-        <translation>نسخهٔ UDP روی TCP ناشناخته است. از 1 یا 2 استفاده کنید.</translation>
-    </message>
-    <message>
-        <source>Unknown Xray mask, which the server may need. Import the server&apos;s Xray configuration instead.</source>
-        <translation>ماسک ناشناختهٔ Xray که شاید سرور به آن نیاز داشته باشد. به‌جای آن، پیکربندی Xray سرور را وارد کنید.</translation>
-    </message>
-    <message>
-        <source>Unknown obfuscation, ignored; the server may not accept the connection without it.</source>
-        <translation>مبهم‌سازی ناشناخته نادیده گرفته شد؛ ممکن است سرور بدون آن اتصال را نپذیرد.</translation>
-    </message>
-    <message>
-        <source>Unknown option &quot;%1&quot;: use sni, insecure, fp or alpn.</source>
-        <translation>گزینهٔ ناشناختهٔ «%1»: از sni، insecure، fp یا alpn استفاده کنید.</translation>
-    </message>
-    <message>
-        <source>Unsupported TLS mode; a VMess link can use only tls, reality or none.</source>
-        <translation>حالت TLS پشتیبانی نمی‌شود؛ پیوند VMess فقط می‌تواند از tls، reality یا none استفاده کند.</translation>
-    </message>
-    <message>
-        <source>With skip-cert-verify on, the certificate is not checked at all. Turn off Allow insecure to check it against this name.</source>
-        <translation>با روشن بودن skip-cert-verify، گواهی اصلاً بررسی نمی‌شود. برای بررسی آن با این نام، «اجازه ناامن بودن» را خاموش کنید.</translation>
-    </message>
-    <message>
-        <source>Without a server address and port, this profile works only as the last hop of a chain, after a ShadowTLS profile.</source>
-        <translation>بدون نشانی و پورت سرور، این نمایه فقط به‌عنوان آخرین هاپ یک زنجیره، پس از یک نمایهٔ ShadowTLS، کار می‌کند.</translation>
-    </message>
-    <message>
-        <source>Write /TCP or /UDP after the port.</source>
-        <translation>پس از پورت، /TCP یا /UDP بنویسید.</translation>
-    </message>
-    <message>
-        <source>Xray always multiplexes XDRIVE, so Off has no effect.</source>
-        <translation>Xray همیشه XDRIVE را چندگانه‌سازی می‌کند، بنابراین «خاموش» اثری ندارد.</translation>
-    </message>
-    <message>
-        <source>Xray does not know this xdns domain setting, so it ignores it.</source>
-        <translation>Xray این تنظیم دامنهٔ xdns را نمی‌شناسد، بنابراین آن را نادیده می‌گیرد.</translation>
-    </message>
-    <message>
-        <source>sing-box cannot check the certificate against these names, so it checks it against the server name instead.</source>
-        <translation>sing-box نمی‌تواند گواهی را با این نام‌ها بررسی کند، بنابراین به‌جای آن، گواهی را با نام سرور بررسی می‌کند.</translation>
     </message>
     <message>
         <source>sing-box refuses this suite because Go lists it as insecure (CBC-SHA256, RC4, 3DES and RSA key exchange); only VLESS profiles running on Xray can use it.</source>
@@ -18335,74 +19310,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>شناسهٔ کوتاه REALITY نامعتبر است: باید حداکثر ۱۶ نویسهٔ هگزادسیمال و به تعداد زوج باشد.</translation>
     </message>
     <message>
-        <source>sing-box cannot check the certificate against this name, and with skip-cert-verify on it does not check the certificate at all.</source>
-        <translation>sing-box نمی‌تواند گواهی را با این نام بررسی کند و با روشن بودن skip-cert-verify اصلاً گواهی را بررسی نمی‌کند.</translation>
-    </message>
-    <message>
-        <source>sing-box cannot check the certificate against this name, so it checks it against the server name instead.</source>
-        <translation>sing-box نمی‌تواند گواهی را با این نام بررسی کند، بنابراین به‌جای آن، گواهی را با نام سرور بررسی می‌کند.</translation>
-    </message>
-    <message>
-        <source>sing-box cannot dial a custom gRPC path (a service name starting with /), so the connection will fail.</source>
-        <translation>sing-box نمی‌تواند با مسیر سفارشی gRPC (نام سرویسی که با / شروع می‌شود) وصل شود، بنابراین اتصال شکست می‌خورد.</translation>
-    </message>
-    <message>
-        <source>sing-box cannot pick the local UDP port, so the system chooses one.</source>
-        <translation>sing-box نمی‌تواند پورت UDP محلی را انتخاب کند، بنابراین سیستم یکی را انتخاب می‌کند.</translation>
-    </message>
-    <message>
-        <source>sing-box cannot run this Xray mask, and the server needs it. Import the server&apos;s Xray configuration instead.</source>
-        <translation>sing-box نمی‌تواند این ماسک Xray را اجرا کند و سرور به آن نیاز دارد. به‌جای آن، پیکربندی Xray سرور را وارد کنید.</translation>
-    </message>
-    <message>
-        <source>sing-box does not read Xray&apos;s QUIC settings, so they were dropped.</source>
-        <translation>sing-box تنظیمات QUIC مربوط به Xray را نمی‌خواند، بنابراین کنار گذاشته شدند.</translation>
-    </message>
-    <message>
-        <source>sing-box does not run this Xray mask, so it was dropped; the server accepts the connection without it.</source>
-        <translation>sing-box این ماسک Xray را اجرا نمی‌کند، بنابراین کنار گذاشته شد؛ سرور بدون آن هم اتصال را می‌پذیرد.</translation>
-    </message>
-    <message>
-        <source>sing-box has no Reno congestion control, so BBR is used.</source>
-        <translation>sing-box کنترل ازدحام Reno ندارد، بنابراین از BBR استفاده می‌شود.</translation>
-    </message>
-    <message>
-        <source>sing-box has no TCP-only multiplex, so UDP goes through the multiplex too instead of the protocol&apos;s own UDP.</source>
-        <translation>sing-box چندگانه‌سازی فقط برای TCP ندارد، بنابراین UDP هم به‌جای UDP خود پروتکل از چندگانه‌سازی عبور می‌کند.</translation>
-    </message>
-    <message>
-        <source>sing-box has no such TLS fingerprint, so the default one is sent.</source>
-        <translation>sing-box چنین اثر انگشت TLS ندارد، بنابراین اثر انگشت پیش‌فرض فرستاده می‌شود.</translation>
-    </message>
-    <message>
-        <source>sing-box hops between ports only, so these addresses were dropped.</source>
-        <translation>sing-box فقط بین پورت‌ها پرش می‌کند، بنابراین این نشانی‌ها کنار گذاشته شدند.</translation>
-    </message>
-    <message>
-        <source>sing-box ignores multiplex while UDP over TCP is on.</source>
-        <translation>تا وقتی UDP روی TCP روشن است، sing-box چندگانه‌سازی را نادیده می‌گیرد.</translation>
-    </message>
-    <message>
-        <source>sing-box&apos;s Shadowsocks has no Xray transports or TLS. Import the server&apos;s Xray configuration instead.</source>
-        <translation>Shadowsocks در sing-box روش‌های انتقال Xray یا TLS ندارد. به‌جای آن، پیکربندی Xray سرور را وارد کنید.</translation>
-    </message>
-    <message>
-        <source>sing-box&apos;s v2ray-plugin always checks the certificate, so a self-signed one fails.</source>
-        <translation>v2ray-plugin در sing-box همیشه گواهی را بررسی می‌کند، بنابراین گواهی خودامضا رد می‌شود.</translation>
-    </message>
-    <message>
-        <source>sing-box&apos;s v2ray-plugin cannot check the certificate against this name, so it checks it against the server name instead.</source>
-        <translation>v2ray-plugin در sing-box نمی‌تواند گواهی را با این نام بررسی کند، بنابراین به‌جای آن، گواهی را با نام سرور بررسی می‌کند.</translation>
-    </message>
-    <message>
-        <source>sing-box&apos;s v2ray-plugin cannot pin the certificate, so it checks it against the system&apos;s CAs instead; a self-signed one fails.</source>
-        <translation>v2ray-plugin در sing-box نمی‌تواند گواهی را پین کند، بنابراین به‌جای آن، گواهی را با CAهای سیستم بررسی می‌کند؛ گواهی خودامضا رد می‌شود.</translation>
-    </message>
-    <message>
-        <source>RebConnect runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
-        <translation>RebConnect اجرای Shadowsocks روی ShadowTLS را به‌صورت زنجیره انجام می‌دهد: یک نمایهٔ ShadowTLS برای این سرور اضافه کنید، سپس یک زنجیره بسازید که نخست آن نمایه و دوم یک نمایهٔ Shadowsocks با همین روش رمزگذاری و کلمه عبور باشد.</translation>
-    </message>
-    <message>
         <source>A backslash at the end has nothing to escape.</source>
         <translation>بک‌اسلش در انتها چیزی برای escape کردن ندارد.</translation>
     </message>
@@ -18447,40 +19354,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>افزونهٔ پشتیبانی‌نشده؛ فقط obfs و v2ray-plugin کار می‌کنند.</translation>
     </message>
     <message>
-        <source>sing-box&apos;s v2ray-plugin cannot run HTTPUpgrade, which this server uses.</source>
-        <translation>v2ray-plugin در sing-box نمی‌تواند HTTPUpgrade را اجرا کند، در حالی که این سرور از آن استفاده می‌کند.</translation>
-    </message>
-    <message>
-        <source>sing-box&apos;s v2ray-plugin cannot send a client certificate, which this server asks for.</source>
-        <translation>v2ray-plugin در sing-box نمی‌تواند گواهی کلاینت بفرستد، در حالی که این سرور آن را درخواست می‌کند.</translation>
-    </message>
-    <message>
-        <source>sing-box&apos;s v2ray-plugin cannot use ECH, so the server name would be sent in the clear.</source>
-        <translation>v2ray-plugin در sing-box نمی‌تواند از ECH استفاده کند، بنابراین نام سرور به‌صورت آشکار فرستاده می‌شد.</translation>
-    </message>
-    <message>
-        <source>sing-box&apos;s v2ray-plugin sends no headers but Host, so these were dropped.</source>
-        <translation>v2ray-plugin در sing-box به‌جز Host هیچ سرآیندی نمی‌فرستد، بنابراین این‌ها کنار گذاشته شدند.</translation>
-    </message>
-    <message>
-        <source>unsafe-raw does not encrypt traffic; anyone on the path can read or change it.</source>
-        <translation>unsafe-raw ترافیک را رمزگذاری نمی‌کند؛ هر کسی در مسیر می‌تواند آن را بخواند یا تغییر دهد.</translation>
-    </message>
-    <message>
         <source>Expected true or false; ignored.</source>
         <translation>true یا false انتظار می‌رفت؛ نادیده گرفته شد.</translation>
     </message>
     <message>
         <source>Expected a whole number; ignored.</source>
         <translation>یک عدد صحیح انتظار می‌رفت؛ نادیده گرفته شد.</translation>
-    </message>
-    <message>
-        <source>RebConnect runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
-        <translation>RebConnect اجرای %1 روی ShadowTLS را به‌صورت زنجیره انجام می‌دهد: یک نمایهٔ ShadowTLS برای این سرور اضافه کنید، سپس یک زنجیره بسازید که نخست آن نمایه و دوم یک نمایهٔ %1 با TLS خاموش باشد.</translation>
-    </message>
-    <message>
-        <source>%1 inside %2 is not supported.</source>
-        <translation>%1 درون %2 پشتیبانی نمی‌شود.</translation>
     </message>
     <message>
         <source>Unknown packet encoding, so none was used. Use packetaddr or xudp.</source>
@@ -19672,6 +20551,10 @@ Remove that endpoint from this routing profile as well?</source>
 <context>
     <name>XrayMuxSettingsWidget</name>
     <message>
+        <source>UDP streams per XUDP connection. 0: share the TCP mux; -1: a connection per flow.</source>
+        <translation>تعداد جریان‌های UDP در هر اتصال XUDP. 0: استفادهٔ مشترک از mux با TCP؛ -1: یک اتصال برای هر جریان.</translation>
+    </message>
+    <message>
         <source>Concurrency</source>
         <translation>هم‌زمانی</translation>
     </message>
@@ -19696,10 +20579,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>همزمانی XUDP</translation>
     </message>
     <message>
-        <source>UDP streams per XUDP connection. 0: share the TCP mux; -1: a connection per flow.</source>
-        <translation>تعداد جریان‌های UDP در هر اتصال XUDP. 0: استفادهٔ مشترک از mux با TCP؛ -1: یک اتصال برای هر جریان.</translation>
-    </message>
-    <message>
         <source>Reject</source>
         <translation>رد کردن</translation>
     </message>
@@ -19722,539 +20601,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Custom Multiplex</source>
         <translation>Multiplex سفارشی</translation>
-    </message>
-</context>
-<context>
-    <name>TrafficMapPage</name>
-    <message>
-        <source>Traffic Map</source>
-        <translation>نقشهٔ ترافیک</translation>
-    </message>
-    <message>
-        <source>Enabled</source>
-        <translation>فعال</translation>
-    </message>
-    <message>
-        <source>Add sites</source>
-        <translation>افزودن سایت</translation>
-    </message>
-    <message>
-        <source>Add apps</source>
-        <translation>افزودن برنامه</translation>
-    </message>
-    <message>
-        <source>Apply</source>
-        <translation>اعمال</translation>
-    </message>
-    <message>
-        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
-
-Add a card, or click one to change it. You can also drag its dot onto a way or an adapter.</source>
-        <translation>سایت‌ها یا برنامه‌های دلخواه را از VPN رد کنید یا دور بزنید و کارت شبکهٔ هر کدام را انتخاب کنید.
-
-یک کارت اضافه کنید یا برای تغییر روی آن کلیک کنید. می‌توانید نقطهٔ آن را هم روی یک مسیر یا کارت شبکه بکشید.</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation>نام</translation>
-    </message>
-    <message>
-        <source>Use this card</source>
-        <translation>این کارت فعال باشد</translation>
-    </message>
-    <message>
-        <source>Choose apps...</source>
-        <translation>انتخاب برنامه…</translation>
-    </message>
-    <message>
-        <source>Remove selected</source>
-        <translation>حذف انتخاب‌شده</translation>
-    </message>
-    <message>
-        <source>How it travels</source>
-        <translation>چطور عبور کند</translation>
-    </message>
-    <message>
-        <source>VPN</source>
-        <translation>VPN</translation>
-    </message>
-    <message>
-        <source>Direct</source>
-        <translation>مستقیم</translation>
-    </message>
-    <message>
-        <source>Block</source>
-        <translation>مسدود</translation>
-    </message>
-    <message>
-        <source>Leaves through</source>
-        <translation>خروج از</translation>
-    </message>
-    <message>
-        <source>Move up: the upper card wins when two match</source>
-        <translation>بالا بردن: اگر دو کارت منطبق باشند، کارت بالاتر اعمال می‌شود</translation>
-    </message>
-    <message>
-        <source>Move down</source>
-        <translation>پایین بردن</translation>
-    </message>
-    <message>
-        <source>Delete card</source>
-        <translation>حذف کارت</translation>
-    </message>
-    <message>
-        <source>Sites</source>
-        <translation>سایت‌ها</translation>
-    </message>
-    <message>
-        <source>Empty card</source>
-        <translation>کارت خالی</translation>
-    </message>
-    <message>
-        <source>Apps</source>
-        <translation>برنامه‌ها</translation>
-    </message>
-    <message>
-        <source>Restart the running profile with these cards</source>
-        <translation>راه‌اندازی دوبارهٔ پروفایل فعال با این کارت‌ها</translation>
-    </message>
-    <message>
-        <source>Takes effect the next time you connect</source>
-        <translation>از اتصال بعدی اعمال می‌شود</translation>
-    </message>
-    <message>
-        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
-        <translation>حالت Tun را روشن کنید: برنامه‌هایی مثل بازی‌ها پروکسی سیستم را نادیده می‌گیرند و کارت آن‌ها فقط با Tun کار می‌کند.</translation>
-    </message>
-    <message>
-        <source>This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.</source>
-        <translation>این پروفایل را نمی‌توان به یک کارت شبکه محدود کرد: کارت‌های VPN آن از مسیر خودکار خارج می‌شوند.</translation>
-    </message>
-    <message>
-        <source>Sites and IP ranges</source>
-        <translation>سایت‌ها و بازه‌های IP</translation>
-    </message>
-    <message>
-        <source>%1, then Enter</source>
-        <translation>%1 و سپس Enter</translation>
-    </message>
-    <message>
-        <source>youtube.com, then Enter</source>
-        <translation>youtube.com و سپس Enter</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <translation>خودکار</translation>
-    </message>
-    <message>
-        <source>%1 (not connected)</source>
-        <translation>%1 (متصل نیست)</translation>
-    </message>
-    <message>
-        <source>Wi-Fi</source>
-        <translation>Wi-Fi</translation>
-    </message>
-    <message>
-        <source>Cable</source>
-        <translation>کابل</translation>
-    </message>
-    <message>
-        <source>Virtual</source>
-        <translation>مجازی</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation>برگرداندن</translation>
-    </message>
-    <message>
-        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
-
-Click a card to change it, right-click for everything else. Drag a card up or down to reorder it, or onto a way or an adapter to rewire it.</source>
-        <translation>سایت‌ها یا برنامه‌های دلخواه را از وی‌پی‌ان یا بیرون از آن رد کنید و کارت‌شبکهٔ هرکدام را انتخاب کنید.
-
-برای تغییر کارت روی آن کلیک کنید و برای بقیهٔ کارها راست‌کلیک کنید. کارت را بالا و پایین بکشید تا ترتیبش عوض شود، یا روی یک مسیر یا کارت‌شبکه رها کنید.</translation>
-    </message>
-    <message>
-        <source>From list...</source>
-        <translation>از فهرست…</translation>
-    </message>
-    <message>
-        <source>Add apps to this card...</source>
-        <translation>افزودن برنامه به این کارت…</translation>
-    </message>
-    <message>
-        <source>Add sites to this card...</source>
-        <translation>افزودن سایت به این کارت…</translation>
-    </message>
-    <message>
-        <source>Move to</source>
-        <translation>انتقال به</translation>
-    </message>
-    <message>
-        <source>A new card</source>
-        <translation>کارت تازه</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>حذف</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation>خاموش کردن</translation>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation>روشن کردن</translation>
-    </message>
-    <message>
-        <source>Move up</source>
-        <translation>بالا بردن</translation>
-    </message>
-    <message>
-        <source>Load balance</source>
-        <translation>لودبالانس</translation>
-    </message>
-    <message>
-        <source>Connections take turns over the chosen adapters, in Tun and system proxy mode. One connection stays on one adapter, so the speeds add up when there are several: browsing, downloads in parts, torrents.</source>
-        <translation>اتصال‌ها در حالت Tun و پروکسی سیستم نوبتی بین کارت‌شبکه‌های انتخابی تقسیم می‌شوند. هر اتصال روی یک کارت می‌ماند، پس سرعت‌ها وقتی جمع می‌شوند که چند اتصال باز باشد: وب‌گردی، دانلود چندتکه، تورنت.</translation>
-    </message>
-    <message>
-        <source>Adapters...</source>
-        <translation>کارت‌شبکه‌ها…</translation>
-    </message>
-    <message>
-        <source>Add %1 to a card...</source>
-        <translation>افزودن %1 به کارت…</translation>
-    </message>
-    <message>
-        <source>Load balancing needs two connected adapters. Choose them with the Adapters button.</source>
-        <translation>لودبالانس به دو کارت‌شبکهٔ متصل نیاز دارد. با دکمهٔ «کارت‌شبکه‌ها» انتخابشان کنید.</translation>
-    </message>
-    <message>
-        <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
-        <translation>این پروفایل نمی‌تواند هم‌زمان از دو کارت‌شبکه استفاده کند: فقط ترافیک مستقیم تقسیم می‌شود.</translation>
-    </message>
-    <message>
-        <source>Copy address</source>
-        <translation>کپی نشانی</translation>
-    </message>
-    <message>
-        <source>Direct through %1</source>
-        <translation>مستقیم از %1</translation>
-    </message>
-    <message>
-        <source>VPN through %1</source>
-        <translation>وی‌پی‌ان از %1</translation>
-    </message>
-    <message>
-        <source>Another location...</source>
-        <translation>لوکیشن دیگر…</translation>
-    </message>
-    <message>
-        <source>Deleted config</source>
-        <translation>کانفیگ حذف‌شده</translation>
-    </message>
-    <message>
-        <source>Add location</source>
-        <translation>افزودن لوکیشن</translation>
-    </message>
-    <message>
-        <source>Search your configs</source>
-        <translation>جست‌وجو در کانفیگ‌ها</translation>
-    </message>
-    <message>
-        <source>Remove this location</source>
-        <translation>حذف این لوکیشن</translation>
-    </message>
-    <message>
-        <source>Remove this way</source>
-        <translation>حذف این مسیر</translation>
-    </message>
-    <message>
-        <source>%1 is not connected, so the traffic wired to it cannot leave.</source>
-        <translation>%1 وصل نیست، پس ترافیکی که به آن سیم‌کشی شده بیرون نمی‌رود.</translation>
-    </message>
-    <message>
-        <source>Sites and IP ranges, only for %1</source>
-        <translation>سایت‌ها و بازه‌های IP، فقط برای %1</translation>
-    </message>
-    <message>
-        <source>The core has to restart for your changes to take effect. Open connections drop for a moment.</source>
-        <translation>برای اعمال تغییرات باید هسته ریستارت شود. کانکشن‌های باز برای لحظه‌ای قطع می‌شوند.</translation>
-    </message>
-    <message>
-        <source>Restart core</source>
-        <translation>ریستارت هسته</translation>
-    </message>
-    <message>
-        <source>Ping all</source>
-        <translation>پینگ همه</translation>
-    </message>
-    <message>
-        <source>Press the lightning on a group or a config to measure its ping.</source>
-        <translation>برای گرفتن پینگ، روی آیکون صاعقهٔ گروه یا کانفیگ بزنید.</translation>
-    </message>
-    <message>
-        <source>Quick start</source>
-        <translation>شروع سریع</translation>
-    </message>
-    <message>
-        <source>Send a site another way</source>
-        <translation>یک سایت را از مسیر دیگری بفرست</translation>
-    </message>
-    <message>
-        <source>Send an app another way</source>
-        <translation>یک برنامه را از مسیر دیگری بفرست</translation>
-    </message>
-    <message>
-        <source>Add a second location</source>
-        <translation>افزودن لوکیشن دوم</translation>
-    </message>
-    <message>
-        <source>1. Click a program to see its connections.</source>
-        <translation>۱. روی یک برنامه کلیک کنید تا کانکشن‌هایش را ببینید.</translation>
-    </message>
-    <message>
-        <source>2. Drag a program or one connection onto a way, or press VPN, Direct or Block.</source>
-        <translation>۲. برنامه یا یک کانکشن را روی یک مسیر بکشید، یا VPN، مستقیم یا مسدود را بزنید.</translation>
-    </message>
-    <message>
-        <source>3. Press Restart core when you are done.</source>
-        <translation>۳. در پایان «ریستارت هسته» را بزنید.</translation>
-    </message>
-    <message>
-        <source>Card settings</source>
-        <translation>تنظیمات کارت</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>بستن</translation>
-    </message>
-</context>
-<context>
-    <name>TrafficMapView</name>
-    <message>
-        <source>Traffic</source>
-        <translation>ترافیک</translation>
-    </message>
-    <message>
-        <source>How it travels</source>
-        <translation>چطور عبور کند</translation>
-    </message>
-    <message>
-        <source>Leaves through</source>
-        <translation>خروج از</translation>
-    </message>
-    <message>
-        <source>Nothing added yet</source>
-        <translation>هنوز چیزی اضافه نشده</translation>
-    </message>
-    <message>
-        <source>Off · %1</source>
-        <translation>خاموش · %1</translation>
-    </message>
-    <message>
-        <source>Everything else</source>
-        <translation>بقیهٔ ترافیک</translation>
-    </message>
-    <message>
-        <source>Follows the Routing page</source>
-        <translation>طبق صفحهٔ مسیریابی</translation>
-    </message>
-    <message>
-        <source>Through VPN</source>
-        <translation>از طریق VPN</translation>
-    </message>
-    <message>
-        <source>Direct</source>
-        <translation>مستقیم</translation>
-    </message>
-    <message>
-        <source>Blocked</source>
-        <translation>مسدود</translation>
-    </message>
-    <message>
-        <source>only via %1</source>
-        <translation>فقط از %1</translation>
-    </message>
-    <message>
-        <source>the running profile</source>
-        <translation>پروفایل فعال</translation>
-    </message>
-    <message>
-        <source>no VPN</source>
-        <translation>بدون VPN</translation>
-    </message>
-    <message>
-        <source>never leaves</source>
-        <translation>خارج نمی‌شود</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <translation>خودکار</translation>
-    </message>
-    <message>
-        <source>whatever Windows prefers</source>
-        <translation>هر کدام که Windows ترجیح دهد</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>متصل نیست</translation>
-    </message>
-    <message>
-        <source>Add apps or sites</source>
-        <translation>افزودن برنامه یا سایت</translation>
-    </message>
-    <message>
-        <source>whatever the system prefers</source>
-        <translation>هرچه سیستم ترجیح دهد</translation>
-    </message>
-    <message>
-        <source>Happening now</source>
-        <translation>همین حالا</translation>
-    </message>
-    <message>
-        <source>No open connections</source>
-        <translation>اتصال بازی نیست</translation>
-    </message>
-    <message>
-        <source>All of it is on your cards</source>
-        <translation>همه‌اش روی کارت‌های شماست</translation>
-    </message>
-    <message>
-        <source>Unknown program</source>
-        <translation>برنامهٔ ناشناس</translation>
-    </message>
-    <message>
-        <source>%1 · connections: %2</source>
-        <translation>%1 · اتصال‌ها: %2</translation>
-    </message>
-    <message>
-        <source>VPN</source>
-        <translation>وی‌پی‌ان</translation>
-    </message>
-    <message>
-        <source>Block</source>
-        <translation>مسدود</translation>
-    </message>
-    <message>
-        <source>All of this program</source>
-        <translation>کل این برنامه</translation>
-    </message>
-    <message>
-        <source>+%1 more on the Connections page</source>
-        <translation>+%1 مورد دیگر در صفحهٔ Connections</translation>
-    </message>
-    <message>
-        <source>Not responding</source>
-        <translation>پاسخ نمی‌دهد</translation>
-    </message>
-    <message>
-        <source>Location</source>
-        <translation>لوکیشن</translation>
-    </message>
-    <message>
-        <source>Add way</source>
-        <translation>افزودن مسیر</translation>
-    </message>
-    <message>
-        <source>Blocked: %1</source>
-        <translation>مسدود: %1</translation>
-    </message>
-</context>
-<context>
-    <name>TrafficAddDialog</name>
-    <message>
-        <source>Add to Traffic Map</source>
-        <translation>افزودن به نقشهٔ ترافیک</translation>
-    </message>
-    <message>
-        <source>Apps</source>
-        <translation>برنامه‌ها</translation>
-    </message>
-    <message>
-        <source>Sites</source>
-        <translation>سایت‌ها</translation>
-    </message>
-    <message>
-        <source>Add typed</source>
-        <translation>افزودن نوشته</translation>
-    </message>
-    <message>
-        <source>Choose file...</source>
-        <translation>انتخاب فایل…</translation>
-    </message>
-    <message>
-        <source>Add to:</source>
-        <translation>افزودن به:</translation>
-    </message>
-    <message>
-        <source>VPN</source>
-        <translation>وی‌پی‌ان</translation>
-    </message>
-    <message>
-        <source>Direct</source>
-        <translation>مستقیم</translation>
-    </message>
-    <message>
-        <source>Block</source>
-        <translation>مسدود</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <translation>خودکار</translation>
-    </message>
-    <message>
-        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
-        <translation>حالت Tun را روشن کنید: برنامه‌هایی مثل بازی‌ها پراکسی سیستم را نادیده می‌گیرند و کارتشان فقط با Tun کار می‌کند.</translation>
-    </message>
-    <message>
-        <source>Apply now (reconnects)</source>
-        <translation>همین حالا اعمال شود (اتصال دوباره)</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>افزودن</translation>
-    </message>
-    <message>
-        <source>Search, or type a program name and press Enter</source>
-        <translation>جست‌وجو کنید، یا نام برنامه را بنویسید و Enter بزنید</translation>
-    </message>
-    <message>
-        <source>Search, or type a site and press Enter</source>
-        <translation>جست‌وجو کنید، یا نشانی سایت را بنویسید و Enter بزنید</translation>
-    </message>
-    <message>
-        <source>A new card</source>
-        <translation>کارت تازه</translation>
-    </message>
-    <message>
-        <source>on card &quot;%1&quot;</source>
-        <translation>روی کارت «%1»</translation>
-    </message>
-    <message>
-        <source>used by %1</source>
-        <translation>استفاده‌شده توسط %1</translation>
-    </message>
-    <message>
-        <source>Connected now</source>
-        <translation>الان متصل</translation>
-    </message>
-    <message>
-        <source>Programs (*.exe);;All files (*)</source>
-        <translation>برنامه‌ها (*.exe);;همهٔ فایل‌ها (*)</translation>
-    </message>
-    <message>
-        <source>Applications (*.app);;All files (*)</source>
-        <translation>برنامه‌ها (*.app);;همهٔ فایل‌ها (*)</translation>
-    </message>
-    <message>
-        <source>Choose a program</source>
-        <translation>انتخاب برنامه</translation>
-    </message>
-    <message>
-        <source>Add (%1)</source>
-        <translation>افزودن (%1)</translation>
     </message>
 </context>
 </TS>

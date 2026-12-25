@@ -3,7 +3,6 @@
 #ifndef Q_MOC_RUN
 #include <core/gen/libcore.pb.h>
 #endif
-#include <functional>
 #include <optional>
 
 #include <QByteArray>
@@ -46,7 +45,7 @@ namespace API {
         QString Start(bool *rpcOK, const libcore::LoadConfigReq &request);
 
         // timeoutMs 0 = the channel default.
-        QString Stop(bool *rpcOK, int timeoutMs = 0);
+        void Stop(bool *rpcOK, int timeoutMs = 0);
 
         libcore::QueryStatsResp QueryStats();
 
@@ -95,10 +94,13 @@ namespace API {
         libcore::GenWgKeyPairResponse GenWgKeyPair(bool *rpcOK);
 
         libcore::WarpRegisterResponse WarpRegister(bool *rpcOK, const QString &tunnelType, const QString &proxy,
-                                                   const QStringList &apiHosts, bool tlsFragment, bool tlsRecordFragment,
+                                                   const QStringList &apiHosts, const QString &tlsFragment,
                                                    const QString &tlsFragmentFallbackDelay);
 
         libcore::GenQuicSignatureResponse GenQuicSignature(bool *rpcOK, const QString &domain);
+
+        // Answers once the headers are in; the body follows on the DataStream the request names.
+        libcore::HttpFetchResponse HttpFetch(bool *rpcOK, const libcore::HttpFetchRequest &request, int timeoutMs) const;
 
         QString InstallDashboard(bool *rpcOK, const QString &archivePath, const QString &targetDir) const;
 
@@ -111,10 +113,6 @@ namespace API {
         // action: "recheck" (sweep now) | "select" (pin to member); an empty tag targets every group.
         QString AutoSelectorAction(bool *rpcOK, const QString &tag, const QString &action,
                                    const QString &member = {}) const;
-
-        // Queues the reply on the main thread, with the same channel timeout as AutoSelectorAction.
-        void AutoSelectorActionAsync(const QString &tag, const QString &action, const QString &member,
-                                     std::function<void(bool, QString)> done) const;
 
         // Running instance only; a test box reports through Test itself (TestResp::vpn_status).
         [[nodiscard]] libcore::VPNStatusResponse QueryVPNStatus(bool *rpcOK, const QStringList &endpointTags,

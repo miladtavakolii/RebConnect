@@ -45,7 +45,9 @@ namespace {
         Subscription::ParseSink sink;
         sink.profile = [&out](std::shared_ptr<Configs::Profile> p) { out.profiles << p; };
         sink.report = [&out](const Subscription::ParseReport &r) { out.reports << r; };
-        Subscription::ParseText(text, sink);
+        // As for text the user pasted.
+        sink.offerAddresses = true;
+        Subscription::ParseDocument(text.toUtf8(), sink);
         return out;
     }
 

@@ -13,25 +13,19 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QModelIndex>
-#include <QMutex>
 #include <QPlainTextEdit>
-#include <QPointer>
 #include <QPushButton>
 #include <QScreen>
 #include <QScrollBar>
 #include <QTabWidget>
 #include <QThread>
-#include <QThreadPool>
 #include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
 
 #include <algorithm>
-#include <atomic>
 #include <ranges>
-#include <utility>
 
-#include "3rdparty/QrDecoder.h"
 #include "3rdparty/qrcodegen.hpp"
 
 #include "include/ui/utils/ScreenQrScanner.h"
@@ -45,9 +39,7 @@
 #include "include/engine/EngineHost.h"
 #include "include/engine/Lifecycle.h"
 #include "include/engine/services/ProfileService.h"
-#include "include/global/Notice.hpp"
 #include "include/global/OtpPlaceholder.hpp"
-#include "include/global/RunningProfiles.hpp"
 #include "include/ui/mainWindow/MainWindowInternal.h"
 #include "include/ui/profile/dialog_edit_profile.h"
 #include "include/ui/utils/ProfilesTableModel.h"
@@ -63,6 +55,33 @@ namespace {
         } else {
             MW_show_log(error.message);
         }
+    }
+
+    // question holds %1 for the count. Without stopRunning a running profile among ids is kept.
+    // After a Yes findAgain looks once more: an update or a test can have changed the profiles meanwhile.
+    void confirmAndDelete(QWidget *parent, QList<int> ids, const QString &question, bool stopRunning, const std::function<QList<int>()> &findAgain = {}) {
+        const auto keepRunning = [&ids, stopRunning] {
+            if (stopRunning) return;
+            for (const int held : Engine::Lifecycle::HeldProfileIds()) ids.removeAll(held);
+        };
+        keepRunning();
+        if (ids.isEmpty()) return;
+        if (!Configs::dataManager->settingsRepo->skip_delete_confirmation) {
+            QString text = question.arg(ids.size());
+            for (const auto &profile : Configs::dataManager->profilesRepo->GetProfileBatch(ids.mid(0, removeListPreviewLimit))) {
+                text += "\n" + profile->outbound->DisplayTypeAndName();
+            }
+            if (ids.size() > removeListPreviewLimit) text += "\n...";
+            if (QMessageBox::question(parent, MainWindow::tr("Confirmation"), text + HopReferenceWarning(ids)) != QMessageBox::Yes) return;
+            if (findAgain) {
+                const auto found = findAgain();
+                const QSet<int> still(found.cbegin(), found.cend());
+                ids.removeIf([&still](int id) { return !still.contains(id); });
+            }
+            // Another one can have started while the question was open.
+            keepRunning();
+        }
+        if (const auto refusal = Engine::ProfileService::Delete(ids, nullptr, {.stopRunning = stopRunning})) reportProfileDeleteRefusal(*refusal);
     }
 }
 
@@ -84,17 +103,18 @@ void MainWindow::on_menu_add_from_input_triggered() {
 
 void MainWindow::on_menu_add_from_clipboard_triggered() {
     auto clipboard = QApplication::clipboard()->text();
-    import_or_handle_deeplink(clipboard);
+    import_or_handle_deeplink(clipboard, Configs::dataManager->settingsRepo->current_group);
 }
 
 void MainWindow::on_menu_clone_triggered() {
     auto entIDs = get_now_selected_list();
     if (entIDs.isEmpty()) return;
+    const int gid = Configs::dataManager->settingsRepo->current_group;
 
     auto btn = QMessageBox::question(this, tr("Clone"), tr("Clone %1 item(s)").arg(entIDs.count()));
     if (btn != QMessageBox::Yes) return;
 
-    Subscription::updater()->CloneProfiles(entIDs);
+    Subscription::updater()->CloneProfiles(gid, entIDs);
 }
 
 void MainWindow::refresh_pin_action() {
@@ -127,58 +147,20 @@ void MainWindow::on_menu_delete_repeat_triggered() {
     const auto group = Configs::dataManager->groupsRepo->CurrentGroup();
     if (group == nullptr) return;
 
-    // Duplicates are positional: one id can own several rows, and distinct ids can share a config (#1775).
-    const auto groupIds = group->Profiles();
     // In the order shown, so the topmost row of each set of duplicates stays.
-    const auto groupProfiles = Configs::dataManager->profilesRepo->GetProfileBatch(group->DisplayedProfiles());
-
-    QList<std::shared_ptr<Configs::Profile>> uniq;
-    Configs::ProfileFilter::Uniq(groupProfiles, uniq, false);
-    QSet<int> keepIds;
-    for (const auto &ent: uniq) keepIds.insert(ent->id);
-
-    QHash<int, std::shared_ptr<Configs::Profile>> byId;
-    for (const auto &ent: groupProfiles) byId.insert(ent->id, ent);
-
-    QList<int> newOrder;
-    QList<int> del_ids;
-    QSet<int> placed;
-    int remove_display_count = 0;
-    QString remove_display;
-    for (int id: groupIds) {
-        const bool repeatedSlot = placed.contains(id);
-        placed.insert(id);
-        if (!repeatedSlot && keepIds.contains(id)) {
-            newOrder += id;
-            continue;
+    const auto duplicates = [shown = group->DisplayedProfiles()] {
+        const auto profiles = Configs::dataManager->profilesRepo->GetProfileBatch(shown);
+        QList<std::shared_ptr<Configs::Profile>> uniq;
+        Configs::ProfileFilter::Uniq(profiles, uniq, false);
+        QSet<int> kept;
+        for (const auto &profile : uniq) kept.insert(profile->id);
+        QList<int> repeated;
+        for (const auto &profile : profiles) {
+            if (!kept.contains(profile->id)) repeated << profile->id;
         }
-        if (!repeatedSlot) del_ids += id;
-        if (const auto ent = byId.value(id); ent != nullptr && remove_display_count < removeListPreviewLimit) {
-            remove_display += ent->outbound->DisplayTypeAndName() + " \n ";
-            if (++remove_display_count == removeListPreviewLimit) remove_display += " ... ";
-        }
-    }
-
-    const auto removed_rows = groupIds.size() - newOrder.size();
-    if (removed_rows == 0) return;
-    if (!Configs::dataManager->settingsRepo->skip_delete_confirmation &&
-        QMessageBox::question(this, tr("Confirmation"), tr("Remove %1 item(s) ?").arg(removed_rows) + "\n" + remove_display + HopReferenceWarning(del_ids)) != QMessageBox::StandardButton::Yes) {
-        return;
-    }
-    // Before the listing drops them, so a refused delete leaves no profile unlisted.
-    if (const auto refusal = Engine::ProfileService::CheckDelete(del_ids)) {
-        reportProfileDeleteRefusal(*refusal);
-        return;
-    }
-
-    group->profiles = newOrder;
-    group->NormalizePins();
-    Configs::dataManager->groupsRepo->Save(group);
-    if (del_ids.isEmpty()) {
-        refresh_proxy_list({}, true, RefreshAnchor::Removal);
-    } else if (const auto refusal = Engine::ProfileService::Delete(del_ids, nullptr, {.stopRunning = true})) {
-        reportProfileDeleteRefusal(*refusal);
-    }
+        return repeated;
+    };
+    confirmAndDelete(this, duplicates(), tr("Remove %1 item(s) ?"), true, duplicates);
 }
 
 void MainWindow::on_menu_delete_triggered() {
@@ -360,6 +342,7 @@ void MainWindow::display_qr_link(bool nkrFormat) {
     };
 
     auto ent = Configs::dataManager->profilesRepo->GetProfile(ents.first());
+    if (ent == nullptr) return;
     if (ent->outbound->invalid) {
         MessageBoxWarning(ent->outbound->DisplayTypeAndName(),
                           QCoreApplication::translate("Validation", "Unsupported profile type \"%1\".").arg(ent->type));
@@ -373,20 +356,8 @@ void MainWindow::display_qr_link(bool nkrFormat) {
     w->deleteLater();
 }
 
-void MainWindow::parseQrImage(const QPixmap *image)
-{
-    const QVector<QString> texts = QrDecoder().decode(image->toImage());
-    if (texts.isEmpty()) {
-        MessageBoxInfo(software_name, tr("QR Code not found"));
-    } else {
-        for (const QString &text : texts) {
-            MW_show_log("QR Code Result:\n" + text);
-            import_or_handle_deeplink(text);
-        }
-    }
-}
-
 void MainWindow::on_menu_scan_qr_triggered() {
+    const int gid = Configs::dataManager->settingsRepo->current_group;
     bool captured = false;
     const auto texts = ScreenQr::ScanScreens(this, captured);
 
@@ -400,7 +371,7 @@ void MainWindow::on_menu_scan_qr_triggered() {
     }
     for (const QString &text : texts) {
         MW_show_log("QR Code Result:\n" + text);
-        import_or_handle_deeplink(text);
+        import_or_handle_deeplink(text, gid);
     }
 }
 
@@ -434,167 +405,55 @@ void MainWindow::on_menu_select_all_triggered() {
 void MainWindow::on_menu_update_subscription_triggered() {
     auto group = Configs::dataManager->groupsRepo->CurrentGroup();
     if (group == nullptr || group->url.isEmpty()) return;
-    if (mw_sub_updating) return;
-    mw_sub_updating = true;
-    Subscription::updater()->RefreshGroup(group->id, [&] { mw_sub_updating = false; }, true);
+    Subscription::updater()->RefreshGroup(group->id, Subscription::GroupUpdater::Surface::Diff);
 }
 
 void MainWindow::on_menu_remove_unavailable_triggered() {
-    clearUnavailableProfiles();
-}
-
-namespace {
-    QList<int> removalMembers(const std::shared_ptr<Configs::Group> &group) {
-        QMutexLocker lock(&group->mutex);
-        return group->Profiles();
-    }
-
-    struct RemovalCandidate {
-        std::shared_ptr<Configs::Profile> original;
-        std::shared_ptr<Configs::outbound> originalOutbound;
-        std::shared_ptr<Configs::Profile> copy;
-        QJsonObject config;
-
-        bool unchanged() const {
-            const auto current = Configs::dataManager->profilesRepo->GetProfile(copy->id);
-            return current == original && current->id == copy->id && current->gid == copy->gid &&
-                   current->type == copy->type && current->name == copy->name && current->endpoint == copy->endpoint &&
-                   current->outbound == originalOutbound && current->outbound->ExportToJson() == config;
-        }
-    };
-
-    struct InvalidProfileBatch {
-        std::shared_ptr<Configs::Group> group;
-        quint64 profileRevision = Configs::dataManager->profilesRepo->Revision();
-        quint64 groupRevision = Configs::dataManager->groupsRepo->Revision();
-        QHash<int, RemovalCandidate> candidates;
-        QList<int> invalid;
-        qsizetype remaining = 0;
-        std::atomic_bool canceled = false;
-
-        // Only shrink the list, including across the question's nested event loop.
-        void filterEligible() {
-            if (Configs::dataManager->groupsRepo->CurrentGroup() != group || Subscription::updater()->IsBusy(group->id)) {
-                invalid.clear();
-                return;
-            }
-            const auto ids = removalMembers(group);
-            const QSet<int> members(ids.cbegin(), ids.cend());
-            const bool inputsChanged = profileRevision != Configs::dataManager->profilesRepo->Revision() ||
-                                       groupRevision != Configs::dataManager->groupsRepo->Revision();
-            invalid.removeIf([&](int id) {
-                const auto &candidate = candidates[id];
-                // Chains and selectors also depend on profiles outside this group.
-                if (inputsChanged && (candidate.copy->Chain() || candidate.copy->AutoSelector())) return true;
-                return !members.contains(id) || !candidate.unchanged() || Engine::IsBeingEdited(Engine::EditTarget::Profile, id) ||
-                       id == Engine::Lifecycle::ResumeTargetId() || id == Engine::Lifecycle::RunningProfileId() ||
-                       Configs::RunningUsesProfile(id);
-            });
-        }
-
-        void apply(QPointer<MainWindow> window) {
-            filterEligible();
-            if (invalid.isEmpty()) return;
-
-            if (!Configs::dataManager->settingsRepo->skip_delete_confirmation) {
-                QString preview;
-                for (int id : invalid.mid(0, removeListPreviewLimit)) {
-                    preview += candidates[id].original->outbound->DisplayTypeAndName() + "\n";
-                }
-                if (invalid.size() >= removeListPreviewLimit) preview += "...";
-                const auto question = MainWindow::tr("Remove %1 Invalid item(s) ?").arg(invalid.size()) + "\n" +
-                                      preview + HopReferenceWarning(invalid);
-                if (QMessageBox::question(window, MainWindow::tr("Confirmation"), question) != QMessageBox::Yes || !window) return;
-                filterEligible();
-                if (invalid.isEmpty()) return;
-            }
-            if (const auto refusal = Engine::ProfileService::Delete(invalid)) reportProfileDeleteRefusal(*refusal);
-        }
-    };
+    const auto group = Configs::dataManager->groupsRepo->CurrentGroup();
+    if (group == nullptr) return;
+    const auto unavailable = [ids = group->Profiles()] { return Configs::dataManager->profilesRepo->UnavailableAmong(ids); };
+    confirmAndDelete(this, unavailable(), tr("Remove %1 Unavailable item(s) ?"), false, unavailable);
 }
 
 void MainWindow::on_menu_remove_invalid_triggered() {
     const auto group = Configs::dataManager->groupsRepo->CurrentGroup();
-    if (!group || Subscription::updater()->IsBusy(group->id)) return;
-
-    // GetProfileBatch omits missing rows. Copy the candidates before dispatch so an editor
-    // can change the live profiles while the core is checking them.
-    auto batch = std::make_shared<InvalidProfileBatch>();
-    batch->group = group;
-    const auto ids = removalMembers(group);
-    for (const auto &profile : Configs::dataManager->profilesRepo->GetProfileBatch(ids)) {
-        if (!profile || !profile->outbound || profile->gid != group->id || batch->candidates.contains(profile->id)) continue;
-        const auto config = profile->outbound->ExportToJson();
-        auto copy = Configs::ProfilesRepo::NewProfile(profile->type);
-        if (!copy->outbound->ParseFromJson(config) && !copy->outbound->invalid) {
-            PostNotice({NoticeLevel::Warning, tr("Remove invalid"), tr("A profile could not be checked. No profiles were removed.")});
-            return;
+    if (group == nullptr) return;
+    runOnNewThread([this, ids = group->Profiles()] {
+        auto checks = Configs::CheckProfiles(ids, true);
+        QList<int> invalid;
+        for (const int id : ids) {
+            if (checks.invalid.remove(id)) invalid << id;
         }
-        copy->outbound->profile_id = copy->id = profile->id;
-        copy->gid = profile->gid;
-        copy->name = profile->name;
-        copy->endpoint = profile->endpoint;
-        batch->candidates.insert(profile->id, {profile, profile->outbound, copy, config});
-    }
-
-    batch->remaining = batch->candidates.size();
-    QPointer<MainWindow> self(this);
-    for (const auto &candidate : std::as_const(batch->candidates)) {
-        parallelCoreCallPool->start([batch, self, profile = candidate.copy] {
-            if (batch->canceled) return;
-            const auto validity = Configs::CheckProfileValidity(profile);
-            if (validity == Configs::ProfileValidity::Indeterminate) {
-                if (!batch->canceled.exchange(true)) {
-                    PostNotice({NoticeLevel::Warning, tr("Remove invalid"),
-                                QObject::tr("Skipped removing invalid profiles: the core is unreachable.")});
-                }
-                return;
-            }
-
-            // Only the UI thread collects results. A canceled or skipped check can never complete the batch.
-            runOnUiThread([batch, self, id = profile->id, validity] {
-                if (!self || batch->canceled) return;
-                if (validity == Configs::ProfileValidity::Invalid) batch->invalid << id;
-                if (--batch->remaining == 0 && !batch->invalid.isEmpty()) batch->apply(self);
-            });
+        runOnUiThread([this, invalid, answered = checks.unanswered.isEmpty()] {
+            if (answered) confirmAndDelete(this, invalid, tr("Remove %1 Invalid item(s) ?"), true);
+            else MessageBoxWarning(software_name, QObject::tr("Skipped removing invalid profiles: the core is unreachable."));
         });
-    }
+    });
 }
 
 void MainWindow::on_menu_remove_insecure_triggered() {
-    auto currentGroup = Configs::dataManager->groupsRepo->CurrentGroup();
-    if (currentGroup == nullptr) return;
-    auto profiles = Configs::dataManager->profilesRepo->GetProfileBatch(currentGroup->Profiles());
-
-    QList<int> del_ids;
-    QString remove_display;
-    int remove_display_count = 0;
-    for (const auto& profile : profiles) {
-        if (!profile || !profile->outbound) continue;
-        if (!profile->outbound->EffectiveSecurity().isInsecure()) continue;
-        del_ids += profile->id;
-        if (remove_display_count < removeListPreviewLimit) {
-            remove_display += profile->outbound->DisplayTypeAndName() + "\n";
-            if (++remove_display_count == removeListPreviewLimit) remove_display += "...";
+    const auto group = Configs::dataManager->groupsRepo->CurrentGroup();
+    if (group == nullptr) return;
+    const auto findInsecure = [ids = group->Profiles()] {
+        QList<int> insecure;
+        for (const auto &profile : Configs::dataManager->profilesRepo->GetProfileBatch(ids)) {
+            if (profile->outbound != nullptr && profile->outbound->EffectiveSecurity().isInsecure()) insecure << profile->id;
         }
-    }
-
-    if (del_ids.isEmpty()) {
+        return insecure;
+    };
+    const auto insecure = findInsecure();
+    if (insecure.isEmpty()) {
         QMessageBox::information(this, tr("Remove insecure profiles"), tr("No insecure profiles found."));
         return;
     }
-    if (Configs::dataManager->settingsRepo->skip_delete_confirmation ||
-        QMessageBox::question(this, tr("Confirmation"),
-            tr("Remove %1 insecure profile(s)?").arg(del_ids.length()) + "\n" + remove_display + HopReferenceWarning(del_ids)) == QMessageBox::StandardButton::Yes) {
-        if (const auto refusal = Engine::ProfileService::Delete(del_ids, nullptr, {.stopRunning = true})) reportProfileDeleteRefusal(*refusal);
-    }
+    confirmAndDelete(this, insecure, tr("Remove %1 insecure profile(s)?"), true, findInsecure);
 }
 
 void MainWindow::resolve_profile_domains(const QList<std::shared_ptr<Configs::Profile>> &profiles, const std::function<void()> &onFinished) {
     QList<std::shared_ptr<Configs::Profile>> pending;
     QStringList domains;
     for (const auto &profile : profiles) {
-        if (profile == nullptr || profile->outbound == nullptr) continue;
+        if (!Configs::EndpointOverrideBlocker(profile).isEmpty()) continue;
         const auto address = profile->outbound->GetAddress();
         if (address.isEmpty() || IsIpAddress(address)) continue;
         pending << profile;
@@ -636,7 +495,12 @@ void MainWindow::resolve_profile_domains(const QList<std::shared_ptr<Configs::Pr
             for (const auto &profile : pending) {
                 const auto address = resolved.value(profile->outbound->GetAddress());
                 if (address.isEmpty()) continue;
-                profile->outbound->SetAddress(address);
+                // The editor would overwrite the change with its own copy on OK.
+                if (Engine::IsBeingEdited(Engine::EditTarget::Profile, profile->id)) {
+                    MW_show_log(tr("\"%1\" is open in an editor; close it and try again.").arg(profile->outbound->name));
+                    continue;
+                }
+                Configs::ReplaceServer(*profile, address, 0);
                 changed << profile;
             }
             if (!changed.isEmpty()) Engine::ProfileService::Save(changed);
@@ -645,15 +509,21 @@ void MainWindow::resolve_profile_domains(const QList<std::shared_ptr<Configs::Pr
     });
 }
 
+// The two resolve commands share one run at a time.
+static bool resolvingDomains = false;
+
+static bool mayResolveDomains() {
+    if (resolvingDomains) MW_show_log(MainWindow::tr("Domains are already being resolved; try again when that finishes."));
+    return !resolvingDomains;
+}
+
 void MainWindow::on_menu_resolve_selected_triggered() {
     auto profiles = get_now_selected_list();
-    if (profiles.isEmpty()) return;
-
-    if (mw_sub_updating) return;
-    mw_sub_updating = true;
+    if (profiles.isEmpty() || !mayResolveDomains()) return;
+    resolvingDomains = true;
 
     auto ents = Configs::dataManager->profilesRepo->GetProfileBatch(profiles);
-    resolve_profile_domains(ents, [] { mw_sub_updating = false; });
+    resolve_profile_domains(ents, [] { resolvingDomains = false; });
 }
 
 void MainWindow::on_menu_resolve_domain_triggered() {
@@ -661,17 +531,16 @@ void MainWindow::on_menu_resolve_domain_triggered() {
     if (currGroup == nullptr) return;
 
     auto profiles = currGroup->Profiles();
-    if (profiles.isEmpty()) return;
+    if (profiles.isEmpty() || !mayResolveDomains()) return;
 
     if (QMessageBox::question(this,
                               tr("Confirmation"),
                               tr("Replace domain server addresses with their resolved IPs?")) != QMessageBox::StandardButton::Yes) {
         return;
     }
-    if (mw_sub_updating) return;
-    mw_sub_updating = true;
+    resolvingDomains = true;
 
-    resolve_profile_domains(Configs::dataManager->profilesRepo->GetProfileBatch(profiles), [] { mw_sub_updating = false; });
+    resolve_profile_domains(Configs::dataManager->profilesRepo->GetProfileBatch(profiles), [] { resolvingDomains = false; });
 }
 
 void MainWindow::on_profilesTableView_customContextMenuRequested(const QPoint &pos) {
@@ -686,18 +555,6 @@ QList<int> MainWindow::get_now_selected_list() {
         list << idx.data(ProfilesTableModel::ProfileIdRole).toInt();
     }
     return list;
-}
-
-QList<int> MainWindow::get_selected_or_group() {
-    auto selected_or_group = ui->menu_server->property("selected_or_group").toInt();
-    QList<int> profileIDs;
-    if (selected_or_group > 0) {
-        profileIDs = get_now_selected_list();
-        if (profileIDs.isEmpty() && selected_or_group == 2) profileIDs = Configs::dataManager->groupsRepo->CurrentGroup()->DisplayedProfiles();
-    } else {
-        profileIDs = Configs::dataManager->groupsRepo->CurrentGroup()->DisplayedProfiles();
-    }
-    return profileIDs;
 }
 
 void MainWindow::saveProfileFocusState() {
@@ -813,44 +670,4 @@ void MainWindow::show_profile(int profileId) {
         view->setFocus();
         view->motion()->locate(id);
     });
-}
-
-void MainWindow::clearUnavailableProfiles(bool confirm, QList<int> profileIDs) {
-    if (!confirm) {
-        Engine::ProfileService::RemoveUnavailable(std::move(profileIDs));
-        return;
-    }
-    QList<int> del_ids;
-    QString remove_display;
-
-    auto group = Configs::dataManager->groupsRepo->CurrentGroup();
-    if (!group) return;
-
-    if (profileIDs.isEmpty()) profileIDs = group->Profiles();
-
-    const auto latencies = Configs::dataManager->profilesRepo->GetLatencies(profileIDs);
-    if (!latencies) return;
-    for (const int id : std::as_const(profileIDs)) {
-        if (const auto it = latencies->constFind(id); it != latencies->cend() && Configs::Profile::IsUnavailable(*it)) del_ids += id;
-    }
-    for (const auto &profile : Configs::dataManager->profilesRepo->GetProfileBatch(del_ids.mid(0, removeListPreviewLimit - 1))) {
-        remove_display += profile->outbound->DisplayTypeAndName() + "\n";
-    }
-    if (del_ids.size() >= removeListPreviewLimit) remove_display += "...";
-
-    auto clearFunc = [&] {
-        // Never stops the running profile, which Delete would refuse.
-        del_ids.removeAll(Engine::Lifecycle::ResumeTargetId());
-        if (const auto refusal = Engine::ProfileService::Delete(del_ids)) reportProfileDeleteRefusal(*refusal);
-    };
-
-    if (!del_ids.isEmpty()) {
-        if (confirm && !Configs::dataManager->settingsRepo->skip_delete_confirmation) {
-            if (QMessageBox::question(this, tr("Confirmation"), tr("Remove %1 Unavailable item(s) ?").arg(del_ids.length()) + "\n" + remove_display + HopReferenceWarning(del_ids)) == QMessageBox::StandardButton::Yes) {
-                clearFunc();
-            }
-        } else {
-            clearFunc();
-        }
-    }
 }

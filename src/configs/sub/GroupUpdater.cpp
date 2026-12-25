@@ -1,6 +1,8 @@
 #include "include/configs/sub/GroupUpdater.hpp"
 
+#include "include/configs/AutoSelectorPlan.h"
 #include "include/configs/generate.h"
+#include "include/configs/outbounds/autoselector.h"
 #include "include/configs/sub/ImportReport.hpp"
 #include "include/configs/sub/RouteUpdater.hpp"
 #include "include/configs/sub/SubscriptionFilter.hpp"
@@ -9,7 +11,9 @@
 #include "include/configs/sub/SubscriptionScan.hpp"
 #include "include/database/GroupsRepo.h"
 #include "include/database/ProfilesRepo.h"
+#include "include/engine/EditLocks.h"
 #include "include/engine/EngineEvents.h"
+#include "include/engine/EngineTr.h"
 #include "include/engine/Lifecycle.h"
 #include "include/global/HTTPRequestHelper.hpp"
 #include "include/global/Notice.hpp"
@@ -23,21 +27,15 @@
 #include <QLocale>
 #include <QMutexLocker>
 #include <QRegularExpression>
-#include <QThreadPool>
 #include <QUrl>
 
 #include <algorithm>
-#include <atomic>
-#include <chrono>
-#include <future>
-#include <optional>
 
 namespace Subscription {
     namespace {
         constexpr int kInsertChunk = 500;
         constexpr qint64 kMaxSubscriptionBytes = 64LL * 1024 * 1024;
         constexpr qsizetype kMaxHeaderValue = 1000;
-        constexpr int kValidityCheckThreads = 10;
 
         QByteArray digest(const QByteArray &data) {
             return QCryptographicHash::hash(data, QCryptographicHash::Sha256);
@@ -48,7 +46,7 @@ namespace Subscription {
         }
 
         QByteArray identityKeyOf(const Configs::Profile &ent) {
-            return digest(ent.type.toUtf8() + '|' + QJsonDocument(ent.outbound->ExportIdentity()).toJson(QJsonDocument::Compact));
+            return digest(ent.IdentityKey());
         }
 
         bool usableHeaderValue(const QString &value) {
@@ -116,7 +114,19 @@ namespace Subscription {
             return result;
         }
 
-        // BatchDeleteProfiles silently drops the running profile from the list it was handed (#1753).
+        // Asks the UI thread, which owns the lock table; without an answer every profile counts as open.
+        QSet<int> openInEditor(const QSet<int> &ids) {
+            QSet<int> open;
+            if (ids.isEmpty()) return open;
+            const bool answered = runOnUiThreadAndWait([&] {
+                for (const int id : ids) {
+                    if (Engine::IsBeingEdited(Engine::EditTarget::Profile, id)) open.insert(id);
+                }
+            });
+            return answered ? open : ids;
+        }
+
+        // BatchDeleteProfiles silently drops the running profile (#1753) and moved ones from the list it was handed.
         struct DeleteOutcome {
             bool ok = false;
             QList<int> deleted;
@@ -126,21 +136,36 @@ namespace Subscription {
             QList<Configs::HopReference> clearedHops;
         };
 
-        DeleteOutcome deleteProfiles(QList<int> ids) {
+        // arrivals: rows this update added itself and takes back, so they go without a question to the UI thread.
+        // onlyIn: see BatchDeleteProfiles; after a test the group is not busy any more, so its profiles can be moved meanwhile.
+        DeleteOutcome deleteProfiles(QList<int> ids, const QSet<int> &arrivals = {}, int onlyIn = -1) {
             DeleteOutcome outcome;
             const QSet<int> requested(ids.begin(), ids.end());
+            const auto open = openInEditor(requested - arrivals);
+            ids.removeIf([&open](int id) { return open.contains(id); });
             const auto &settings = Configs::dataManager->settingsRepo;
-            const int startedId = Engine::Lifecycle::ResumeTargetId();
-            const auto running = settings->allow_stopping_active_profile && requested.contains(startedId)
-                                     ? Configs::dataManager->profilesRepo->GetProfile(startedId)
+            const auto held = Engine::Lifecycle::HeldProfileIds();
+            const auto doomed = std::ranges::find_if(held, [&ids](int id) { return ids.contains(id); });
+            const auto running = settings->allow_stopping_active_profile && doomed != held.end()
+                                     ? Configs::dataManager->profilesRepo->GetProfile(*doomed)
                                      : nullptr;
-            outcome.ok = Configs::dataManager->profilesRepo->BatchDeleteProfiles(ids, settings->allow_stopping_active_profile, false, &outcome.clearedHops);
+            // A crashed profile waiting for the core is not; the core resumes it.
+            const bool connected = running != nullptr && (Engine::Lifecycle::RunningProfileId() == running->id
+                                                          || Engine::Lifecycle::StartingProfileId() == running->id);
+            outcome.ok = Configs::dataManager->profilesRepo->BatchDeleteProfiles(ids, settings->allow_stopping_active_profile, false, &outcome.clearedHops, onlyIn);
+            // Its stop left the resume target; the user's own stop meanwhile, or a start that failed, did not.
+            const bool resumable = running != nullptr && Engine::Lifecycle::ResumeTargetId() == running->id;
+            // Stopped but still there: it was moved to another group during the stop, or the database refused.
+            const bool stays = !outcome.ok || (running != nullptr && !ids.contains(running->id));
+            if (connected && resumable && stays) Engine::EngineEvents::SubscriptionReplacedRunning(running->id);
+            if (!outcome.ok) return outcome;
             const QSet<int> deleted(ids.begin(), ids.end());
             outcome.deleted = std::move(ids);
             for (int id : requested) {
                 if (!deleted.contains(id)) outcome.kept << id;
             }
-            if (outcome.ok && running != nullptr && deleted.contains(startedId)) outcome.stopped = running;
+            if (resumable && !stays) outcome.stopped = running;
+            if (outcome.ok && std::ranges::any_of(outcome.deleted, Configs::RunningUsesProfile)) Engine::EngineEvents::ProfileRestartNeeded();
             return outcome;
         }
 
@@ -165,7 +190,9 @@ namespace Subscription {
         void reconnectUpdated(int id) {
             const auto &settings = Configs::dataManager->settingsRepo;
             const auto ent = Configs::dataManager->profilesRepo->GetProfile(id);
-            if (ent == nullptr || Engine::Lifecycle::ResumeTargetId() != id || !Configs::RunningUsesProfile(id)) return;
+            if (ent == nullptr) return;
+            const bool runs = Engine::Lifecycle::ResumeTargetId() == id && Configs::RunningUsesProfile(id);
+            if (!runs && Engine::Lifecycle::StartingProfileId() != id) return;
             const auto display = ent->outbound->DisplayTypeAndName();
             if (!settings->allow_stopping_active_profile) {
                 MW_show_log(QObject::tr("%1 was changed by the update while running; the change applies on its next start.").arg(display));
@@ -173,8 +200,75 @@ namespace Subscription {
             }
             MW_show_log(QObject::tr("%1 was changed by the update; reconnecting with its new settings.").arg(display));
             // The replaced-running event only starts from idle, so stop first, as a delete of the running profile would.
-            Engine::Lifecycle::StopRunningProfile(false, true, false, false);
-            Engine::EngineEvents::SubscriptionReplacedRunning(id);
+            Engine::Lifecycle::StopRunningProfile(false, true, false, false, {id});
+            if (Engine::Lifecycle::ResumeTargetId() == id) Engine::EngineEvents::SubscriptionReplacedRunning(id);
+        }
+
+        // Whether the running auto selector restarts by itself for these changes of gid, as onSubscriptionGroupChanged decides it.
+        bool runningSelectorRebuilds(int gid, const QList<int> &changed) {
+            bool rebuilds = false;
+            runOnUiThreadAndWait([&] {
+                const auto running = Configs::dataManager->profilesRepo->GetProfile(Engine::Lifecycle::RunningProfileId());
+                const auto selectorEnt = Configs::RunningSelectorOf(running);
+                const auto *selector = selectorEnt != nullptr ? selectorEnt->AutoSelector() : nullptr;
+                rebuilds = selector != nullptr && selector->Tracks(gid)
+                           && std::ranges::any_of(changed, [selector](int id) { return selector->lastBuilt.contains(id); });
+            });
+            return rebuilds;
+        }
+
+        // An old profile and the arrival whose settings it takes over.
+        struct Takeover {
+            std::shared_ptr<Configs::Profile> live;
+            std::shared_ptr<Configs::Profile> arrival;
+            bool byName = false;
+            Configs::Profile before;
+
+            void apply() {
+                before = *live;
+                live->outbound = arrival->outbound;
+                // Still stamped with the temporary row's id; VPN credential overrides are keyed by it.
+                live->outbound->profile_id = live->id;
+                live->name = live->outbound->name;
+                if (!byName) return;
+                // Possibly another server: tested like the arrival, not by the old results.
+                live->type = arrival->type;
+                live->ClearTestResults();
+                live->test_country = arrival->test_country;
+            }
+
+            void undo() {
+                *live = before;
+                arrival->outbound->profile_id = arrival->id;
+            }
+        };
+
+        // Returns how many were stored, from the front; those behind keep their old settings.
+        qsizetype storeTakeovers(QList<Takeover> &takeovers) {
+            const auto &profilesRepo = Configs::dataManager->profilesRepo;
+            if (takeovers.isEmpty()) return 0;
+            // The window reads live profiles without a lock, so only the UI thread changes them.
+            if (!runOnUiThreadAndWait([&] { for (auto &takeover : takeovers) takeover.apply(); })) return 0;
+            qsizetype stored = 0;
+            for (; stored < takeovers.size(); ++stored) {
+                const auto &live = takeovers[stored].live;
+                // Not a failure when the user deleted it meanwhile.
+                if (!profilesRepo->Save(live) && profilesRepo->GetProfile(live->id) != nullptr) break;
+            }
+            if (stored < takeovers.size()) {
+                // No limit: dropped, it would leave the window with settings that the database refused.
+                runOnUiThreadAndWait([&] { for (auto i = stored; i < takeovers.size(); ++i) takeovers[i].undo(); }, -1);
+            }
+            return stored;
+        }
+
+        // On the UI thread, which shows it.
+        void storeSubInfo(const std::shared_ptr<Configs::Group> &group, const Configs::SubUserInfo &subInfo) {
+            runOnUiThreadAndWait([&] {
+                group->sub_info = subInfo;
+                group->info.clear();
+            });
+            Configs::dataManager->groupsRepo->Save(group);
         }
 
         // Inserts in chunks; only per-profile digests survive a flush.
@@ -207,12 +301,13 @@ namespace Subscription {
 
             void flush() {
                 if (chunk.isEmpty()) return;
-                if (Configs::dataManager->profilesRepo->AddProfileBatch(chunk, gid)) {
+                // One refused chunk ends it: each further one could wait for a locked database again.
+                refused = refused || !Configs::dataManager->profilesRepo->AddProfileBatch(chunk, gid);
+                if (!refused) {
                     for (qsizetype i = 0; i < chunk.size(); ++i) {
                         entries[entryIndex[i]].id = chunk[i]->id;
                         added << chunk[i]->id;
                     }
-                    destination = chunk.first()->gid;
                 }
                 chunk.clear();
                 entryIndex.clear();
@@ -221,7 +316,7 @@ namespace Subscription {
             // Sorted here rather than queued, so the SubscriptionFinished redraw already shows the order.
             void finish() {
                 flush();
-                const auto group = Configs::dataManager->groupsRepo->GetGroup(destination);
+                const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
                 if (group != nullptr && group->Reposition(added)) Configs::dataManager->groupsRepo->Save(group);
             }
 
@@ -229,6 +324,11 @@ namespace Subscription {
             [[nodiscard]] int stored() const {
                 return static_cast<int>(std::count_if(entries.cbegin(), entries.cend(), [](const NewEntry &e) { return e.id >= 0; }));
             }
+
+            [[nodiscard]] int lost() const { return static_cast<int>(entries.size()) - stored(); }
+
+            // The rows this import wrote, unlike the reused ones among storedIds.
+            [[nodiscard]] const QList<int> &addedIds() const { return added; }
 
             [[nodiscard]] QList<int> storedIds() const {
                 QList<int> ids;
@@ -242,7 +342,7 @@ namespace Subscription {
 
         private:
             int gid;
-            int destination = -1;
+            bool refused = false;
             QList<int> added;
             ContentIndex *index;
             QList<std::shared_ptr<Configs::Profile>> chunk;
@@ -428,7 +528,7 @@ namespace Subscription {
                     target->sub_options.send_hwid = Configs::sendHwid::on;
                     if (!Configs::dataManager->groupsRepo->Save(target)) return;
                     Engine::EngineEvents::GroupsChanged();
-                    updater()->RefreshGroup(gid, nullptr, surface);
+                    updater()->RefreshGroup(gid, surface);
                 });
             } else if (hwid.limitReached) {
                 outcome.error = QStringLiteral("The subscription's device limit is reached; the group was left unchanged.");
@@ -442,9 +542,7 @@ namespace Subscription {
             }
             if (subInfo.valid) {
                 if (!subInfo.announce.isEmpty()) report.addFatal(QObject::tr("Announcement from %1: %2").arg(group->name, subInfo.announce));
-                group->sub_info = subInfo;
-                group->info.clear();
-                Configs::dataManager->groupsRepo->Save(group);
+                storeSubInfo(group, subInfo);
             }
             logImportReport(report);
             if (surface != GroupUpdater::Surface::Log) ShowImportReport(reportTitle(surface, group->name), report);
@@ -466,12 +564,18 @@ namespace Subscription {
             const auto linked = report.linkedSubscriptions();
             if (linked.isEmpty()) return;
             report.addAction(QCoreApplication::translate("Validation", "Add %n linked subscription(s)", nullptr, static_cast<int>(linked.size())), [linked] {
-                for (const auto &subscription : linked) updater()->SubscribeUrl(subscription.url, nullptr, subscription.name);
+                for (const auto &subscription : linked) updater()->SubscribeUrl(subscription.url, subscription.name);
             });
         }
 
+        QString groupUpdaterLostText(int count) {
+            return QCoreApplication::translate("Validation", "%n profile(s) could not be saved to the database.", nullptr, count);
+        }
+
         void reportDeleteFailure() {
-            PostNotice({NoticeLevel::Error, "Internal error", "DB Error when deleting profiles, data may be corrupted"});
+            // After a restore nothing is stored until the restart, which is no failure.
+            if (Configs::dataManager->settingsRepo->noSave) return;
+            PostNotice({NoticeLevel::Error, "Internal Error", "DB Error when deleting profiles, Please try again."});
         }
 
         QString notice(const QStringList &names, const QString &prefix, const QString &action) {
@@ -486,6 +590,13 @@ namespace Subscription {
             return result;
         }
 
+        QString keptNotice(const QList<int> &kept) {
+            if (kept.isEmpty()) return {};
+            QStringList names;
+            forEachProfile(kept, [&names](const std::shared_ptr<Configs::Profile> &ent) { names << ent->outbound->DisplayTypeAndName(); });
+            return "\n" + QObject::tr("Still in use, so kept instead of deleted:\n%1").arg(notice(names, "[=]", "kept"));
+        }
+
         QString hopNotice(const QList<Configs::HopReference> &cleared) {
             if (cleared.isEmpty()) return {};
             QString text = "\n" + QObject::tr("These groups used a deleted profile as their front or landing proxy. It was removed from them, so they connect without it:");
@@ -498,6 +609,16 @@ namespace Subscription {
         QString groupLabel(int gid) {
             const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
             return group == nullptr ? Int2String(gid) : group->name;
+        }
+
+        // The text that opens with the panel's `#key: value` lines: the decoded body, or its first blob if it is several.
+        QByteArray panelDetailsText(QByteArray body) {
+            scan::unwrapDocument(body);
+            const auto text = scan::view(body);
+            const auto line = scan::trim(text.substr(0, text.find('\n')));
+            // A comment like "//servers" is made of base64 characters too.
+            const auto blob = line.starts_with("//") ? QByteArray() : scan::decodeBlob(line);
+            return blob.isEmpty() ? body : blob;
         }
 
         QString decodeHeaderValue(const QString &raw) {
@@ -536,46 +657,6 @@ namespace Subscription {
             return static_cast<int>(std::clamp<qint64>(std::min(value, kMaxHours * 3600) * unit / 3600, 1, kMaxHours));
         }
 
-        // The body's head for the leading `#key: value` scan, decoded first when the body is one base64 blob.
-        QByteArray metadataHead(const QByteArray &body) {
-            constexpr std::size_t kHeadChars = 16384;
-            const auto head = scan::trim(scan::view(body)).substr(0, kHeadChars);
-            QByteArray compact;
-            compact.reserve(static_cast<qsizetype>(head.size()));
-            for (const char c : head) {
-                if (!scan::isSpace(c)) compact.append(c);
-            }
-            if (compact.isEmpty() || !scan::looksLikeBase64(scan::view(compact))) {
-                return QByteArray(head.data(), static_cast<qsizetype>(head.size()));
-            }
-            compact.truncate(compact.size() & ~qsizetype(3));
-            return QByteArray::fromBase64(compact);
-        }
-
-        QSet<int> invalidProfiles(const QList<std::shared_ptr<Configs::Profile>> &profiles, bool &coreUnreachable) {
-            QSet<int> invalid;
-            QMutex invalidMutex;
-            std::atomic<bool> unreachable = false;
-            QThreadPool pool;
-            pool.setMaxThreadCount(kValidityCheckThreads);
-            for (const auto &ent : profiles) {
-                pool.start([&, ent] {
-                    if (unreachable.load()) return;
-                    const auto validity = Configs::CheckProfileValidity(ent);
-                    if (validity == Configs::ProfileValidity::Indeterminate) {
-                        unreachable.store(true);
-                        return;
-                    }
-                    if (validity != Configs::ProfileValidity::Invalid) return;
-                    QMutexLocker locker(&invalidMutex);
-                    invalid.insert(ent->id);
-                });
-            }
-            pool.waitForDone();
-            coreUnreachable = unreachable.load();
-            return invalid;
-        }
-
         // Each profile is listed under the first enabled action that claims it.
         DeleteOutcome removeFlagged(const QList<int> &ids, const Configs::SubscriptionOptions &options, QString &report) {
             if (!options.remove_duplicates && !options.remove_insecure && !options.remove_invalid) return {true, {}, {}};
@@ -609,18 +690,16 @@ namespace Subscription {
                         [](const std::shared_ptr<Configs::Profile> &ent) { return ent->outbound->EffectiveSecurity().isInsecure(); });
             }
             if (options.remove_invalid) {
-                QList<std::shared_ptr<Configs::Profile>> unchecked;
+                QList<int> unchecked;
                 for (const auto &ent : profiles) {
-                    if (!flagged.contains(ent->id)) unchecked << ent;
+                    if (!flagged.contains(ent->id)) unchecked << ent->id;
                 }
-                bool coreUnreachable = false;
-                const auto invalid = invalidProfiles(unchecked, coreUnreachable);
-                // Every check fails while the core is down: deleting on that verdict would empty the group.
-                if (coreUnreachable) {
+                const auto checks = Configs::CheckProfiles(unchecked, true);
+                if (!checks.unanswered.isEmpty()) {
                     MW_show_log(QObject::tr("Skipped removing invalid profiles: the core is unreachable."));
                 } else {
                     collect(QObject::tr("Removed %1 invalid profiles:"),
-                            [&invalid](const std::shared_ptr<Configs::Profile> &ent) { return invalid.contains(ent->id); });
+                            [&checks](const std::shared_ptr<Configs::Profile> &ent) { return checks.invalid.contains(ent->id); });
                 }
             }
 
@@ -628,69 +707,43 @@ namespace Subscription {
             const auto outcome = deleteProfiles(doomed);
             if (!outcome.ok) {
                 reportDeleteFailure();
+                return outcome;
             }
             report += sections;
-            if (!outcome.kept.isEmpty()) report += "\n" + QObject::tr("The running profile was kept.");
+            report += keptNotice(outcome.kept);
             report += hopNotice(outcome.clearedHops);
             return outcome;
         }
 
-        // Serialize the final check and deletion with edits, moves and result application.
-        // Keep the subscription queue ordered, but cancel a task the UI never picks up
-        // during shutdown. Once started, its actual outcome is needed for the report.
-        std::optional<DeleteOutcome> deleteUrlFailures(const std::shared_ptr<Configs::Group> &group,
-                                                       const std::shared_ptr<UrlTestResults> &results, QList<int> ids) {
-            if (ids.isEmpty()) return std::nullopt;
-            using Task = std::packaged_task<std::optional<DeleteOutcome>()>;
-            const auto task = std::make_shared<Task>([group, results, ids = std::move(ids)]() mutable -> std::optional<DeleteOutcome> {
-                results->claim(ids);
-                if (ids.isEmpty() || group->archive || !group->sub_options.url_test || !group->sub_options.remove_unavailable)
-                    return std::nullopt;
-                return deleteProfiles(std::move(ids));
-            });
-            auto outcome = task->get_future();
-            const auto pending = std::make_shared<std::atomic_bool>(true);
-            runOnUiThread([task, pending] {
-                if (pending->exchange(false)) (*task)();
-            });
-            if (outcome.wait_for(std::chrono::seconds(15)) == std::future_status::timeout && pending->exchange(false))
-                return std::nullopt;
-            return outcome.get();
-        }
-
-        QList<int> removeUnavailableAndSort(const std::shared_ptr<Configs::Group> &group, const Configs::SubscriptionOptions &options,
-                                            const std::shared_ptr<UrlTestResults> &results, QString &report) {
-            QList<int> deleted;
-            if (options.remove_unavailable && results && results->failed && results->claim) {
+        DeleteOutcome removeUnavailableAndSort(const std::shared_ptr<Configs::Group> &group, const Configs::SubscriptionOptions &options,
+                                               const Configs::PathKeys &failed, QString &report) {
+            DeleteOutcome outcome;
+            if (options.remove_unavailable) {
+                QHash<int, QByteArray> otherHops;
                 QList<int> doomed;
-                QHash<int, QString> names;
+                QStringList names;
                 forEachProfile(withoutSelectors(group->Profiles()), [&](const std::shared_ptr<Configs::Profile> &ent) {
-                    if (!results->failed(ent->id)) return;
+                    // Only what this test found, and only with the settings it tested.
+                    if (!ent->IsUnavailable() || Configs::PathKey(ent, &otherHops) != failed.value(ent->id)) return;
                     doomed << ent->id;
-                    names.insert(ent->id, ent->outbound->DisplayTypeAndName());
+                    names << ent->outbound->DisplayTypeAndName();
                 });
-                // A change during the scan only disqualifies the affected profiles.
-                doomed.removeIf([&](int id) { return !results->failed(id); });
-                if (const auto outcome = deleteUrlFailures(group, results, std::move(doomed))) {
-                    if (!outcome->ok) {
+                if (!doomed.isEmpty()) {
+                    outcome = deleteProfiles(doomed, {}, group->id);
+                    if (!outcome.ok) {
                         reportDeleteFailure();
-                    } else {
-                        deleted = outcome->deleted;
-                        QStringList removed;
-                        for (int id : outcome->deleted) removed << names.value(id);
-                        if (!removed.isEmpty()) {
-                            report += "\n" + QObject::tr("Removed %1 unavailable profiles:").arg(removed.size()) + "\n" + notice(removed, "[-]", "removed");
-                        }
-                        if (!outcome->kept.isEmpty()) report += "\n" + QObject::tr("The running profile was kept.");
-                        report += hopNotice(outcome->clearedHops);
+                        return {};
                     }
+                    report += "\n" + QObject::tr("Removed %1 unavailable profiles:").arg(names.size()) + "\n" + notice(names, "[-]", "removed");
+                    report += keptNotice(outcome.kept);
+                    report += hopNotice(outcome.clearedHops);
                 }
             }
             if (options.sort_by_latency) {
                 group->SortProfiles({GroupSortMethod::ByLatency, false});
                 Configs::dataManager->groupsRepo->Save(group);
             }
-            return deleted;
+            return outcome;
         }
 
         struct CountryOutcome {
@@ -732,17 +785,18 @@ namespace Subscription {
             if (decide && accepted == 0) {
                 report += "\n" + QObject::tr("The country rules accept none of the %1 tested profiles, so none were removed.").arg(refused.size());
             } else if (decide) {
-                const auto deleted = deleteProfiles(refused);
+                const auto deleted = deleteProfiles(refused, {}, group->id);
                 if (!deleted.ok) {
                     reportDeleteFailure();
                     outcome.ok = false;
+                    return outcome;
                 }
                 outcome.deleted = deleted.deleted;
                 outcome.kept = deleted.kept;
                 outcome.stopped = deleted.stopped;
                 for (const auto &[key, country] : refusedVerdicts) verdicts.insert(key, country);
                 report += "\n" + QObject::tr("Removed %1 profiles outside the country rules:").arg(refusedNames.size()) + "\n" + notice(refusedNames, "[-]", "removed");
-                if (!deleted.kept.isEmpty()) report += "\n" + QObject::tr("The running profile was kept.");
+                report += keptNotice(deleted.kept);
                 report += hopNotice(deleted.clearedHops);
             }
             Configs::dataManager->groupsRepo->SetCountryVerdicts(group->id, verdicts);
@@ -810,20 +864,15 @@ namespace Subscription {
         countryTester = std::move(tester);
     }
 
-    void GroupUpdater::RefreshGroup(int gid, const Finish &finish, bool showDiff) {
-        RefreshGroup(gid, finish, showDiff ? Surface::Diff : Surface::Log);
-    }
-
-    void GroupUpdater::RefreshGroup(int gid, const Finish &finish, Surface surface) {
+    void GroupUpdater::RefreshGroup(int gid, Surface surface) {
         QMutexLocker locker(&mutex);
         if (pending.contains(gid)) {
             locker.unlock();
             MW_show_log(QObject::tr("Subscription update already queued: %1").arg(groupLabel(gid)));
-            if (finish != nullptr) finish();
             return;
         }
         pending.insert(gid);
-        enqueueLocked(refreshJob(gid, false, surface, finish));
+        enqueueLocked(refreshJob(gid, false, surface));
     }
 
     void GroupUpdater::RefreshWithOutcome(int gid, Surface surface, const OutcomeFinish &done) {
@@ -836,7 +885,7 @@ namespace Subscription {
         if (done != nullptr) waiters[gid].append(done);
         if (pending.contains(gid)) return;
         pending.insert(gid);
-        enqueueLocked(refreshJob(gid, false, surface, nullptr));
+        enqueueLocked(refreshJob(gid, false, surface));
     }
 
     bool GroupUpdater::IsBusy(int gid) {
@@ -862,7 +911,7 @@ namespace Subscription {
             if (pending.contains(gid)) continue;
             pending.insert(gid);
             ++pendingBatch;
-            enqueueLocked(refreshJob(gid, true, Surface::Log, nullptr));
+            enqueueLocked(refreshJob(gid, true, Surface::Log));
         }
     }
 
@@ -880,7 +929,7 @@ namespace Subscription {
             const auto plan = ResolveAutoUpdate(*group);
             if (plan.interval <= 0 || autoUpdateDue(*group, plan.interval) > now) continue;
             autoAttempts[gid] = now;
-            RefreshGroup(gid, nullptr, false);
+            RefreshGroup(gid, Surface::Log);
         }
     }
 
@@ -891,7 +940,7 @@ namespace Subscription {
             if (group == nullptr || group->url.isEmpty() || group->archive || !group->sub_options.update_on_start) continue;
             // The interval schedule must not fetch it again right away.
             autoAttempts[gid] = now;
-            RefreshGroup(gid, nullptr, false);
+            RefreshGroup(gid, Surface::Log);
         }
     }
 
@@ -908,51 +957,73 @@ namespace Subscription {
         return next;
     }
 
-    void GroupUpdater::SubscribeUrl(const QString &url, const Finish &finish, const QString &name) {
-        const auto content = url.trimmed();
-        enqueue({-1, false, [=, this] {
-            auto group = Configs::GroupsRepo::NewGroup();
-            group->name = name.trimmed().isEmpty() ? QUrl(content).host() : name.trimmed();
-            group->url = content;
-            // Stored before the download: a failed one is fixed through the group's own TLS, HTTP and User Agent settings.
-            Configs::dataManager->groupsRepo->AddGroup(group);
-            Engine::EngineEvents::SubscriptionNewGroup(group->id);
-            refresh(group->id, Surface::Report);
-            emit asyncUpdateCallback(group->id);
-        }, finish});
+    void GroupUpdater::SubscribeUrl(const QString &url, const QString &name, bool autoUpdate) {
+        auto group = Configs::GroupsRepo::NewGroup();
+        group->url = url.trimmed();
+        group->name = name.trimmed().isEmpty() ? QUrl(group->url).host() : name.trimmed();
+        group->skip_auto_update = !autoUpdate;
+        // Stored before the download: a failed one is fixed through the group's own TLS, HTTP and User Agent settings.
+        if (!Configs::dataManager->groupsRepo->AddGroup(group)) {
+            ImportReport report;
+            report.addFatal(QObject::tr("The changes could not be saved."));
+            ShowImportReport(reportTitle(Surface::Report, group->name), report);
+            return;
+        }
+        Engine::EngineEvents::GroupsChanged();
+        Engine::EngineEvents::SubscriptionNewGroup(group->id);
+        RefreshGroup(group->id, Surface::Report);
     }
 
-    void GroupUpdater::ImportUrl(const QString &url, const Finish &finish) {
-        const auto content = url.trimmed();
+    void GroupUpdater::enqueueImport(int gid, const OutcomeFinish &done, const std::function<UpdateOutcome()> &import) {
+        const auto outcome = groupUpdaterUnfinished(gid, QStringLiteral("The import failed unexpectedly."));
         enqueue({-1, false, [=, this] {
+            const auto groupGone = [gid] { return Configs::dataManager->groupsRepo->GetGroup(gid) == nullptr; };
+            if (!groupGone()) *outcome = import();
+            auto &report = outcome->report;
+            if (groupGone()) {
+                *outcome = groupUpdaterMissingGroup(gid);
+                report.addFatal(QObject::tr("This group no longer exists."));
+            }
+            if (report.hasProblems()) logImportReport(report);
+            if (done == nullptr && report.hasProblems()) {
+                offerLinkedSubscriptions(report);
+                ShowImportReport(QCoreApplication::translate("Validation", "Import"), report);
+            } else if (done == nullptr) {
+                MW_show_log(MainWindowTr::tr("Imported %1 profile(s)").arg(report.imported()));
+            }
+            if (outcome->ok()) Engine::EngineEvents::SubscriptionFinished();
+            emit asyncUpdateCallback(gid);
+        }, groupUpdaterDeliver(outcome, done)});
+    }
+
+    void GroupUpdater::ImportUrl(int gid, const QString &url, const OutcomeFinish &done) {
+        const auto content = url.trimmed();
+        enqueueImport(gid, done, [=, this] {
             QByteArray body;
             Configs::SubUserInfo subInfo;
             QString error;
             FetchAnswer answer;
             const auto identity = ResolveIdentity(nullptr);
             const bool fetched = fetch(content, QUrl(content).host(), identity, body, subInfo, &error, &answer);
-            if (fetched && !answer.hwid.refused()) {
+            const bool refused = answer.hwid.refused();
+            if (fetched && !refused) {
                 const auto emptyReason = groupUpdaterWebPageReason(body);
-                importDocuments(-1, {std::move(body)}, emptyReason);
-            } else {
-                ImportReport report;
-                report.addFatal(answer.hwid.refused() ? hwidImportRefusal(identity.sendHwid, answer.hwid) : fetchFailure(error));
-                logImportReport(report);
-                ShowImportReport(QCoreApplication::translate("Validation", "Import"), report);
+                return importDocuments(gid, {std::move(body)}, true, emptyReason);
             }
-            emit asyncUpdateCallback(-1);
-        }, finish});
+            auto outcome = groupUpdaterFailure(gid, UpdateOutcome::Failure::Fetch,
+                                               refused ? QStringLiteral("The server refused to serve this device (HWID); nothing was imported.")
+                                                       : groupUpdaterFetchError(error));
+            outcome.report.addFatal(refused ? hwidImportRefusal(identity.sendHwid, answer.hwid) : fetchFailure(error));
+            return outcome;
+        });
     }
 
-    void GroupUpdater::ImportText(const QString &text, int gid, const Finish &finish) {
+    void GroupUpdater::ImportText(int gid, const QString &text, const OutcomeFinish &done) {
         QByteArray body = text.toUtf8();
-        enqueue({-1, false, [=, this]() mutable {
-            importDocuments(gid, {std::move(body)});
-            emit asyncUpdateCallback(gid);
-        }, finish});
+        enqueueImport(gid, done, [=, this]() mutable { return importDocuments(gid, {std::move(body)}, false); });
     }
 
-    void GroupUpdater::ImportFiles(const QList<ImportFile> &files, const Finish &finish) {
+    void GroupUpdater::ImportFiles(int gid, const QList<ImportFile> &files) {
         if (files.isEmpty()) return;
         QList<QByteArray> documents;
         QStringList names;
@@ -960,54 +1031,10 @@ namespace Subscription {
             documents << file.text.trimmed().toUtf8();
             names << file.name.trimmed();
         }
-        enqueue({-1, false, [=, this]() mutable {
-            importDocuments(-1, std::move(documents), {}, false, names);
-            emit asyncUpdateCallback(-1);
-        }, finish});
+        enqueueImport(gid, nullptr, [=, this]() mutable { return importDocuments(gid, std::move(documents), false, {}, names); });
     }
 
-    void GroupUpdater::ImportTextTo(int gid, const QString &text, const OutcomeFinish &done) {
-        QByteArray body = text.toUtf8();
-        const auto outcome = groupUpdaterUnfinished(gid, QStringLiteral("The import failed unexpectedly."));
-        enqueue({-1, false, [=, this]() mutable {
-            *outcome = Configs::dataManager->groupsRepo->GetGroup(gid) == nullptr
-                ? groupUpdaterMissingGroup(gid)
-                : importDocuments(gid, {std::move(body)}, {}, true);
-            emit asyncUpdateCallback(gid);
-        }, groupUpdaterDeliver(outcome, done)});
-    }
-
-    void GroupUpdater::ImportUrlTo(int gid, const QString &url, const OutcomeFinish &done) {
-        const auto content = url.trimmed();
-        const auto outcome = groupUpdaterUnfinished(gid, QStringLiteral("The import failed unexpectedly."));
-        enqueue({-1, false, [=, this] {
-            if (Configs::dataManager->groupsRepo->GetGroup(gid) == nullptr) {
-                *outcome = groupUpdaterMissingGroup(gid);
-                return;
-            }
-            QByteArray body;
-            Configs::SubUserInfo subInfo;
-            QString error;
-            FetchAnswer answer;
-            const auto identity = ResolveIdentity(nullptr);
-            const bool fetched = fetch(content, QUrl(content).host(), identity, body, subInfo, &error, &answer);
-            if (answer.hwid.refused()) {
-                const auto reason = hwidImportRefusal(identity.sendHwid, answer.hwid);
-                MW_show_log(reason);
-                *outcome = groupUpdaterFailure(gid, UpdateOutcome::Failure::Fetch, QStringLiteral("The server refused to serve this device (HWID); nothing was imported."));
-                outcome->report.addFatal(reason);
-            } else if (fetched) {
-                const auto emptyReason = groupUpdaterWebPageReason(body);
-                *outcome = importDocuments(gid, {std::move(body)}, emptyReason, true);
-            } else {
-                *outcome = groupUpdaterFailure(gid, UpdateOutcome::Failure::Fetch, groupUpdaterFetchError(error));
-                outcome->report.addFatal(fetchFailure(error));
-            }
-            emit asyncUpdateCallback(gid);
-        }, groupUpdaterDeliver(outcome, done)});
-    }
-
-    void GroupUpdater::CloneProfiles(const QList<int> &ids, const Finish &finish) {
+    void GroupUpdater::CloneProfiles(int gid, const QList<int> &ids) {
         // A direct copy, not a link round trip: links refuse the types whose state only means something here.
         struct CloneSource {
             QString type;
@@ -1021,10 +1048,8 @@ namespace Subscription {
             if (ent == nullptr || ent->outbound == nullptr) continue;
             sources.append({ent->type, ent->name, ent->outbound->ExportToJson(), ent->endpoint, ent->outbound->DisplayTypeAndName()});
         }
-        enqueue({-1, false, [=, this] {
-            auto &settings = Configs::dataManager->settingsRepo;
-            settings->imported_count = 0;
-            ImportSink sink(-1, nullptr);
+        enqueueImport(gid, nullptr, [=] {
+            ImportSink sink(gid, nullptr);
             for (const auto &source : sources) {
                 auto clone = Configs::ProfilesRepo::NewProfile(source.type);
                 if (clone->outbound == nullptr || clone->outbound->invalid || !clone->outbound->ParseFromJson(source.outbound)) {
@@ -1036,19 +1061,19 @@ namespace Subscription {
                 sink.add(std::move(clone));
             }
             sink.finish();
-            const int count = sink.stored();
-            settings->imported_count = count;
-            Engine::EngineEvents::SubscriptionFinished(count, false);
-            emit asyncUpdateCallback(-1);
-        }, finish});
+            UpdateOutcome outcome;
+            outcome.report.setImported(sink.stored());
+            if (sink.lost() > 0) outcome.report.addFatal(groupUpdaterLostText(sink.lost()));
+            return outcome;
+        });
     }
 
-    GroupUpdater::Job GroupUpdater::refreshJob(int gid, bool batch, Surface surface, const Finish &finish) {
+    GroupUpdater::Job GroupUpdater::refreshJob(int gid, bool batch, Surface surface) {
         const auto outcome = groupUpdaterUnfinished(gid, QStringLiteral("The update failed unexpectedly."));
         return {gid, batch, [=, this] {
             *outcome = refresh(gid, surface);
             emit asyncUpdateCallback(gid);
-        }, finish, outcome};
+        }, nullptr, outcome};
     }
 
     void GroupUpdater::enqueue(Job job) {
@@ -1084,7 +1109,7 @@ namespace Subscription {
                 }
             };
             guarded(job.run);
-            // The UI clears its "updating" state in finish, so it must run even after a throw.
+            // A request of the API waits for finish, so it must run even after a throw.
             if (job.finish != nullptr) guarded(job.finish);
             QList<OutcomeFinish> waiting;
             {
@@ -1167,8 +1192,8 @@ namespace Subscription {
             subInfo.valid = true;
         }
 
-        const QByteArray head = metadataHead(body);
-        scan::forEachLine(scan::view(head), [&](std::string_view rawLine) -> bool {
+        const auto details = panelDetailsText(body);
+        scan::forEachLine(scan::view(details), [&](std::string_view rawLine) -> bool {
             auto line = scan::trim(rawLine);
             if (line.empty()) return true;
             if (!line.starts_with('#') && !line.starts_with("//")) return false;
@@ -1223,46 +1248,33 @@ namespace Subscription {
         return true;
     }
 
-    UpdateOutcome GroupUpdater::importDocuments(int gid, QList<QByteArray> documents, const QString &emptyReason, bool quiet,
-                                                const QStringList &fileNames) {
-        auto &settings = Configs::dataManager->settingsRepo;
-        settings->imported_count = 0;
+    UpdateOutcome GroupUpdater::importDocuments(int gid, QList<QByteArray> documents, bool downloaded, const QString &emptyReason, const QStringList &fileNames) {
         ImportSink sink(gid, nullptr);
         ImportReport report;
+        auto parseSink = sinkFor(sink, report);
+        parseSink.offerAddresses = !downloaded;
 
         MW_show_log(">>>>>>>> " + QObject::tr("Processing subscription data..."));
         for (qsizetype i = 0; i < documents.size(); ++i) {
-            ParseDocument(std::move(documents[i]), sinkFor(sink, report), fileNames.value(i));
+            ParseDocument(std::move(documents[i]), parseSink, fileNames.value(i));
         }
         sink.finish();
         MW_show_log(">>>>>>>> " + QObject::tr("Process complete, applying..."));
 
         const int count = sink.stored();
+        const int lost = sink.lost();
         report.setImported(count);
-        if (const auto lost = static_cast<int>(sink.entries.size()) - count; lost > 0) {
-            report.addFatal(QCoreApplication::translate("Validation", "%n profile(s) could not be saved to the database.", nullptr, lost));
-        }
+        if (lost > 0) report.addFatal(groupUpdaterLostText(lost));
         if (count == 0) {
             if (!emptyReason.isEmpty()) report.addFatal(emptyReason);
             else if (!report.hasProblems()) report.addFatal(QCoreApplication::translate("Validation", "No profiles were found."));
         }
-        settings->imported_count = count;
-        // The logged summary already carries the count, so the handler's own count line is skipped.
-        if (report.hasProblems()) logImportReport(report);
-        if (quiet) {
-            Engine::EngineEvents::SubscriptionFinished(count, true);
-        } else if (report.hasProblems()) {
-            offerLinkedSubscriptions(report);
-            ShowImportReport(QCoreApplication::translate("Validation", "Import"), report);
-            Engine::EngineEvents::SubscriptionFinished(-1, true);
-        } else {
-            Engine::EngineEvents::SubscriptionFinished(count, false);
-        }
 
         UpdateOutcome outcome;
         outcome.gid = gid;
-        if (gid >= 0 && Configs::dataManager->groupsRepo->GetGroup(gid) == nullptr) {
-            outcome = groupUpdaterMissingGroup(gid);
+        if (count == 0 && lost > 0) {
+            outcome.failure = UpdateOutcome::Failure::Database;
+            outcome.error = QStringLiteral("The profiles could not be saved to the database.");
         } else if (count == 0) {
             outcome.failure = UpdateOutcome::Failure::Empty;
             outcome.error = !emptyReason.isEmpty() ? emptyReason : report.fatalReasons().value(0, QStringLiteral("No profiles were found."));
@@ -1274,7 +1286,6 @@ namespace Subscription {
     }
 
     UpdateOutcome GroupUpdater::refresh(int gid, Surface surface) {
-        Configs::dataManager->settingsRepo->imported_count = 0;
         auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
         if (group == nullptr) return groupUpdaterMissingGroup(gid);
         if (group->archive) return groupUpdaterFailure(gid, UpdateOutcome::Failure::NoGroup, QStringLiteral("The group is archived."));
@@ -1288,7 +1299,7 @@ namespace Subscription {
         const bool fetched = fetch(url, group->name, identity, body, subInfo, &error, &answer);
         // A new subscription still named after its host takes the server's file name (Remnawave: the user name).
         if (fetched && surface == Surface::Report && !answer.fileName.isEmpty() && group->name == QUrl(url).host()) {
-            group->name = answer.fileName;
+            runOnUiThreadAndWait([&] { group->name = answer.fileName; });
             if (Configs::dataManager->groupsRepo->Save(group)) Engine::EngineEvents::GroupsChanged();
         }
         if (answer.hwid.refused()) return hwidRefusal(group, identity.sendHwid, answer.hwid, subInfo, surface);
@@ -1344,9 +1355,7 @@ namespace Subscription {
             // Panels answer a device or quota limit with an empty list and an announcement saying why.
             if (subInfo.valid) {
                 if (!subInfo.announce.isEmpty()) probeReport.addFatal(QObject::tr("Announcement from %1: %2").arg(group->name, subInfo.announce));
-                group->sub_info = subInfo;
-                group->info.clear();
-                groupsRepo->Save(group);
+                storeSubInfo(group, subInfo);
             }
             probeReport.addFatal(QObject::tr("No profiles found in the subscription: %1 was left unchanged.").arg(group->name));
             logImportReport(probeReport);
@@ -1359,11 +1368,7 @@ namespace Subscription {
         }
         // Likewise when the filters leave nothing: a provider renaming its servers must not empty the group.
         if (probe.kept == 0) {
-            if (subInfo.valid) {
-                group->sub_info = subInfo;
-                group->info.clear();
-                groupsRepo->Save(group);
-            }
+            if (subInfo.valid) storeSubInfo(group, subInfo);
             ImportReport filteredReport;
             filteredReport.addFatal(QObject::tr("The filters of %1 remove all %2 profiles of the subscription, so the group was left unchanged.")
                                         .arg(group->name)
@@ -1376,27 +1381,17 @@ namespace Subscription {
             return;
         }
 
-        group->sub_info = subInfo;
-        group->info.clear();
-        groupsRepo->Save(group);
+        storeSubInfo(group, subInfo);
 
-        // Auto selectors are local state, not servers the remote sent: keep them out of the diff.
+        // Auto selectors stay out of the diff and keep their places in the listing.
+        const auto members = [&group] { return withoutSelectors(group->Profiles()); };
         const auto selectorIds = profilesRepo->GetProfileIdsByType("autoselector");
         const QSet<int> selectors(selectorIds.begin(), selectorIds.end());
         QList<QPair<int, int>> sticky;
-        QSet<int> stickyIDs;
-        for (int i = 0; i < group->profiles.size(); i++) {
-            if (!selectors.contains(group->profiles[i])) continue;
-            sticky << qMakePair(i, group->profiles[i]);
-            stickyIDs.insert(group->profiles[i]);
+        const auto listed = group->Profiles();
+        for (int i = 0; i < listed.size(); i++) {
+            if (selectors.contains(listed[i])) sticky << qMakePair(i, listed[i]);
         }
-        const auto members = [&] {
-            QList<int> ids;
-            for (int id : group->profiles) {
-                if (!stickyIDs.contains(id)) ids << id;
-            }
-            return ids;
-        };
 
         // Ids a running auto selector can no longer trust: deleted, or same id with new settings.
         QList<int> disturbed;
@@ -1406,20 +1401,24 @@ namespace Subscription {
         std::shared_ptr<Configs::Profile> stoppedRunning;
         int updatedRunning = -1;
         QList<Configs::HopReference> clearedHops;
+        // A stall depends on the user's network, so it costs no server. The filters win over keep_working.
+        const auto staysAnyway = [&](const std::shared_ptr<Configs::Profile> &ent) {
+            return options.keep_working && (ent->IsWorking() || ent->latency == Configs::kLatencyStalled)
+                   && filter.judge(*ent, ent->test_country) == ImportFilter::Verdict::Keep;
+        };
         if (settings->sub_clear) {
             MW_show_log(QObject::tr("Clearing profiles..."));
             auto doomed = members();
             if (options.keep_working) {
                 QSet<int> working;
                 forEachProfile(doomed, [&](const std::shared_ptr<Configs::Profile> &ent) {
-                    // The filters win over keep_working.
-                    if (ent->IsWorking() && filter.judge(*ent, ent->test_country) == ImportFilter::Verdict::Keep) working.insert(ent->id);
+                    if (staysAnyway(ent)) working.insert(ent->id);
                 });
                 doomed.removeIf([&working](int id) { return working.contains(id); });
             }
             const auto outcome = deleteProfiles(doomed);
             if (!outcome.ok) {
-                PostNotice({NoticeLevel::Error, "Internal Error", "DB Error when deleting profiles, Please try again."});
+                reportDeleteFailure();
                 result.failure = UpdateOutcome::Failure::Database;
                 result.error = QStringLiteral("The old profiles could not be deleted from the database.");
                 return;
@@ -1437,9 +1436,7 @@ namespace Subscription {
         if (!cleared) {
             forEachProfile(members(), [&](const std::shared_ptr<Configs::Profile> &ent) {
                 old.append({ent->id, {contentKeyOf(*ent), identityKeyOf(*ent)}, ent->outbound->DisplayTypeAndName(), ent->outbound->name});
-                if (options.keep_working && ent->IsWorking() && filter.judge(*ent, ent->test_country) == ImportFilter::Verdict::Keep) {
-                    working.insert(ent->id);
-                }
+                if (staysAnyway(ent)) working.insert(ent->id);
             });
         }
         ContentIndex index(old);
@@ -1466,6 +1463,26 @@ namespace Subscription {
         MW_show_log(">>>>>>>> " + QObject::tr("Processing subscription data..."));
         ParseDocument(std::move(body), parseSink);
         sink.flush();
+
+        // Ends an update the database refused, before the order or an old profile changes.
+        const auto giveUp = [&](int unsaved) {
+            auto arrivals = sink.addedIds();
+            // Beside the old profiles the arrivals would show every server twice. In a new or cleared group they are all there is.
+            if (result.removed == 0 && !old.isEmpty() && deleteProfiles(arrivals, {arrivals.cbegin(), arrivals.cend()}).ok) arrivals.clear();
+            report.setImported(result.added = static_cast<int>(arrivals.size()));
+            report.addFatal(groupUpdaterLostText(unsaved));
+            logImportReport(report);
+            if (surface != Surface::Log) ShowImportReport(reportTitle(surface, group->name), report);
+            if (stoppedRunning != nullptr) reconnectSuccessor(members(), stoppedRunning);
+            else if (updatedRunning >= 0) reconnectUpdated(updatedRunning);
+            Engine::EngineEvents::SubscriptionGroupChanged(gid, disturbed);
+            Engine::EngineEvents::SubscriptionFinished();
+            result.failure = UpdateOutcome::Failure::Database;
+            result.error = QStringLiteral("The subscription's profiles could not be saved to the database.");
+            result.report = std::move(report);
+        };
+        if (sink.lost() > 0) return giveUp(sink.lost());
+
         // Verdicts for content the subscription no longer sends would only grow the table.
         if (countryRules) verdicts.removeIf([&arrived](const QHash<QByteArray, QString>::iterator it) { return !arrived.contains(it.key()); });
         MW_show_log(">>>>>>>> " + QObject::tr("Process complete, applying..."));
@@ -1483,41 +1500,34 @@ namespace Subscription {
             const auto plan = Reconcile(old, sink.entries, index);
             result.added = static_cast<int>(plan.added.size());
             result.updated = static_cast<int>(plan.updates.size());
+            QSet<int> carriers;
+            QList<Takeover> takeovers;
             for (const auto &[oldId, newId, byName] : plan.updates) {
-                auto oldEnt = profilesRepo->GetProfile(oldId);
-                const auto newEnt = profilesRepo->GetProfile(newId);
-                if (oldEnt != nullptr && newEnt != nullptr) {
-                    {
-                        QMutexLocker lock(&memberReplacementMutex);
-                        oldEnt->outbound = newEnt->outbound;
-                        // Still stamped with the temporary row's id; VPN credential overrides are keyed by it.
-                        oldEnt->outbound->profile_id = oldId;
-                        oldEnt->name = oldEnt->outbound->name;
-                    }
-                    // Possibly another server: tested like the arrival, not by the old results.
-                    if (byName) {
-                        oldEnt->type = newEnt->type;
-                        oldEnt->ClearTestResults();
-                        oldEnt->test_country = newEnt->test_country;
-                        if (oldId == Engine::Lifecycle::ResumeTargetId()) updatedRunning = oldId;
-                    }
-                    profilesRepo->Save(oldEnt);
-                }
-                disturbed << oldId;
+                carriers.insert(newId);
+                const auto live = profilesRepo->GetProfile(oldId);
+                const auto arrival = profilesRepo->GetProfile(newId);
+                if (live != nullptr && arrival != nullptr) takeovers.append({live, arrival, byName, {}});
             }
+            const auto stored = storeTakeovers(takeovers);
+            const auto held = Engine::Lifecycle::HeldProfileIds();
+            bool usedByRunning = false;
+            for (qsizetype i = 0; i < stored; ++i) {
+                const int id = takeovers[i].live->id;
+                disturbed << id;
+                if (!takeovers[i].byName) continue;
+                if (held.contains(id)) updatedRunning = id;
+                else if (Configs::RunningUsesProfile(id)) usedByRunning = true;
+            }
+            if (usedByRunning && !runningSelectorRebuilds(gid, disturbed)) Engine::EngineEvents::ProfileRestartNeeded();
+            if (stored < takeovers.size()) return giveUp(static_cast<int>(takeovers.size() - stored));
 
             QList<int> stale;
             QList<int> keptWorking;
             for (int id : plan.stale) (working.contains(id) ? keptWorking : stale) << id;
 
-            const auto previousOrder = group->profiles;
-            group->profiles = plan.order;
-            for (const auto &[position, id] : sticky) {
-                group->profiles.insert(std::min<qsizetype>(position, group->profiles.size()), id);
-            }
-            groupsRepo->Save(group);
-
-            const auto outcome = deleteProfiles(stale);
+            const auto previousOrder = group->Profiles();
+            // Before the new order: rows and listing shrink together, so a refused delete leaves no unlisted row behind.
+            const auto outcome = deleteProfiles(stale, carriers);
             if (!outcome.ok) {
                 reportDeleteFailure();
                 deleteFailed = true;
@@ -1533,14 +1543,17 @@ namespace Subscription {
             for (int id : outcome.kept) keptIds << id;
             for (int id : keptWorking) keptIds << id;
 
-            // Nothing rebuilds group->profiles from the rows: a survivor left out here is orphaned.
+            auto order = plan.order;
+            for (const auto &[position, id] : sticky) order.insert(std::min<qsizetype>(position, order.size()), id);
             const auto restore = [&](int id) {
-                if (group->HasProfile(id)) return false;
+                if (order.contains(id)) return false;
                 const auto position = previousOrder.indexOf(id);
-                group->profiles.insert(position < 0 ? group->profiles.size()
-                                                    : std::min<qsizetype>(position, group->profiles.size()), id);
+                order.insert(position < 0 ? order.size() : std::min<qsizetype>(position, order.size()), id);
                 return true;
             };
+            if (!outcome.ok) {
+                for (int id : stale) restore(id);
+            }
             QString notice_kept;
             for (int id : outcome.kept) {
                 if (!restore(id)) continue;
@@ -1554,13 +1567,14 @@ namespace Subscription {
                 if (const auto ent = profilesRepo->GetProfile(id); ent != nullptr) workingNames << ent->outbound->DisplayTypeAndName();
             }
             // The subscription's order becomes the arrangement, otherwise a saved one would hold every arrival back at the end.
-            // Pins stay the user's: deleted ones drop out, the rest keep their place above it.
-            group->custom_order = group->profiles;
-            group->NormalizePins();
-            if (!outcome.kept.isEmpty() || !keptWorking.isEmpty()) groupsRepo->Save(group);
+            // Pins stay the user's: deleted ones dropped out with their rows, the rest keep their place above it.
+            group->SetArrangement(order);
+            groupsRepo->Save(group);
 
             auto deletedNames = plan.deleted;
-            if (!keptWorking.isEmpty()) {
+            if (!outcome.ok) {
+                deletedNames.clear();
+            } else if (!keptWorking.isEmpty()) {
                 const QSet<int> doomed(stale.begin(), stale.end());
                 deletedNames.clear();
                 for (const auto &entry : old) {
@@ -1621,7 +1635,11 @@ namespace Subscription {
         group->Resort();
         // Stamped only once the update went through, so an interrupted one is retried instead of counting as fresh.
         group->sub_last_update = QDateTime::currentSecsSinceEpoch();
-        groupsRepo->Save(group);
+        // Only the database can refuse: no group is deleted while an update of it is queued or running.
+        if (!groupsRepo->Save(group) && result.ok()) {
+            result.failure = UpdateOutcome::Failure::Database;
+            result.error = QStringLiteral("The group could not be saved to the database.");
+        }
 
         MW_show_log("<<<<<<<< " + QObject::tr("Change of %1:").arg(group->name) + "\n" + change_text);
         if (report.hasProblems()) logImportReport(report);
@@ -1642,7 +1660,7 @@ namespace Subscription {
         else if (updatedRunning >= 0) reconnectUpdated(updatedRunning);
         // Auto selectors resolve members from the group at build time, so a refresh can invalidate an untouched one.
         Engine::EngineEvents::SubscriptionGroupChanged(group->id, disturbed);
-        Engine::EngineEvents::SubscriptionFinished(-1, true);
+        Engine::EngineEvents::SubscriptionFinished();
         result.report = std::move(report);
 
         const bool interactive = surface != Surface::Log;
@@ -1664,14 +1682,10 @@ namespace Subscription {
             tester = urlTester;
         }
         if (tester == nullptr) return;
-        const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
-        if (!group || group->archive || !group->sub_options.url_test) return;
-        std::shared_ptr<UrlTestResults> results;
-        if (group->sub_options.remove_unavailable) results = std::make_shared<UrlTestResults>(UrlTestResults{gid, {}, {}});
         // Back through the queue, so the follow-up never races another job over the group.
-        tester(profileIDs, interactive, [=, this] {
-            enqueue({-1, false, [=, this] { afterUrlTest(gid, results); }, nullptr});
-        }, results);
+        tester(profileIDs, interactive, [=, this](const Configs::PathKeys &failed) {
+            enqueue({-1, false, [=, this] { afterUrlTest(gid, failed); }, nullptr});
+        });
     }
 
     void GroupUpdater::afterCountryTest(int gid, bool interactive) {
@@ -1688,22 +1702,22 @@ namespace Subscription {
             if (!report.isEmpty()) MW_show_log("<<<<<<<< " + QObject::tr("After the country test of %1:").arg(group->name) + report);
             if (countries.stopped != nullptr) reconnectSuccessor(withoutSelectors(group->Profiles()), countries.stopped);
             Engine::EngineEvents::SubscriptionGroupChanged(gid, countries.deleted);
-            Engine::EngineEvents::SubscriptionFinished(-1, true);
+            Engine::EngineEvents::SubscriptionFinished();
         }
         if (options.url_test) startUrlTest(gid, withoutSelectors(group->Profiles()), interactive);
     }
 
-    void GroupUpdater::afterUrlTest(int gid, const std::shared_ptr<UrlTestResults> &results) {
+    void GroupUpdater::afterUrlTest(int gid, const Configs::PathKeys &failed) {
         const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
         if (group == nullptr || group->archive) return;
         const auto options = group->sub_options;
         if (!options.url_test || (!options.remove_unavailable && !options.sort_by_latency)) return;
 
         QString report;
-        const auto deleted = removeUnavailableAndSort(group, options, results, report);
+        const auto outcome = removeUnavailableAndSort(group, options, failed, report);
         if (!report.isEmpty()) MW_show_log("<<<<<<<< " + QObject::tr("After the URL test of %1:").arg(group->name) + report);
-
-        Engine::EngineEvents::SubscriptionGroupChanged(gid, deleted);
-        Engine::EngineEvents::SubscriptionFinished(-1, true);
+        if (outcome.stopped != nullptr) reconnectSuccessor(withoutSelectors(group->Profiles()), outcome.stopped);
+        Engine::EngineEvents::SubscriptionGroupChanged(gid, outcome.deleted);
+        Engine::EngineEvents::SubscriptionFinished();
     }
 } // namespace Subscription

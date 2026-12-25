@@ -4,6 +4,10 @@
 
 #include "ui_dialog_traffic_stats.h"
 
+namespace Configs {
+    enum class AppRoute;
+}
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
     class DialogTrafficStats;
@@ -24,7 +28,9 @@ private:
 
     long long selectedWindowSecs() const;
     long long selectedBucketSecs() const;
+    Configs::AppRoute selectedAppRoute() const;
 
     Ui::DialogTrafficStats* ui;
     class QLabel *m_tileDown = nullptr, *m_tileUp = nullptr, *m_tileTotal = nullptr;
+    QComboBox* appRouteCombo = nullptr;
 };

@@ -16,8 +16,8 @@ REPO = "rebeccapanel/RebConnect"
 APPDIR = Path("/opt/RebConnect")
 DESKTOPDIR = Path("/usr/share/applications")
 
-CONFIGDIR = Path.home() / ".config/RebConnect"
-AUTOSTARTDIR = Path.home() / ".config/autostart"
+# "Start with system" writes into the home of the user behind sudo
+AUTOSTARTDIR = Path(os.path.expanduser("~" + os.environ.get("SUDO_USER", ""))) / ".config/autostart"
 
 
 # [Tools and utils]
@@ -284,14 +284,18 @@ Keywords=proxy;vpn;network;privacy;
             install(tmpdir / "Version", APPDIR / "Version", 0o644)
 
             y = message(scr, y, f"Installing binaries to {APPDIR}")
-            for name in ("RebCore", "RebConnect"):
-                install(tmpdir / "RebConnect" / name, APPDIR / name, 0o755)
-            usr_src = tmpdir / "RebConnect/usr"
-            for f in usr_src.rglob("*"):
-                if f.is_file():
-                    rel = f.relative_to(usr_src)
-                    install(f, APPDIR / "usr" / rel, 0o644)
-            install(tmpdir / "RebConnect/RebConnect.png", APPDIR / "RebConnect.png", 0o644)
+            src = tmpdir / "RebConnect"
+            for item in src.iterdir():
+                # This installation is updated by running the script again
+                if item.name == "updater":
+                    continue
+                # Drops what only the previous version shipped
+                remove_path(APPDIR / item.name)
+                for f in (item, *item.rglob("*")):
+                    if f.is_file():
+                        # zipfile does not restore permissions
+                        mode = 0o755 if f.name in ("RebConnect", "RebCore", "rebctl") else 0o644
+                        install(f, APPDIR / f.relative_to(src), mode)
 
             y = message(scr, y, f"Installing .desktop to {DESKTOPDIR}")
             install(tmpdir / "RebConnect.desktop", DESKTOPDIR / "RebConnect.desktop", 0o644)
@@ -322,6 +326,12 @@ Keywords=proxy;vpn;network;privacy;
 
         y = message(scr, y, f"Removing .desktop file from {DESKTOPDIR}")
         remove_path(DESKTOPDIR / "RebConnect.desktop")
+
+        # Another copy of RebConnect may have written it
+        autostart = AUTOSTARTDIR / "RebConnect.desktop"
+        if autostart.is_file() and f"Exec={APPDIR}/RebConnect " in autostart.read_text(errors="replace").replace('"', ""):
+            y = message(scr, y, f"Removing .desktop file from {AUTOSTARTDIR}")
+            remove_path(autostart)
 
         y = message(scr, y, "Uninstallation successfully completed!")
     scr.addstr(y, 0, "└  Press any key to exit")

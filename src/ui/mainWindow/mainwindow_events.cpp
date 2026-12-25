@@ -161,6 +161,7 @@ void MainWindow::dragEnterEvent(QDragEnterEvent *event)
 void MainWindow::dropEvent(QDropEvent* event)
 {
     const auto mimeData = event->mimeData();
+    const int gid = Configs::dataManager->settingsRepo->current_group;
 
     if (mimeData->hasUrls()) {
         QStringList paths;
@@ -168,14 +169,14 @@ void MainWindow::dropEvent(QDropEvent* event)
             if (url.isLocalFile()) paths << url.toLocalFile();
         }
         if (!paths.isEmpty()) {
-            importFromFiles(paths);
+            importFromFiles(paths, gid);
             event->acceptProposedAction();
             return;
         }
     }
 
     if (mimeData->hasText()) {
-        import_or_handle_deeplink(mimeData->text());
+        import_or_handle_deeplink(mimeData->text(), gid);
         event->acceptProposedAction();
         return;
     }
@@ -243,7 +244,6 @@ bool MainWindow::eventFilter(QObject *obj, QEvent *event) {
             ui->toolButton_startstop->setFixedSize(h, h);
         }
     }
-    if (type == QEvent::Resize && obj == ui->tabWidget->tabBar()) refresh_group_list_button();
     if (type == QEvent::ToolTip && obj == ui->tabWidget->tabBar()) {
         auto *bar = ui->tabWidget->tabBar();
         const auto *help = static_cast<QHelpEvent *>(event);

@@ -184,6 +184,34 @@ Outbound: %4</source>
         <source>Click to sort by speed; right-click to choose total/down/up</source>
         <translation>点击表示按速度排序；右击选择“合计(Σ)/下载(↓)/上传(↑)&quot;</translation>
     </message>
+    <message>
+        <source>Closed</source>
+        <translation>已关闭</translation>
+    </message>
+    <message>
+        <source>Recently closed: %1</source>
+        <translation>最近关闭: %1</translation>
+    </message>
+    <message>
+        <source>Closed %1 s ago</source>
+        <translation>%1 秒前关闭</translation>
+    </message>
+    <message>
+        <source>Lifetime: %1</source>
+        <translation>持续时间: %1</translation>
+    </message>
+    <message>
+        <source>Longest lifetime: %1</source>
+        <translation>最长持续时间: %1</translation>
+    </message>
+    <message>
+        <source>Close connection</source>
+        <translation>关闭连接</translation>
+    </message>
+    <message>
+        <source>Close all connections (%1)</source>
+        <translation>关闭所有连接 (%1)</translation>
+    </message>
 </context>
 <context>
     <name>DiagnosticsTab</name>
@@ -216,10 +244,6 @@ Outbound: %4</source>
         <translation>包含 RebConnect 日志</translation>
     </message>
     <message>
-        <source>Saves the RebConnect log of this session as one file, including the core output shown in the Logs tab.</source>
-        <translation>保存本次会话的 RebConnect 日志为一个文件，包括在“日志”选项卡中显示的核心输出。</translation>
-    </message>
-    <message>
         <source>Start</source>
         <translation>启动</translation>
     </message>
@@ -238,6 +262,10 @@ Outbound: %4</source>
     <message>
         <source>Logs</source>
         <translation>日志</translation>
+    </message>
+    <message>
+        <source>Saves the RebConnect log of this session as one file, including the core output shown in the Logs tab.</source>
+        <translation>保存本次会话的 RebConnect 日志为一个文件，包括在“日志”选项卡中显示的核心输出。</translation>
     </message>
     <message>
         <source>Saved %1 (%2)</source>
@@ -275,6 +303,26 @@ Outbound: %4</source>
 <context>
     <name>DialogAbout</name>
     <message>
+        <source>About RebConnect</source>
+        <translation>关于 RebConnect</translation>
+    </message>
+    <message>
+        <source>Version:</source>
+        <translation>版本:</translation>
+    </message>
+    <message>
+        <source>Open-source and cross platform Desktop Proxy management utility developed as a successor to Nekoray.</source>
+        <translation>作为 Nekoray 后继者开发的开源且跨平台的桌面代理管理实用工具。</translation>
+    </message>
+    <message>
+        <source>Support RebConnect</source>
+        <translation>支持 RebConnect</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
         <source>About</source>
         <translation type="unfinished">关于</translation>
     </message>
@@ -293,10 +341,6 @@ Outbound: %4</source>
     <message>
         <source>Copy version info</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unknown</source>
-        <translation>未知</translation>
     </message>
 </context>
 <context>
@@ -579,6 +623,18 @@ Outbound: %4</source>
         <translation>URL 测试超时（毫秒）；多路复用配置档需要更多时间。</translation>
     </message>
     <message>
+        <source>After a passed test, load 32 KB: some networks freeze a connection after about 16 KB.</source>
+        <translation>测试通过后再加载 32 KB：某些网络会在传输约 16 KB 后冻结连接。</translation>
+    </message>
+    <message>
+        <source>Detect stalling servers</source>
+        <translation>检测断流的服务器</translation>
+    </message>
+    <message>
+        <source>Register rebconnect:// links at startup</source>
+        <translation>启动时注册 rebconnect:// 链接</translation>
+    </message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registers the handler now, without waiting for the next start.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;立即注册该处理工具，无需等待下次启动。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -591,8 +647,20 @@ Outbound: %4</source>
         <translation>链接和文件</translation>
     </message>
     <message>
+        <source>Make RebConnect the rebconnect:// link handler at every start.</source>
+        <translation>每次启动时使 RebConnect 作为 rebconnect:// 链接处理程序。</translation>
+    </message>
+    <message>
+        <source>Remove the rebconnect:// handler RebConnect registered.</source>
+        <translation>移除 RebConnect 已注册的 rebconnect:// 处理器。</translation>
+    </message>
+    <message>
         <source>Uninstall</source>
         <translation>卸载</translation>
+    </message>
+    <message>
+        <source>Add RebConnect to Open with for JSON and YAML config files at every start.</source>
+        <translation>每次启动时，添加 RebConnect 到 JSON 和 YAML 配置文件的“打开方式”。</translation>
     </message>
     <message>
         <source>Register config files at startup</source>
@@ -601,6 +669,10 @@ Outbound: %4</source>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registers the associations now, without waiting for the next start.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;立即注册该关联而无需等待下次启动。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Remove the config file associations RebConnect added.</source>
+        <translation>删除 RebConnect 添加的配置文件关联。</translation>
     </message>
     <message>
         <source>Max log lines</source>
@@ -655,24 +727,12 @@ Outbound: %4</source>
         <translation>显示配置档安全性</translation>
     </message>
     <message>
-        <source>Table style</source>
-        <translation>表格样式</translation>
-    </message>
-    <message>
-        <source>Refined marks the running row with a band and aligns numbers right.</source>
-        <translation>精致样式用色带标记正在运行的行，并将数字右对齐。</translation>
-    </message>
-    <message>
-        <source>Classic</source>
-        <translation>经典</translation>
-    </message>
-    <message>
-        <source>Refined</source>
-        <translation>精致</translation>
-    </message>
-    <message>
         <source>Hide main window at startup</source>
         <translation>启动时隐藏主窗口</translation>
+    </message>
+    <message>
+        <source>Start minimized to the tray.</source>
+        <translation>启动时最小化到托盘。</translation>
     </message>
     <message>
         <source>Exit when the window is closed instead of minimizing to the tray.</source>
@@ -779,18 +839,6 @@ Outbound: %4</source>
         <translation>让订阅更新停止正在运行的配置档以删除或更新它。</translation>
     </message>
     <message>
-        <source>Make RebConnect the rebconnect:// link handler at every start.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Register rebconnect:// links at startup</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Remove the rebconnect:// handler RebConnect registered.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Allow stopping the active profile</source>
         <translation>允许停止活动配置档</translation>
     </message>
@@ -858,22 +906,6 @@ Outbound: %4</source>
     <message>
         <source>Send subscription updates and downloads through the proxy.</source>
         <translation>通过代理发送订阅更新和下载。</translation>
-    </message>
-    <message>
-        <source>Send RebConnect&apos;s own requests through the proxy</source>
-        <translation>通过代理发送 RebConnect 自己的请求</translation>
-    </message>
-    <message>
-        <source>Ignore TLS errors in RebConnect&apos;s own requests</source>
-        <translation>在 RebConnect 自身的请求中忽略 TLS 错误</translation>
-    </message>
-    <message>
-        <source>Add RebConnect to Open with for JSON and YAML config files at every start.</source>
-        <translation>每次启动时，添加 RebConnect 到 JSON 和 YAML 配置文件的“打开方式”。</translation>
-    </message>
-    <message>
-        <source>Remove the config file associations RebConnect added.</source>
-        <translation>删除 RebConnect 添加的配置文件关联。</translation>
     </message>
     <message>
         <source>Port of the local DNS server.</source>
@@ -948,10 +980,6 @@ Outbound: %4</source>
         <translation>立即从左边的 URL 下载 geosite.dat</translation>
     </message>
     <message>
-        <source>Block all traffic outside RebConnect while it runs, even with no profile on.</source>
-        <translation>在 RebConnect 运行时阻止所有外部流量，即使没有配置档开启也如此。</translation>
-    </message>
-    <message>
         <source>Create Backup</source>
         <translation>创建备份</translation>
     </message>
@@ -1016,6 +1044,10 @@ Outbound: %4</source>
         <translation>安全</translation>
     </message>
     <message>
+        <source>Block all traffic outside RebConnect while it runs, even with no profile on.</source>
+        <translation>在 RebConnect 运行时阻止所有外部流量，即使没有配置档开启也如此。</translation>
+    </message>
+    <message>
         <source>Kill switch</source>
         <translation>急停开关</translation>
     </message>
@@ -1048,6 +1080,10 @@ Outbound: %4</source>
         <translation>始终以标准用户身份启动</translation>
     </message>
     <message>
+        <source>Could not register the handler for rebconnect:// links.</source>
+        <translation>无法为 rebconnect:// 链接注册处理工具。</translation>
+    </message>
+    <message>
         <source>Could not register the config file associations.</source>
         <translation>无法注册配置文件关联。</translation>
     </message>
@@ -1062,10 +1098,6 @@ Outbound: %4</source>
     <message>
         <source>Diagnostics</source>
         <translation>诊断</translation>
-    </message>
-    <message>
-        <source>RebConnect API</source>
-        <translation>RebConnect API</translation>
     </message>
     <message>
         <source>Not available for this installation</source>
@@ -1094,6 +1126,10 @@ Outbound: %4</source>
     <message>
         <source>Select at least one part to include in the backup.</source>
         <translation>至少选择一个部分以包含在备份中。</translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.thrbackup)</source>
+        <translation>RebConnect 备份 (*.thrbackup)</translation>
     </message>
     <message>
         <source>Backup failed</source>
@@ -1144,6 +1180,10 @@ Outbound: %4</source>
         <translation>未知或格式错误的参数 &quot;%1&quot;。 使用以逗号间隔的 hwid=…, os=…, osVersion=…, model=… 。</translation>
     </message>
     <message>
+        <source>Not a valid RebConnect backup file.</source>
+        <translation>不是有效的 RebConnect 备份文件。</translation>
+    </message>
+    <message>
         <source>Unsupported backup format version: %1.
 This backup may have been created with a newer version of the application.</source>
         <translation>不支持的备份格式版本: %1。
@@ -1170,48 +1210,8 @@ This backup may have been created with a newer version of the application.</sour
         <translation>正在运行订阅更新；待其完成时再试。</translation>
     </message>
     <message>
-        <source>Search settings</source>
-        <translation type="unfinished">搜索设置</translation>
-    </message>
-    <message>
-        <source>Local proxy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Address the local proxy listens on.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The port programs connect to.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Advanced inbound settings as JSON.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Require a user name and password on the local proxy.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Port of the built-in DNS server.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Icon files</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Automatic</source>
         <translation>自动</translation>
-    </message>
-    <message>
-        <source>Could not register the handler for rebconnect:// links.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Choose files</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Speed test timeout</source>
@@ -1238,10 +1238,6 @@ This backup may have been created with a newer version of the application.</sour
         <translation>端口 %1 已被 %2 使用。选择不同的端口。</translation>
     </message>
     <message>
-        <source>Not a valid RebConnect backup file.</source>
-        <translation>不是有效的 RebConnect 备份文件。</translation>
-    </message>
-    <message>
         <source>NTP server</source>
         <translation>NTP 服务器</translation>
     </message>
@@ -1252,14 +1248,6 @@ This backup may have been created with a newer version of the application.</sour
     <message>
         <source>A geo asset download is already running.</source>
         <translation>地理资源下载已在进行中。</translation>
-    </message>
-    <message>
-        <source>RebConnect Backup (*.rcbackup)</source>
-        <translation>RebConnect 备份 (*.rcbackup)</translation>
-    </message>
-    <message>
-        <source>RebConnect Backup (*.rcbackup *.thrbackup)</source>
-        <translation>RebConnect 备份 (*.rcbackup *.thrbackup)</translation>
     </message>
     <message>
         <source>Created by: %1</source>
@@ -1276,22 +1264,17 @@ Select which parts to restore:</source>
         <translation>未知日期</translation>
     </message>
     <message>
+        <source>Each selected part replaces the current data. This cannot be undone.
+RebConnect will restart to complete the restore.</source>
+        <translation>每个选中部分会替换当前的数据。 这个操作无法撤销。 RebConnect 将会重启以完成恢复。</translation>
+    </message>
+    <message>
         <source>Restore</source>
         <translation>恢复</translation>
     </message>
     <message>
         <source>Select at least one part to restore.</source>
         <translation>至少选择一个要恢复的部分。</translation>
-    </message>
-    <message>
-        <source>Backup restored successfully. RebConnect will now restart for the changes to take effect.</source>
-        <translation>备份成功恢复。 RebConnect 现在将要重启以使得更改生效。</translation>
-    </message>
-    <message numerus="yes">
-        <source>Skipped %n routing rule(s) that use conditions this version of RebConnect does not support.</source>
-        <translation>
-            <numerusform>跳过了 %n 条路由规则，这些规则使用了这一版本的 RebConnect 不支持的条件。</numerusform>
-        </translation>
     </message>
     <message>
         <source>Enter your WebDAV server in WebDAV Settings first.</source>
@@ -1465,9 +1448,19 @@ Select which parts to restore:</source>
         <source>Failed to restore database: %1</source>
         <translation>恢复数据库失败: %1</translation>
     </message>
+    <message numerus="yes">
+        <source>Skipped %n routing rule(s) that use conditions this version of RebConnect does not support.</source>
+        <translation>
+            <numerusform>跳过了 %n 条路由规则，这些规则使用了这一版本的 RebConnect 不支持的条件。</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Restore complete</source>
         <translation>恢复完成</translation>
+    </message>
+    <message>
+        <source>Backup restored successfully. RebConnect will now restart for the changes to take effect.</source>
+        <translation>备份成功恢复。 RebConnect 现在将要重启以使得更改生效。</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -1504,6 +1497,10 @@ Select which parts to restore:</source>
     <message>
         <source>General</source>
         <translation>常规</translation>
+    </message>
+    <message>
+        <source>Ignore TLS errors in RebConnect&apos;s own requests</source>
+        <translation>在 RebConnect 自身的请求中忽略 TLS 错误</translation>
     </message>
     <message>
         <source>Latency</source>
@@ -1550,6 +1547,10 @@ Select which parts to restore:</source>
         <translation>当系统代理被关闭时重启代理</translation>
     </message>
     <message>
+        <source>Send RebConnect&apos;s own requests through the proxy</source>
+        <translation>通过代理发送 RebConnect 自己的请求</translation>
+    </message>
+    <message>
         <source>Speed Test</source>
         <translation>速度测试</translation>
     </message>
@@ -1560,6 +1561,10 @@ Select which parts to restore:</source>
     <message>
         <source>Subscriptions</source>
         <translation>订阅</translation>
+    </message>
+    <message>
+        <source>RebConnect API</source>
+        <translation>RebConnect API</translation>
     </message>
     <message>
         <source>Updates and Downloads</source>
@@ -1582,11 +1587,6 @@ Included: %2</source>
 %1
 
 包括: %2</translation>
-    </message>
-    <message>
-        <source>Each selected part replaces the current data. This cannot be undone.
-RebConnect will restart to complete the restore.</source>
-        <translation>每个选中部分会替换当前的数据。 这个操作无法撤销。 RebConnect 将会重启以完成恢复。</translation>
     </message>
     <message>
         <source>Delete this backup from the WebDAV server? This cannot be undone.
@@ -1613,6 +1613,70 @@ RebConnect will restart to complete the restore.</source>
         <translation>匹配这个正则表达式的日志行将会在到达日志前被丢弃。</translation>
     </message>
     <message>
+        <source>Log Files</source>
+        <translation>日志文件</translation>
+    </message>
+    <message>
+        <source>Max total size</source>
+        <translation>总大小上限</translation>
+    </message>
+    <message>
+        <source>The oldest log files are deleted to stay within this size.</source>
+        <translation>删除最旧的日志文件，使总大小不超过此值。</translation>
+    </message>
+    <message>
+        <source>Max file size</source>
+        <translation>单个文件上限</translation>
+    </message>
+    <message>
+        <source>A new log file is started when this size is reached.</source>
+        <translation>达到此大小后开始写入新的日志文件。</translation>
+    </message>
+    <message>
+        <source>Max files</source>
+        <translation>文件数量上限</translation>
+    </message>
+    <message>
+        <source>The oldest log files are deleted to stay within this number.</source>
+        <translation>删除最旧的日志文件，使数量不超过此值。</translation>
+    </message>
+    <message>
+        <source>New file every</source>
+        <translation>新建文件间隔</translation>
+    </message>
+    <message>
+        <source>A new log file is also started each time RebConnect starts.</source>
+        <translation>RebConnect 每次启动时也会新建日志文件。</translation>
+    </message>
+    <message>
+        <source>Only when full</source>
+        <translation>仅在写满时</translation>
+    </message>
+    <message>
+        <source> h</source>
+        <translation> 小时</translation>
+    </message>
+    <message>
+        <source>Delete after</source>
+        <translation>删除早于</translation>
+    </message>
+    <message>
+        <source>Log files, crash logs included, are deleted this long after their last line.</source>
+        <translation>日志文件（包括崩溃日志）在最后一行写入后经过此时间即被删除。</translation>
+    </message>
+    <message>
+        <source> d</source>
+        <translation> 天</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>从不</translation>
+    </message>
+    <message>
+        <source>A log file cannot be larger than the total size.</source>
+        <translation>单个日志文件不能大于总大小。</translation>
+    </message>
+    <message>
         <source>System</source>
         <translation>系统</translation>
     </message>
@@ -1623,6 +1687,58 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>TLS engine</source>
         <translation>TLS 引擎</translation>
+    </message>
+    <message>
+        <source>Some routing profiles used a profile that could not be found on this device. The proxy is used instead, and such endpoints were removed.</source>
+        <translation>部分路由配置档使用的配置档在此设备上找不到。现在改用代理，此类端点已被移除。</translation>
+    </message>
+    <message>
+        <source>Some profiles used an IP list or an OTP entry that could not be found on this device. Choose them again in the profiles&apos; settings.</source>
+        <translation>部分配置档使用的 IP 列表或 OTP 条目在此设备上找不到。请在配置档的设置中重新选择。</translation>
+    </message>
+    <message>
+        <source>Search settings</source>
+        <translation type="unfinished">搜索设置</translation>
+    </message>
+    <message>
+        <source>Local proxy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Address the local proxy listens on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The port programs connect to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Advanced inbound settings as JSON.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Require a user name and password on the local proxy.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Port of the built-in DNS server.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Icon files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.rcbackup)</source>
+        <translation>RebConnect 备份 (*.rcbackup)</translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.rcbackup *.thrbackup)</source>
+        <translation>RebConnect 备份 (*.rcbackup *.thrbackup)</translation>
     </message>
     <message>
         <source>Failed to save settings.</source>
@@ -1759,10 +1875,6 @@ RebConnect will restart to complete the restore.</source>
         <translation>%1 (来自这个订阅)</translation>
     </message>
     <message>
-        <source>Update when the app starts</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>No profile named &quot;%1&quot;. Pick one from the list.</source>
         <translation>没有名为 &quot;%1&quot; 的配置档。从列表中选取一个。</translation>
     </message>
@@ -1773,10 +1885,6 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>None</source>
         <translation>无</translation>
-    </message>
-    <message>
-        <source>Refresh this subscription every time RebConnect is opened, in addition to any update interval.</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>INVALID</source>
@@ -1793,6 +1901,14 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>The band above the profile list with traffic, expiry and provider links.</source>
         <translation>配置档列表上方显示流量、到期时间和提供商链接的横栏。</translation>
+    </message>
+    <message>
+        <source>Update when the app starts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Refresh this subscription every time RebConnect is opened, in addition to any update interval.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2142,6 +2258,14 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>WireGuard / AmneziaWG</source>
         <translation>WireGuard / AmneziaWG</translation>
+    </message>
+    <message>
+        <source>SSTP</source>
+        <translation>SSTP</translation>
+    </message>
+    <message>
+        <source>Tailscale</source>
+        <translation>Tailscale</translation>
     </message>
 </context>
 <context>
@@ -3009,24 +3133,8 @@ RebConnect will restart to complete the restore.</source>
         <translation>额外</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>握手</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>握手+记录</translation>
-    </message>
-    <message>
-        <source>Handshake splits the ClientHello into TCP segments, Records into TLS records. Keep default: Preset Settings.</source>
-        <translation>Handshake (握手)拆分 ClientHello 为 TCP 分片，Records (记录)拆分为 TLS 记录。保持默认: 预设的设置。</translation>
-    </message>
-    <message>
         <source>No extra settings are set. Available keys:</source>
         <translation>未设定额外设置。可用键:</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>记录</translation>
     </message>
     <message>
         <source>XHTTP extra settings as JSON: padding, upload tuning, session keys, xmux and downloadSettings.</source>
@@ -3043,6 +3151,14 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>allowInsecure: skip the certificate check; a pinned certificate or name still applies.</source>
         <translation>allowInsecure：跳过证书检查；固定的证书或名称仍然生效。</translation>
+    </message>
+    <message>
+        <source>TCP Fast Open is ignored while TLS fragment is Disorder.</source>
+        <translation>当 TLS 分片为 Disorder (乱序)时，TCP Fast Open （快速开启）会被忽略。</translation>
+    </message>
+    <message>
+        <source>How to split the ClientHello; Disorder needs a direct connection.</source>
+        <translation>如何拆分 ClientHello；乱序需要直接连接。</translation>
     </message>
     <message>
         <source>minVersion: lowest TLS version Xray will speak.</source>
@@ -3083,6 +3199,10 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>Curves</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Handshake</source>
+        <translation>握手</translation>
     </message>
 </context>
 <context>
@@ -3175,8 +3295,8 @@ RebConnect will restart to complete the restore.</source>
         <translation>管理分组</translation>
     </message>
     <message>
-        <source>Open Routing Settings</source>
-        <translation>打开路由设置</translation>
+        <source>Open Network Settings</source>
+        <translation>打开网络设置</translation>
     </message>
     <message>
         <source>Proxy mode</source>
@@ -3284,7 +3404,7 @@ RebConnect will restart to complete the restore.</source>
     </message>
     <message>
         <source>Scripts connect with rebctl or the RebConnect API library.</source>
-        <translation type="unfinished"></translation>
+        <translation>脚本用 rebctl 或 RebConnect API 库进行连接。</translation>
     </message>
     <message>
         <source>Hide</source>
@@ -3724,6 +3844,10 @@ RebConnect will restart to complete the restore.</source>
         <translation>默认 DNS 服务器</translation>
     </message>
     <message>
+        <source>auto: direct for a profile that proxies only listed sites, otherwise remote.</source>
+        <translation>auto：仅代理列表内网站的配置档使用 direct，否则使用 remote。</translation>
+    </message>
+    <message>
         <source>Enable FakeIP</source>
         <translation>启用 FakeIP</translation>
     </message>
@@ -4028,12 +4152,12 @@ RebConnect will restart to complete the restore.</source>
         <translation>从剪贴板导入</translation>
     </message>
     <message>
-        <source>Paste a RebConnect route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
-        <translation>粘贴一个 RebConnect 路由链接，一个 remoteRoute 链接，一个 base64 blob 或者一个 JSON 规则数组</translation>
-    </message>
-    <message>
         <source>Import routing profile</source>
         <translation>导入路由配置档</translation>
+    </message>
+    <message>
+        <source>Paste a RebConnect route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
+        <translation>粘贴一个 RebConnect 路由链接，一个 remoteRoute 链接，一个 base64 blob 或者一个 JSON 规则数组</translation>
     </message>
     <message>
         <source>Could not import this routing profile:
@@ -4142,16 +4266,12 @@ RebConnect will restart to complete the restore.</source>
         <translation>域名策略</translation>
     </message>
     <message>
-        <source>Exit</source>
-        <translation>出口</translation>
+        <source>Config</source>
+        <translation>配置</translation>
     </message>
     <message>
         <source>Enable</source>
         <translation>启用</translation>
-    </message>
-    <message>
-        <source>Exit through</source>
-        <translation>出口通过</translation>
     </message>
     <message>
         <source>Interval (minute, invalid if less than 30)</source>
@@ -4166,24 +4286,16 @@ RebConnect will restart to complete the restore.</source>
         <translation>路由</translation>
     </message>
     <message>
-        <source>Routing Settings</source>
-        <translation>路由设置</translation>
+        <source>Network Settings</source>
+        <translation>网络设置</translation>
     </message>
     <message>
         <source>Routing profiles auto update</source>
         <translation>路由配置档自动更新</translation>
     </message>
     <message>
-        <source>Selected profile</source>
-        <translation>选定的配置档</translation>
-    </message>
-    <message>
         <source>Servers</source>
         <translation>服务器</translation>
-    </message>
-    <message>
-        <source>Traffic leaves through the profile you started.</source>
-        <translation>流量通过你启动的配置档离开。</translation>
     </message>
     <message>
         <source>Updates</source>
@@ -4216,8 +4328,8 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
 一个仅配置了一个地址族的域名，对于其它的地址族会回答 NXDOMAIN (Non-Existent Domain 不存在域名)，因此无法绕过该覆盖设置。</translation>
     </message>
     <message>
-        <source>Exit Through</source>
-        <translation>出口通过</translation>
+        <source>Enable WARP</source>
+        <translation>启用 WARP</translation>
     </message>
     <message>
         <source>Import Routing Profile</source>
@@ -4228,20 +4340,8 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>「高级」中的 %1</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>握手</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>握手+记录</translation>
-    </message>
-    <message>
         <source>Keys, MASQUE options, registration domains and TLS fragmentation</source>
         <translation>钥匙，MASQUE 选项，注册域名和 TLS 分片</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>记录</translation>
     </message>
     <message>
         <source>IP Lists</source>
@@ -4254,6 +4354,18 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Manage IP lists</source>
         <translation>管理 IP 列表</translation>
+    </message>
+    <message>
+        <source>Exit through</source>
+        <translation>出口通过</translation>
+    </message>
+    <message>
+        <source>Selected profile</source>
+        <translation>选定的配置档</translation>
+    </message>
+    <message>
+        <source>Handshake</source>
+        <translation>握手</translation>
     </message>
 </context>
 <context>
@@ -4454,10 +4566,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>实现</translation>
     </message>
     <message>
-        <source>TLS fragmentation used by profiles: built-in (sing-box) or custom (Hiddify).</source>
-        <translation>配置档使用的 TLS 分片：内置（sing-box）或自定义（Hiddify）。</translation>
-    </message>
-    <message>
         <source>Size</source>
         <translation>大小</translation>
     </message>
@@ -4472,10 +4580,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Custom only: milliseconds between fragment bursts, as min-max (e.g. 2-5).</source>
         <translation>仅自定义：分片爆发之间的毫秒数，按“最小-最大”形式（例如 2-5）。</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fragment profiles whose Fragment setting is left on &amp;quot;Keep default&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;其分片设置被保留为“保持默认”的分片配置档。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>TLS Tricks</source>
@@ -4565,6 +4669,18 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <source>Not applied to XHTTP, which pools connections itself.</source>
         <translation>不应用于 XHTTP，它自己管理连接池。</translation>
     </message>
+    <message>
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>How Segment splits: built-in (sing-box) or custom (Hiddify).</source>
+        <translation>分段的拆分方式：内置（sing-box）或自定义（Hiddify）。</translation>
+    </message>
+    <message>
+        <source>Method for profiles left on &quot;Keep default&quot;. Disorder needs a direct connection.</source>
+        <translation>用于保留为“保持默认”的配置档的方法。乱序需要直接连接。</translation>
+    </message>
 </context>
 <context>
     <name>DialogRuleTester</name>
@@ -4599,6 +4715,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>阻止</translation>
     </message>
     <message>
+        <source>Block the rest (RebConnect)</source>
+        <translation>拦截其余流量 (RebConnect)</translation>
+    </message>
+    <message>
         <source>Built with %1</source>
         <translation>用 %1 构建</translation>
     </message>
@@ -4617,6 +4737,14 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Could not build the configuration: %1</source>
         <translation>无法构建配置: %1</translation>
+    </message>
+    <message>
+        <source>DNS hijack (RebConnect)</source>
+        <translation>DNS 劫持 (RebConnect)</translation>
+    </message>
+    <message>
+        <source>DNS inbound guard (RebConnect)</source>
+        <translation>DNS 入站防护 (RebConnect)</translation>
     </message>
     <message>
         <source>Destination: %1</source>
@@ -4639,6 +4767,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>域名</translation>
     </message>
     <message>
+        <source>Domain resolve (RebConnect)</source>
+        <translation>域名解析 (RebConnect)</translation>
+    </message>
+    <message>
         <source>Domain: %1</source>
         <translation>域名: %1</translation>
     </message>
@@ -4653,6 +4785,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Error: %1</source>
         <translation>错误: %1</translation>
+    </message>
+    <message>
+        <source>Extra Core goes direct (RebConnect)</source>
+        <translation>额外核心走直连 (RebConnect)</translation>
     </message>
     <message>
         <source>Found %1, domain %2</source>
@@ -4689,6 +4825,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>L3 bridge copy of %1</source>
         <translation>%1 的 L3 网络层桥接副本</translation>
+    </message>
+    <message>
+        <source>L3 bridge direct (RebConnect)</source>
+        <translation>L3 网络层桥接直连 (RebConnect)</translation>
     </message>
     <message>
         <source>Matched %1</source>
@@ -4739,46 +4879,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>被 %1 拒绝</translation>
     </message>
     <message>
-        <source>Xray bridge (RebConnect)</source>
-        <translation>Xray 桥接 (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Extra Core goes direct (RebConnect)</source>
-        <translation>额外核心走直连 (RebConnect)</translation>
-    </message>
-    <message>
-        <source>System DNS (RebConnect)</source>
-        <translation>系统 DNS (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Sniff (RebConnect)</source>
-        <translation>嗅探 (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Domain resolve (RebConnect)</source>
-        <translation>域名解析 (RebConnect)</translation>
-    </message>
-    <message>
-        <source>DNS hijack (RebConnect)</source>
-        <translation>DNS 劫持 (RebConnect)</translation>
-    </message>
-    <message>
-        <source>DNS inbound guard (RebConnect)</source>
-        <translation>DNS 入站防护 (RebConnect)</translation>
-    </message>
-    <message>
-        <source>L3 bridge direct (RebConnect)</source>
-        <translation>L3 网络层桥接直连 (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Tunnel gate (RebConnect)</source>
-        <translation>隧道网关 (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Block the rest (RebConnect)</source>
-        <translation>拦截其余流量 (RebConnect)</translation>
-    </message>
-    <message>
         <source>Resolve</source>
         <translation>解析</translation>
     </message>
@@ -4819,8 +4919,16 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>嗅探</translation>
     </message>
     <message>
+        <source>Sniff (RebConnect)</source>
+        <translation>嗅探 (RebConnect)</translation>
+    </message>
+    <message>
         <source>Sniffed protocol</source>
         <translation>嗅探协议</translation>
+    </message>
+    <message>
+        <source>System DNS (RebConnect)</source>
+        <translation>系统 DNS (RebConnect)</translation>
     </message>
     <message>
         <source>Test</source>
@@ -4851,12 +4959,20 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>该测试失败: %1</translation>
     </message>
     <message>
+        <source>Tunnel gate (RebConnect)</source>
+        <translation>隧道网关 (RebConnect)</translation>
+    </message>
+    <message>
         <source>Unknown outbound</source>
         <translation>未知出站</translation>
     </message>
     <message>
         <source>What a sniff rule finds in the connection&apos;s first packets.</source>
         <translation>嗅探规则在连接的第一个数据包中查找的内容。</translation>
+    </message>
+    <message>
+        <source>Xray bridge (RebConnect)</source>
+        <translation>Xray 桥接 (RebConnect)</translation>
     </message>
     <message>
         <source>a protocol</source>
@@ -5214,6 +5330,18 @@ Close without saving?</source>
         <source>%1 exit</source>
         <translation>%1 出口</translation>
     </message>
+    <message>
+        <source>App traffic route</source>
+        <translation>应用流量路由</translation>
+    </message>
+    <message>
+        <source>All traffic</source>
+        <translation>全部流量</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>代理</translation>
+    </message>
 </context>
 <context>
     <name>DialogUpdate</name>
@@ -5276,6 +5404,14 @@ Close without saving?</source>
     <message>
         <source>Auto redirect</source>
         <translation>自动重定向</translation>
+    </message>
+    <message>
+        <source>Bind core traffic to the default interface, ignoring other VPNs&apos; routes.</source>
+        <translation>将核心流量绑定到默认网卡，忽略其他 VPN 的路由。</translation>
+    </message>
+    <message>
+        <source>Force auto detect interface</source>
+        <translation>强制自动检测接口</translation>
     </message>
     <message>
         <source>Forward bypassed UDP and ICMP straight out, keeping NAT intact for games.</source>
@@ -5814,8 +5950,16 @@ Close without saving?</source>
         <translation>TLS 技巧</translation>
     </message>
     <message>
-        <source>Wait between handshake fragments when the round trip cannot be measured, e.g. on Windows without administrator rights.</source>
-        <translation>无法测量往返时间时，在握手分片之间等待一段时间，例如在 Windows 上未获得管理员权限时。</translation>
+        <source>A local address, or a prefix to use a random address from it for each connection.</source>
+        <translation>本地地址，或一个前缀：每个连接使用其中的随机地址。</translation>
+    </message>
+    <message>
+        <source>TCP Fast Open is ignored while TLS fragment is Disorder.</source>
+        <translation>当 TLS 分片为 Disorder (乱序)时，TCP Fast Open （快速开启）会被忽略。</translation>
+    </message>
+    <message>
+        <source>Wait between segments when the round trip cannot be measured.</source>
+        <translation>无法测量往返时间时，在分段之间等待的时间。</translation>
     </message>
 </context>
 <context>
@@ -5894,6 +6038,14 @@ Close without saving?</source>
     <message>
         <source>Only countries</source>
         <translation>仅指定国家</translation>
+    </message>
+    <message>
+        <source>Only reaching</source>
+        <translation>仅限可访问</translation>
+    </message>
+    <message>
+        <source>Judged by the last service check; unchecked profiles are skipped.</source>
+        <translation>依据上次服务检查的结果；未检查的配置档将被跳过。</translation>
     </message>
     <message>
         <source>Profiles from every checked group are pooled.</source>
@@ -6287,6 +6439,10 @@ Close without saving?</source>
         <translation>连接通过</translation>
     </message>
     <message>
+        <source>Stalls</source>
+        <translation>断流</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 毫秒</translation>
     </message>
@@ -6313,6 +6469,10 @@ Close without saving?</source>
     <message>
         <source>Works through every hop above it.</source>
         <translation>通过它上方的每一跳有效。</translation>
+    </message>
+    <message>
+        <source>Passes the test, but freezes once data flows.</source>
+        <translation>能通过测试，但一旦传输数据就会断流。</translation>
     </message>
     <message>
         <source>Not reached</source>
@@ -6363,6 +6523,10 @@ Close without saving?</source>
         <translation>每一跳都有效，但分组的落地代理不可用。</translation>
     </message>
     <message>
+        <source>Every hop works, but the group&apos;s landing proxy stalls.</source>
+        <translation>每一跳都有效，但分组的落地代理会断流。</translation>
+    </message>
+    <message>
         <source>Every hop works through the ones above it.</source>
         <translation>每一跳通过它上方的跳点都有效。</translation>
     </message>
@@ -6381,6 +6545,22 @@ Close without saving?</source>
     <message>
         <source>Another test is running; try again when it finishes.</source>
         <translation>另一个测试正在运行中；在它完成后再试一次。</translation>
+    </message>
+    <message>
+        <source>Hop %1 uses TLS fragment Disorder, which works only on the top hop.</source>
+        <translation>第 %1 跳使用 TLS 分片 Disorder (乱序)，它只在最上面的一跳有效。</translation>
+    </message>
+    <message>
+        <source>A chain cannot be a hop of another chain.</source>
+        <translation>链不能作为另一条链的跳点。</translation>
+    </message>
+    <message>
+        <source>An auto selector cannot be used as a hop; it is not a fixed server.</source>
+        <translation>自动选择器不能用作跳点；它不是固定的服务器。</translation>
+    </message>
+    <message>
+        <source>A Direct profile can only be the final hop; move it to the top of the list.</source>
+        <translation>「直连」配置档只可以是最后一跳；把它移到列表的顶部。</translation>
     </message>
 </context>
 <context>
@@ -6627,27 +6807,35 @@ Close without saving?</source>
     </message>
     <message>
         <source>Advanced</source>
-        <translation type="unfinished">高级</translation>
+        <translation>高级</translation>
     </message>
     <message>
-        <source>HTTP Version</source>
-        <translation type="unfinished">HTTP 版本</translation>
+        <source>Auto</source>
+        <translation>自动</translation>
     </message>
     <message>
         <source>Auto uses HTTP/2 over TLS and HTTP/1.1 otherwise.</source>
         <translation>自动：使用 TLS 时为 HTTP/2，否则为 HTTP/1.1。</translation>
     </message>
     <message>
-        <source>Auto</source>
-        <translation type="unfinished">自动</translation>
+        <source>Disable version fallback</source>
+        <translation>禁用版本回退</translation>
     </message>
     <message>
         <source>Fail instead of falling back to a lower HTTP version.</source>
         <translation>直接失败，而不是回退到较低的 HTTP 版本。</translation>
     </message>
     <message>
-        <source>Disable version fallback</source>
-        <translation>禁用版本回退</translation>
+        <source>HTTP Version</source>
+        <translation>HTTP 版本</translation>
+    </message>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>连接轮换间隔</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>经过此时长后为新流打开新连接，例如 10m。</translation>
     </message>
 </context>
 <context>
@@ -6963,12 +7151,12 @@ Close without saving?</source>
         <translation>严格</translation>
     </message>
     <message>
-        <source>Already set</source>
-        <translation>已设置</translation>
-    </message>
-    <message>
         <source>Advanced: %1</source>
         <translation>高级：%1</translation>
+    </message>
+    <message>
+        <source>Already set</source>
+        <translation>已设置</translation>
     </message>
 </context>
 <context>
@@ -7157,15 +7345,15 @@ Close without saving?</source>
     <name>EditMasqueClient</name>
     <message>
         <source>Username</source>
-        <translation type="unfinished">用户名</translation>
+        <translation>用户名</translation>
     </message>
     <message>
         <source>Password</source>
-        <translation type="unfinished">密码</translation>
+        <translation>密码</translation>
     </message>
     <message>
         <source>Path</source>
-        <translation type="unfinished">路径</translation>
+        <translation>路径</translation>
     </message>
     <message>
         <source>URI template of the server&apos;s IP proxying resource.</source>
@@ -7173,7 +7361,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>HTTP Version</source>
-        <translation type="unfinished">HTTP 版本</translation>
+        <translation>HTTP 版本</translation>
     </message>
     <message>
         <source>Auto is HTTP/3 with fallback to HTTP/2.</source>
@@ -7181,11 +7369,11 @@ Close without saving?</source>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished">自动</translation>
+        <translation>自动</translation>
     </message>
     <message>
         <source>Advanced</source>
-        <translation type="unfinished">高级</translation>
+        <translation>高级</translation>
     </message>
     <message>
         <source>Fail instead of falling back to a lower HTTP version.</source>
@@ -7221,7 +7409,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Protocol</source>
-        <translation type="unfinished">协议</translation>
+        <translation>协议</translation>
     </message>
     <message>
         <source>Upgrade token sent to the server.</source>
@@ -7229,7 +7417,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Local Address</source>
-        <translation type="unfinished">本地地址</translation>
+        <translation>本地地址</translation>
     </message>
     <message>
         <source>Static tunnel addresses, comma-separated.</source>
@@ -7241,11 +7429,19 @@ Close without saving?</source>
     </message>
     <message>
         <source>Extra Headers</source>
-        <translation type="unfinished">额外标头</translation>
+        <translation>额外标头</translation>
     </message>
     <message>
         <source>Extra request headers as Name=&quot;value&quot; pairs.</source>
         <translation>额外请求头，格式为 Name=&quot;value&quot; 对。</translation>
+    </message>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>连接轮换间隔</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>经过此时长后为新流打开新连接，例如 10m。</translation>
     </message>
 </context>
 <context>
@@ -7472,6 +7668,30 @@ Close without saving?</source>
         <source>Default</source>
         <translation>默认</translation>
     </message>
+    <message>
+        <source>Stream Receive Window</source>
+        <translation>流接收窗口</translation>
+    </message>
+    <message>
+        <source>Connection Receive Window</source>
+        <translation>连接接收窗口</translation>
+    </message>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>连接轮换间隔</translation>
+    </message>
+    <message>
+        <source>Flow-control window per stream, such as 8m. Empty: default.</source>
+        <translation>每个流的流量控制窗口，例如 8m。留空：默认。</translation>
+    </message>
+    <message>
+        <source>Flow-control window per connection, such as 16m. Empty: default.</source>
+        <translation>每个连接的流量控制窗口，例如 16m。留空：默认。</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>经过此时长后为新流打开新连接，例如 10m。</translation>
+    </message>
 </context>
 <context>
     <name>EditOpenConnect</name>
@@ -7612,10 +7832,6 @@ Close without saving?</source>
         <translation>%1 在连接时被替换</translation>
     </message>
     <message>
-        <source>Already set</source>
-        <translation>已设置</translation>
-    </message>
-    <message>
         <source>This protocol does not accept the reported OS &quot;%1&quot; set under Advanced.</source>
         <translation>这个协议不接受在「高级」下设置的报告操作系统 &quot;%1&quot;。</translation>
     </message>
@@ -7626,6 +7842,10 @@ Close without saving?</source>
     <message>
         <source>None</source>
         <translation>无</translation>
+    </message>
+    <message>
+        <source>Already set</source>
+        <translation>已设置</translation>
     </message>
 </context>
 <context>
@@ -8282,10 +8502,6 @@ Close without saving?</source>
         <translation>控制通道封装钥匙</translation>
     </message>
     <message>
-        <source>Already set</source>
-        <translation>已设置</translation>
-    </message>
-    <message>
         <source>Control Channel Wrap Type</source>
         <translation>控制通道封装类型</translation>
     </message>
@@ -8316,6 +8532,10 @@ Close without saving?</source>
     <message>
         <source>Static key mode does not use the credentials, certificates or control channel wrap on the profile page; clear them there.</source>
         <translation>静态钥匙模式不使用配置档页面上的凭证、证书或控制通道封装；在那里清空它们。</translation>
+    </message>
+    <message>
+        <source>Already set</source>
+        <translation>已设置</translation>
     </message>
 </context>
 <context>
@@ -8355,6 +8575,168 @@ Close without saving?</source>
     <message>
         <source>Choose file</source>
         <translation>选择文件</translation>
+    </message>
+</context>
+<context>
+    <name>EditSSTP</name>
+    <message>
+        <source>Advanced</source>
+        <translation>高级</translation>
+    </message>
+    <message>
+        <source>Advanced: %1</source>
+        <translation>高级：%1</translation>
+    </message>
+    <message>
+        <source>Authentication</source>
+        <translation>身份验证</translation>
+    </message>
+    <message>
+        <source>Block traffic outside the subnets the VPN server advertises.</source>
+        <translation>阻止 VPN 服务器宣告的子网外的流量.</translation>
+    </message>
+    <message>
+        <source>Client Certificate</source>
+        <translation>客户端证书</translation>
+    </message>
+    <message>
+        <source>Client Key</source>
+        <translation>客户端钥匙</translation>
+    </message>
+    <message>
+        <source>Host</source>
+        <translation>主机</translation>
+    </message>
+    <message>
+        <source>How DNS uses the resolvers the VPN server pushes.</source>
+        <translation>DNS 如何使用 VPN 服务器推送的解析器。</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Not set</source>
+        <translation>未设置</translation>
+    </message>
+    <message>
+        <source>Only route advertised network</source>
+        <translation>仅路由通告的网络</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <source>Prefer</source>
+        <translation>优先</translation>
+    </message>
+    <message>
+        <source>Strict</source>
+        <translation>严格</translation>
+    </message>
+    <message>
+        <source>Tunnel DNS</source>
+        <translation>隧道 DNS</translation>
+    </message>
+    <message>
+        <source>Unencrypted client private key in PEM.</source>
+        <translation>未加密的客户端私钥，采用 PEM 格式。</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>用户名</translation>
+    </message>
+    <message>
+        <source>Client certificate chain in PEM, for EAP-TLS.</source>
+        <translation>PEM 格式的客户端证书链，用于 EAP-TLS。</translation>
+    </message>
+    <message>
+        <source>EAP Identity</source>
+        <translation>EAP 身份</translation>
+    </message>
+    <message>
+        <source>EAP identity. Empty: the username, else taken from the client certificate.</source>
+        <translation>EAP 身份。空：使用用户名，否则取自客户端证书。</translation>
+    </message>
+    <message>
+        <source>Host header of the SSTP request. Empty: the TLS server name or address.</source>
+        <translation>SSTP 请求的 Host 标头。空：使用 TLS 服务器名称或地址。</translation>
+    </message>
+</context>
+<context>
+    <name>EditSSTPAdvanced</name>
+    <message>
+        <source>Allow insecure</source>
+        <translation>允许不安全</translation>
+    </message>
+    <message>
+        <source>Already set</source>
+        <translation>已设置</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <source>MTU</source>
+        <translation>MTU</translation>
+    </message>
+    <message>
+        <source>Not set</source>
+        <translation>未设置</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>服务器名称</translation>
+    </message>
+    <message>
+        <source>Also encrypt packets with MPPE inside TLS, for servers that require it.</source>
+        <translation>在 TLS 内再用 MPPE 加密数据包，用于要求它的服务器。</translation>
+    </message>
+    <message>
+        <source>CA Certificate</source>
+        <translation>CA 证书</translation>
+    </message>
+    <message>
+        <source>CA certificate in PEM for the inner TLS. Empty: the system store.</source>
+        <translation>内层 TLS 使用的 PEM 格式 CA 证书。空：使用系统证书库。</translation>
+    </message>
+    <message>
+        <source>Inner TLS</source>
+        <translation>内层 TLS</translation>
+    </message>
+    <message>
+        <source>MPPE encryption</source>
+        <translation>MPPE 加密</translation>
+    </message>
+    <message>
+        <source>Name the inner TLS certificate must match. Empty: the TLS server name or address.</source>
+        <translation>内层 TLS 证书必须匹配的名称。空：使用 TLS 服务器名称或地址。</translation>
+    </message>
+    <message>
+        <source>None checked: every method the credentials allow.</source>
+        <translation>都不勾选：凭据允许的所有方法。</translation>
+    </message>
+    <message>
+        <source>SSTP Advanced</source>
+        <translation>SSTP 高级设置</translation>
+    </message>
+    <message>
+        <source>Sign-in Methods</source>
+        <translation>登录方式</translation>
+    </message>
+    <message>
+        <source>Skip the inner TLS certificate and hostname checks (unsafe).</source>
+        <translation>跳过内层 TLS 证书和主机名检查（不安全）。</translation>
+    </message>
+    <message>
+        <source>Tunnel MTU. Empty: 1500.</source>
+        <translation>隧道 MTU。空：1500。</translation>
+    </message>
+    <message>
+        <source>Used by PEAP and EAP-TLS. Until one of these or a client certificate is set, the TLS settings apply.</source>
+        <translation>用于 PEAP 和 EAP-TLS。在设置其中任一项或客户端证书之前，使用 TLS 设置。</translation>
     </message>
 </context>
 <context>
@@ -8526,6 +8908,34 @@ Close without saving?</source>
     <message>
         <source>Global DNS</source>
         <translation>全局 DNS</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>高级</translation>
+    </message>
+    <message>
+        <source>ID of the relay region to use. Empty: the nearest one.</source>
+        <translation>要使用的中继区域 ID。空：最近的区域。</translation>
+    </message>
+    <message>
+        <source>DERP region</source>
+        <translation>DERP 区域</translation>
+    </message>
+    <message>
+        <source>Your own relay servers as host or host:port, comma-separated.</source>
+        <translation>你自己的中继服务器，格式为 host 或 host:port，以逗号分隔。</translation>
+    </message>
+    <message>
+        <source>DERP servers</source>
+        <translation>DERP 服务器</translation>
+    </message>
+    <message>
+        <source>Never relay through the servers the control server lists.</source>
+        <translation>从不通过控制服务器列出的服务器中继。</translation>
+    </message>
+    <message>
+        <source>Ignore the control server&apos;s DERP servers</source>
+        <translation>忽略控制服务器的 DERP 服务器</translation>
     </message>
 </context>
 <context>
@@ -9015,15 +9425,11 @@ Close without saving?</source>
     <name>Engine::ConnectionManager</name>
     <message>
         <source>A background RebConnect (PID %1) owns Tun on this computer; stop it or use rebctl.</source>
-        <translation type="unfinished"></translation>
+        <translation>这台电脑上后台 RebConnect (PID %1) 拥有 Tun；停止它或使用 rebctl。</translation>
     </message>
 </context>
 <context>
     <name>Engine::CoreSupervisor</name>
-    <message>
-        <source>RebConnect could not open the local channel the core connects to (%1), so no profile can start.</source>
-        <translation>RebConnect 无法打开核心连接到的本地通道 (%1)，所以无法启动任何配置档。</translation>
-    </message>
     <message>
         <source>Core unavailable</source>
         <translation>核心不可用</translation>
@@ -9031,6 +9437,10 @@ Close without saving?</source>
     <message>
         <source>The core did not connect within %1 s, restarting it.</source>
         <translation>核心在 %1 内未连接，正在重启。</translation>
+    </message>
+    <message>
+        <source>RebConnect could not open the local channel the core connects to (%1), so no profile can start.</source>
+        <translation>RebConnect 无法打开核心连接到的本地通道 (%1)，所以无法启动任何配置档。</translation>
     </message>
     <message>
         <source>The core keeps exiting, so it is no longer restarted. Use Restart core to try again.</source>
@@ -9060,8 +9470,28 @@ Close without saving?</source>
         <translation>&quot;%1&quot; 已在使用它。</translation>
     </message>
     <message>
+        <source>KDE&apos;s shortcut service failed: %1</source>
+        <translation>KDE 的快捷方式服务失败: %1</translation>
+    </message>
+    <message>
+        <source>Registration failed: X error %1</source>
+        <translation>注册失败: X 错误 %1</translation>
+    </message>
+    <message>
         <source>Registration failed: %1</source>
         <translation>注册失败: %1</translation>
+    </message>
+    <message>
+        <source>The connection to the Wayland compositor was lost.</source>
+        <translation>与 Wayland 合成器的连接已断开。</translation>
+    </message>
+    <message>
+        <source>The desktop doesn&apos;t allow this key.</source>
+        <translation>桌面环境不允许使用这个键。</translation>
+    </message>
+    <message>
+        <source>The desktop doesn&apos;t allow this key: %1</source>
+        <translation>桌面环境不允许使用这个键: %1</translation>
     </message>
 </context>
 <context>
@@ -9111,7 +9541,7 @@ Close without saving?</source>
     <name>GuiStartup</name>
     <message>
         <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use rebctl.</source>
-        <translation type="unfinished"></translation>
+        <translation>这台电脑上正在运行后台 RebConnect (PID %1) (数据目录: %2)。它运行期间此处无法使用 Tun 模式；请停止它或使用 rebctl。</translation>
     </message>
     <message>
         <source>RebConnect is running in the background</source>
@@ -9300,10 +9730,6 @@ Close without saving?</source>
         <translation>调整列顺序</translation>
     </message>
     <message>
-        <source>Exit IP of %1: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Drag the columns into the order you want.</source>
         <translation>拖动各列以调整顺序。</translation>
     </message>
@@ -9346,18 +9772,6 @@ Close without saving?</source>
     <message>
         <source>Logs</source>
         <translation>日志</translation>
-    </message>
-    <message>
-        <source>Home</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Config</source>
-        <translation type="unfinished">配置</translation>
-    </message>
-    <message>
-        <source>Data</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Filter logs</source>
@@ -9420,8 +9834,8 @@ Close without saving?</source>
         <translation>停止</translation>
     </message>
     <message>
-        <source>Routing Settings</source>
-        <translation>路由设置</translation>
+        <source>Network Settings</source>
+        <translation>网络设置</translation>
     </message>
     <message>
         <source>Paste from clipboard</source>
@@ -9572,8 +9986,8 @@ Close without saving?</source>
         <translation>转到正在运行的配置档</translation>
     </message>
     <message>
-        <source>All groups</source>
-        <translation>所有分组</translation>
+        <source>Right-click for all groups</source>
+        <translation>右键单击查看所有分组</translation>
     </message>
     <message>
         <source>Filter groups</source>
@@ -9694,10 +10108,6 @@ Close without saving?</source>
     <message>
         <source>Failed to close connections: %1</source>
         <translation>关闭连接失败: %1</translation>
-    </message>
-    <message>
-        <source>IPC error</source>
-        <translation>IPC 错误</translation>
     </message>
     <message>
         <source>Collapse all</source>
@@ -10020,60 +10430,8 @@ Close without saving?</source>
         <translation>这个分组在你编辑时被删除。</translation>
     </message>
     <message>
-        <source>Subscriptions</source>
-        <translation type="unfinished">订阅</translation>
-    </message>
-    <message>
-        <source>Groups hold your configs. A subscription group refreshes itself from a link.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Update all</source>
-        <translation type="unfinished">更新全部</translation>
-    </message>
-    <message>
-        <source>Updating all subscriptions…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation type="unfinished">添加</translation>
-    </message>
-    <message>
-        <source>Subscription (from a link)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Empty group</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Default</source>
-        <translation type="unfinished">默认</translation>
-    </message>
-    <message>
-        <source>Update now</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Copy subscription link</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show configs</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Remove %1?</source>
         <translation>删除 %1 吗?</translation>
-    </message>
-    <message>
-        <source>Update interval, request options and notifications</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Subscription settings</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Scroll to the newest logs and keep following them.</source>
@@ -10148,6 +10506,10 @@ Close without saving?</source>
         <translation>以管理员身份重启</translation>
     </message>
     <message>
+        <source>Start core again</source>
+        <translation>再次启动核心</translation>
+    </message>
+    <message>
         <source>Retry</source>
         <translation>重试</translation>
     </message>
@@ -10192,30 +10554,6 @@ Close without saving?</source>
         <translation>再次启动</translation>
     </message>
     <message>
-        <source>The core did not get administrator rights, although they were granted. The log shows why.
-
-Restart RebConnect as administrator to use Tun mode and the kill switch.</source>
-        <translation>核心没有获得管理员权限，尽管它们被授予了。日志显示了原因。
-
-以管理员身份重启 RebConnect 以使用 Tun 模式和急停开关。</translation>
-    </message>
-    <message>
-        <source>Tun mode and the kill switch need the core to run with administrator rights.
-
-Grant them once with a Windows confirmation; RebConnect itself keeps running as a standard user.</source>
-        <translation>Tun 模式和急停开关需要核心以管理员权限运行。
-
-只需用一次 Windows 确认授予它们权限一次；RebConnect 本身仍以标准用户身份运行。</translation>
-    </message>
-    <message>
-        <source>RebConnect can restart as administrator instead.</source>
-        <translation>可以改为以管理员身份重启 RebConnect。</translation>
-    </message>
-    <message>
-        <source>Please run RebConnect as admin</source>
-        <translation>请以管理员身份运行 RebConnect</translation>
-    </message>
-    <message>
         <source>[Auto selector] Running the best %1 of %2 ranked profiles.</source>
         <translation>[自动选择器] 正在运行排名最优的 %1 / %2 个配置档。</translation>
     </message>
@@ -10254,10 +10592,6 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
     <message>
         <source>Failed to start profile %1</source>
         <translation>启动配置档 %1 失败</translation>
-    </message>
-    <message>
-        <source>Stop return error</source>
-        <translation>停止返回错误</translation>
     </message>
     <message>
         <source>Stopping profile %1</source>
@@ -10406,12 +10740,12 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>更新所有订阅吗？</translation>
     </message>
     <message>
-        <source>Block ads</source>
-        <translation>拦截广告</translation>
+        <source>Enable ad blocker</source>
+        <translation>启用广告拦截</translation>
     </message>
     <message>
-        <source>Toggle WARP</source>
-        <translation>切换 WARP</translation>
+        <source>Enable WARP</source>
+        <translation>启用 WARP</translation>
     </message>
     <message>
         <source> Test result(s) copied to clipboard!</source>
@@ -10466,6 +10800,10 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>请赋予核心 root 权限</translation>
     </message>
     <message>
+        <source>Please run RebConnect as admin</source>
+        <translation>请以管理员身份运行 RebConnect</translation>
+    </message>
+    <message>
         <source>Requesting permission</source>
         <translation>正在请求权限</translation>
     </message>
@@ -10474,16 +10812,12 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>请在打开的终端中输入您的密码，然后重试</translation>
     </message>
     <message>
-        <source>Disable kill switch</source>
-        <translation>禁用急停开关</translation>
-    </message>
-    <message>
         <source>Restart as administrator was cancelled, RebConnect keeps running</source>
         <translation>取消了以管理员身份重启，RebConnect 仍在运行中</translation>
     </message>
     <message>
-        <source>The update was cancelled, RebConnect keeps running</source>
-        <translation>更新已被取消，RebConnect 继续运行</translation>
+        <source>Disable kill switch</source>
+        <translation>禁用急停开关</translation>
     </message>
     <message>
         <source>Turn off the kill switch? Traffic that does not go through RebConnect will no longer be blocked.</source>
@@ -10602,6 +10936,10 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>不可用</translation>
     </message>
     <message>
+        <source>Stalls</source>
+        <translation>断流</translation>
+    </message>
+    <message>
         <source>Failed to stop tests</source>
         <translation>停止测试失败</translation>
     </message>
@@ -10618,14 +10956,6 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>[%1] 出口 IP 测试错误: %2</translation>
     </message>
     <message>
-        <source>[%1] Exit IP test: %2 %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>[%1] service check finished</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Profile test aborted</source>
         <translation>配置档测试中止</translation>
     </message>
@@ -10636,14 +10966,6 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
     <message>
         <source>Profile manager data is corrupted, try again.</source>
         <translation>配置档管理器数据损坏，请重试。</translation>
-    </message>
-    <message>
-        <source>[%1] URL test: %2 ms</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>[%1] URL test: connected (no latency)</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Failed to build test config for batch: </source>
@@ -10658,20 +10980,12 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>出口 IP 测试完成！</translation>
     </message>
     <message>
-        <source>Failed to build batch test config: </source>
-        <translation>构建批处理测试配置失败: </translation>
-    </message>
-    <message>
         <source>Speed test finished!</source>
         <translation>速度测试完成！</translation>
     </message>
     <message>
         <source>Profile speed test aborted</source>
         <translation>配置档速度测试已中止</translation>
-    </message>
-    <message>
-        <source>[%1] speed test: down %2, up %3</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>[%1] speed test error: %2</source>
@@ -10682,8 +10996,8 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>显示/隐藏主窗口</translation>
     </message>
     <message>
-        <source>Open Routing Settings</source>
-        <translation>打开路由设置</translation>
+        <source>Open Network Settings</source>
+        <translation>打开网络设置</translation>
     </message>
     <message>
         <source>Proxy mode</source>
@@ -10726,6 +11040,18 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>核心没有应答该测试</translation>
     </message>
     <message>
+        <source>Tun mode and the kill switch need the core to run with administrator rights.
+
+Grant them once with a Windows confirmation; RebConnect itself keeps running as a standard user.</source>
+        <translation>Tun 模式和急停开关需要核心以管理员权限运行。
+
+只需用一次 Windows 确认授予它们权限一次；RebConnect 本身仍以标准用户身份运行。</translation>
+    </message>
+    <message>
+        <source>The update was cancelled, RebConnect keeps running</source>
+        <translation>更新已被取消，RebConnect 继续运行</translation>
+    </message>
+    <message>
         <source>Service check</source>
         <translation>服务检查</translation>
     </message>
@@ -10750,6 +11076,18 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>服务检查失败: %1</translation>
     </message>
     <message>
+        <source>The core did not get administrator rights, although they were granted. The log shows why.
+
+Start the core again, or restart RebConnect as administrator to use Tun mode and the kill switch.</source>
+        <translation>核心没有获得管理员权限，尽管它们被授予了。日志显示了原因。
+
+再次启动核心，或以管理员身份重启 RebConnect 以使用 Tun 模式和急停开关。</translation>
+    </message>
+    <message>
+        <source>RebConnect can restart as administrator instead.</source>
+        <translation>可以改为以管理员身份重启 RebConnect。</translation>
+    </message>
+    <message>
         <source>Pin to top</source>
         <translation>固定到顶部</translation>
     </message>
@@ -10772,16 +11110,16 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>设置窗口已打开；关闭它然后再试一次。</translation>
     </message>
     <message>
-        <source>Routing Settings is open; close it and try again.</source>
-        <translation>打开了「路由设置」；关闭它并再试一次。</translation>
+        <source>Network Settings is open; close it and try again.</source>
+        <translation>打开了「网络设置」；关闭它并再试一次。</translation>
     </message>
     <message>
         <source>One of the profiles to delete is open in an editor. Close it first.</source>
         <translation>要删除的其中一个配置档正在编辑器中打开。先关闭它。</translation>
     </message>
     <message>
-        <source>WARP has no config yet: click Generate WARP config in Routing Settings &gt; Exit.</source>
-        <translation>WARP 尚未配置：点击“路由设置 &gt; 出口”中的【生成 WARP 配置】。</translation>
+        <source>WARP has no config yet: click Generate WARP config in Network Settings &gt; WARP.</source>
+        <translation>WARP 尚未配置：点击“网络设置 &gt; WARP”中的【生成 WARP 配置】。</translation>
     </message>
     <message>
         <source>Add this routing profile?
@@ -10810,8 +11148,8 @@ URL: %2</translation>
         <translation>China</translation>
     </message>
     <message>
-        <source>Close Routing Settings before switching the routing profile.</source>
-        <translation>切换路由配置档之前关闭“路由设置”。</translation>
+        <source>Close Network Settings before switching the routing profile.</source>
+        <translation>切换路由配置档之前关闭“网络设置”。</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -10854,6 +11192,10 @@ Please try again.</source>
         <translation>正在运行 URL 测试</translation>
     </message>
     <message>
+        <source>Checking for stalls</source>
+        <translation>正在检测断流</translation>
+    </message>
+    <message>
         <source>Running service check</source>
         <translation>正在运行服务检查</translation>
     </message>
@@ -10878,12 +11220,20 @@ Please try again.</source>
         <translation>%1 成功</translation>
     </message>
     <message>
+        <source>%1 stall</source>
+        <translation>%1 断流</translation>
+    </message>
+    <message>
         <source>%1 failed</source>
         <translation>%1 失败</translation>
     </message>
     <message>
         <source>%1 under 100 ms · %2 under 300 ms · %3 slower · %4 failed</source>
         <translation>%1 个低于 100 毫秒 · %2 个低于 300 毫秒 · %3 个更慢 · %4 个失败</translation>
+    </message>
+    <message>
+        <source>%1 under 100 ms · %2 under 300 ms · %3 slower · %4 stall · %5 failed</source>
+        <translation>%1 个低于 100 毫秒 · %2 个低于 300 毫秒 · %3 个更慢 · %4 个断流 · %5 个失败</translation>
     </message>
     <message>
         <source>URL test done</source>
@@ -10978,38 +11328,6 @@ Error: %1</source>
         <translation>警告 %1</translation>
     </message>
     <message>
-        <source>All</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>App</source>
-        <translation type="unfinished">应用</translation>
-    </message>
-    <message>
-        <source>Tests</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Core</source>
-        <translation type="unfinished">核心</translation>
-    </message>
-    <message>
-        <source>Xray</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>sing-box</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>System</source>
-        <translation type="unfinished">系统</translation>
-    </message>
-    <message>
-        <source>API</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Info %1</source>
         <translation>信息 %1</translation>
     </message>
@@ -11036,10 +11354,6 @@ Error: %1</source>
     <message>
         <source>Move to group</source>
         <translation>移到分组</translation>
-    </message>
-    <message>
-        <source>Selected profile</source>
-        <translation>选定的配置档</translation>
     </message>
     <message>
         <source>Edit current profile</source>
@@ -11132,6 +11446,14 @@ Error: %2</source>
     <message>
         <source>Export Config</source>
         <translation>导出配置</translation>
+    </message>
+    <message>
+        <source>Connection list options</source>
+        <translation>连接列表选项</translation>
+    </message>
+    <message>
+        <source>Show recently closed connections</source>
+        <translation>显示最近关闭的连接</translation>
     </message>
     <message>
         <source>Graph options</source>
@@ -11238,6 +11560,134 @@ Error: %2</source>
     <message>
         <source>Search logs</source>
         <translation>搜索日志</translation>
+    </message>
+    <message>
+        <source>Domains are already being resolved; try again when that finishes.</source>
+        <translation>正在解析域名；待其完成时再试。</translation>
+    </message>
+    <message>
+        <source>The %1 list is turned off in this routing profile; turn it on and try again.</source>
+        <translation>此路由配置档中的 %1 列表已关闭；请启用它后再试一次。</translation>
+    </message>
+    <message>
+        <source>Exit IP of %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Config</source>
+        <translation type="unfinished">配置</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Subscriptions</source>
+        <translation type="unfinished">订阅</translation>
+    </message>
+    <message>
+        <source>Groups hold your configs. A subscription group refreshes itself from a link.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update all</source>
+        <translation type="unfinished">更新全部</translation>
+    </message>
+    <message>
+        <source>Updating all subscriptions…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation type="unfinished">添加</translation>
+    </message>
+    <message>
+        <source>Subscription (from a link)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Empty group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation type="unfinished">默认</translation>
+    </message>
+    <message>
+        <source>Update now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy subscription link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show configs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update interval, request options and notifications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Subscription settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] Exit IP test: %2 %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] service check finished</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] URL test: %2 ms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] URL test: connected (no latency)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] speed test: down %2, up %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>App</source>
+        <translation type="unfinished">应用</translation>
+    </message>
+    <message>
+        <source>Tests</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Core</source>
+        <translation type="unfinished">核心</translation>
+    </message>
+    <message>
+        <source>Xray</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>sing-box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation type="unfinished">系统</translation>
+    </message>
+    <message>
+        <source>API</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Remove insecure</source>
@@ -11537,6 +11987,18 @@ Error: %2</source>
         <source>A route is broken and needs repair: %1</source>
         <translation>有线路已损坏，需要修复：%1</translation>
     </message>
+    <message>
+        <source>IPC error</source>
+        <translation>IPC 错误</translation>
+    </message>
+    <message>
+        <source>Routing Settings is open; close it and try again.</source>
+        <translation>打开了「路由设置」；关闭它并再试一次。</translation>
+    </message>
+    <message>
+        <source>Selected profile</source>
+        <translation>选定的配置档</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -11618,6 +12080,29 @@ Error: %2</source>
     <message>
         <source>%1s</source>
         <translation>%1秒</translation>
+    </message>
+</context>
+<context>
+    <name>PemDialog</name>
+    <message>
+        <source>Choose file</source>
+        <translation>选择文件</translation>
+    </message>
+    <message>
+        <source>Certificates and keys (*.pem *.crt *.cer *.der *.key);;All files (*)</source>
+        <translation>证书和密钥 (*.pem *.crt *.cer *.der *.key);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>This file holds no certificate.</source>
+        <translation>此文件不包含证书。</translation>
+    </message>
+    <message>
+        <source>This file holds no private key.</source>
+        <translation>此文件不包含私钥。</translation>
+    </message>
+    <message>
+        <source>This file holds no OpenVPN key.</source>
+        <translation>此文件不包含 OpenVPN 密钥。</translation>
     </message>
 </context>
 <context>
@@ -11834,8 +12319,8 @@ Error: %2</source>
         <translation>按国家/地区或服务筛选...</translation>
     </message>
     <message>
-        <source>Countries or working services, e.g. &quot;!RU gemini+US&quot; (Gemini sees US); &quot;!netflix&quot; finds refusals.</source>
-        <translation>国家/地区或正常工作的服务，如 &quot;!RU gemini+US&quot; (Gemini 显示为 US);&quot;!netflix&quot; 查找拒绝访问的情况。</translation>
+        <source>Countries or working services, e.g. &quot;!RU gemini+US&quot; (Gemini sees US); &quot;=netflix&quot; skips partial; &quot;!netflix&quot; finds refusals.</source>
+        <translation>国家/地区或正常工作的服务，如 &quot;!RU gemini+US&quot; (Gemini 显示为 US);&quot;=netflix&quot; 排除部分可用;&quot;!netflix&quot; 查找拒绝访问的情况。</translation>
     </message>
     <message>
         <source>Disable Filter</source>
@@ -11903,6 +12388,10 @@ Error: %2</source>
     <message>
         <source>The network was down during the test, so it says nothing about this profile.</source>
         <translation>测试期间网络不可用，因此无法判断此配置档的状态。</translation>
+    </message>
+    <message>
+        <source>Passes the test, but freezes once data flows.</source>
+        <translation>能通过测试，但一旦传输数据就会断流。</translation>
     </message>
 </context>
 <context>
@@ -12050,16 +12539,24 @@ Error: %2</source>
         <translation>Tailscale 配置档</translation>
     </message>
     <message>
-        <source>OpenVPN, OpenConnect or IKEv2 profile</source>
-        <translation>OpenVPN、OpenConnect 或 IKEv2 配置档</translation>
-    </message>
-    <message>
         <source>filtered out by name</source>
         <translation>按名称过滤掉</translation>
     </message>
     <message>
         <source>filtered out by country</source>
         <translation>按国别过滤掉</translation>
+    </message>
+    <message>
+        <source>filtered out by service</source>
+        <translation>按服务过滤掉</translation>
+    </message>
+    <message>
+        <source>not checked for the chosen services</source>
+        <translation>未检查所选服务</translation>
+    </message>
+    <message>
+        <source>Auto selector has no usable members</source>
+        <translation>自动选择器没有可用成员</translation>
     </message>
     <message>
         <source>Xray full config cannot be combined with the group&apos;s proxies</source>
@@ -12112,10 +12609,6 @@ Error: %2</source>
     <message>
         <source>%1 is listed as a routing profile endpoint but a hop of it no longer exists</source>
         <translation>%1 被列为路由配置档端点，但它的其中一跳转节点不再存在</translation>
-    </message>
-    <message>
-        <source>%1 is listed as a routing profile endpoint, so its last hop must be an OpenVPN, OpenConnect or IKEv2 profile</source>
-        <translation>%1 被列为路由配置档端点，因此它的最后一跳节点必须是 OpenVPN、OpenConnect 或 IKEv2 配置档</translation>
     </message>
     <message>
         <source>Hops of the routing profile endpoint %1 cannot use an extra core, a full config, or be a chain</source>
@@ -12278,10 +12771,6 @@ Error: %2</source>
         <translation>移除了 %1 个无效配置档:</translation>
     </message>
     <message>
-        <source>The running profile was kept.</source>
-        <translation>正在运行的配置档被保留。</translation>
-    </message>
-    <message>
         <source>Removed %1 unavailable profiles:</source>
         <translation>移除了 %1 个不可用配置档:</translation>
     </message>
@@ -12376,32 +12865,8 @@ Deleted %5 Profiles:
 %1</translation>
     </message>
     <message>
-        <source>Added</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Updated</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Deleted</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Kept</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Nothing</source>
         <translation>无</translation>
-    </message>
-    <message>
-        <source>No changes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Problems</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Change of %1:</source>
@@ -12430,6 +12895,10 @@ Deleted %5 Profiles:
     <message>
         <source>could not parse a routing profile from the response</source>
         <translation>无法解析响应中的路由配置档</translation>
+    </message>
+    <message>
+        <source>The download failed (%1). The copy that came with RebConnect is used until the next update.</source>
+        <translation>下载失败（%1）。在下次更新前使用 RebConnect 自带的副本。</translation>
     </message>
     <message>
         <source>the routing profile is not in the Happ format</source>
@@ -12748,6 +13217,10 @@ Deleted %5 Profiles:
         <translation>下载失败： 文件接收不完整。</translation>
     </message>
     <message>
+        <source>Download failed: the file does not match the checksum published with the release.</source>
+        <translation>下载失败： 文件与随版本发布的校验和不符。</translation>
+    </message>
+    <message>
         <source>Could not open file.</source>
         <translation>无法打开文件。</translation>
     </message>
@@ -12793,11 +13266,11 @@ Deleted %5 Profiles:
     </message>
     <message>
         <source>RebConnect is running in the background (PID %1). Stop the service or use rebctl.</source>
-        <translation type="unfinished"></translation>
+        <translation>RebConnect 正在后台运行 (PID %1)。请停止该服务或使用 rebctl。</translation>
     </message>
     <message>
         <source>RebConnect is running in the background. Stop the service or use rebctl.</source>
-        <translation type="unfinished"></translation>
+        <translation>RebConnect 正在后台运行。请停止该服务或使用 rebctl。</translation>
     </message>
     <message>
         <source>Another RebConnect instance (PID %1)</source>
@@ -12920,22 +13393,6 @@ Direct: %2</source>
         <translation>IPv4 转发导致 Tun 模式失效</translation>
     </message>
     <message>
-        <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
-
-Windows then ignores the adapter binding that keeps RebConnect&apos;s own connections out of the Tun, so they loop back into it and fail.
-
-To fix this, share the hotspot from the rebconnect-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>After Tun stopped, RebConnect could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
-
-RebConnect keeps retrying in the background, and restarting RebConnect retries as well.</source>
-        <translation>TUN 停止后，RebConnect 无法恢复以下这些网络服务的 DNS 服务器设置: %1。在它们恢复前，网站可能无法加载。
-
-RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</translation>
-    </message>
-    <message>
         <source>Core exited, cleaning up...</source>
         <translation>核心已退出，正在清理...</translation>
     </message>
@@ -12962,6 +13419,28 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
     <message>
         <source>Added remote routing profiles: %1 of %2 fetched</source>
         <translation>添加了远程路由配置档: 取得了 %1 / %2</translation>
+    </message>
+    <message>
+        <source>Add profiles to this group</source>
+        <translation>添加配置档到这个分组</translation>
+    </message>
+    <message>
+        <source>Create new subscription group</source>
+        <translation>创建新的订阅分组</translation>
+    </message>
+    <message>
+        <source>Import HTTP proxy profile</source>
+        <translation>导入 HTTP 代理配置档</translation>
+    </message>
+    <message>
+        <source>URL detected</source>
+        <translation>检测到 URL</translation>
+    </message>
+    <message>
+        <source>%1
+How to update?</source>
+        <translation>%1
+如何更新？</translation>
     </message>
     <message>
         <source>Requesting profile error: %1</source>
@@ -13100,6 +13579,10 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
     <message>
         <source>Unknown</source>
         <translation>未知</translation>
+    </message>
+    <message>
+        <source>Stalls</source>
+        <translation>断流</translation>
     </message>
     <message>
         <source>The schema is empty</source>
@@ -13362,20 +13845,20 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>已更改: %1</translation>
     </message>
     <message>
-        <source>This group&apos;s subscription is being updated. Try again when it finishes.</source>
-        <translation>这个分组的订阅正在被更新。当它完成时再试。</translation>
-    </message>
-    <message>
         <source>RebConnect needs at least one group.</source>
         <translation>RebConnect 至少需要一个分组。</translation>
+    </message>
+    <message>
+        <source>This group&apos;s subscription is being updated. Try again when it finishes.</source>
+        <translation>这个分组的订阅正在被更新。当它完成时再试。</translation>
     </message>
     <message>
         <source>Close the editor of this group or of one of its profiles first.</source>
         <translation>先关闭这个分组的编辑器，或者它的其中一个配置档的编辑器。</translation>
     </message>
     <message>
-        <source>Close Routing Settings or the editor of this group&apos;s routing profile first.</source>
-        <translation>先关闭“路由设置”或这个分组的路由配置档的编辑器。</translation>
+        <source>Close Network Settings or the editor of this group&apos;s routing profile first.</source>
+        <translation>先关闭“网络设置”或这个分组的路由配置档的编辑器。</translation>
     </message>
     <message>
         <source>This group no longer exists.</source>
@@ -13507,14 +13990,10 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <source>The WARP profile could not be built</source>
         <translation>WARP 配置档无法构建</translation>
     </message>
-    <message>
-        <source>The routing profile sends traffic to %1, which holds an auto selector; such a chain can only be started, not used in routing rules</source>
-        <translation>该路由配置档会发送流量到 %1，而它包含一个自动选择器；这类代理链只能单独启动，不能在路由规则中使用</translation>
-    </message>
     <message numerus="yes">
-        <source>[Auto selector] Left out %n profile(s) that cannot be reached through the hops in front of the selector (custom Xray configs, or too many switches between %1 and Xray).</source>
+        <source>[Auto selector] Left out %n profile(s) that cannot be reached through the hops in front of the selector (Direct profiles, custom Xray configs, or too many switches between %1 and Xray).</source>
         <translation>
-            <numerusform>[自动选择器] 已排除 %n 个配置档，因为无法经由选择器的前置跳点访问到它们（自定义 Xray 配置，或 %1 与 Xray 之间的过多切换节点）。</numerusform>
+            <numerusform>[自动选择器] 已排除 %n 个配置档，因为无法经由选择器的前置跳点访问到它们（直连配置档、自定义 Xray 配置，或 %1 与 Xray 之间的过多切换节点）。</numerusform>
         </translation>
     </message>
     <message>
@@ -13528,10 +14007,6 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
     <message>
         <source>An auto selector&apos;s group cannot use an Extra Core profile or a custom config as its front or landing proxy</source>
         <translation>自动选择器所在分组不能将额外核心配置档或自定义配置用作前置代理或落地代理</translation>
-    </message>
-    <message>
-        <source>The group&apos;s front or landing proxy no longer exists</source>
-        <translation>该分组的前置或落地代理不再存在</translation>
     </message>
     <message>
         <source>Chains with an auto selector cannot be tested hop by hop; test its members instead</source>
@@ -13622,16 +14097,20 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>列为 %1</translation>
     </message>
     <message>
+        <source>The custom Xray config uses the tag &quot;%1&quot;, which RebConnect also generates for another Xray profile; rename it in the custom config</source>
+        <translation>自定义 Xray 配置使用了标记 &quot;%1&quot;，RebConnect 也为另一个 Xray 配置档生成了该标记；在自定义配置中重命名它</translation>
+    </message>
+    <message>
+        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which RebConnect generates for another Xray profile; make the selector more specific in the custom config</source>
+        <translation>自定义 Xray 配置的选择器 &quot;%1&quot; 也匹配 &quot;%2&quot;，后者是 RebConnect 为另一个 Xray 配置档生成的；在自定义配置中使选择器更具体</translation>
+    </message>
+    <message>
         <source>These groups use a profile being deleted as their front or landing proxy. It will be removed from them, so they will connect without it:</source>
         <translation>以下分组把要删除的配置档用作前置代理或落地代理。该配置档将从这些分组中移除，之后它们连接时不再经过它：</translation>
     </message>
     <message>
         <source>These groups used a deleted profile as their front or landing proxy. It was removed from them, so they connect without it:</source>
         <translation>这些分组曾用一个已删除的配置档作为它们的前置或落地代理。已从这些组中移除它，因此它们会在没有它的情况下连接:</translation>
-    </message>
-    <message>
-        <source>RebConnect is shutting down, so the settings were not saved.</source>
-        <translation>RebConnect 正在关闭，因此设置未被保存。</translation>
     </message>
     <message>
         <source>%1 (front proxy)</source>
@@ -13650,12 +14129,20 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>这两个设置将使用相同的端口。选择一个不同的端口，然后再次尝试。</translation>
     </message>
     <message>
+        <source>RebConnect is shutting down, so the settings were not saved.</source>
+        <translation>RebConnect 正在关闭，因此设置未被保存。</translation>
+    </message>
+    <message>
         <source>the routing profiles are open for editing</source>
         <translation>路由配置档被打开进行编辑</translation>
     </message>
     <message>
         <source>%1 suspect</source>
         <translation>%1 个疑似异常项</translation>
+    </message>
+    <message>
+        <source>%1 stalling</source>
+        <translation>%1 个断流</translation>
     </message>
     <message>
         <source>Auto selector on %1, tier %2 (%3 of %4 working)</source>
@@ -13666,8 +14153,32 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>分组“%1”拥有使用了额外核心，或本身是完整配置的前置代理或落地代理，因此该组的配置档不能用作路由规则的出站代理</translation>
     </message>
     <message>
+        <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
+
+Windows then ignores the adapter binding that keeps RebConnect&apos;s own connections out of the Tun, so they loop back into it and fail.
+
+To fix this, share the hotspot from the rebconnect-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.
+
+If rebconnect-tun is missing from Windows Settings, see https://rebconnectproj.github.io/guides/recipes/#hotspot for the workaround.</source>
+        <translation>IPv4 转发在网络适配器 "%1" 上开启，这通常是因为“移动热点”或“Internet 连接共享”功能共享它。
+
+然后，导致 Windows 忽略旨在阻止 RebConnect 自身的连接进入 Tun 模式的适配器绑定，从而使流量回环到其本身而导致连接失败。
+
+要修复这个问题，从 rebconnect-tun 适配器而不是 "%1" 中共享热点 (设置&gt; 移动热点 &gt; 共享我的互联网连接来自)，或者在运行 Tun 模式时关闭热点。
+
+如果 Windows 设置中没有显示 rebconnect-tun，请参见 https://rebconnectproj.github.io/guides/recipes/#hotspot 了解变通方法。</translation>
+    </message>
+    <message>
         <source>System DNS not restored</source>
         <translation>系统 DNS 未恢复</translation>
+    </message>
+    <message>
+        <source>After Tun stopped, RebConnect could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
+
+RebConnect keeps retrying in the background, and restarting RebConnect retries as well.</source>
+        <translation>TUN 停止后，RebConnect 无法恢复以下这些网络服务的 DNS 服务器设置: %1。在它们恢复前，网站可能无法加载。
+
+RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</translation>
     </message>
     <message>
         <source>No profile can be used to build the routing configuration: add a proxy profile first.</source>
@@ -13712,6 +14223,10 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
     <message>
         <source>real connections failing — retried soon</source>
         <translation>实际连接失败 - 即将重试</translation>
+    </message>
+    <message>
+        <source>connections freeze once data flows</source>
+        <translation>一旦传输数据，连接就会断流</translation>
     </message>
     <message>
         <source>recovering</source>
@@ -13762,6 +14277,106 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>IPsec</translation>
     </message>
     <message>
+        <source>%1 is listed as a routing profile endpoint, so its last hop must be an OpenVPN, OpenConnect, IKEv2 or SSTP profile</source>
+        <translation>%1 被列为路由配置档端点，因此它的最后一跳节点必须是 OpenVPN、OpenConnect、IKEv2 或 SSTP 配置档</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2 or SSTP profile</source>
+        <translation>OpenVPN、OpenConnect、IKEv2 或 SSTP 配置档</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Segment</source>
+        <translation>分段</translation>
+    </message>
+    <message>
+        <source>Disorder</source>
+        <translation>乱序</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <translation>记录</translation>
+    </message>
+    <message>
+        <source>The changes could not be saved.</source>
+        <translation>更改无法保存。</translation>
+    </message>
+    <message>
+        <source>Group &quot;%1&quot; cannot use &quot;%2&quot; as its front proxy; pick another one in the group&apos;s settings.</source>
+        <translation>分组“%1”不能将“%2”用作前置代理；请在分组设置中选择其他配置档。</translation>
+    </message>
+    <message>
+        <source>Group &quot;%1&quot; cannot use &quot;%2&quot; as its landing proxy; pick another one in the group&apos;s settings.</source>
+        <translation>分组“%1”不能将“%2”用作落地代理；请在分组设置中选择其他配置档。</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; does not work with the front or landing proxy of its group &quot;%2&quot;. %3</source>
+        <translation>“%1”无法与其分组“%2”的前置或落地代理配合使用。%3</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; can only be dialed directly, so it cannot run behind the front proxy of its group &quot;%2&quot;.</source>
+        <translation>“%1”只能直接连接，因此不能在其分组“%2”的前置代理之后运行。</translation>
+    </message>
+    <message>
+        <source>behind a group proxy that cannot be used</source>
+        <translation>位于无法使用的分组代理之后</translation>
+    </message>
+    <message>
+        <source>[Auto selector] Left out %1, because the other profiles already run through it.</source>
+        <translation>[自动选择器] 已排除 %1，因为其他配置档已经经由它连接。</translation>
+    </message>
+    <message>
+        <source>it was edited or deleted during the download</source>
+        <translation>它在下载期间被编辑或删除</translation>
+    </message>
+    <message>
+        <source>%1 is left out because the core refuses it without its env section, which is used only when the profile itself is started: %2</source>
+        <translation>已排除 %1：没有 env 部分时核心会拒绝它，而 env 部分只在直接启动该配置档时才会使用：%2</translation>
+    </message>
+    <message>
+        <source>Direct profile behind the group&apos;s front proxy</source>
+        <translation>位于分组前置代理之后的直连配置档</translation>
+    </message>
+    <message>
+        <source>File contents not imported: %1. Paste them in the profile editor, or set the full path under Advanced.</source>
+        <translation>未导入文件内容: %1。请在配置档编辑器中粘贴这些内容，或在「高级」下设置完整路径。</translation>
+    </message>
+    <message>
+        <source>`verify-hash` was ignored; the server is still checked against the CA certificate.</source>
+        <translation>`verify-hash` 已被忽略；仍会用 CA 证书验证服务器。</translation>
+    </message>
+    <message>
+        <source>%1 is left out because a geo file or category it names is missing: %2</source>
+        <translation>已排除 %1：它引用的 geo 文件或类别缺失：%2</translation>
+    </message>
+    <message>
+        <source>Added</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Problems</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Local group</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13798,14 +14413,6 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
     <message>
         <source>Auto-update off</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The custom Xray config uses the tag &quot;%1&quot;, which RebConnect also generates for another Xray profile; rename it in the custom config</source>
-        <translation>自定义 Xray 配置使用了标记 &quot;%1&quot;，RebConnect 也为另一个 Xray 配置档生成了该标记；在自定义配置中重命名它</translation>
-    </message>
-    <message>
-        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which RebConnect generates for another Xray profile; make the selector more specific in the custom config</source>
-        <translation>自定义 Xray 配置的选择器 &quot;%1&quot; 也匹配 &quot;%2&quot;，后者是 RebConnect 为另一个 Xray 配置档生成的；在自定义配置中使选择器更具体</translation>
     </message>
     <message>
         <source>Traffic map: &quot;%1&quot; uses the VPN, but this kind of profile cannot be tied to one adapter.</source>
@@ -13996,10 +14603,6 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>关闭: 保留在配置档中，但排除在配置外。</translation>
     </message>
     <message>
-        <source>Nothing here yet. Add a domain, IP range, app or rule-set below.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>example.com, 10.0.0.0/8, app.exe or ruleset:name</source>
         <translation>example.com,10.0.0.0/8,app.exe 或 ruleset:name</translation>
     </message>
@@ -14050,6 +14653,10 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
     <message>
         <source>Edit %1 as text</source>
         <translation>以文本编辑%1</translation>
+    </message>
+    <message>
+        <source>Nothing here yet. Add a domain, IP range, app or rule-set below.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -14149,16 +14756,16 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>防止修改</translation>
     </message>
     <message>
+        <source>Use the route object as written; RebConnect adds only the rules that Xray profiles and endpoints need.</source>
+        <translation>按原样使用路由对象；RebConnect 仅添加 Xray 配置档和端点所需的规则。</translation>
+    </message>
+    <message>
         <source>Format JSON</source>
         <translation>格式化 JSON</translation>
     </message>
     <message>
         <source>Raw Routing Profile</source>
         <translation>原始路由配置档</translation>
-    </message>
-    <message>
-        <source>Use the route object as written, without RebConnect&apos;s DNS and Xray additions.</source>
-        <translation>按原样使用路由对象，不带 RebConnect 的 DNS 和 Xray 附加项。</translation>
     </message>
     <message>
         <source>The route must be a valid JSON object</source>
@@ -14270,10 +14877,6 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>已拒绝 %1: 太多连接</translation>
     </message>
     <message>
-        <source>RebConnect is shutting down</source>
-        <translation>RebConnect 正在关机</translation>
-    </message>
-    <message>
         <source>Refused %1: too many failed attempts</source>
         <translation>已拒绝 %1: 失败尝试次数太多</translation>
     </message>
@@ -14288,6 +14891,10 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
     <message>
         <source>The response is too large</source>
         <translation>响应太大</translation>
+    </message>
+    <message>
+        <source>RebConnect is shutting down</source>
+        <translation>RebConnect 正在关机</translation>
     </message>
     <message>
         <source>a frame failed authentication, most likely the key is wrong</source>
@@ -14364,8 +14971,8 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>使用全局 DNS 设置</translation>
     </message>
     <message>
-        <source>The servers set in Routing Settings &gt; DNS.</source>
-        <translation>服务器在 “路由设置 &gt; DNS” 中设置。</translation>
+        <source>The servers set in Network Settings &gt; DNS.</source>
+        <translation>服务器在 “网络设置 &gt; DNS” 中设置。</translation>
     </message>
     <message>
         <source>Use custom DNS settings</source>
@@ -14376,8 +14983,8 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>当使用这个路由配置档期间，这些服务器会替代全局服务器。</translation>
     </message>
     <message>
-        <source>Routing Settings use a custom DNS object, so that object applies instead of the values below.</source>
-        <translation>“路由设置”使用自定义 DNS 对象，所以会应用该对象而不是下面的值。</translation>
+        <source>Network Settings use a custom DNS object, so that object applies instead of the values below.</source>
+        <translation>“网络设置”使用自定义 DNS 对象，所以会应用该对象而不是下面的值。</translation>
     </message>
     <message>
         <source>DNS servers, e.g. tls://8.8.8.8, https://domain/path or localhost.</source>
@@ -14404,6 +15011,10 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>默认 DNS 服务器</translation>
     </message>
     <message>
+        <source>auto: direct for a profile that proxies only listed sites, otherwise remote.</source>
+        <translation>auto：仅代理列表内网站的配置档使用 direct，否则使用 remote。</translation>
+    </message>
+    <message>
         <source>Enable DNS routing</source>
         <translation>启用 DNS 路由</translation>
     </message>
@@ -14424,8 +15035,8 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>不发出伪 IPv6 地址； AAAA 查询会被回答空结果。</translation>
     </message>
     <message>
-        <source>The resolver for DNS server names, the hosts file, predefined answers and the advanced DNS settings always come from Routing Settings &gt; DNS.</source>
-        <translation>用于 DNS 服务器名称的解析器、hosts 文件、预定义的应答以及高级 DNS 设置（始终来自“路由设置 &gt; DNS”）。</translation>
+        <source>The resolver for DNS server names, the hosts file, predefined answers and the advanced DNS settings always come from Network Settings &gt; DNS.</source>
+        <translation>用于 DNS 服务器名称的解析器、hosts 文件、预定义的应答以及高级 DNS 设置（始终来自“网络设置 &gt; DNS”）。</translation>
     </message>
 </context>
 <context>
@@ -14647,10 +15258,6 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>连接</translation>
     </message>
     <message>
-        <source>Wi-Fi</source>
-        <translation>Wi-Fi</translation>
-    </message>
-    <message>
         <source>any private address</source>
         <translation>任何私人地址</translation>
     </message>
@@ -14674,6 +15281,22 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <source>Fragment TLS</source>
         <translation>分片 TLS</translation>
     </message>
+    <message>
+        <source>Gateway MAC</source>
+        <translation>网关 MAC</translation>
+    </message>
+    <message>
+        <source>Local network</source>
+        <translation>本地网络</translation>
+    </message>
+    <message>
+        <source>Only for rule matching</source>
+        <translation>仅用于规则匹配</translation>
+    </message>
+    <message>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
 </context>
 <context>
     <name>RouteEditor::ValueChip</name>
@@ -14695,6 +15318,10 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
     <message>
         <source>URL</source>
         <translation>URL</translation>
+    </message>
+    <message>
+        <source>https://... (rebconnect://route link, base64, or JSON)</source>
+        <translation>https://... (rebconnect://路由链接, base64 或 JSON)</translation>
     </message>
     <message>
         <source>Auto update</source>
@@ -14793,10 +15420,6 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <translation>允许路由到内部跳点</translation>
     </message>
     <message>
-        <source>Add a rule for each OpenVPN, OpenConnect or IKEv2 hop behind this exit.</source>
-        <translation>为这个出口后的每个 OpenVPN、OpenConnect 或 IKEv2 跳点添加规则。</translation>
-    </message>
-    <message>
         <source>%1 route prefer</source>
         <translation>%1 路由首选</translation>
     </message>
@@ -14849,16 +15472,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>继续编辑</translation>
     </message>
     <message>
-        <source>Final Exit</source>
-        <translation>最终出口</translation>
+        <source>Default outbound</source>
+        <translation>默认出站</translation>
     </message>
     <message>
         <source>Remote profile</source>
         <translation>远程配置档</translation>
-    </message>
-    <message>
-        <source>https://... (rebconnect://route link, base64, or JSON)</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Re-fetch this profile from the URL when subscriptions auto-update.</source>
@@ -14873,12 +15492,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>每次更新都会替换来自该 URL 的规则，因此对这些规则的修改只会保留到下次更新。这里添加的规则则会保留。</translation>
     </message>
     <message>
-        <source>OpenVPN, OpenConnect and IKEv2 profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
-        <translation>OpenVPN、OpenConnect 和 IKEv2 配置档会与这个路由配置档一起启动。每个都会向列表中添加一个端点规则，你可以移动它，但不能编辑。</translation>
-    </message>
-    <message>
         <source>Choose a profile</source>
         <translation>选择一个配置档</translation>
+    </message>
+    <message>
+        <source>Add a rule for each OpenVPN, OpenConnect, IKEv2 or SSTP hop behind this exit.</source>
+        <translation>为这个出口后的每个 OpenVPN、OpenConnect、IKEv2 或 SSTP 跳点添加规则。</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2 and SSTP profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
+        <translation>OpenVPN、OpenConnect、IKEv2 和 SSTP 配置档会与这个路由配置档一起启动。每个都会向列表中添加一个端点规则，你可以移动它，但不能编辑。</translation>
     </message>
 </context>
 <context>
@@ -14980,22 +15603,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>这条规则的配置档不再存在。选取另一个以查看 JSON。</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>握手</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>握手+记录</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>关闭</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>记录</translation>
-    </message>
-    <message>
         <source>Done</source>
         <translation>完成</translation>
     </message>
@@ -15028,6 +15635,22 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Copy all values</source>
         <translation>复制全部值</translation>
+    </message>
+    <message>
+        <source>Disorder works only with a direct outbound.</source>
+        <translation>Disorder (乱序)仅适用于直连出站。</translation>
+    </message>
+    <message>
+        <source>Outbounds that take domains still get the domain, not the resolved address.</source>
+        <translation>接受域名的出站仍会收到域名，而不是解析出的地址。</translation>
+    </message>
+    <message>
+        <source>Handshake</source>
+        <translation>握手</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关闭</translation>
     </message>
 </context>
 <context>
@@ -15103,6 +15726,12 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Select a rule to edit it.</source>
         <translation>选择一条规则进行编辑。</translation>
     </message>
+    <message numerus="yes">
+        <source>%n rules selected</source>
+        <translation>
+            <numerusform>已选择 %n 条规则</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Rule %1 &quot;%2&quot;</source>
         <translation>规则 %1 &quot;%2&quot;</translation>
@@ -15134,20 +15763,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>%1 copy</source>
         <translation>%1 副本</translation>
-    </message>
-    <message>
-        <source>Delete rule</source>
-        <translation>删除规则</translation>
-    </message>
-    <message>
-        <source>Delete the rule &quot;%1&quot;?</source>
-        <translation>删除规则&quot;%1&quot; 吗?</translation>
-    </message>
-    <message numerus="yes">
-        <source>Remove all %n entries from the %1 list?</source>
-        <translation>
-            <numerusform>移除所有 %n 条自 %1 列表吗?</numerusform>
-        </translation>
     </message>
     <message>
         <source>Move to top</source>
@@ -16106,10 +16721,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>网站</translation>
     </message>
     <message>
-        <source>Edit group</source>
-        <translation type="unfinished">编辑分组</translation>
-    </message>
-    <message>
         <source>Hide card</source>
         <translation>隐藏卡片</translation>
     </message>
@@ -16128,6 +16739,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Subscription traffic usage</source>
         <translation>订阅流量使用情况</translation>
+    </message>
+    <message>
+        <source>Edit group</source>
+        <translation type="unfinished">编辑分组</translation>
     </message>
 </context>
 <context>
@@ -16223,6 +16838,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>急停开关需要核心以管理员身份运行。</translation>
     </message>
     <message>
+        <source>RebConnect was updated: grant the core administrator rights again to turn the kill switch back on.</source>
+        <translation>RebConnect 已更新：请重新授予核心管理员权限，以重新启用急停开关。</translation>
+    </message>
+    <message>
         <source>The kill switch needs the core to have root privileges.</source>
         <translation>急停开关需要核心拥有 root 权限。</translation>
     </message>
@@ -16257,10 +16876,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>[Kill switch] Warning: %1</source>
         <translation>[急停开关] 警告: %1</translation>
-    </message>
-    <message>
-        <source>RebConnect was updated: grant the core administrator rights again to turn the kill switch back on.</source>
-        <translation>RebConnect 已更新：请重新授予核心管理员权限，以重新启用急停开关。</translation>
     </message>
     <message>
         <source>[Kill switch] On: only traffic through RebConnect can leave this device.</source>
@@ -16312,6 +16927,101 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
 </context>
 <context>
+    <name>TrafficAddDialog</name>
+    <message>
+        <source>Add to Traffic Map</source>
+        <translation>添加到流量地图</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>网站</translation>
+    </message>
+    <message>
+        <source>Add typed</source>
+        <translation>添加输入内容</translation>
+    </message>
+    <message>
+        <source>Choose file...</source>
+        <translation>选择文件…</translation>
+    </message>
+    <message>
+        <source>Add to:</source>
+        <translation>添加到：</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>直连</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>阻止</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>请开启 Tun 模式：游戏等应用会忽略系统代理，它们的卡片只有在 Tun 下才生效。</translation>
+    </message>
+    <message>
+        <source>Apply now (reconnects)</source>
+        <translation>立即应用（会重新连接）</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Search, or type a program name and press Enter</source>
+        <translation>搜索，或输入程序名后按回车</translation>
+    </message>
+    <message>
+        <source>Search, or type a site and press Enter</source>
+        <translation>搜索，或输入网站后按回车</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>新卡片</translation>
+    </message>
+    <message>
+        <source>on card &quot;%1&quot;</source>
+        <translation>在卡片“%1”上</translation>
+    </message>
+    <message>
+        <source>used by %1</source>
+        <translation>使用者：%1</translation>
+    </message>
+    <message>
+        <source>Connected now</source>
+        <translation>当前已连接</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*)</source>
+        <translation>程序 (*.exe);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Applications (*.app);;All files (*)</source>
+        <translation>应用程序 (*.app);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Choose a program</source>
+        <translation>选择程序</translation>
+    </message>
+    <message>
+        <source>Add (%1)</source>
+        <translation>添加 (%1)</translation>
+    </message>
+</context>
+<context>
     <name>TrafficChartWidget</name>
     <message>
         <source>No traffic recorded for this period</source>
@@ -16324,6 +17034,444 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Upload</source>
         <translation>上传(↑)</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapPage</name>
+    <message>
+        <source>Traffic Map</source>
+        <translation>流量地图</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>启用</translation>
+    </message>
+    <message>
+        <source>Add sites</source>
+        <translation>添加网站</translation>
+    </message>
+    <message>
+        <source>Add apps</source>
+        <translation>添加应用</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Add a card, or click one to change it. You can also drag its dot onto a way or an adapter.</source>
+        <translation>让选定的网站或应用走 VPN 或绕过它，并为每一项选择网卡。
+
+添加卡片，或点击卡片进行修改。也可以把卡片的圆点拖到某种方式或网卡上。</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Use this card</source>
+        <translation>使用此卡片</translation>
+    </message>
+    <message>
+        <source>Choose apps...</source>
+        <translation>选择应用…</translation>
+    </message>
+    <message>
+        <source>Remove selected</source>
+        <translation>删除所选</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>传输方式</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>直连</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>阻止</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>出口网卡</translation>
+    </message>
+    <message>
+        <source>Move up: the upper card wins when two match</source>
+        <translation>上移：两张卡片同时匹配时，靠上的生效</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>下移</translation>
+    </message>
+    <message>
+        <source>Delete card</source>
+        <translation>删除卡片</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>网站</translation>
+    </message>
+    <message>
+        <source>Empty card</source>
+        <translation>空白卡片</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Restart the running profile with these cards</source>
+        <translation>使用这些卡片重启当前配置档</translation>
+    </message>
+    <message>
+        <source>Takes effect the next time you connect</source>
+        <translation>下次连接时生效</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>请开启 Tun 模式：游戏等应用会忽略系统代理，它们的卡片只在 Tun 下生效。</translation>
+    </message>
+    <message>
+        <source>This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.</source>
+        <translation>此配置档无法绑定到单个网卡：其 VPN 卡片将走自动网卡。</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges</source>
+        <translation>网站和 IP 段</translation>
+    </message>
+    <message>
+        <source>%1, then Enter</source>
+        <translation>%1，然后按回车</translation>
+    </message>
+    <message>
+        <source>youtube.com, then Enter</source>
+        <translation>youtube.com，然后按回车</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>%1 (not connected)</source>
+        <translation>%1（未连接）</translation>
+    </message>
+    <message>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Cable</source>
+        <translation>有线</translation>
+    </message>
+    <message>
+        <source>Virtual</source>
+        <translation>虚拟</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Click a card to change it, right-click for everything else. Drag a card up or down to reorder it, or onto a way or an adapter to rewire it.</source>
+        <translation>让选定的网站或应用走 VPN 或绕过 VPN，并为每一项选择网络适配器。
+
+单击卡片进行修改，右键查看更多操作。上下拖动卡片可调整顺序，拖到某条路径或适配器上可重新连线。</translation>
+    </message>
+    <message>
+        <source>From list...</source>
+        <translation>从列表中…</translation>
+    </message>
+    <message>
+        <source>Add apps to this card...</source>
+        <translation>向此卡片添加应用…</translation>
+    </message>
+    <message>
+        <source>Add sites to this card...</source>
+        <translation>向此卡片添加网站…</translation>
+    </message>
+    <message>
+        <source>Move to</source>
+        <translation>移动到</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>新卡片</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Turn off</source>
+        <translation>停用</translation>
+    </message>
+    <message>
+        <source>Turn on</source>
+        <translation>启用</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>上移</translation>
+    </message>
+    <message>
+        <source>Load balance</source>
+        <translation>负载均衡</translation>
+    </message>
+    <message>
+        <source>Connections take turns over the chosen adapters, in Tun and system proxy mode. One connection stays on one adapter, so the speeds add up when there are several: browsing, downloads in parts, torrents.</source>
+        <translation>在 Tun 和系统代理模式下，各个连接轮流使用所选适配器。单个连接固定在一个适配器上，因此只有存在多个连接时速度才会叠加：网页浏览、分段下载、BT。</translation>
+    </message>
+    <message>
+        <source>Adapters...</source>
+        <translation>适配器…</translation>
+    </message>
+    <message>
+        <source>Add %1 to a card...</source>
+        <translation>将 %1 添加到卡片…</translation>
+    </message>
+    <message>
+        <source>Load balancing needs two connected adapters. Choose them with the Adapters button.</source>
+        <translation>负载均衡需要两个已连接的适配器。请用“适配器”按钮选择。</translation>
+    </message>
+    <message>
+        <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
+        <translation>此配置无法同时使用两个适配器：仅直连流量会分担。</translation>
+    </message>
+    <message>
+        <source>Copy address</source>
+        <translation>复制地址</translation>
+    </message>
+    <message>
+        <source>Direct through %1</source>
+        <translation>经 %1 直连</translation>
+    </message>
+    <message>
+        <source>VPN through %1</source>
+        <translation>经 %1 走 VPN</translation>
+    </message>
+    <message>
+        <source>Another location...</source>
+        <translation>其他节点…</translation>
+    </message>
+    <message>
+        <source>Deleted config</source>
+        <translation>已删除的配置</translation>
+    </message>
+    <message>
+        <source>Add location</source>
+        <translation>添加节点</translation>
+    </message>
+    <message>
+        <source>Search your configs</source>
+        <translation>搜索配置</translation>
+    </message>
+    <message>
+        <source>Remove this location</source>
+        <translation>移除此节点</translation>
+    </message>
+    <message>
+        <source>Remove this way</source>
+        <translation>移除此线路</translation>
+    </message>
+    <message>
+        <source>%1 is not connected, so the traffic wired to it cannot leave.</source>
+        <translation>%1 未连接，接到它的流量无法发出。</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges, only for %1</source>
+        <translation>网站和 IP 段，仅适用于 %1</translation>
+    </message>
+    <message>
+        <source>The core has to restart for your changes to take effect. Open connections drop for a moment.</source>
+        <translation>需要重启核心才能使更改生效。现有连接会短暂中断。</translation>
+    </message>
+    <message>
+        <source>Restart core</source>
+        <translation>重启核心</translation>
+    </message>
+    <message>
+        <source>Ping all</source>
+        <translation>全部测速</translation>
+    </message>
+    <message>
+        <source>Press the lightning on a group or a config to measure its ping.</source>
+        <translation>点击分组或配置上的闪电图标测延迟。</translation>
+    </message>
+    <message>
+        <source>Quick start</source>
+        <translation>快速开始</translation>
+    </message>
+    <message>
+        <source>Send a site another way</source>
+        <translation>让网站走其他线路</translation>
+    </message>
+    <message>
+        <source>Send an app another way</source>
+        <translation>让应用走其他线路</translation>
+    </message>
+    <message>
+        <source>Add a second location</source>
+        <translation>添加第二个节点</translation>
+    </message>
+    <message>
+        <source>1. Click a program to see its connections.</source>
+        <translation>1. 点击程序查看其连接。</translation>
+    </message>
+    <message>
+        <source>2. Drag a program or one connection onto a way, or press VPN, Direct or Block.</source>
+        <translation>2. 将程序或某个连接拖到线路上，或点击 VPN、直连或阻止。</translation>
+    </message>
+    <message>
+        <source>3. Press Restart core when you are done.</source>
+        <translation>3. 完成后点击“重启核心”。</translation>
+    </message>
+    <message>
+        <source>Card settings</source>
+        <translation>卡片设置</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapView</name>
+    <message>
+        <source>Traffic</source>
+        <translation>流量</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>传输方式</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>出口网卡</translation>
+    </message>
+    <message>
+        <source>Nothing added yet</source>
+        <translation>尚未添加内容</translation>
+    </message>
+    <message>
+        <source>Off · %1</source>
+        <translation>已关闭 · %1</translation>
+    </message>
+    <message>
+        <source>Everything else</source>
+        <translation>其他流量</translation>
+    </message>
+    <message>
+        <source>Follows the Routing page</source>
+        <translation>遵循路由页面</translation>
+    </message>
+    <message>
+        <source>Through VPN</source>
+        <translation>经由 VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>直连</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>已阻止</translation>
+    </message>
+    <message>
+        <source>only via %1</source>
+        <translation>仅经由 %1</translation>
+    </message>
+    <message>
+        <source>the running profile</source>
+        <translation>当前配置档</translation>
+    </message>
+    <message>
+        <source>no VPN</source>
+        <translation>不使用 VPN</translation>
+    </message>
+    <message>
+        <source>never leaves</source>
+        <translation>不会发出</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>whatever Windows prefers</source>
+        <translation>由 Windows 决定</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>未连接</translation>
+    </message>
+    <message>
+        <source>Add apps or sites</source>
+        <translation>添加应用或网站</translation>
+    </message>
+    <message>
+        <source>whatever the system prefers</source>
+        <translation>由系统决定</translation>
+    </message>
+    <message>
+        <source>Happening now</source>
+        <translation>当前活动</translation>
+    </message>
+    <message>
+        <source>No open connections</source>
+        <translation>没有打开的连接</translation>
+    </message>
+    <message>
+        <source>All of it is on your cards</source>
+        <translation>全部都在您的卡片上</translation>
+    </message>
+    <message>
+        <source>Unknown program</source>
+        <translation>未知程序</translation>
+    </message>
+    <message>
+        <source>%1 · connections: %2</source>
+        <translation>%1 · 连接数：%2</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>阻止</translation>
+    </message>
+    <message>
+        <source>All of this program</source>
+        <translation>整个程序</translation>
+    </message>
+    <message>
+        <source>+%1 more on the Connections page</source>
+        <translation>另有 %1 项见 Connections 页面</translation>
+    </message>
+    <message>
+        <source>Not responding</source>
+        <translation>无响应</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>节点位置</translation>
+    </message>
+    <message>
+        <source>Add way</source>
+        <translation>添加线路</translation>
+    </message>
+    <message>
+        <source>Blocked: %1</source>
+        <translation>已阻止：%1</translation>
     </message>
 </context>
 <context>
@@ -16586,10 +17734,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>伪造的 SNI 必须与真实的 SNI 不同。</translation>
     </message>
     <message>
-        <source>TLS spoof is skipped while TLS fragment or record fragment is on with a uTLS fingerprint.</source>
-        <translation>当使用 uTLS 指纹是，若同时启用了 TLS 分片或记录分片时，TLS 伪装会被跳过。</translation>
-    </message>
-    <message>
         <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. Only VLESS profiles running on Xray support it.</source>
         <translation>sing-box 无法验证 REALITY ML-DSA-65 钥匙，而且忽略它会削弱服务器检查。只有在 Xray 上运行的 VLESS 配置档支持它。</translation>
     </message>
@@ -16702,8 +17846,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>该解析器 IP 列表属于另一个安装，因此它未被导入。</translation>
     </message>
     <message>
-        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.</source>
-        <translation type="unfinished"></translation>
+        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp or xdrive.</source>
+        <translation>RebConnect 不支持 Xray 传输 &quot;%1&quot;。使用 raw, xhttp, ws, httpupgrade, grpc, kcp 或 xdrive 。</translation>
     </message>
     <message>
         <source>Xray does not support the security &quot;%1&quot;. Use none, tls or reality.</source>
@@ -16800,10 +17944,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Enter the directory both ends share.</source>
         <translation>输入通信双方共享的目录。</translation>
-    </message>
-    <message>
-        <source>This transport has no share-link format. Import the JSON configuration instead.</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Enter the ID of the Google Drive folder both ends share.</source>
@@ -16958,22 +18098,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>已从导入的配置中移除：它会在这台计算机上打开一个端口，其他设备可以访问该端口。</translation>
     </message>
     <message>
-        <source>Removed the V2Ray API from the imported configuration: RebConnect&apos;s core is built without it and would not start, and it would open a statistics port on this computer.</source>
-        <translation>已从导入的配置中移除 V2Ray API：RebConnect 的核心在没有它的情况下构建，无法启动，并且它会在这台计算机上打开一个统计端口。</translation>
-    </message>
-    <message>
-        <source>Removed the inbounds from the imported configuration: RebConnect adds its own local inbound, and these could let other devices connect through this computer.</source>
-        <translation>已从导入的配置中删除入站：RebConnect 会添加它自己的本地入站，而这些入站可能会让其他设备通过这台计算机进行连接。</translation>
-    </message>
-    <message>
-        <source>Removed the environment variables from the imported configuration: they would apply to RebConnect&apos;s core and to the programs it starts.</source>
-        <translation>已从导入的配置中移除环境变量：它们会应用到 RebConnect 的核心以及它启动的程序。</translation>
-    </message>
-    <message>
-        <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in RebConnect&apos;s folder.</source>
-        <translation>已从导入的配置中移除地理数据更新器：它会从发送者选择的地址下载文件并替换 RebConnect 的文件夹中的文件。</translation>
-    </message>
-    <message>
         <source>Removed from the imported configuration: it would write a file on this computer at a path the sender chose.</source>
         <translation>已从导入的配置中移除：它会在这台计算机上写入文件于发送方选择的路径。</translation>
     </message>
@@ -16988,6 +18112,22 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Removed the Clash API from the imported configuration: web pages and programs on this computer could use it to control the core, and its external_ui setting downloads files.</source>
         <translation>已从导入的配置中移除 Clash API：这台计算机上的网页和程序可能会使用它来控制核心，以及其 external_ui 设置下载文件。</translation>
+    </message>
+    <message>
+        <source>Removed the V2Ray API from the imported configuration: RebConnect&apos;s core is built without it and would not start, and it would open a statistics port on this computer.</source>
+        <translation>已从导入的配置中移除 V2Ray API：RebConnect 的核心在没有它的情况下构建，无法启动，并且它会在这台计算机上打开一个统计端口。</translation>
+    </message>
+    <message>
+        <source>Removed the inbounds from the imported configuration: RebConnect adds its own local inbound, and these could let other devices connect through this computer.</source>
+        <translation>已从导入的配置中删除入站：RebConnect 会添加它自己的本地入站，而这些入站可能会让其他设备通过这台计算机进行连接。</translation>
+    </message>
+    <message>
+        <source>Removed the environment variables from the imported configuration: they would apply to RebConnect&apos;s core and to the programs it starts.</source>
+        <translation>已从导入的配置中移除环境变量：它们会应用到 RebConnect 的核心以及它启动的程序。</translation>
+    </message>
+    <message>
+        <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in RebConnect&apos;s folder.</source>
+        <translation>已从导入的配置中移除地理数据更新器：它会从发送者选择的地址下载文件并替换 RebConnect 的文件夹中的文件。</translation>
     </message>
     <message>
         <source>Removed the webhook from this routing rule: it would send the details of every matching connection to an address the sender chose.</source>
@@ -17016,22 +18156,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Enter a user name too; without one the password is not sent.</source>
         <translation>还要输入用户名；没有用户名，密码将不会发送。</translation>
-    </message>
-    <message>
-        <source>HTTP/3 needs TLS.</source>
-        <translation>HTTP/3 需要 TLS。</translation>
-    </message>
-    <message>
-        <source>HTTP/2 without fallback needs TLS.</source>
-        <translation>不回退的 HTTP/2 需要 TLS。</translation>
-    </message>
-    <message>
-        <source>A path or Host header works only with HTTP/1.1.</source>
-        <translation>路径或 Host 头仅适用于 HTTP/1.1。</translation>
-    </message>
-    <message>
-        <source>uTLS is not used with HTTP/3.</source>
-        <translation>uTLS 不用于 HTTP/3。</translation>
     </message>
     <message>
         <source>The headers must alternate names and values separated by commas, for example User-Agent,curl, so they were ignored.</source>
@@ -17118,22 +18242,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>必须是来自 WARP 注册的 base64 钥匙（带 = 填充的标准 base64）。</translation>
     </message>
     <message>
-        <source>This link is for a MASQUE server that signs in with an Authorization header. Add it as a MASQUE IP profile with the header under Extra Headers.</source>
-        <translation>这个链接用于通过 Authorization 头登录的 MASQUE 服务器。请将其添加为 MASQUE IP 配置，并把该头填入“额外标头”。</translation>
-    </message>
-    <message>
-        <source>Ignored; RebConnect opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
-        <translation>已忽略；RebConnect 使用 Cloudflare 自己的请求打开 WARP 隧道，不带自定义标头、主机或路径。</translation>
-    </message>
-    <message>
-        <source>RebConnect has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
-        <translation>RebConnect 没有仅 TCP 的代理模式，因此它会作为完整的 MASQUE 隧道运行，包括 UDP。</translation>
-    </message>
-    <message>
-        <source>RebConnect always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
-        <translation>RebConnect 总是在 https://cloudflareaccess.com 打开隧道，因此需要这个地址的服务器会拒绝连接。</translation>
-    </message>
-    <message>
         <source>At least one local address is required, for example 10.0.0.2/32.</source>
         <translation>至少需要一个本地地址，例如 10.0.0.2/32。</translation>
     </message>
@@ -17144,10 +18252,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>The range starts after it ends; write it as %1-%2.</source>
         <translation>范围在它结束后开始；写为 %1-%2。</translation>
-    </message>
-    <message>
-        <source>The configuration holds only a hashed password; RebConnect needs the password itself.</source>
-        <translation>该配置只包含哈希后的密码；RebConnect 需要原始密码。</translation>
     </message>
     <message>
         <source>The = padding at the end is missing; copy the whole pattern.</source>
@@ -17282,8 +18386,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>&quot;%1&quot; 不是核心支持的 TLS 1.2 密码套件，例如 ECDHE-RSA-AES256-GCM-SHA384。</translation>
     </message>
     <message>
-        <source>&quot;%1&quot; is not a TLS group the core supports. Use X25519, P-256, P-384 or P-521, separated by colons.</source>
-        <translation>&quot;%1&quot; 不是核心支持的 TLS 组。请使用 X25519、P-256、P-384 或 P-521，用冒号间隔。</translation>
+        <source>&quot;%1&quot; is not a TLS group the core supports. Use X25519, X25519MLKEM768, P-256, P-384 or P-521, separated by colons.</source>
+        <translation>&quot;%1&quot; 不是核心支持的 TLS 组。请使用 X25519、X25519MLKEM768、P-256、P-384 或 P-521，用冒号间隔。</translation>
     </message>
     <message>
         <source>Must be 0 (off) or at least 68.</source>
@@ -17568,14 +18672,6 @@ Remove that endpoint from this routing profile as well?</source>
         </translation>
     </message>
     <message>
-        <source>RebConnect has no OpenSSL fingerprint, so the default one is used.</source>
-        <translation>RebConnect 没有 OpenSSL 指纹，因此使用默认指纹。</translation>
-    </message>
-    <message>
-        <source>RebConnect&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
-        <translation>RebConnect 的 TrustTunnel 没有 cwnd 或 bbr-profile 选项，因此使用核心的默认值。</translation>
-    </message>
-    <message>
         <source>Missing UUID. TUIC v4 (token authentication) is not supported; only TUIC v5 servers work.</source>
         <translation>缺少 UUID。TUIC v4（令牌认证）不被支持；只有 TUIC v5 服务器有效。</translation>
     </message>
@@ -17594,14 +18690,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Unknown security, so auto was used. Use auto, none, zero, aes-128-gcm, chacha20-poly1305 or aes-128-cfb.</source>
         <translation>未知的安全性，所以使用了 auto (自动)。可使用 auto、 none、 zero、 aes-128-gcm、 chacha20-poly1305 或 aes-128-cfb。</translation>
-    </message>
-    <message>
-        <source>sing-box cannot send the raw TCP HTTP header over TLS, and RebConnect runs %1 only on sing-box.</source>
-        <translation>sing-box 无法通过 TLS 发送原始 TCP HTTP 头部，而 RebConnect 只在 sing-box 上运行 %1。</translation>
-    </message>
-    <message>
-        <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. RebConnect runs %1 only on sing-box.</source>
-        <translation>sing-box 无法验证 REALITY ML-DSA-65 钥匙，而且忽略它会削弱服务器检查。RebConnect 只在 sing-box 上运行 %1。</translation>
     </message>
     <message>
         <source>Unsupported TLS mode; a VMess link can use only tls, reality or none.</source>
@@ -17644,28 +18732,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>未知标记 &lt;%1&gt;。使用 &lt;b 0x...&gt;、&lt;r N&gt;、&lt;rc N&gt;、&lt;rd N&gt;、&lt;dz N&gt;、&lt;t&gt;、&lt;d&gt; 或 &lt;ds&gt;。</translation>
     </message>
     <message>
-        <source>RebConnect cannot build this masquerade packet, so none is sent; the server does not need it.</source>
-        <translation>RebConnect 无法构建这个伪装数据包，因此不会发送；服务器并不需要它。</translation>
-    </message>
-    <message>
         <source>Unknown setting, ignored.</source>
         <translation>未知设置，已忽略。</translation>
     </message>
     <message>
-        <source>Ignored; RebConnect sends all traffic of this profile through the tunnel.</source>
-        <translation>已忽略；RebConnect 通过隧道发送这个配置档的所有流量。</translation>
-    </message>
-    <message>
-        <source>RebConnect sends at most five special packets, as I1 to I5; the rest were ignored.</source>
-        <translation>RebConnect 最多发送五个特殊数据包，即 I1 到 I5；其余的已被忽略。</translation>
-    </message>
-    <message>
-        <source>The link lets the app pick a WARP endpoint; RebConnect uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
-        <translation>该链接让应用自行选择 WARP 端点；RebConnect 使用 %1:%2。如果无法连接，请在编辑器中使用“查找 WARP 端点”。</translation>
-    </message>
-    <message>
         <source>Only one of the %1 [Peer] sections is used.</source>
         <translation>在 %1 个 [Peer] 节中只使用一个。</translation>
+    </message>
+    <message>
+        <source>Ignored; RebConnect sends all traffic of this profile through the tunnel.</source>
+        <translation>已忽略；RebConnect 通过隧道发送这个配置档的所有流量。</translation>
     </message>
     <message>
         <source>The [Peer] section has no Endpoint such as vpn.example.com:51820.</source>
@@ -17740,10 +18816,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>预期为整数；已忽略。</translation>
     </message>
     <message>
-        <source>RebConnect runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
-        <translation>RebConnect 以代理链的方式运行基于 ShadowTLS 的 %1：请为这个服务器添加一个 ShadowTLS 配置档，再添加一条代理链，第一个是该配置档，第二个是关闭 TLS 的 %1 配置档。</translation>
-    </message>
-    <message>
         <source>Expected true or false; ignored.</source>
         <translation>预期为 true 或 false；已忽略。</translation>
     </message>
@@ -17762,10 +18834,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Update of %1</source>
         <translation>「%1」的更新</translation>
-    </message>
-    <message>
-        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. RebConnect sends it only for the subscriptions you allow.</source>
-        <translation>%1 只向发送本设备 ID (HWID) 的应用提供配置档，因此该分组保持不变。RebConnect 只会为你允许的订阅发送它。</translation>
     </message>
     <message>
         <source>Import</source>
@@ -17880,56 +18948,20 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>VLESS 配置档无法存储这个设置，因此已被忽略。只有当其中没有其他需修复的内容时，这样的 outbound (出站连接)才会按书写原样保留。</translation>
     </message>
     <message>
-        <source>Could not be parsed.</source>
-        <translation>无法解析。</translation>
-    </message>
-    <message>
-        <source>Not valid JSON: %1 at line %2, column %3.</source>
-        <translation>不是有效的 JSON: %1 位于第 %2 行，第 %3 列。</translation>
-    </message>
-    <message>
-        <source>RebConnect connects to MASQUE servers only over TLS, so TLS was turned on.</source>
-        <translation>RebConnect 仅通过 TLS 连接 MASQUE 服务器，因此已开启 TLS。</translation>
-    </message>
-    <message>
-        <source>Must start with /, as in /.well-known/masque/ip/{target}/{ipproto}/.</source>
-        <translation>必须以 / 开头，例如 /.well-known/masque/ip/{target}/{ipproto}/。</translation>
-    </message>
-    <message>
-        <source>Use printable ASCII characters without spaces.</source>
-        <translation>请使用不含空格的可打印 ASCII 字符。</translation>
-    </message>
-    <message>
-        <source>Unsupported template expression %1; use simple ones such as {target}.</source>
-        <translation>不支持的模板表达式 %1；请使用简单表达式，例如 {target}。</translation>
-    </message>
-    <message>
-        <source>Must be from 1280 (the minimum for IPv6) to 65535.</source>
-        <translation>必须在 1280（IPv6 的最小值）到 65535 之间。</translation>
-    </message>
-    <message>
-        <source>The headers value must be a JSON object, so it was ignored.</source>
-        <translation>headers 值必须是 JSON 对象，因此已被忽略。</translation>
-    </message>
-    <message>
-        <source>Unknown ALPN, so HTTP/3 with fallback to HTTP/2 is used.</source>
-        <translation>未知的 ALPN，因此使用 HTTP/3 并回退到 HTTP/2。</translation>
-    </message>
-    <message>
-        <source>MASQUE does not run over REALITY, so its settings were ignored.</source>
-        <translation>MASQUE 不能在 REALITY 上运行，因此已忽略 REALITY 设置。</translation>
-    </message>
-    <message>
-        <source>RebConnect cannot store these settings, so they were ignored: %1.</source>
-        <translation>RebConnect 无法存储这些设置，因此它们已被忽略：%1。</translation>
-    </message>
-    <message>
         <source>Rename this key to &quot;%1&quot;: RebConnect reads only that spelling, and dropping its value would weaken the connection&apos;s security.</source>
         <translation>重命名这个键为 &quot;%1&quot;: RebConnect 只读取该拼写，而丢弃其值会削弱连接的安全性。</translation>
     </message>
     <message>
         <source>Rename this key to &quot;%1&quot;: RebConnect reads only that spelling, so its value was ignored.</source>
         <translation>重命名这个键为 &quot;%1&quot;: RebConnect 只读取该拼写，因此其值已被忽略。</translation>
+    </message>
+    <message>
+        <source>Could not be parsed.</source>
+        <translation>无法解析。</translation>
+    </message>
+    <message>
+        <source>Not valid JSON: %1 at line %2, column %3.</source>
+        <translation>不是有效的 JSON: %1 位于第 %2 行，第 %3 列。</translation>
     </message>
     <message>
         <source>Empty object.</source>
@@ -18016,10 +19048,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>链接损坏: 它不是有效的 URL。</translation>
     </message>
     <message>
-        <source>This %1:// link is encrypted for that app, so RebConnect cannot read it. Ask your provider for the plain subscription URL.</source>
-        <translation>这个 %1:// 链接是为该应用加密的，因此 RebConnect 无法读取它。请向你的提供商索取未加密的订阅 URL。</translation>
-    </message>
-    <message>
         <source>The link is too long.</source>
         <translation>该链接太长。</translation>
     </message>
@@ -18072,8 +19100,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>直连 DNS &quot;%1&quot;: %2</translation>
     </message>
     <message>
-        <source>The default DNS server must be remote or direct, not &quot;%1&quot;.</source>
-        <translation>默认 DNS 服务器必须为 remote (远程)或 direct (直连)，而不是 &quot;%1&quot;。</translation>
+        <source>The default DNS server must be auto, remote or direct, not &quot;%1&quot;.</source>
+        <translation>默认 DNS 服务器必须为 auto (自动)、remote (远程)或 direct (直连)，而不是 &quot;%1&quot;。</translation>
     </message>
     <message>
         <source>The profile&apos;s own DNS settings were dropped, so it uses the global ones: %1</source>
@@ -18156,14 +19184,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>在 &quot;%1&quot; 后添加一个值。</translation>
     </message>
     <message>
-        <source>Start the line with domain:, suffix:, keyword:, regex:, ruleset: or ip:.</source>
-        <translation>以 domain:, suffix:, keyword:, regex:, ruleset: 或 ip: 开始该行。</translation>
-    </message>
-    <message>
-        <source>Start the line with processName: or processPath:.</source>
-        <translation>以 processName: 或 processPath: 开始该行。</translation>
-    </message>
-    <message>
         <source>Write only the domain, without a scheme such as https://; as written, this never matches.</source>
         <translation>只写域名，不要带如 https:// 之类的方案；按这样写，这条永远不会匹配。</translation>
     </message>
@@ -18238,18 +19258,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Unknown rule-set. Use a built-in name such as geosite-google, or an http(s) URL of a .srs or .json rule-set file.</source>
         <translation>未知规则集。使用内置名称，如 geosite-google，或 .srs 或 .json 规则集文件的 http(s) URL。</translation>
-    </message>
-    <message>
-        <source>A route-options rule cannot turn on both tls_fragment and tls_record_fragment; keep one, or use a route rule, which accepts both.</source>
-        <translation>oute-options (路由选项)规则不能同时开启 tls_fragment 和 tls_record_fragment；保留其中一个，或使用可同时接受两者的路由规则。</translation>
-    </message>
-    <message>
-        <source>A route-options rule must set at least one option: override_address, override_port, tls_fragment, tls_record_fragment or tls_spoof.</source>
-        <translation>oute-options (路由选项)规则不能同时开启 tls_fragment 和 tls_record_fragment；保留其中一个，或者使用可同时接受两者的路由规则。</translation>
-    </message>
-    <message>
-        <source>Has no effect unless tls_fragment is on.</source>
-        <translation>无效果，除非 tls_fragment 开启。</translation>
     </message>
     <message>
         <source>Has no effect without a tls_spoof host name.</source>
@@ -18856,6 +19864,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Xray 在 extra 旁只读取 host、path 和 mode，因此这些键已被忽略。</translation>
     </message>
     <message>
+        <source>sing-box cannot send the raw TCP HTTP header over TLS, and RebConnect runs %1 only on sing-box.</source>
+        <translation>sing-box 无法通过 TLS 发送原始 TCP HTTP 头部，而 RebConnect 只在 sing-box 上运行 %1。</translation>
+    </message>
+    <message>
         <source>sing-box&apos;s SOCKS outbound cannot run over TLS.</source>
         <translation>sing-box 的 SOCKS 出站无法通过 TLS 运行。</translation>
     </message>
@@ -18870,6 +19882,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>%1 refused this device because the subscription&apos;s device limit is reached, so the group was left unchanged. Remove a device in your provider&apos;s panel or bot, then update the group.</source>
         <translation>%1 拒绝了本设备，因为该订阅的设备数已达上限，因此该分组保持不变。请在提供商的面板或机器人中移除一台设备，然后更新该分组。</translation>
+    </message>
+    <message>
+        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. RebConnect sends it only for the subscriptions you allow.</source>
+        <translation>%1 只向发送本设备 ID (HWID) 的应用提供配置档，因此该分组保持不变。RebConnect 只会为你允许的订阅发送它。</translation>
     </message>
     <message>
         <source>A realm link carries the Hysteria password in its auth parameter, and it is missing.</source>
@@ -18896,6 +19912,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Each query would carry %1 bytes, fewer than the %2 the tunnel needs: use a shorter domain.</source>
         <translation>每个查询将携带 %1 字节，少于隧道所需的 %2 字节：请使用更短的域名。</translation>
+    </message>
+    <message>
+        <source>Ignored; RebConnect opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
+        <translation>已忽略；RebConnect 使用 Cloudflare 自己的请求打开 WARP 隧道，不带自定义标头、主机或路径。</translation>
     </message>
     <message>
         <source>Its packetSize turns the link&apos;s salamander obfuscation into gecko, as Xray runs it.</source>
@@ -18964,8 +19984,16 @@ Remove that endpoint from this routing profile as well?</source>
         </translation>
     </message>
     <message>
+        <source>The configuration holds only a hashed password; RebConnect needs the password itself.</source>
+        <translation>该配置只包含哈希后的密码；RebConnect 需要原始密码。</translation>
+    </message>
+    <message>
         <source>The link has no WARP device key. Create a MASQUE profile and use Generate WARP identity instead.</source>
         <translation>该链接没有 WARP 设备密钥。请改为创建一个 MASQUE 配置档，并使用“生成 WARP 身份标识”。</translation>
+    </message>
+    <message>
+        <source>The link lets the app pick a WARP endpoint; RebConnect uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
+        <translation>该链接让应用自行选择 WARP 端点；RebConnect 使用 %1:%2。如果无法连接，请在编辑器中使用“查找 WARP 端点”。</translation>
     </message>
     <message>
         <source>The mode is used only by Snell v6; set the version to 6 or remove the mode.</source>
@@ -19022,6 +20050,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>这个 %1:// 链接不包含 http 或 https 订阅 URL。</translation>
     </message>
     <message>
+        <source>This %1:// link is encrypted for that app, so RebConnect cannot read it. Ask your provider for the plain subscription URL.</source>
+        <translation>这个 %1:// 链接是为该应用加密的，因此 RebConnect 无法读取它。请向你的提供商索取未加密的订阅 URL。</translation>
+    </message>
+    <message>
         <source>This finalmask entry has no mask type, so it was ignored.</source>
         <translation>这个 finalmask 条目没有掩码类型，因此被忽略。</translation>
     </message>
@@ -19042,12 +20074,48 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>这个链接只包含订阅地址；请将该地址添加为订阅，或向你的提供商索取完整链接。</translation>
     </message>
     <message>
+        <source>This link is for a MASQUE server that signs in with an Authorization header. Add it as a MASQUE IP profile with the header under Extra Headers.</source>
+        <translation>这个链接用于通过 Authorization 头登录的 MASQUE 服务器。请将其添加为 MASQUE IP 配置，并把该头填入“额外标头”。</translation>
+    </message>
+    <message>
         <source>This noise mode is not available, so it was ignored.</source>
         <translation>这个噪声模式不可用，因此被忽略。</translation>
     </message>
     <message>
         <source>This profile connects to the server directly, not through &quot;%1&quot;. To keep that, build a chain profile with &quot;%1&quot; first and this profile last.</source>
         <translation>这个配置档会直接连接服务器，而不是通过“%1”。要保留这一点，请建立一个链式配置档，“%1”在最前，这个配置档在最后。</translation>
+    </message>
+    <message>
+        <source>RebConnect always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
+        <translation>RebConnect 总是在 https://cloudflareaccess.com 打开隧道，因此需要这个地址的服务器会拒绝连接。</translation>
+    </message>
+    <message>
+        <source>RebConnect cannot build this masquerade packet, so none is sent; the server does not need it.</source>
+        <translation>RebConnect 无法构建这个伪装数据包，因此不会发送；服务器并不需要它。</translation>
+    </message>
+    <message>
+        <source>RebConnect cannot store these settings, so they were ignored: %1.</source>
+        <translation>RebConnect 无法存储这些设置，因此它们已被忽略：%1。</translation>
+    </message>
+    <message>
+        <source>RebConnect has no OpenSSL fingerprint, so the default one is used.</source>
+        <translation>RebConnect 没有 OpenSSL 指纹，因此使用默认指纹。</translation>
+    </message>
+    <message>
+        <source>RebConnect has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
+        <translation>RebConnect 没有仅 TCP 的代理模式，因此它会作为完整的 MASQUE 隧道运行，包括 UDP。</translation>
+    </message>
+    <message>
+        <source>RebConnect runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
+        <translation>RebConnect 以代理链的方式运行基于 ShadowTLS 的 Shadowsocks：请为这个服务器添加一个 ShadowTLS 配置档，再添加一条代理链，第一个是该配置档，第二个是使用此加密方法和密码的 Shadowsocks 配置档。</translation>
+    </message>
+    <message>
+        <source>RebConnect sends at most five special packets, as I1 to I5; the rest were ignored.</source>
+        <translation>RebConnect 最多发送五个特殊数据包，即 I1 到 I5；其余的已被忽略。</translation>
+    </message>
+    <message>
+        <source>RebConnect&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
+        <translation>RebConnect 的 TrustTunnel 没有 cwnd 或 bbr-profile 选项，因此使用核心的默认值。</translation>
     </message>
     <message>
         <source>TrustTunnel subscription</source>
@@ -19162,10 +20230,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>sing-box 的 v2ray-plugin 无法固定证书，因此改为根据系统的 CA 检查；自签名证书会失败。</translation>
     </message>
     <message>
-        <source>RebConnect runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
-        <translation>RebConnect 以代理链的方式运行基于 ShadowTLS 的 Shadowsocks：请为这个服务器添加一个 ShadowTLS 配置档，再添加一条代理链，第一个是该配置档，第二个是使用此加密方法和密码的 Shadowsocks 配置档。</translation>
-    </message>
-    <message>
         <source>sing-box&apos;s v2ray-plugin cannot run HTTPUpgrade, which this server uses.</source>
         <translation>sing-box 的 v2ray-plugin 无法运行 HTTPUpgrade，而这个服务器使用了它。</translation>
     </message>
@@ -19184,6 +20248,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>unsafe-raw does not encrypt traffic; anyone on the path can read or change it.</source>
         <translation>unsafe-raw 不加密流量；路径上的任何人都能读取或篡改它。</translation>
+    </message>
+    <message>
+        <source>RebConnect runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
+        <translation>RebConnect 以代理链的方式运行基于 ShadowTLS 的 %1：请为这个服务器添加一个 ShadowTLS 配置档，再添加一条代理链，第一个是该配置档，第二个是关闭 TLS 的 %1 配置档。</translation>
     </message>
     <message>
         <source>%1 inside %2 is not supported.</source>
@@ -19284,6 +20352,138 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Only TCP fallback uses this port, so it is ignored.</source>
         <translation>只有 TCP 回退使用此端口，因此它被忽略。</translation>
+    </message>
+    <message>
+        <source>A path or Host header works only with HTTP/1.1.</source>
+        <translation>路径或 Host 头仅适用于 HTTP/1.1。</translation>
+    </message>
+    <message>
+        <source>HTTP/2 without fallback needs TLS.</source>
+        <translation>不回退的 HTTP/2 需要 TLS。</translation>
+    </message>
+    <message>
+        <source>HTTP/3 needs TLS.</source>
+        <translation>HTTP/3 需要 TLS。</translation>
+    </message>
+    <message>
+        <source>MASQUE does not run over REALITY, so its settings were ignored.</source>
+        <translation>MASQUE 不能在 REALITY 上运行，因此已忽略 REALITY 设置。</translation>
+    </message>
+    <message>
+        <source>Must be from 1280 (the minimum for IPv6) to 65535.</source>
+        <translation>必须在 1280（IPv6 的最小值）到 65535 之间。</translation>
+    </message>
+    <message>
+        <source>Must start with /, as in /.well-known/masque/ip/{target}/{ipproto}/.</source>
+        <translation>必须以 / 开头，例如 /.well-known/masque/ip/{target}/{ipproto}/。</translation>
+    </message>
+    <message>
+        <source>The headers value must be a JSON object, so it was ignored.</source>
+        <translation>headers 值必须是 JSON 对象，因此已被忽略。</translation>
+    </message>
+    <message>
+        <source>RebConnect connects to MASQUE servers only over TLS, so TLS was turned on.</source>
+        <translation>RebConnect 仅通过 TLS 连接 MASQUE 服务器，因此已开启 TLS。</translation>
+    </message>
+    <message>
+        <source>Unknown ALPN, so HTTP/3 with fallback to HTTP/2 is used.</source>
+        <translation>未知的 ALPN，因此使用 HTTP/3 并回退到 HTTP/2。</translation>
+    </message>
+    <message>
+        <source>Unsupported template expression %1; use simple ones such as {target}.</source>
+        <translation>不支持的模板表达式 %1；请使用简单表达式，例如 {target}。</translation>
+    </message>
+    <message>
+        <source>Use printable ASCII characters without spaces.</source>
+        <translation>请使用不含空格的可打印 ASCII 字符。</translation>
+    </message>
+    <message>
+        <source>uTLS is not used with HTTP/3.</source>
+        <translation>uTLS 不用于 HTTP/3。</translation>
+    </message>
+    <message>
+        <source>A route-options rule must set at least one option: override_address, override_port, tls_fragment or tls_spoof.</source>
+        <translation>route-options (路由选项)规则必须至少设置一个选项：override_address、override_port、tls_fragment 或 tls_spoof。</translation>
+    </message>
+    <message>
+        <source>Has no effect unless tls_fragment is segment.</source>
+        <translation>无效果，除非 tls_fragment 为 segment。</translation>
+    </message>
+    <message>
+        <source>Disorder needs a direct outbound; through a proxy every connection fails.</source>
+        <translation>Disorder (乱序)需要直连出站；通过代理时每个连接都会失败。</translation>
+    </message>
+    <message>
+        <source>EAP-TLS needs a client certificate.</source>
+        <translation>EAP-TLS 需要客户端证书。</translation>
+    </message>
+    <message>
+        <source>Methods other than EAP-TLS and PEAP need a username and password.</source>
+        <translation>除 EAP-TLS 和 PEAP 外的方法需要用户名和密码。</translation>
+    </message>
+    <message>
+        <source>PEAP needs a username and password or a client certificate.</source>
+        <translation>PEAP 需要用户名和密码或客户端证书。</translation>
+    </message>
+    <message>
+        <source>Rule &quot;%1&quot;: tls_fragment and tls_record_fragment cannot both be on, so tls_record_fragment was ignored.</source>
+        <translation>规则 &quot;%1&quot;: tls_fragment 和 tls_record_fragment 不能同时开启，因此忽略了 tls_record_fragment。</translation>
+    </message>
+    <message>
+        <source>SSTP always runs over TLS, so TLS was turned on.</source>
+        <translation>SSTP 始终基于 TLS 运行，因此已开启 TLS。</translation>
+    </message>
+    <message>
+        <source>TLS fragment and record fragment cannot both be on, so record fragment was ignored.</source>
+        <translation>TLS 分片和记录分片不能同时开启，因此忽略了记录分片。</translation>
+    </message>
+    <message>
+        <source>With a client certificate the inner TLS no longer uses the TLS certificate, pin or insecure settings; set its own in Advanced.</source>
+        <translation>设置客户端证书后，内层 TLS 不再使用 TLS 的证书、固定或不安全设置；请在高级设置中单独设置。</translation>
+    </message>
+    <message>
+        <source>Connection rotation needs HTTP/2 or HTTP/3.</source>
+        <translation>连接轮换需要 HTTP/2 或 HTTP/3。</translation>
+    </message>
+    <message>
+        <source>These DERP server options are not supported and were ignored: %1.</source>
+        <translation>这些 DERP 服务器选项不被支持，已被忽略：%1。</translation>
+    </message>
+    <message>
+        <source>A DERP region is one of the control server&apos;s; clear it to use your own servers.</source>
+        <translation>DERP 区域属于控制服务器；要使用自己的服务器，请清除该区域。</translation>
+    </message>
+    <message>
+        <source>Routing rules cannot use the chain &quot;%1&quot;. %2</source>
+        <translation>路由规则不能使用链“%1”。%2</translation>
+    </message>
+    <message>
+        <source>Xray cannot send a client certificate, so a server that needs one refuses the connection.</source>
+        <translation>Xray 无法发送客户端证书，因此需要客户端证书的服务器会拒绝连接。</translation>
+    </message>
+    <message>
+        <source>This looks like a subscription address, so it was not added as a profile.</source>
+        <translation>这看起来是订阅地址，因此没有作为配置档添加。</translation>
+    </message>
+    <message>
+        <source>Xray needs the ECH configuration or a DNS server to look it up, so ECH was left off.</source>
+        <translation>Xray 需要 ECH 配置或用于查询该配置的 DNS 服务器，因此 ECH 未启用。</translation>
+    </message>
+    <message>
+        <source>This chain connects without &quot;%1&quot;, which is not in the imported text. To keep it, import the whole config.</source>
+        <translation>这条链在没有“%1”的情况下连接，因为它不在导入的文本中。要保留它，请导入完整的配置。</translation>
+    </message>
+    <message>
+        <source>XTLS Vision cannot be used with the raw TCP HTTP header; clear the flow.</source>
+        <translation>XTLS Vision 不能与原始 TCP HTTP 头部一起使用；清除 flow。</translation>
+    </message>
+    <message>
+        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This transport has no share-link format. Import the JSON configuration instead.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -19753,539 +20953,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Custom Multiplex</source>
         <translation>自定义复用</translation>
-    </message>
-</context>
-<context>
-    <name>TrafficMapPage</name>
-    <message>
-        <source>Traffic Map</source>
-        <translation>流量地图</translation>
-    </message>
-    <message>
-        <source>Enabled</source>
-        <translation>启用</translation>
-    </message>
-    <message>
-        <source>Add sites</source>
-        <translation>添加网站</translation>
-    </message>
-    <message>
-        <source>Add apps</source>
-        <translation>添加应用</translation>
-    </message>
-    <message>
-        <source>Apply</source>
-        <translation>应用</translation>
-    </message>
-    <message>
-        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
-
-Add a card, or click one to change it. You can also drag its dot onto a way or an adapter.</source>
-        <translation>让选定的网站或应用走 VPN 或绕过它，并为每一项选择网卡。
-
-添加卡片，或点击卡片进行修改。也可以把卡片的圆点拖到某种方式或网卡上。</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation>名称</translation>
-    </message>
-    <message>
-        <source>Use this card</source>
-        <translation>使用此卡片</translation>
-    </message>
-    <message>
-        <source>Choose apps...</source>
-        <translation>选择应用…</translation>
-    </message>
-    <message>
-        <source>Remove selected</source>
-        <translation>删除所选</translation>
-    </message>
-    <message>
-        <source>How it travels</source>
-        <translation>传输方式</translation>
-    </message>
-    <message>
-        <source>VPN</source>
-        <translation>VPN</translation>
-    </message>
-    <message>
-        <source>Direct</source>
-        <translation>直连</translation>
-    </message>
-    <message>
-        <source>Block</source>
-        <translation>阻止</translation>
-    </message>
-    <message>
-        <source>Leaves through</source>
-        <translation>出口网卡</translation>
-    </message>
-    <message>
-        <source>Move up: the upper card wins when two match</source>
-        <translation>上移：两张卡片同时匹配时，靠上的生效</translation>
-    </message>
-    <message>
-        <source>Move down</source>
-        <translation>下移</translation>
-    </message>
-    <message>
-        <source>Delete card</source>
-        <translation>删除卡片</translation>
-    </message>
-    <message>
-        <source>Sites</source>
-        <translation>网站</translation>
-    </message>
-    <message>
-        <source>Empty card</source>
-        <translation>空白卡片</translation>
-    </message>
-    <message>
-        <source>Apps</source>
-        <translation>应用</translation>
-    </message>
-    <message>
-        <source>Restart the running profile with these cards</source>
-        <translation>使用这些卡片重启当前配置档</translation>
-    </message>
-    <message>
-        <source>Takes effect the next time you connect</source>
-        <translation>下次连接时生效</translation>
-    </message>
-    <message>
-        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
-        <translation>请开启 Tun 模式：游戏等应用会忽略系统代理，它们的卡片只在 Tun 下生效。</translation>
-    </message>
-    <message>
-        <source>This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.</source>
-        <translation>此配置档无法绑定到单个网卡：其 VPN 卡片将走自动网卡。</translation>
-    </message>
-    <message>
-        <source>Sites and IP ranges</source>
-        <translation>网站和 IP 段</translation>
-    </message>
-    <message>
-        <source>%1, then Enter</source>
-        <translation>%1，然后按回车</translation>
-    </message>
-    <message>
-        <source>youtube.com, then Enter</source>
-        <translation>youtube.com，然后按回车</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <translation>自动</translation>
-    </message>
-    <message>
-        <source>%1 (not connected)</source>
-        <translation>%1（未连接）</translation>
-    </message>
-    <message>
-        <source>Wi-Fi</source>
-        <translation>Wi-Fi</translation>
-    </message>
-    <message>
-        <source>Cable</source>
-        <translation>有线</translation>
-    </message>
-    <message>
-        <source>Virtual</source>
-        <translation>虚拟</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation>撤销</translation>
-    </message>
-    <message>
-        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
-
-Click a card to change it, right-click for everything else. Drag a card up or down to reorder it, or onto a way or an adapter to rewire it.</source>
-        <translation>让选定的网站或应用走 VPN 或绕过 VPN，并为每一项选择网络适配器。
-
-单击卡片进行修改，右键查看更多操作。上下拖动卡片可调整顺序，拖到某条路径或适配器上可重新连线。</translation>
-    </message>
-    <message>
-        <source>From list...</source>
-        <translation>从列表中…</translation>
-    </message>
-    <message>
-        <source>Add apps to this card...</source>
-        <translation>向此卡片添加应用…</translation>
-    </message>
-    <message>
-        <source>Add sites to this card...</source>
-        <translation>向此卡片添加网站…</translation>
-    </message>
-    <message>
-        <source>Move to</source>
-        <translation>移动到</translation>
-    </message>
-    <message>
-        <source>A new card</source>
-        <translation>新卡片</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>移除</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation>停用</translation>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation>启用</translation>
-    </message>
-    <message>
-        <source>Move up</source>
-        <translation>上移</translation>
-    </message>
-    <message>
-        <source>Load balance</source>
-        <translation>负载均衡</translation>
-    </message>
-    <message>
-        <source>Connections take turns over the chosen adapters, in Tun and system proxy mode. One connection stays on one adapter, so the speeds add up when there are several: browsing, downloads in parts, torrents.</source>
-        <translation>在 Tun 和系统代理模式下，各个连接轮流使用所选适配器。单个连接固定在一个适配器上，因此只有存在多个连接时速度才会叠加：网页浏览、分段下载、BT。</translation>
-    </message>
-    <message>
-        <source>Adapters...</source>
-        <translation>适配器…</translation>
-    </message>
-    <message>
-        <source>Add %1 to a card...</source>
-        <translation>将 %1 添加到卡片…</translation>
-    </message>
-    <message>
-        <source>Load balancing needs two connected adapters. Choose them with the Adapters button.</source>
-        <translation>负载均衡需要两个已连接的适配器。请用“适配器”按钮选择。</translation>
-    </message>
-    <message>
-        <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
-        <translation>此配置无法同时使用两个适配器：仅直连流量会分担。</translation>
-    </message>
-    <message>
-        <source>Copy address</source>
-        <translation>复制地址</translation>
-    </message>
-    <message>
-        <source>Direct through %1</source>
-        <translation>经 %1 直连</translation>
-    </message>
-    <message>
-        <source>VPN through %1</source>
-        <translation>经 %1 走 VPN</translation>
-    </message>
-    <message>
-        <source>Another location...</source>
-        <translation>其他节点…</translation>
-    </message>
-    <message>
-        <source>Deleted config</source>
-        <translation>已删除的配置</translation>
-    </message>
-    <message>
-        <source>Add location</source>
-        <translation>添加节点</translation>
-    </message>
-    <message>
-        <source>Search your configs</source>
-        <translation>搜索配置</translation>
-    </message>
-    <message>
-        <source>Remove this location</source>
-        <translation>移除此节点</translation>
-    </message>
-    <message>
-        <source>Remove this way</source>
-        <translation>移除此线路</translation>
-    </message>
-    <message>
-        <source>%1 is not connected, so the traffic wired to it cannot leave.</source>
-        <translation>%1 未连接，接到它的流量无法发出。</translation>
-    </message>
-    <message>
-        <source>Sites and IP ranges, only for %1</source>
-        <translation>网站和 IP 段，仅适用于 %1</translation>
-    </message>
-    <message>
-        <source>The core has to restart for your changes to take effect. Open connections drop for a moment.</source>
-        <translation>需要重启核心才能使更改生效。现有连接会短暂中断。</translation>
-    </message>
-    <message>
-        <source>Restart core</source>
-        <translation>重启核心</translation>
-    </message>
-    <message>
-        <source>Ping all</source>
-        <translation>全部测速</translation>
-    </message>
-    <message>
-        <source>Press the lightning on a group or a config to measure its ping.</source>
-        <translation>点击分组或配置上的闪电图标测延迟。</translation>
-    </message>
-    <message>
-        <source>Quick start</source>
-        <translation>快速开始</translation>
-    </message>
-    <message>
-        <source>Send a site another way</source>
-        <translation>让网站走其他线路</translation>
-    </message>
-    <message>
-        <source>Send an app another way</source>
-        <translation>让应用走其他线路</translation>
-    </message>
-    <message>
-        <source>Add a second location</source>
-        <translation>添加第二个节点</translation>
-    </message>
-    <message>
-        <source>1. Click a program to see its connections.</source>
-        <translation>1. 点击程序查看其连接。</translation>
-    </message>
-    <message>
-        <source>2. Drag a program or one connection onto a way, or press VPN, Direct or Block.</source>
-        <translation>2. 将程序或某个连接拖到线路上，或点击 VPN、直连或阻止。</translation>
-    </message>
-    <message>
-        <source>3. Press Restart core when you are done.</source>
-        <translation>3. 完成后点击“重启核心”。</translation>
-    </message>
-    <message>
-        <source>Card settings</source>
-        <translation>卡片设置</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>关闭</translation>
-    </message>
-</context>
-<context>
-    <name>TrafficMapView</name>
-    <message>
-        <source>Traffic</source>
-        <translation>流量</translation>
-    </message>
-    <message>
-        <source>How it travels</source>
-        <translation>传输方式</translation>
-    </message>
-    <message>
-        <source>Leaves through</source>
-        <translation>出口网卡</translation>
-    </message>
-    <message>
-        <source>Nothing added yet</source>
-        <translation>尚未添加内容</translation>
-    </message>
-    <message>
-        <source>Off · %1</source>
-        <translation>已关闭 · %1</translation>
-    </message>
-    <message>
-        <source>Everything else</source>
-        <translation>其他流量</translation>
-    </message>
-    <message>
-        <source>Follows the Routing page</source>
-        <translation>遵循路由页面</translation>
-    </message>
-    <message>
-        <source>Through VPN</source>
-        <translation>经由 VPN</translation>
-    </message>
-    <message>
-        <source>Direct</source>
-        <translation>直连</translation>
-    </message>
-    <message>
-        <source>Blocked</source>
-        <translation>已阻止</translation>
-    </message>
-    <message>
-        <source>only via %1</source>
-        <translation>仅经由 %1</translation>
-    </message>
-    <message>
-        <source>the running profile</source>
-        <translation>当前配置档</translation>
-    </message>
-    <message>
-        <source>no VPN</source>
-        <translation>不使用 VPN</translation>
-    </message>
-    <message>
-        <source>never leaves</source>
-        <translation>不会发出</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <translation>自动</translation>
-    </message>
-    <message>
-        <source>whatever Windows prefers</source>
-        <translation>由 Windows 决定</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>未连接</translation>
-    </message>
-    <message>
-        <source>Add apps or sites</source>
-        <translation>添加应用或网站</translation>
-    </message>
-    <message>
-        <source>whatever the system prefers</source>
-        <translation>由系统决定</translation>
-    </message>
-    <message>
-        <source>Happening now</source>
-        <translation>当前活动</translation>
-    </message>
-    <message>
-        <source>No open connections</source>
-        <translation>没有打开的连接</translation>
-    </message>
-    <message>
-        <source>All of it is on your cards</source>
-        <translation>全部都在您的卡片上</translation>
-    </message>
-    <message>
-        <source>Unknown program</source>
-        <translation>未知程序</translation>
-    </message>
-    <message>
-        <source>%1 · connections: %2</source>
-        <translation>%1 · 连接数：%2</translation>
-    </message>
-    <message>
-        <source>VPN</source>
-        <translation>VPN</translation>
-    </message>
-    <message>
-        <source>Block</source>
-        <translation>阻止</translation>
-    </message>
-    <message>
-        <source>All of this program</source>
-        <translation>整个程序</translation>
-    </message>
-    <message>
-        <source>+%1 more on the Connections page</source>
-        <translation>另有 %1 项见 Connections 页面</translation>
-    </message>
-    <message>
-        <source>Not responding</source>
-        <translation>无响应</translation>
-    </message>
-    <message>
-        <source>Location</source>
-        <translation>节点位置</translation>
-    </message>
-    <message>
-        <source>Add way</source>
-        <translation>添加线路</translation>
-    </message>
-    <message>
-        <source>Blocked: %1</source>
-        <translation>已阻止：%1</translation>
-    </message>
-</context>
-<context>
-    <name>TrafficAddDialog</name>
-    <message>
-        <source>Add to Traffic Map</source>
-        <translation>添加到流量地图</translation>
-    </message>
-    <message>
-        <source>Apps</source>
-        <translation>应用</translation>
-    </message>
-    <message>
-        <source>Sites</source>
-        <translation>网站</translation>
-    </message>
-    <message>
-        <source>Add typed</source>
-        <translation>添加输入内容</translation>
-    </message>
-    <message>
-        <source>Choose file...</source>
-        <translation>选择文件…</translation>
-    </message>
-    <message>
-        <source>Add to:</source>
-        <translation>添加到：</translation>
-    </message>
-    <message>
-        <source>VPN</source>
-        <translation>VPN</translation>
-    </message>
-    <message>
-        <source>Direct</source>
-        <translation>直连</translation>
-    </message>
-    <message>
-        <source>Block</source>
-        <translation>阻止</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <translation>自动</translation>
-    </message>
-    <message>
-        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
-        <translation>请开启 Tun 模式：游戏等应用会忽略系统代理，它们的卡片只有在 Tun 下才生效。</translation>
-    </message>
-    <message>
-        <source>Apply now (reconnects)</source>
-        <translation>立即应用（会重新连接）</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>添加</translation>
-    </message>
-    <message>
-        <source>Search, or type a program name and press Enter</source>
-        <translation>搜索，或输入程序名后按回车</translation>
-    </message>
-    <message>
-        <source>Search, or type a site and press Enter</source>
-        <translation>搜索，或输入网站后按回车</translation>
-    </message>
-    <message>
-        <source>A new card</source>
-        <translation>新卡片</translation>
-    </message>
-    <message>
-        <source>on card &quot;%1&quot;</source>
-        <translation>在卡片“%1”上</translation>
-    </message>
-    <message>
-        <source>used by %1</source>
-        <translation>使用者：%1</translation>
-    </message>
-    <message>
-        <source>Connected now</source>
-        <translation>当前已连接</translation>
-    </message>
-    <message>
-        <source>Programs (*.exe);;All files (*)</source>
-        <translation>程序 (*.exe);;所有文件 (*)</translation>
-    </message>
-    <message>
-        <source>Applications (*.app);;All files (*)</source>
-        <translation>应用程序 (*.app);;所有文件 (*)</translation>
-    </message>
-    <message>
-        <source>Choose a program</source>
-        <translation>选择程序</translation>
-    </message>
-    <message>
-        <source>Add (%1)</source>
-        <translation>添加 (%1)</translation>
     </message>
 </context>
 </TS>

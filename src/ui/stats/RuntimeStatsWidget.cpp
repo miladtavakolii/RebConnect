@@ -409,12 +409,12 @@ void RuntimeStatsWidget::refreshLive() {
             const auto count = API::defaultClient->QueryConnectionCount(&ok);
             const int tcp = count.tcp.value_or(0);
             const int udp = count.udp.value_or(0);
-            QMetaObject::invokeMethod(pool, [self, current, tcp, udp]() {
+            QMetaObject::invokeMethod(pool, [self, current, ok, tcp, udp]() {
                 if (!self) return;
                 self->connBusy_ = false;
                 if (!current(self)) return;
                 self->ui->vConns->setText(
-                    RuntimeStatsWidget::tr("%1 active   ·   %2 TCP   ·   %3 UDP").arg(tcp + udp).arg(tcp).arg(udp));
+                    ok ? RuntimeStatsWidget::tr("%1 active   ·   %2 TCP   ·   %3 UDP").arg(tcp + udp).arg(tcp).arg(udp) : QStringLiteral("—"));
             }, Qt::QueuedConnection);
         });
     }

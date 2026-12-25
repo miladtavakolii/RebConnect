@@ -76,7 +76,7 @@ void MainWindow::editGroupEmbedded(int gid) {
     dialog->deleteLater();
     if (ret == QDialog::Accepted) {
         if (!Engine::GroupService::Save(ent, restart)) {
-            if (refresh) Subscription::updater()->RefreshGroup(ent->id, nullptr, true);
+            if (refresh) Subscription::updater()->RefreshGroup(ent->id, Subscription::GroupUpdater::Surface::Diff);
         } else {
             MessageBoxWarning(tr("Edit group"), tr("This group was deleted while you were editing it."));
         }
@@ -177,7 +177,7 @@ void MainWindow::rebuildSubscriptionsPage() {
         if (isSub) {
             auto *refresh = row->addButton(QStringLiteral("refresh-cw"), tr("Update now"));
             connect(refresh, &QToolButton::clicked, this, [this, gid] {
-                Subscription::updater()->RefreshGroup(gid, nullptr, true);
+                Subscription::updater()->RefreshGroup(gid, Subscription::GroupUpdater::Surface::Diff);
             });
         }
         auto *edit = row->addButton(QStringLiteral("pencil"), tr("Edit"));
@@ -201,10 +201,7 @@ void MainWindow::rebuildSubscriptionsPage() {
             } else if (chosen == open) {
                 openOnHome();
             } else if (chosen == del) {
-                if (QMessageBox::question(this, tr("Confirmation"), tr("Remove %1?").arg(g->name) + HopReferenceWarning(g->Profiles(), gid)) ==
-                    QMessageBox::StandardButton::Yes) {
-                    delete_group(gid, tr("Delete group"));
-                }
+                DeleteGroupInteractive(this, g);
             }
             if (ui->pages->currentWidget() == pageSubscriptions) rebuildSubscriptionsPage();
         });

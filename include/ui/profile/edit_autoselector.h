@@ -16,6 +16,8 @@ namespace Configs {
     struct AutoSelectorPlan;
 }
 
+class ServiceCheckPicker;
+
 class EditAutoSelector : public QWidget, public ProfileEditor {
     Q_OBJECT
 
@@ -34,6 +36,7 @@ private:
     Ui::EditAutoSelector *ui;
     std::shared_ptr<Configs::Profile> ent;
     QPointer<Validation::Form> form;
+    ServiceCheckPicker *m_servicePicker = nullptr;
     bool m_loading = false;
     // Stored groups that no longer exist: only previewed, saving drops them.
     QList<int> m_missingGids;
@@ -43,6 +46,8 @@ private:
     [[nodiscard]] QList<int> checkedGroupIDs() const;
 
     void fillGroups(const QList<int> &tracked);
+
+    void addServiceFilter(const QStringList &chosenIds);
 
     // Debounced planNow().
     void refreshPlanSummary();
@@ -78,6 +83,8 @@ private:
     void updateBalanceEnabled() const;
 
     void refreshPinnedRow() const;
+
+    int m_pinnedID = -1;
 
     void mirrorTooltipsToLabels() const;
 

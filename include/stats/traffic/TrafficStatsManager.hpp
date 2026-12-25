@@ -24,7 +24,7 @@ namespace Stats {
         void AddConfigDelta(int profileId, long long up, long long down);
 
         void AddAppDelta(const QString& processName, const QString& path,
-                         long long up, long long down);
+                         long long up, long long down, bool direct);
 
         void Flush();
 
@@ -35,10 +35,11 @@ namespace Stats {
 
     private:
         struct Delta { long long up = 0; long long down = 0; };
+        struct AppDelta { Delta proxy; Delta direct; };
 
         QMutex mu; // guards the accumulators + currentBucket
         QHash<int, Delta> configAccum;
-        QHash<QString, Delta> appAccum;
+        QHash<QString, AppDelta> appAccum;
         QHash<QString, QString> appMetaSeen; // process name -> last path written to app_meta
         long long currentBucket = 0; // minute-aligned epoch secs; 0 = nothing yet
 

@@ -3,7 +3,6 @@
 #include <QByteArray>
 #include <QHash>
 #include <QList>
-#include <QMutex>
 #include <QPair>
 #include <QSet>
 #include <QString>
@@ -13,10 +12,6 @@
 
 // Diff of a subscription refresh over per-profile digests.
 namespace Subscription {
-    // Both subscription updates and profile edits can replace a running member under
-    // the same ID. Serialize those swaps with reading its identity and saving a pin.
-    inline QMutex memberReplacementMutex;
-
     struct ProfileKeys {
         QByteArray content;
         QByteArray identity;

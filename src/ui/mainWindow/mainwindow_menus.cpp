@@ -1,3 +1,4 @@
+#include "include/configs/ExitThrough.h"
 #include "include/ui/mainwindow.h"
 
 #include <QActionGroup>
@@ -8,6 +9,7 @@
 #include <QStyleOptionMenuItem>
 
 #include "include/configs/generate.h"
+#include "include/configs/sub/RouteUpdater.hpp"
 #include "include/database/GroupsRepo.h"
 #include "include/database/ProfilesRepo.h"
 #include "include/database/RoutesRepo.h"
@@ -28,6 +30,7 @@ namespace {
     QString moveRefusalText(const Engine::ServiceError &error) {
         if (error.code == QLatin1String("editing")) return MainWindow::tr("A selected profile is open in an editor. Close it first.");
         if (error.code == QLatin1String("busy")) return QObject::tr("This group's subscription is being updated. Try again when it finishes.");
+        if (error.code == QLatin1String("internal")) return SaveRefusalText(error);
         return ImportTargetRefusalText(error);
     }
 
@@ -35,11 +38,11 @@ namespace {
     QString warpRefusalText(const Engine::ServiceError &refusal) {
         if (refusal.code == QLatin1String("exiting")) return {};
         return refusal.code == QLatin1String("editing")
-                   ? MainWindow::tr("Routing Settings is open; close it and try again.")
-                   : MainWindow::tr("WARP has no config yet: click Generate WARP config in Routing Settings > Exit.");
+                   ? MainWindow::tr("Network Settings is open; close it and try again.")
+                   : MainWindow::tr("WARP has no config yet: click Generate WARP config in Network Settings > WARP.");
     }
 
-    // Cut by characters, not pixels, since the shell may draw the tray menu; '&' doubled so it shows as itself.
+    // Cut by characters, not pixels, since the shell may draw the tray menu.
     QString trayMenuName(QString name) {
         constexpr qsizetype kMaxLength = 40;
         if (name.size() > kMaxLength) {
@@ -47,7 +50,7 @@ namespace {
             if (name.at(cut - 1).isHighSurrogate()) --cut;
             name = name.left(cut) + QChar(0x2026);
         }
-        return name.replace(QLatin1Char('&'), QStringLiteral("&&"));
+        return EscapeMnemonic(name);
     }
 
     QString trayProfileName(const std::shared_ptr<Configs::Profile> &profile) {
@@ -98,7 +101,7 @@ void MainWindow::fillMoveToGroupMenu() {
         // Lists only the targets the service accepts: no archived groups.
         const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
         if (group == nullptr || gid == currentGid || Engine::ImportService::CheckTarget(gid)) continue;
-        connect(moveMenu->addAction(QString(group->name).replace(QLatin1Char('&'), QStringLiteral("&&"))), &QAction::triggered, this,
+        connect(moveMenu->addAction(EscapeMnemonic(group->name)), &QAction::triggered, this,
                 [this, moveTo, gid] { moveTo(get_now_selected_list(), gid); });
     }
     moveMenu->addSeparator();
@@ -111,7 +114,7 @@ void MainWindow::fillMoveToGroupMenu() {
 
         if (ret == QDialog::Accepted) {
             if (const auto error = Engine::GroupService::Add(ent)) {
-                MW_show_log(error->message);
+                MessageBoxWarning(tr("Move to group"), SaveRefusalText(*error));
                 return;
             }
             moveTo(ids, ent->id);
@@ -142,7 +145,7 @@ void MainWindow::on_menu_add_subscription_triggered() {
     dialog->deleteLater();
 
     if (ret == QDialog::Accepted) {
-        if (const auto error = Engine::GroupService::Add(ent)) MW_show_log(error->message);
+        if (const auto error = Engine::GroupService::Add(ent)) MessageBoxWarning(software_name, SaveRefusalText(*error));
     }
 }
 
@@ -224,7 +227,15 @@ void MainWindow::setupRoutingMenu() {
             action->setEnabled(false);
             action->setText(tr("%1 (downloading)").arg(label));
             runOnNewThread([this, guard = QPointer<QAction>(action), country, label] {
-                const auto resp = NetworkRequestHelper::HttpGet(Configs::get_jsdelivr_link("https://raw.githubusercontent.com/ppouria/routeprofiles/profile/Profile_" + country));
+                const QString url = Configs::routeProfilesUrl + QStringLiteral("Profile_") + country;
+                auto resp = NetworkRequestHelper::HttpGet(Configs::get_jsdelivr_link(url), {.maxBytes = RouteUpdate::kMaxDownloadBytes});
+                // A blocked network may also answer with a page of its own.
+                if (!resp.error.isEmpty() || !resp.data.trimmed().startsWith("rebconnect://")) {
+                    if (const QString copy = Configs::bundled_route_profile(url); !copy.isEmpty()) {
+                        resp.error.clear();
+                        resp.data = copy.toUtf8();
+                    }
+                }
                 runOnUiThread([this, guard, label, resp] {
                     if (!guard) return;
                     guard->setText(label);
@@ -262,8 +273,9 @@ void MainWindow::setupRoutingMenu() {
     menu->addAction(ui->menu_routing_settings);
     menu->addAction(ui->menu_edit_route);
     menu->addMenu(downloadMenu);
-    menu->addMenu(exitMenu);
+    menu->addAction(ui->actionWarp);
     menu->addAction(ui->actionAdblock);
+    menu->addMenu(exitMenu);
     menu->addSeparator();
     menu->addAction(routesHeading);
     QAction *moreRoutesAction = menu->addMenu(moreRoutesMenu);
@@ -277,8 +289,9 @@ void MainWindow::setupRoutingMenu() {
         for (auto *action : routeGroup->actions()) action->setChecked(action->data().toInt() == current);
     };
     connect(menu, &QMenu::aboutToShow, this, [this, menu, routesHeading, moreRoutesMenu, moreRoutesAction, routeGroup, syncExitChecks, syncRouteChecks] {
-        ui->actionAdblock->setChecked(Configs::dataManager->settingsRepo->adblock_enable);
         syncExitChecks();
+        ui->actionAdblock->setChecked(Configs::dataManager->settingsRepo->adblock_enable);
+        ui->actionWarp->setChecked(Configs::ExitOf(Configs::dataManager->settingsRepo->exit_through) == Configs::ExitThrough::Warp);
         refresh_action_states();
 
         // Kept across shows unless the profiles' ids or names changed: the command palette holds on to these actions.
@@ -286,15 +299,17 @@ void MainWindow::setupRoutingMenu() {
         const auto routes = Configs::dataManager->routesRepo->GetAllRouteProfiles();
         bool changed = routes.size() != routeActions.size();
         for (int i = 0; !changed && i < routes.size(); ++i) {
-            changed = routeActions[i]->data().toInt() != routes[i]->id || routeActions[i]->text() != routes[i]->name;
+            changed = routeActions[i]->data().toInt() != routes[i]->id || routeActions[i]->text() != EscapeMnemonic(routes[i]->name);
         }
         if (changed) {
             for (auto *action : routeActions) delete action;
             for (const auto &route : routes) {
-                auto *action = new QAction(route->name, menu);
+                auto *action = new QAction(EscapeMnemonic(route->name), menu);
                 action->setData(route->id);
                 action->setProperty("routeProfileId", route->id);
                 action->setCheckable(true);
+                // By default macOS picks the Quit item by its text, so a profile named "Exit…" would take Cmd+Q.
+                action->setMenuRole(QAction::NoRole);
                 routeGroup->addAction(action);
                 connect(action, &QAction::triggered, this, [this, action, syncRouteChecks] {
                     connection()->chooseRoute(action->data().toInt());
@@ -370,7 +385,10 @@ void MainWindow::setupTrayMenu() {
     auto *restartMenu = trayMenu->addMenu(tr("Restart"));
     restartMenu->addAction(ui->actionRestart_Proxy);
     restartMenu->addAction(ui->actionRestart_Program);
-    trayMenu->addAction(ui->menu_exit);
+    // Not menu_exit itself: macOS moves an action with QuitRole out of the tray menu into the app menu.
+    auto *trayQuitAction = new QAction(ui->menu_exit->text(), trayMenu);
+    connect(trayQuitAction, &QAction::triggered, ui->menu_exit, &QAction::trigger);
+    trayMenu->addAction(trayQuitAction);
 
     refreshTrayMenu();
 }

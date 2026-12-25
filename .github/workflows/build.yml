@@ -19,17 +19,17 @@ env:
   # take the same release from throneproj/go (branch legacy/go<version>), which adds Windows 7 SP1 and macOS 11 support
   # behind run-time checks.
   GO_VERSION: "1.27.5"
-  # Part of the fork-built cores' cache keys: bump it whenever throneproj/go republishes a go<version>_legacy release.
-  GO_LEGACY_REV: "1"
+  # Part of the fork-built cores' cache keys: bump it whenever ppouria/go republishes a go<version>_legacy release.
+  GO_LEGACY_REV: "2"
   PROTOC_VERSION: "36.2"
-  # ppouria/cronet-go commit whose Chromium toolchain builds the Linux core.
-  CRONET_GO_REF: "ead3978c0e101f3687a410e29bfc302c55248040"
+  # throneproj/cronet-go commit whose Chromium toolchain builds the Linux core.
+  CRONET_GO_REF: "9738019042a2605e5d95ab6478d9392e0046b5f0"
   # rebctl's source for the Linux zips and packages and the Docker image; the commit must be pushed to
   # ppouria/rebconnect-api.
   # A REBCONNECT_API_REF repository variable overrides it.
   REBCONNECT_API_REF: ${{ vars.REBCONNECT_API_REF || '4ed382ffcc5b06378d4c7da9dcc1296a45f3680c' }}
   # Part of the Qt archive cache keys: bump it whenever ppouria/buildqt republishes a Qt_<version> release.
-  QT_BUILD_REV: "1"
+  QT_BUILD_REV: "3"
 jobs:
   changelog:
     permissions:
@@ -105,7 +105,7 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: artifacts.tgz
-          key: CommonCache-${{ matrix.cross_os }}-${{ matrix.cross_arch }}-${{ hashFiles('script/build_go.sh', 'core/**') }}-${{ env.GO_VERSION }}${{ matrix.go_fork && format('-fork{0}', env.GO_LEGACY_REV) || '' }}-${{ env.CRONET_GO_REF }}
+          key: CommonCache-${{ matrix.cross_os }}-${{ matrix.cross_arch }}-${{ hashFiles('script/build_go.sh', 'script/go_core.sh', 'core/**') }}-${{ env.GO_VERSION }}${{ matrix.go_fork && format('-fork{0}', env.GO_LEGACY_REV) || '' }}-${{ env.CRONET_GO_REF }}
       - name: Install Golang
         if: steps.cache-common.outputs.cache-hit != 'true'
         uses: actions/setup-go@v7.0.0
@@ -146,7 +146,7 @@ jobs:
         run: |
           set -xeuo pipefail
           git init ~/cronet-go
-          git -C ~/cronet-go remote add origin https://github.com/ppouria/cronet-go.git
+          git -C ~/cronet-go remote add origin https://github.com/throneproj/cronet-go.git
           git -C ~/cronet-go fetch --depth=1 origin "$CRONET_GO_REF"
           git -C ~/cronet-go checkout FETCH_HEAD
           git -C ~/cronet-go submodule update --init --recursive --depth=1
@@ -415,11 +415,12 @@ jobs:
       - name: Checking out sources
         uses: actions/checkout@v7.0.1
       - *download-dashboard
-      # RebConnect's CMakeLists needs X11 and xcb, Qt6Gui's config OpenGL, and the link resolves libQt6Gui's libxkbcommon;
-      # cmake, patchelf and binutils come with the image. EL8's ninja-build 1.8 can't read CMake 4's multi-output rules.
+      # RebConnect's CMakeLists needs X11, xcb and libwayland-client, Qt6Gui's config OpenGL, and the link resolves libQt6Gui's
+      # libxkbcommon; cmake, patchelf and binutils come with the image. EL8's ninja-build 1.8 can't read CMake 4's
+      # multi-output rules.
       - name: Installing the build dependencies
         run: |
-          dnf install -y libX11-devel libxcb-devel mesa-libGL-devel libxkbcommon
+          dnf install -y libX11-devel libxcb-devel wayland-devel mesa-libGL-devel libxkbcommon
           pipx install ninja==1.13.2
       # EPEL's ccache 3.7 ignores the cache_dir the action sets, so take the action's pinned static ccache instead.
       - name: Setup compiler cache

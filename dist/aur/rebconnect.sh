@@ -1,3 +1,3 @@
 #!/bin/bash
 
-exec /usr/lib/rebconnect/RebConnect -appdata "$@"
+exec /usr/lib/rebconnect/RebConnect "$@"

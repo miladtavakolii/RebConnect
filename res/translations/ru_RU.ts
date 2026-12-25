@@ -184,6 +184,34 @@ Outbound: %4</translation>
         <source>Click to sort by speed; right-click to choose total/down/up</source>
         <translation>Нажмите, чтобы отсортировать по скорости; ПКМ — выбор: всего/скачивание/отдача</translation>
     </message>
+    <message>
+        <source>Closed</source>
+        <translation>Закрыто</translation>
+    </message>
+    <message>
+        <source>Recently closed: %1</source>
+        <translation>Недавно закрыто: %1</translation>
+    </message>
+    <message>
+        <source>Closed %1 s ago</source>
+        <translation>Закрыто %1 с назад</translation>
+    </message>
+    <message>
+        <source>Lifetime: %1</source>
+        <translation>Время жизни: %1</translation>
+    </message>
+    <message>
+        <source>Longest lifetime: %1</source>
+        <translation>Наибольшее время жизни: %1</translation>
+    </message>
+    <message>
+        <source>Close connection</source>
+        <translation>Закрыть подключение</translation>
+    </message>
+    <message>
+        <source>Close all connections (%1)</source>
+        <translation>Закрыть все подключения (%1)</translation>
+    </message>
 </context>
 <context>
     <name>DiagnosticsTab</name>
@@ -214,10 +242,6 @@ Outbound: %4</translation>
     <message>
         <source>Include RebConnect logs</source>
         <translation>Добавить логи RebConnect</translation>
-    </message>
-    <message>
-        <source>Saves the RebConnect log of this session as one file, including the core output shown in the Logs tab.</source>
-        <translation>Сохраняет лог RebConnect за текущий сеанс в один файл, включая вывод ядра на вкладке «Логи».</translation>
     </message>
     <message>
         <source>Start</source>
@@ -256,6 +280,10 @@ Outbound: %4</translation>
         <translation>Логи</translation>
     </message>
     <message>
+        <source>Saves the RebConnect log of this session as one file, including the core output shown in the Logs tab.</source>
+        <translation>Сохраняет лог RebConnect за текущий сеанс в один файл, включая вывод ядра на вкладке «Логи».</translation>
+    </message>
+    <message>
         <source>There is no log file to save.</source>
         <translation>Нет файла лога для сохранения.</translation>
     </message>
@@ -275,6 +303,26 @@ Outbound: %4</translation>
 <context>
     <name>DialogAbout</name>
     <message>
+        <source>About RebConnect</source>
+        <translation>О RebConnect</translation>
+    </message>
+    <message>
+        <source>Version:</source>
+        <translation>Версия:</translation>
+    </message>
+    <message>
+        <source>Open-source and cross platform Desktop Proxy management utility developed as a successor to Nekoray.</source>
+        <translation>Кроссплатформенная утилита с открытым исходным кодом для управления прокси на компьютере, созданная как преемник Nekoray.</translation>
+    </message>
+    <message>
+        <source>Support RebConnect</source>
+        <translation>Поддержать RebConnect</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Неизвестно</translation>
+    </message>
+    <message>
         <source>About</source>
         <translation type="unfinished">О программе</translation>
     </message>
@@ -293,10 +341,6 @@ Outbound: %4</translation>
     <message>
         <source>Copy version info</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unknown</source>
-        <translation>Неизвестно</translation>
     </message>
 </context>
 <context>
@@ -505,6 +549,10 @@ Outbound: %4</translation>
         <translation>Скрывать главное окно при запуске</translation>
     </message>
     <message>
+        <source>Start minimized to the tray.</source>
+        <translation>Запускать свёрнутым в трей.</translation>
+    </message>
+    <message>
         <source>Max log lines</source>
         <translation>Макс. кол-во строк в логах</translation>
     </message>
@@ -569,6 +617,14 @@ Outbound: %4</translation>
         <translation>Ссылки «rebconnect://» и файлы</translation>
     </message>
     <message>
+        <source>Make RebConnect the rebconnect:// link handler at every start.</source>
+        <translation>При каждом запуске назначать RebConnect обработчиком ссылок rebconnect://.</translation>
+    </message>
+    <message>
+        <source>Remove the rebconnect:// handler RebConnect registered.</source>
+        <translation>Удалить обработчик rebconnect://, зарегистрированный RebConnect.</translation>
+    </message>
+    <message>
         <source>When imported VLESS profiles use Xray.</source>
         <translation>В каких случаях импортированные профили VLESS используют Xray.</translation>
     </message>
@@ -579,22 +635,6 @@ Outbound: %4</translation>
     <message>
         <source>Settings for sing-box&apos;s built-in NTP client.</source>
         <translation>Настройки встроенного NTP-клиента sing-box.</translation>
-    </message>
-    <message>
-        <source>Send RebConnect&apos;s own requests through the proxy</source>
-        <translation>Отправлять собственные запросы RebConnect через прокси</translation>
-    </message>
-    <message>
-        <source>Ignore TLS errors in RebConnect&apos;s own requests</source>
-        <translation>Игнорировать ошибки TLS в собственных запросах RebConnect</translation>
-    </message>
-    <message>
-        <source>Add RebConnect to Open with for JSON and YAML config files at every start.</source>
-        <translation>При каждом запуске добавлять RebConnect в список «Открыть с помощью» для файлов конфигурации JSON и YAML.</translation>
-    </message>
-    <message>
-        <source>Remove the config file associations RebConnect added.</source>
-        <translation>Удалить ассоциации файлов конфигурации, добавленные RebConnect.</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;In minutes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -629,10 +669,6 @@ Outbound: %4</translation>
         <translation>Загрузить файл geosite.dat прямо сейчас по ссылке слева</translation>
     </message>
     <message>
-        <source>Block all traffic outside RebConnect while it runs, even with no profile on.</source>
-        <translation>Пока RebConnect запущен, блокировать весь трафик в обход него, даже если ни один профиль не запущен.</translation>
-    </message>
-    <message>
         <source>Create a portable backup file. Choose which parts to include:</source>
         <translation>Создайте переносимый файл резервной копии. Выберите, какие разделы включить:</translation>
     </message>
@@ -663,6 +699,10 @@ Outbound: %4</translation>
     <message>
         <source>Security</source>
         <translation>Безопасность</translation>
+    </message>
+    <message>
+        <source>Block all traffic outside RebConnect while it runs, even with no profile on.</source>
+        <translation>Пока RebConnect запущен, блокировать весь трафик в обход него, даже если ни один профиль не запущен.</translation>
     </message>
     <message>
         <source>Kill switch</source>
@@ -733,6 +773,10 @@ Outbound: %4</translation>
         <translation>Кол-во потоков</translation>
     </message>
     <message>
+        <source>Register rebconnect:// links at startup</source>
+        <translation>Регистрировать обработчик ссылок rebconnect:// при запуске</translation>
+    </message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registers the handler now, without waiting for the next start.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Регистрирует обработчик прямо сейчас, не дожидаясь следующего запуска.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -745,12 +789,20 @@ Outbound: %4</translation>
         <translation>Удалить</translation>
     </message>
     <message>
+        <source>Add RebConnect to Open with for JSON and YAML config files at every start.</source>
+        <translation>При каждом запуске добавлять RebConnect в список «Открыть с помощью» для файлов конфигурации JSON и YAML.</translation>
+    </message>
+    <message>
         <source>Register config files at startup</source>
         <translation>Регистрировать ассоциации файлов конфигурации при запуске</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registers the associations now, without waiting for the next start.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Регистрирует ассоциации прямо сейчас, не дожидаясь следующего запуска.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Remove the config file associations RebConnect added.</source>
+        <translation>Удалить ассоциации файлов конфигурации, добавленные RebConnect.</translation>
     </message>
     <message>
         <source>sing-box Log level</source>
@@ -789,22 +841,6 @@ Outbound: %4</translation>
         <translation>Отображать безопасность профилей</translation>
     </message>
     <message>
-        <source>Table style</source>
-        <translation>Стиль таблицы</translation>
-    </message>
-    <message>
-        <source>Refined marks the running row with a band and aligns numbers right.</source>
-        <translation>«Улучшенный» выделяет работающую строку полосой и выравнивает числа по правому краю.</translation>
-    </message>
-    <message>
-        <source>Classic</source>
-        <translation>Классический</translation>
-    </message>
-    <message>
-        <source>Refined</source>
-        <translation>Улучшенный</translation>
-    </message>
-    <message>
         <source>Show the connection status icon in the dock or taskbar.</source>
         <translation>Показывать иконку статуса подключения в доке или на панели задач.</translation>
     </message>
@@ -839,18 +875,6 @@ Outbound: %4</translation>
     <message>
         <source>Interval (minute, invalid if less than 30)</source>
         <translation>Интервал (мин, не менее 30)</translation>
-    </message>
-    <message>
-        <source>Make RebConnect the rebconnect:// link handler at every start.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Register rebconnect:// links at startup</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Remove the rebconnect:// handler RebConnect registered.</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Use the update interval a subscription server sends, if any.</source>
@@ -997,6 +1021,14 @@ Outbound: %4</translation>
         <translation>Таймаут теста задержки в мс; профилям с мультиплексированием нужно больше времени.</translation>
     </message>
     <message>
+        <source>After a passed test, load 32 KB: some networks freeze a connection after about 16 KB.</source>
+        <translation>После успешного теста загружать 32 КБ: некоторые сети замораживают соединение примерно после 16 КБ.</translation>
+    </message>
+    <message>
+        <source>Detect stalling servers</source>
+        <translation>Выявлять зависающие серверы</translation>
+    </message>
+    <message>
         <source>Select png icons</source>
         <translation>Выберите иконки в формате PNG</translation>
     </message>
@@ -1028,6 +1060,14 @@ Outbound: %4</translation>
         <source>Failed to restore database: %1</source>
         <translation>Не удалось восстановить базу данных: %1</translation>
     </message>
+    <message numerus="yes">
+        <source>Skipped %n routing rule(s) that use conditions this version of RebConnect does not support.</source>
+        <translation>
+            <numerusform>Пропущено %n правило маршрутизации, которое использует условия, не поддерживаемые данной версией RebConnect.</numerusform>
+            <numerusform>Пропущено %n правила маршрутизации, которые используют условия, не поддерживаемые данной версией RebConnect.</numerusform>
+            <numerusform>Пропущено %n правил маршрутизации, которые используют условия, не поддерживаемые данной версией RebConnect.</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Restore complete</source>
         <translation>Восстановление завершено</translation>
@@ -1049,8 +1089,16 @@ Outbound: %4</translation>
         <translation>Пользовательские иконки</translation>
     </message>
     <message>
+        <source>RebConnect Backup (*.thrbackup)</source>
+        <translation>Резервная копия RebConnect (*.thrbackup)</translation>
+    </message>
+    <message>
         <source>Select at least one part to include in the backup.</source>
         <translation>Выберите хотя бы один раздел для резервной копии.</translation>
+    </message>
+    <message>
+        <source>Backup restored successfully. RebConnect will now restart for the changes to take effect.</source>
+        <translation>Резервная копия успешно восстановлена. RebConnect будет перезапущен для применения изменений.</translation>
     </message>
     <message>
         <source>Backup created on %1.
@@ -1083,52 +1131,16 @@ Select which parts to restore:</source>
         <translation>Неизвестный или некорректный параметр «%1». Используйте hwid=…, os=…, osVersion=…, model=… через запятую.</translation>
     </message>
     <message>
-        <source>Not a valid RebConnect backup file.</source>
-        <translation>Файл не является резервной копией RebConnect.</translation>
-    </message>
-    <message>
-        <source>Search settings</source>
-        <translation type="unfinished">Поиск настроек</translation>
-    </message>
-    <message>
-        <source>Local proxy</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Address the local proxy listens on.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The port programs connect to.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Advanced inbound settings as JSON.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Require a user name and password on the local proxy.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Port of the built-in DNS server.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Icon files</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Automatic</source>
         <translation>Автоматически</translation>
     </message>
     <message>
-        <source>Could not register the config file associations.</source>
-        <translation>Не удалось зарегистрировать ассоциации файлов конфигурации.</translation>
+        <source>Could not register the handler for rebconnect:// links.</source>
+        <translation>Не удалось зарегистрировать обработчик ссылок rebconnect://.</translation>
     </message>
     <message>
-        <source>Choose files</source>
-        <translation type="unfinished"></translation>
+        <source>Could not register the config file associations.</source>
+        <translation>Не удалось зарегистрировать ассоциации файлов конфигурации.</translation>
     </message>
     <message>
         <source>Diagnostics</source>
@@ -1157,14 +1169,6 @@ Select which parts to restore:</source>
     <message>
         <source>Port %1 is already used by: %2. Choose a different port.</source>
         <translation>Порт %1 уже используется: %2. Выберите другой порт.</translation>
-    </message>
-    <message>
-        <source>Could not register the handler for rebconnect:// links.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>RebConnect API</source>
-        <translation>RebConnect API</translation>
     </message>
     <message>
         <source>NTP server</source>
@@ -1215,14 +1219,6 @@ Select which parts to restore:</source>
         <translation>Профили</translation>
     </message>
     <message>
-        <source>RebConnect Backup (*.rcbackup)</source>
-        <translation>Резервная копия RebConnect (*.rcbackup)</translation>
-    </message>
-    <message>
-        <source>RebConnect Backup (*.rcbackup *.thrbackup)</source>
-        <translation>Резервная копия RebConnect (*.rcbackup *.thrbackup)</translation>
-    </message>
-    <message>
         <source>Backup created successfully:
 %1
 
@@ -1237,6 +1233,10 @@ Included: %2</source>
         <translation>Не удается открыть файл резервной копии: %1</translation>
     </message>
     <message>
+        <source>Not a valid RebConnect backup file.</source>
+        <translation>Файл не является резервной копией RebConnect.</translation>
+    </message>
+    <message>
         <source>Unsupported backup format version: %1.
 This backup may have been created with a newer version of the application.</source>
         <translation>Неподдерживаемая версия формата резервной копии: %1.
@@ -1245,6 +1245,12 @@ This backup may have been created with a newer version of the application.</sour
     <message>
         <source>This backup file does not contain any restorable data.</source>
         <translation>Этот файл резервной копии не содержит восстанавливаемых данных.</translation>
+    </message>
+    <message>
+        <source>Each selected part replaces the current data. This cannot be undone.
+RebConnect will restart to complete the restore.</source>
+        <translation>Каждый выбранный раздел заменит текущие данные. Это действие нельзя отменить.
+Для завершения восстановления RebConnect перезапустится.</translation>
     </message>
     <message>
         <source>Select at least one part to restore.</source>
@@ -1347,24 +1353,6 @@ This backup may have been created with a newer version of the application.</sour
     <message>
         <source>Created by: %1</source>
         <translation>Создано: %1</translation>
-    </message>
-    <message>
-        <source>Each selected part replaces the current data. This cannot be undone.
-RebConnect will restart to complete the restore.</source>
-        <translation>Каждый выбранный раздел заменит текущие данные. Это действие нельзя отменить.
-Для завершения восстановления RebConnect перезапустится.</translation>
-    </message>
-    <message>
-        <source>Backup restored successfully. RebConnect will now restart for the changes to take effect.</source>
-        <translation>Резервная копия успешно восстановлена. RebConnect будет перезапущен для применения изменений.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Skipped %n routing rule(s) that use conditions this version of RebConnect does not support.</source>
-        <translation>
-            <numerusform>Пропущено %n правило маршрутизации, которое использует условия, не поддерживаемые данной версией RebConnect.</numerusform>
-            <numerusform>Пропущено %n правила маршрутизации, которые используют условия, не поддерживаемые данной версией RebConnect.</numerusform>
-            <numerusform>Пропущено %n правил маршрутизации, которые используют условия, не поддерживаемые данной версией RebConnect.</numerusform>
-        </translation>
     </message>
     <message>
         <source>Delete</source>
@@ -1533,6 +1521,10 @@ RebConnect will restart to complete the restore.</source>
         <translation>Общие</translation>
     </message>
     <message>
+        <source>Ignore TLS errors in RebConnect&apos;s own requests</source>
+        <translation>Игнорировать ошибки TLS в собственных запросах RebConnect</translation>
+    </message>
+    <message>
         <source>Latency</source>
         <translation>Задержка</translation>
     </message>
@@ -1577,6 +1569,10 @@ RebConnect will restart to complete the restore.</source>
         <translation>Перезапускать прокси при выключении системного прокси</translation>
     </message>
     <message>
+        <source>Send RebConnect&apos;s own requests through the proxy</source>
+        <translation>Отправлять собственные запросы RebConnect через прокси</translation>
+    </message>
+    <message>
         <source>Speed Test</source>
         <translation>Тест скорости</translation>
     </message>
@@ -1587,6 +1583,10 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>Subscriptions</source>
         <translation>Подписки</translation>
+    </message>
+    <message>
+        <source>RebConnect API</source>
+        <translation>RebConnect API</translation>
     </message>
     <message>
         <source>Updates and Downloads</source>
@@ -1617,6 +1617,70 @@ RebConnect will restart to complete the restore.</source>
         <translation>Строки, совпадающие с этим регулярным выражением, отбрасываются до попадания в журнал.</translation>
     </message>
     <message>
+        <source>Log Files</source>
+        <translation>Файлы логов</translation>
+    </message>
+    <message>
+        <source>Max total size</source>
+        <translation>Макс. общий размер</translation>
+    </message>
+    <message>
+        <source>The oldest log files are deleted to stay within this size.</source>
+        <translation>Самые старые файлы логов удаляются, чтобы не превысить этот размер.</translation>
+    </message>
+    <message>
+        <source>Max file size</source>
+        <translation>Макс. размер файла</translation>
+    </message>
+    <message>
+        <source>A new log file is started when this size is reached.</source>
+        <translation>По достижении этого размера начинается новый файл лога.</translation>
+    </message>
+    <message>
+        <source>Max files</source>
+        <translation>Макс. кол-во файлов</translation>
+    </message>
+    <message>
+        <source>The oldest log files are deleted to stay within this number.</source>
+        <translation>Самые старые файлы логов удаляются, чтобы не превысить это количество.</translation>
+    </message>
+    <message>
+        <source>New file every</source>
+        <translation>Новый файл каждые</translation>
+    </message>
+    <message>
+        <source>A new log file is also started each time RebConnect starts.</source>
+        <translation>Новый файл лога также начинается при каждом запуске RebConnect.</translation>
+    </message>
+    <message>
+        <source>Only when full</source>
+        <translation>Только при заполнении</translation>
+    </message>
+    <message>
+        <source> h</source>
+        <translation> ч</translation>
+    </message>
+    <message>
+        <source>Delete after</source>
+        <translation>Удалять через</translation>
+    </message>
+    <message>
+        <source>Log files, crash logs included, are deleted this long after their last line.</source>
+        <translation>Файлы логов, включая логи сбоев, удаляются по прошествии этого времени с последней записи.</translation>
+    </message>
+    <message>
+        <source> d</source>
+        <translation> д</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Никогда</translation>
+    </message>
+    <message>
+        <source>A log file cannot be larger than the total size.</source>
+        <translation>Файл лога не может быть больше общего размера.</translation>
+    </message>
+    <message>
         <source>System</source>
         <translation>Системный</translation>
     </message>
@@ -1627,6 +1691,58 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>TLS engine</source>
         <translation>Движок TLS</translation>
+    </message>
+    <message>
+        <source>Some routing profiles used a profile that could not be found on this device. The proxy is used instead, and such endpoints were removed.</source>
+        <translation>Некоторые профили маршрутизации использовали профиль, который не найден на этом устройстве. Вместо него используется прокси, а такие конечные точки удалены.</translation>
+    </message>
+    <message>
+        <source>Some profiles used an IP list or an OTP entry that could not be found on this device. Choose them again in the profiles&apos; settings.</source>
+        <translation>Некоторые профили использовали список IP или запись OTP, которые не найдены на этом устройстве. Выберите их снова в настройках профилей.</translation>
+    </message>
+    <message>
+        <source>Search settings</source>
+        <translation type="unfinished">Поиск настроек</translation>
+    </message>
+    <message>
+        <source>Local proxy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Address the local proxy listens on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The port programs connect to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Advanced inbound settings as JSON.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Require a user name and password on the local proxy.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Port of the built-in DNS server.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Icon files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.rcbackup)</source>
+        <translation>Резервная копия RebConnect (*.rcbackup)</translation>
+    </message>
+    <message>
+        <source>RebConnect Backup (*.rcbackup *.thrbackup)</source>
+        <translation>Резервная копия RebConnect (*.rcbackup *.thrbackup)</translation>
     </message>
     <message>
         <source>Failed to save settings.</source>
@@ -1755,14 +1871,6 @@ RebConnect will restart to complete the restore.</source>
         <translation>%1 (из этой подписки)</translation>
     </message>
     <message>
-        <source>Update when the app starts</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh this subscription every time RebConnect is opened, in addition to any update interval.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Routing Profile</source>
         <translation>Профиль маршрутизации</translation>
     </message>
@@ -1797,6 +1905,14 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>The band above the profile list with traffic, expiry and provider links.</source>
         <translation>Полоса над списком профилей с трафиком, сроком действия и ссылками провайдера.</translation>
+    </message>
+    <message>
+        <source>Update when the app starts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Refresh this subscription every time RebConnect is opened, in addition to any update interval.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2148,6 +2264,14 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>WireGuard / AmneziaWG</source>
         <translation>WireGuard / AmneziaWG</translation>
+    </message>
+    <message>
+        <source>SSTP</source>
+        <translation>SSTP</translation>
+    </message>
+    <message>
+        <source>Tailscale</source>
+        <translation>Tailscale</translation>
     </message>
 </context>
 <context>
@@ -3029,24 +3153,8 @@ RebConnect will restart to complete the restore.</source>
         <translation>Дополнительно (Extra)</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>Рукопожатие</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>Рукопожатие + записи</translation>
-    </message>
-    <message>
-        <source>Handshake splits the ClientHello into TCP segments, Records into TLS records. Keep default: Preset Settings.</source>
-        <translation>«Рукопожатие» разбивает ClientHello на TCP-сегменты, «Записи» — на TLS-записи. «По умолчанию» — как в предустановленных настройках.</translation>
-    </message>
-    <message>
         <source>No extra settings are set. Available keys:</source>
         <translation>Дополнительные настройки не заданы. Доступные ключи:</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>Записи</translation>
     </message>
     <message>
         <source>XHTTP extra settings as JSON: padding, upload tuning, session keys, xmux and downloadSettings.</source>
@@ -3063,6 +3171,14 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>allowInsecure: skip the certificate check; a pinned certificate or name still applies.</source>
         <translation>allowInsecure: не проверять сертификат; закрепленный сертификат или имя по-прежнему проверяются.</translation>
+    </message>
+    <message>
+        <source>TCP Fast Open is ignored while TLS fragment is Disorder.</source>
+        <translation>TCP Fast Open игнорируется, пока фрагментация TLS — «Перестановка».</translation>
+    </message>
+    <message>
+        <source>How to split the ClientHello; Disorder needs a direct connection.</source>
+        <translation>Как разбивать ClientHello; «Перестановке» нужно прямое подключение.</translation>
     </message>
     <message>
         <source>minVersion: lowest TLS version Xray will speak.</source>
@@ -3103,6 +3219,10 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>Curves</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Handshake</source>
+        <translation>Рукопожатие</translation>
     </message>
 </context>
 <context>
@@ -3196,7 +3316,7 @@ RebConnect will restart to complete the restore.</source>
     </message>
     <message>
         <source>Scripts connect with rebctl or the RebConnect API library.</source>
-        <translation type="unfinished"></translation>
+        <translation>Скрипты подключаются через rebctl или библиотеку RebConnect API.</translation>
     </message>
     <message>
         <source>Hide</source>
@@ -3223,8 +3343,8 @@ RebConnect will restart to complete the restore.</source>
         <translation>Не удалось зарегистрировать эти глобальные горячие клавиши:</translation>
     </message>
     <message>
-        <source>Open Routing Settings</source>
-        <translation>Открыть настройки маршрутизации</translation>
+        <source>Open Network Settings</source>
+        <translation>Открыть настройки сети</translation>
     </message>
     <message>
         <source>Manage groups</source>
@@ -3672,6 +3792,10 @@ RebConnect will restart to complete the restore.</source>
         <translation>DNS-сервер по умолчанию</translation>
     </message>
     <message>
+        <source>auto: direct for a profile that proxies only listed sites, otherwise remote.</source>
+        <translation>auto: direct для профиля, который направляет через прокси только сайты из списков, иначе remote.</translation>
+    </message>
+    <message>
         <source>Disable cache</source>
         <translation>Отключить кэш</translation>
     </message>
@@ -4016,6 +4140,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>Обновить выбранные</translation>
     </message>
     <message>
+        <source>Paste a RebConnect route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
+        <translation>Вставьте ссылку маршрута RebConnect, ссылку remoteRoute, base64 или массив правил JSON</translation>
+    </message>
+    <message>
         <source>Add remote routing profiles</source>
         <translation>Добавить удалённые профили маршрутизации</translation>
     </message>
@@ -4070,10 +4198,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Required while WARP is on: click Generate WARP config, or fill it in.</source>
         <translation>Обязательно, пока включен WARP: нажмите «Сгенерировать конфигурацию WARP» или заполните поле вручную.</translation>
-    </message>
-    <message>
-        <source>Paste a RebConnect route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
-        <translation>Вставьте ссылку маршрута RebConnect, ссылку remoteRoute, base64 или массив правил JSON</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -4192,16 +4316,12 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>Стратегия доменов</translation>
     </message>
     <message>
-        <source>Exit</source>
-        <translation>Выход</translation>
+        <source>Config</source>
+        <translation>Конфигурация</translation>
     </message>
     <message>
         <source>Enable</source>
         <translation>Включить</translation>
-    </message>
-    <message>
-        <source>Exit through</source>
-        <translation>Выход через</translation>
     </message>
     <message>
         <source>Interval (minute, invalid if less than 30)</source>
@@ -4216,24 +4336,16 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>Маршрутизация</translation>
     </message>
     <message>
-        <source>Routing Settings</source>
-        <translation>Настройки маршрутизации</translation>
+        <source>Network Settings</source>
+        <translation>Настройки сети</translation>
     </message>
     <message>
         <source>Routing profiles auto update</source>
         <translation>Автообновление профилей маршрутизации</translation>
     </message>
     <message>
-        <source>Selected profile</source>
-        <translation>Выбранный профиль</translation>
-    </message>
-    <message>
         <source>Servers</source>
         <translation>Серверы</translation>
-    </message>
-    <message>
-        <source>Traffic leaves through the profile you started.</source>
-        <translation>Трафик выходит через запущенный профиль.</translation>
     </message>
     <message>
         <source>Updates</source>
@@ -4252,8 +4364,8 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         </translation>
     </message>
     <message>
-        <source>Exit Through</source>
-        <translation>Выход через</translation>
+        <source>Enable WARP</source>
+        <translation>Включить WARP</translation>
     </message>
     <message>
         <source>Import Routing Profile</source>
@@ -4264,20 +4376,8 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>%1 в разделе «Дополнительно»</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>Рукопожатие</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>Рукопожатие + записи</translation>
-    </message>
-    <message>
         <source>Keys, MASQUE options, registration domains and TLS fragmentation</source>
         <translation>Ключи, параметры MASQUE, домены регистрации и фрагментация TLS</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>Записи</translation>
     </message>
     <message>
         <source>IP Lists</source>
@@ -4290,6 +4390,18 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Manage IP lists</source>
         <translation>Управление списками IP</translation>
+    </message>
+    <message>
+        <source>Exit through</source>
+        <translation>Выход через</translation>
+    </message>
+    <message>
+        <source>Selected profile</source>
+        <translation>Выбранный профиль</translation>
+    </message>
+    <message>
+        <source>Handshake</source>
+        <translation>Рукопожатие</translation>
     </message>
 </context>
 <context>
@@ -4492,10 +4604,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>Реализация</translation>
     </message>
     <message>
-        <source>TLS fragmentation used by profiles: built-in (sing-box) or custom (Hiddify).</source>
-        <translation>Какую фрагментацию TLS используют профили: built-in (sing-box) или custom (Hiddify).</translation>
-    </message>
-    <message>
         <source>Size</source>
         <translation>Размер</translation>
     </message>
@@ -4510,10 +4618,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Custom only: milliseconds between fragment bursts, as min-max (e.g. 2-5).</source>
         <translation>Только для custom: миллисекунды между отправками фрагментов, в виде мин-макс (например, 2-5).</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fragment profiles whose Fragment setting is left on &amp;quot;Keep default&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Применять фрагментацию к профилям, у которых параметр «Фрагментация» оставлен в значении &amp;quot;По умолчанию&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>TLS Tricks</source>
@@ -4603,6 +4707,18 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <source>Not applied to XHTTP, which pools connections itself.</source>
         <translation>Не применяется к XHTTP: он сам управляет пулом соединений.</translation>
     </message>
+    <message>
+        <source>Default</source>
+        <translation>По умолчанию</translation>
+    </message>
+    <message>
+        <source>How Segment splits: built-in (sing-box) or custom (Hiddify).</source>
+        <translation>Как разбивает «Сегмент»: built-in (sing-box) или custom (Hiddify).</translation>
+    </message>
+    <message>
+        <source>Method for profiles left on &quot;Keep default&quot;. Disorder needs a direct connection.</source>
+        <translation>Метод для профилей, оставленных на «По умолчанию». «Перестановке» нужно прямое подключение.</translation>
+    </message>
 </context>
 <context>
     <name>DialogRuleTester</name>
@@ -4639,6 +4755,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>Блокировать</translation>
     </message>
     <message>
+        <source>Block the rest (RebConnect)</source>
+        <translation>Блокировать остальное (RebConnect)</translation>
+    </message>
+    <message>
         <source>Built with %1</source>
         <translation>Собрано с профилем %1</translation>
     </message>
@@ -4657,6 +4777,14 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Could not build the configuration: %1</source>
         <translation>Не удалось собрать конфигурацию: %1</translation>
+    </message>
+    <message>
+        <source>DNS hijack (RebConnect)</source>
+        <translation>Перехват DNS (RebConnect)</translation>
+    </message>
+    <message>
+        <source>DNS inbound guard (RebConnect)</source>
+        <translation>Защита DNS inbound (RebConnect)</translation>
     </message>
     <message>
         <source>Destination: %1</source>
@@ -4679,6 +4807,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>Домен</translation>
     </message>
     <message>
+        <source>Domain resolve (RebConnect)</source>
+        <translation>Разрешение доменов (RebConnect)</translation>
+    </message>
+    <message>
         <source>Domain: %1</source>
         <translation>Домен: %1</translation>
     </message>
@@ -4693,6 +4825,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Error: %1</source>
         <translation>Ошибка: %1</translation>
+    </message>
+    <message>
+        <source>Extra Core goes direct (RebConnect)</source>
+        <translation>Доп. ядро напрямую (RebConnect)</translation>
     </message>
     <message>
         <source>Found %1, domain %2</source>
@@ -4729,6 +4865,10 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>L3 bridge copy of %1</source>
         <translation>Копия для L3-моста: %1</translation>
+    </message>
+    <message>
+        <source>L3 bridge direct (RebConnect)</source>
+        <translation>L3-мост напрямую (RebConnect)</translation>
     </message>
     <message>
         <source>Matched %1</source>
@@ -4779,46 +4919,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>Отклонено: %1</translation>
     </message>
     <message>
-        <source>Xray bridge (RebConnect)</source>
-        <translation>Мост Xray (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Extra Core goes direct (RebConnect)</source>
-        <translation>Доп. ядро напрямую (RebConnect)</translation>
-    </message>
-    <message>
-        <source>System DNS (RebConnect)</source>
-        <translation>Системный DNS (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Sniff (RebConnect)</source>
-        <translation>Сниффинг (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Domain resolve (RebConnect)</source>
-        <translation>Разрешение доменов (RebConnect)</translation>
-    </message>
-    <message>
-        <source>DNS hijack (RebConnect)</source>
-        <translation>Перехват DNS (RebConnect)</translation>
-    </message>
-    <message>
-        <source>DNS inbound guard (RebConnect)</source>
-        <translation>Защита DNS inbound (RebConnect)</translation>
-    </message>
-    <message>
-        <source>L3 bridge direct (RebConnect)</source>
-        <translation>L3-мост напрямую (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Tunnel gate (RebConnect)</source>
-        <translation>Фильтр туннеля (RebConnect)</translation>
-    </message>
-    <message>
-        <source>Block the rest (RebConnect)</source>
-        <translation>Блокировать остальное (RebConnect)</translation>
-    </message>
-    <message>
         <source>Resolve</source>
         <translation>Разрешение домена</translation>
     </message>
@@ -4859,8 +4959,16 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>Сниффинг</translation>
     </message>
     <message>
+        <source>Sniff (RebConnect)</source>
+        <translation>Сниффинг (RebConnect)</translation>
+    </message>
+    <message>
         <source>Sniffed protocol</source>
         <translation>Распознанный протокол</translation>
+    </message>
+    <message>
+        <source>System DNS (RebConnect)</source>
+        <translation>Системный DNS (RebConnect)</translation>
     </message>
     <message>
         <source>Test</source>
@@ -4891,12 +4999,20 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>Проверка не удалась: %1</translation>
     </message>
     <message>
+        <source>Tunnel gate (RebConnect)</source>
+        <translation>Фильтр туннеля (RebConnect)</translation>
+    </message>
+    <message>
         <source>Unknown outbound</source>
         <translation>Неизвестный outbound</translation>
     </message>
     <message>
         <source>What a sniff rule finds in the connection&apos;s first packets.</source>
         <translation>Что правило сниффинга находит в первых пакетах соединения.</translation>
+    </message>
+    <message>
+        <source>Xray bridge (RebConnect)</source>
+        <translation>Мост Xray (RebConnect)</translation>
     </message>
     <message>
         <source>a protocol</source>
@@ -5262,6 +5378,18 @@ Close without saving?</source>
         <source>%1 exit</source>
         <translation>Выход %1</translation>
     </message>
+    <message>
+        <source>App traffic route</source>
+        <translation>Маршрут трафика приложений</translation>
+    </message>
+    <message>
+        <source>All traffic</source>
+        <translation>Весь трафик</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>Прокси</translation>
+    </message>
 </context>
 <context>
     <name>DialogUpdate</name>
@@ -5344,6 +5472,14 @@ Close without saving?</source>
     <message>
         <source>Auto redirect</source>
         <translation>Автоматическое перенаправление</translation>
+    </message>
+    <message>
+        <source>Bind core traffic to the default interface, ignoring other VPNs&apos; routes.</source>
+        <translation>Привязывать трафик ядра к интерфейсу по умолчанию, игнорируя маршруты других VPN.</translation>
+    </message>
+    <message>
+        <source>Force auto detect interface</source>
+        <translation>Принудительное автоопределение интерфейса</translation>
     </message>
     <message>
         <source>Forward bypassed UDP and ICMP straight out, keeping NAT intact for games.</source>
@@ -5866,8 +6002,16 @@ Close without saving?</source>
         <translation>TLS Tricks</translation>
     </message>
     <message>
-        <source>Wait between handshake fragments when the round trip cannot be measured, e.g. on Windows without administrator rights.</source>
-        <translation>Пауза между фрагментами рукопожатия, когда время приема-передачи нельзя измерить, например в Windows без прав администратора.</translation>
+        <source>A local address, or a prefix to use a random address from it for each connection.</source>
+        <translation>Локальный адрес или префикс, из которого для каждого подключения берётся случайный адрес.</translation>
+    </message>
+    <message>
+        <source>TCP Fast Open is ignored while TLS fragment is Disorder.</source>
+        <translation>TCP Fast Open игнорируется, пока фрагментация TLS — «Перестановка».</translation>
+    </message>
+    <message>
+        <source>Wait between segments when the round trip cannot be measured.</source>
+        <translation>Пауза между сегментами, когда время приема-передачи нельзя измерить.</translation>
     </message>
 </context>
 <context>
@@ -5954,6 +6098,14 @@ Close without saving?</source>
     <message>
         <source>Only countries</source>
         <translation>Только страны</translation>
+    </message>
+    <message>
+        <source>Only reaching</source>
+        <translation>Только с доступом к</translation>
+    </message>
+    <message>
+        <source>Judged by the last service check; unchecked profiles are skipped.</source>
+        <translation>По последней проверке сервисов; непроверенные профили пропускаются.</translation>
     </message>
     <message>
         <source>Run the best</source>
@@ -6343,6 +6495,10 @@ Close without saving?</source>
         <translation>Подключено</translation>
     </message>
     <message>
+        <source>Stalls</source>
+        <translation>Зависает</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 мс</translation>
     </message>
@@ -6369,6 +6525,10 @@ Close without saving?</source>
     <message>
         <source>Works through every hop above it.</source>
         <translation>Работает через все звенья выше.</translation>
+    </message>
+    <message>
+        <source>Passes the test, but freezes once data flows.</source>
+        <translation>Проходит тест, но зависает при передаче данных.</translation>
     </message>
     <message>
         <source>Not reached</source>
@@ -6419,6 +6579,10 @@ Close without saving?</source>
         <translation>Все звенья работают, но выходной прокси группы недоступен.</translation>
     </message>
     <message>
+        <source>Every hop works, but the group&apos;s landing proxy stalls.</source>
+        <translation>Все звенья работают, но выходной прокси группы зависает.</translation>
+    </message>
+    <message>
         <source>Every hop works through the ones above it.</source>
         <translation>Каждое звено работает через звенья выше.</translation>
     </message>
@@ -6437,6 +6601,22 @@ Close without saving?</source>
     <message>
         <source>Another test is running; try again when it finishes.</source>
         <translation>Выполняется другая проверка; повторите, когда она завершится.</translation>
+    </message>
+    <message>
+        <source>Hop %1 uses TLS fragment Disorder, which works only on the top hop.</source>
+        <translation>Звено %1 использует фрагментацию TLS «Перестановка», которая работает только на верхнем звене.</translation>
+    </message>
+    <message>
+        <source>A chain cannot be a hop of another chain.</source>
+        <translation>Цепочка не может быть звеном другой цепочки.</translation>
+    </message>
+    <message>
+        <source>An auto selector cannot be used as a hop; it is not a fixed server.</source>
+        <translation>Автовыбор нельзя использовать как звено: это не постоянный сервер.</translation>
+    </message>
+    <message>
+        <source>A Direct profile can only be the final hop; move it to the top of the list.</source>
+        <translation>Профиль «Напрямую» может быть только последним звеном; переместите его в начало списка.</translation>
     </message>
 </context>
 <context>
@@ -6686,24 +6866,32 @@ Close without saving?</source>
         <translation>Доп. настройки</translation>
     </message>
     <message>
-        <source>HTTP Version</source>
-        <translation type="unfinished">Версия HTTP</translation>
+        <source>Auto</source>
+        <translation>Авто</translation>
     </message>
     <message>
         <source>Auto uses HTTP/2 over TLS and HTTP/1.1 otherwise.</source>
         <translation>Авто: HTTP/2 поверх TLS, иначе HTTP/1.1.</translation>
     </message>
     <message>
-        <source>Auto</source>
-        <translation type="unfinished">Авто</translation>
+        <source>Disable version fallback</source>
+        <translation>Отключить откат версии</translation>
     </message>
     <message>
         <source>Fail instead of falling back to a lower HTTP version.</source>
         <translation>Завершаться ошибкой вместо перехода на более старую версию HTTP.</translation>
     </message>
     <message>
-        <source>Disable version fallback</source>
-        <translation>Отключить откат версии</translation>
+        <source>HTTP Version</source>
+        <translation>Версия HTTP</translation>
+    </message>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>Интервал смены соединения</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>Открывать новое соединение для новых потоков по истечении этого времени, например 10m.</translation>
     </message>
 </context>
 <context>
@@ -7019,12 +7207,12 @@ Close without saving?</source>
         <translation>Строго</translation>
     </message>
     <message>
-        <source>Already set</source>
-        <translation>Уже задано</translation>
-    </message>
-    <message>
         <source>Advanced: %1</source>
         <translation>Дополнительно: %1</translation>
+    </message>
+    <message>
+        <source>Already set</source>
+        <translation>Уже задано</translation>
     </message>
 </context>
 <context>
@@ -7213,11 +7401,11 @@ Close without saving?</source>
     <name>EditMasqueClient</name>
     <message>
         <source>Username</source>
-        <translation type="unfinished">Имя пользователя</translation>
+        <translation>Имя пользователя</translation>
     </message>
     <message>
         <source>Password</source>
-        <translation type="unfinished">Пароль</translation>
+        <translation>Пароль</translation>
     </message>
     <message>
         <source>Path</source>
@@ -7229,7 +7417,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>HTTP Version</source>
-        <translation type="unfinished">Версия HTTP</translation>
+        <translation>Версия HTTP</translation>
     </message>
     <message>
         <source>Auto is HTTP/3 with fallback to HTTP/2.</source>
@@ -7237,7 +7425,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished">Авто</translation>
+        <translation>Авто</translation>
     </message>
     <message>
         <source>Advanced</source>
@@ -7277,7 +7465,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Protocol</source>
-        <translation type="unfinished">Протокол</translation>
+        <translation>Протокол</translation>
     </message>
     <message>
         <source>Upgrade token sent to the server.</source>
@@ -7285,7 +7473,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Local Address</source>
-        <translation type="unfinished">Локальный адрес</translation>
+        <translation>Локальный адрес</translation>
     </message>
     <message>
         <source>Static tunnel addresses, comma-separated.</source>
@@ -7297,11 +7485,19 @@ Close without saving?</source>
     </message>
     <message>
         <source>Extra Headers</source>
-        <translation type="unfinished">Доп. заголовки</translation>
+        <translation>Доп. заголовки</translation>
     </message>
     <message>
         <source>Extra request headers as Name=&quot;value&quot; pairs.</source>
         <translation>Доп. заголовки запроса в виде пар Name=&quot;value&quot;.</translation>
+    </message>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>Интервал смены соединения</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>Открывать новое соединение для новых потоков по истечении этого времени, например 10m.</translation>
     </message>
 </context>
 <context>
@@ -7528,6 +7724,30 @@ Close without saving?</source>
         <source>Default</source>
         <translation>По умолчанию</translation>
     </message>
+    <message>
+        <source>Stream Receive Window</source>
+        <translation>Окно приема потока</translation>
+    </message>
+    <message>
+        <source>Connection Receive Window</source>
+        <translation>Окно приема соединения</translation>
+    </message>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>Интервал смены соединения</translation>
+    </message>
+    <message>
+        <source>Flow-control window per stream, such as 8m. Empty: default.</source>
+        <translation>Окно управления потоком для каждого потока, например 8m. Пусто: по умолчанию.</translation>
+    </message>
+    <message>
+        <source>Flow-control window per connection, such as 16m. Empty: default.</source>
+        <translation>Окно управления потоком для каждого соединения, например 16m. Пусто: по умолчанию.</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>Открывать новое соединение для новых потоков по истечении этого времени, например 10m.</translation>
+    </message>
 </context>
 <context>
     <name>EditOpenConnect</name>
@@ -7668,10 +7888,6 @@ Close without saving?</source>
         <translation>%1 заменяется при подключении</translation>
     </message>
     <message>
-        <source>Already set</source>
-        <translation>Уже задано</translation>
-    </message>
-    <message>
         <source>This protocol does not accept the reported OS &quot;%1&quot; set under Advanced.</source>
         <translation>Этот протокол не принимает значение «Сообщаемая ОС» «%1», заданное в разделе «Дополнительно».</translation>
     </message>
@@ -7682,6 +7898,10 @@ Close without saving?</source>
     <message>
         <source>None</source>
         <translation>Нет</translation>
+    </message>
+    <message>
+        <source>Already set</source>
+        <translation>Уже задано</translation>
     </message>
 </context>
 <context>
@@ -8338,10 +8558,6 @@ Close without saving?</source>
         <translation>Ключ защиты управляющего канала</translation>
     </message>
     <message>
-        <source>Already set</source>
-        <translation>Уже задано</translation>
-    </message>
-    <message>
         <source>Control Channel Wrap Type</source>
         <translation>Тип защиты управляющего канала</translation>
     </message>
@@ -8372,6 +8588,10 @@ Close without saving?</source>
     <message>
         <source>Static key mode does not use the credentials, certificates or control channel wrap on the profile page; clear them there.</source>
         <translation>В режиме статического ключа учетные данные, сертификаты и защита управляющего канала со страницы профиля не используются; очистите их там.</translation>
+    </message>
+    <message>
+        <source>Already set</source>
+        <translation>Уже задано</translation>
     </message>
 </context>
 <context>
@@ -8411,6 +8631,168 @@ Close without saving?</source>
     <message>
         <source>Choose file</source>
         <translation>Выбрать файл</translation>
+    </message>
+</context>
+<context>
+    <name>EditSSTP</name>
+    <message>
+        <source>Advanced</source>
+        <translation>Дополнительно</translation>
+    </message>
+    <message>
+        <source>Advanced: %1</source>
+        <translation>Дополнительно: %1</translation>
+    </message>
+    <message>
+        <source>Authentication</source>
+        <translation>Аутентификация</translation>
+    </message>
+    <message>
+        <source>Block traffic outside the subnets the VPN server advertises.</source>
+        <translation>Блокировать трафик вне подсетей, объявленных VPN-сервером.</translation>
+    </message>
+    <message>
+        <source>Client Certificate</source>
+        <translation>Сертификат клиента</translation>
+    </message>
+    <message>
+        <source>Client Key</source>
+        <translation>Ключ клиента</translation>
+    </message>
+    <message>
+        <source>Host</source>
+        <translation>Хост (Host)</translation>
+    </message>
+    <message>
+        <source>How DNS uses the resolvers the VPN server pushes.</source>
+        <translation>Как DNS использует резолверы, которые передает VPN-сервер.</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>Not set</source>
+        <translation>Не задано</translation>
+    </message>
+    <message>
+        <source>Only route advertised network</source>
+        <translation>Только объявленные сервером сети</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Пароль</translation>
+    </message>
+    <message>
+        <source>Prefer</source>
+        <translation>Предпочитать</translation>
+    </message>
+    <message>
+        <source>Strict</source>
+        <translation>Строго</translation>
+    </message>
+    <message>
+        <source>Tunnel DNS</source>
+        <translation>DNS туннеля</translation>
+    </message>
+    <message>
+        <source>Unencrypted client private key in PEM.</source>
+        <translation>Незашифрованный закрытый ключ клиента в формате PEM.</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>Имя пользователя</translation>
+    </message>
+    <message>
+        <source>Client certificate chain in PEM, for EAP-TLS.</source>
+        <translation>Цепочка клиентских сертификатов в формате PEM для EAP-TLS.</translation>
+    </message>
+    <message>
+        <source>EAP Identity</source>
+        <translation>Идентификатор EAP</translation>
+    </message>
+    <message>
+        <source>EAP identity. Empty: the username, else taken from the client certificate.</source>
+        <translation>Идентификатор EAP. Пусто: имя пользователя, иначе берётся из клиентского сертификата.</translation>
+    </message>
+    <message>
+        <source>Host header of the SSTP request. Empty: the TLS server name or address.</source>
+        <translation>Заголовок Host запроса SSTP. Пусто: имя сервера TLS или адрес.</translation>
+    </message>
+</context>
+<context>
+    <name>EditSSTPAdvanced</name>
+    <message>
+        <source>Allow insecure</source>
+        <translation>Не проверять сертификат (Allow insecure)</translation>
+    </message>
+    <message>
+        <source>Already set</source>
+        <translation>Уже задано</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Соединение</translation>
+    </message>
+    <message>
+        <source>MTU</source>
+        <translation>MTU</translation>
+    </message>
+    <message>
+        <source>Not set</source>
+        <translation>Не задано</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Имя сервера</translation>
+    </message>
+    <message>
+        <source>Also encrypt packets with MPPE inside TLS, for servers that require it.</source>
+        <translation>Дополнительно шифровать пакеты MPPE внутри TLS — для серверов, которые этого требуют.</translation>
+    </message>
+    <message>
+        <source>CA Certificate</source>
+        <translation>Сертификат CA</translation>
+    </message>
+    <message>
+        <source>CA certificate in PEM for the inner TLS. Empty: the system store.</source>
+        <translation>Сертификат CA в формате PEM для внутреннего TLS. Пусто: системное хранилище.</translation>
+    </message>
+    <message>
+        <source>Inner TLS</source>
+        <translation>Внутренний TLS</translation>
+    </message>
+    <message>
+        <source>MPPE encryption</source>
+        <translation>Шифрование MPPE</translation>
+    </message>
+    <message>
+        <source>Name the inner TLS certificate must match. Empty: the TLS server name or address.</source>
+        <translation>Имя, которому должен соответствовать сертификат внутреннего TLS. Пусто: имя сервера TLS или адрес.</translation>
+    </message>
+    <message>
+        <source>None checked: every method the credentials allow.</source>
+        <translation>Ничего не отмечено: все методы, которые допускают учётные данные.</translation>
+    </message>
+    <message>
+        <source>SSTP Advanced</source>
+        <translation>Дополнительные параметры SSTP</translation>
+    </message>
+    <message>
+        <source>Sign-in Methods</source>
+        <translation>Методы входа</translation>
+    </message>
+    <message>
+        <source>Skip the inner TLS certificate and hostname checks (unsafe).</source>
+        <translation>Пропускать проверку сертификата и имени хоста внутреннего TLS (небезопасно).</translation>
+    </message>
+    <message>
+        <source>Tunnel MTU. Empty: 1500.</source>
+        <translation>MTU туннеля. Пусто: 1500.</translation>
+    </message>
+    <message>
+        <source>Used by PEAP and EAP-TLS. Until one of these or a client certificate is set, the TLS settings apply.</source>
+        <translation>Используется PEAP и EAP-TLS. Пока не задано одно из этих полей или клиентский сертификат, действуют настройки TLS.</translation>
     </message>
 </context>
 <context>
@@ -8582,6 +8964,34 @@ Close without saving?</source>
     <message>
         <source>Global DNS</source>
         <translation>Глобальный DNS</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Доп. настройки</translation>
+    </message>
+    <message>
+        <source>ID of the relay region to use. Empty: the nearest one.</source>
+        <translation>ID региона ретрансляции. Пусто: ближайший.</translation>
+    </message>
+    <message>
+        <source>DERP region</source>
+        <translation>Регион DERP</translation>
+    </message>
+    <message>
+        <source>Your own relay servers as host or host:port, comma-separated.</source>
+        <translation>Собственные серверы ретрансляции в виде host или host:port, через запятую.</translation>
+    </message>
+    <message>
+        <source>DERP servers</source>
+        <translation>Серверы DERP</translation>
+    </message>
+    <message>
+        <source>Never relay through the servers the control server lists.</source>
+        <translation>Не использовать для ретрансляции серверы из списка управляющего сервера.</translation>
+    </message>
+    <message>
+        <source>Ignore the control server&apos;s DERP servers</source>
+        <translation>Игнорировать серверы DERP управляющего сервера</translation>
     </message>
 </context>
 <context>
@@ -9071,7 +9481,7 @@ Close without saving?</source>
     <name>Engine::ConnectionManager</name>
     <message>
         <source>A background RebConnect (PID %1) owns Tun on this computer; stop it or use rebctl.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tun на этом компьютере занят фоновым RebConnect (PID %1); остановите его или используйте rebctl.</translation>
     </message>
 </context>
 <context>
@@ -9108,6 +9518,14 @@ Close without saving?</source>
         <translation>Уже используется для «%1».</translation>
     </message>
     <message>
+        <source>KDE&apos;s shortcut service failed: %1</source>
+        <translation>Сбой службы горячих клавиш KDE: %1</translation>
+    </message>
+    <message>
+        <source>Registration failed: X error %1</source>
+        <translation>Не удалось зарегистрировать: ошибка X %1</translation>
+    </message>
+    <message>
         <source>Registration failed: %1</source>
         <translation>Не удалось зарегистрировать: %1</translation>
     </message>
@@ -9118,6 +9536,18 @@ Close without saving?</source>
     <message>
         <source>Another application or a system shortcut already uses it.</source>
         <translation>Это сочетание уже занято другим приложением или системой.</translation>
+    </message>
+    <message>
+        <source>The connection to the Wayland compositor was lost.</source>
+        <translation>Соединение с композитором Wayland потеряно.</translation>
+    </message>
+    <message>
+        <source>The desktop doesn&apos;t allow this key.</source>
+        <translation>Среда рабочего стола не разрешает использовать эту клавишу.</translation>
+    </message>
+    <message>
+        <source>The desktop doesn&apos;t allow this key: %1</source>
+        <translation>Среда рабочего стола не разрешает использовать эту клавишу: %1</translation>
     </message>
 </context>
 <context>
@@ -9151,6 +9581,10 @@ Close without saving?</source>
         <translation>Последнее обновление: %1</translation>
     </message>
     <message>
+        <source>This group was deleted while you were editing it.</source>
+        <translation>Эта группа была удалена, пока вы её редактировали.</translation>
+    </message>
+    <message>
         <source>Confirmation</source>
         <translation>Подтверждение</translation>
     </message>
@@ -9158,20 +9592,16 @@ Close without saving?</source>
         <source>Remove %1?</source>
         <translation>Удалить %1?</translation>
     </message>
-    <message>
-        <source>This group was deleted while you were editing it.</source>
-        <translation>Эта группа была удалена, пока вы её редактировали.</translation>
-    </message>
 </context>
 <context>
     <name>GuiStartup</name>
     <message>
-        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use rebctl.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>RebConnect is running in the background</source>
         <translation>RebConnect работает в фоновом режиме</translation>
+    </message>
+    <message>
+        <source>A background RebConnect (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use rebctl.</source>
+        <translation>На этом компьютере работает фоновый RebConnect (PID %1, каталог данных: %2). Пока он работает, режим Tun здесь недоступен; остановите его или используйте rebctl.</translation>
     </message>
 </context>
 <context>
@@ -9358,10 +9788,6 @@ Close without saving?</source>
         <translation>Изменить порядок колонок</translation>
     </message>
     <message>
-        <source>Exit IP of %1: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Drag the columns into the order you want.</source>
         <translation>Перетащите колонки в нужном порядке.</translation>
     </message>
@@ -9434,8 +9860,8 @@ Close without saving?</source>
         <translation>Остановить</translation>
     </message>
     <message>
-        <source>Routing Settings</source>
-        <translation>Настройки маршрутизации</translation>
+        <source>Network Settings</source>
+        <translation>Настройки сети</translation>
     </message>
     <message>
         <source>Integration Settings</source>
@@ -9492,18 +9918,6 @@ Close without saving?</source>
     <message>
         <source>Clean up</source>
         <translation>Очистка</translation>
-    </message>
-    <message>
-        <source>Home</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Config</source>
-        <translation type="unfinished">Конфигурация</translation>
-    </message>
-    <message>
-        <source>Data</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Filter logs</source>
@@ -9586,8 +10000,8 @@ Close without saving?</source>
         <translation>Перейти к запущенному профилю</translation>
     </message>
     <message>
-        <source>All groups</source>
-        <translation>Все группы</translation>
+        <source>Right-click for all groups</source>
+        <translation>Щёлкните правой кнопкой, чтобы открыть все группы</translation>
     </message>
     <message>
         <source>Filter groups</source>
@@ -9718,60 +10132,8 @@ Close without saving?</source>
         <translation>Перезапустите режим Tun, чтобы изменения вступили в силу.</translation>
     </message>
     <message>
-        <source>Subscriptions</source>
-        <translation type="unfinished">Подписки</translation>
-    </message>
-    <message>
-        <source>Groups hold your configs. A subscription group refreshes itself from a link.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Update all</source>
-        <translation type="unfinished">Обновить все</translation>
-    </message>
-    <message>
-        <source>Updating all subscriptions…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation type="unfinished">Добавить</translation>
-    </message>
-    <message>
-        <source>Subscription (from a link)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Empty group</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Default</source>
-        <translation type="unfinished">По умолчанию</translation>
-    </message>
-    <message>
-        <source>Update now</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Copy subscription link</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Show configs</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Confirmation</source>
         <translation>Подтверждение</translation>
-    </message>
-    <message>
-        <source>Update interval, request options and notifications</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Subscription settings</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Type</source>
@@ -9786,12 +10148,12 @@ Close without saving?</source>
         <translation>Обновить все подписки?</translation>
     </message>
     <message>
-        <source>Block ads</source>
-        <translation>Блокировать рекламу</translation>
+        <source>Enable ad blocker</source>
+        <translation>Включить блокировщик рекламы</translation>
     </message>
     <message>
-        <source>Toggle WARP</source>
-        <translation>Переключить WARP</translation>
+        <source>Enable WARP</source>
+        <translation>Включить WARP</translation>
     </message>
     <message>
         <source>Add this subscription?
@@ -9932,22 +10294,6 @@ URL: %2</translation>
         <translation>[%1] Ошибка теста выходного IP: %2</translation>
     </message>
     <message>
-        <source>[%1] Exit IP test: %2 %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>[%1] service check finished</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>[%1] URL test: %2 ms</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>[%1] URL test: connected (no latency)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Failed to build test config for batch: </source>
         <translation>Не удалось собрать тестовую конфигурацию для пакета профилей: </translation>
     </message>
@@ -9960,12 +10306,12 @@ URL: %2</translation>
         <translation>Недоступен</translation>
     </message>
     <message>
-        <source>Exit IP test finished!</source>
-        <translation>Тест выходного IP завершен!</translation>
+        <source>Stalls</source>
+        <translation>Зависает</translation>
     </message>
     <message>
-        <source>Failed to build batch test config: </source>
-        <translation>Не удалось собрать тестовую конфигурацию для пакета профилей: </translation>
+        <source>Exit IP test finished!</source>
+        <translation>Тест выходного IP завершен!</translation>
     </message>
     <message>
         <source>a required category</source>
@@ -10244,36 +10590,16 @@ Error: %1</source>
         <translation>Логи</translation>
     </message>
     <message>
+        <source>Restart as administrator was cancelled, RebConnect keeps running</source>
+        <translation>Перезапуск от имени администратора отменен, RebConnect продолжает работу</translation>
+    </message>
+    <message>
         <source>This installation cannot grant the core privileges by itself.</source>
         <translation>Эта установка не может самостоятельно выдать ядру необходимые права.</translation>
     </message>
     <message>
         <source>Please give the core root privileges</source>
         <translation>Пожалуйста, предоставьте ядру права root.</translation>
-    </message>
-    <message>
-        <source>The core did not get administrator rights, although they were granted. The log shows why.
-
-Restart RebConnect as administrator to use Tun mode and the kill switch.</source>
-        <translation>Ядро не получило права администратора, хотя они были предоставлены. Причина указана в журнале.
-
-Перезапустите RebConnect от имени администратора, чтобы использовать режим Tun и kill switch.</translation>
-    </message>
-    <message>
-        <source>Tun mode and the kill switch need the core to run with administrator rights.
-
-Grant them once with a Windows confirmation; RebConnect itself keeps running as a standard user.</source>
-        <translation>Для режима Tun и kill switch ядру нужны права администратора.
-
-Предоставьте их один раз с подтверждением Windows; сам RebConnect продолжит работать как обычный пользователь.</translation>
-    </message>
-    <message>
-        <source>RebConnect can restart as administrator instead.</source>
-        <translation>Вместо этого RebConnect можно перезапустить от имени администратора.</translation>
-    </message>
-    <message>
-        <source>Please run RebConnect as admin</source>
-        <translation>Пожалуйста, запустите RebConnect от имени администратора</translation>
     </message>
     <message>
         <source>Requesting permission</source>
@@ -10296,6 +10622,10 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
         <translation>Перезапустить от имени администратора</translation>
     </message>
     <message>
+        <source>Start core again</source>
+        <translation>Запустить ядро снова</translation>
+    </message>
+    <message>
         <source>Retry</source>
         <translation>Повторить</translation>
     </message>
@@ -10306,6 +10636,10 @@ Grant them once with a Windows confirmation; RebConnect itself keeps running as 
     <message>
         <source>Disable kill switch</source>
         <translation>Отключение kill switch</translation>
+    </message>
+    <message>
+        <source>Turn off the kill switch? Traffic that does not go through RebConnect will no longer be blocked.</source>
+        <translation>Отключить kill switch? Трафик, идущий не через RebConnect, больше не будет блокироваться.</translation>
     </message>
     <message>
         <source>[Kill switch] Restarting the core so that its own traffic passes the kill switch...</source>
@@ -10388,28 +10722,12 @@ Please try again.</source>
         <translation>Попытка запустить конфигурацию, но ядро не слушает порт RPC — перезапуск ядра...</translation>
     </message>
     <message>
-        <source>Stop return error</source>
-        <translation>Ошибка остановки</translation>
-    </message>
-    <message>
         <source>Copy</source>
         <translation>Копировать</translation>
     </message>
     <message>
         <source>Copied</source>
         <translation>Скопировано</translation>
-    </message>
-    <message>
-        <source>Restart as administrator was cancelled, RebConnect keeps running</source>
-        <translation>Перезапуск от имени администратора отменен, RebConnect продолжает работу</translation>
-    </message>
-    <message>
-        <source>The update was cancelled, RebConnect keeps running</source>
-        <translation>Обновление отменено, RebConnect продолжает работу</translation>
-    </message>
-    <message>
-        <source>Turn off the kill switch? Traffic that does not go through RebConnect will no longer be blocked.</source>
-        <translation>Отключить kill switch? Трафик, идущий не через RebConnect, больше не будет блокироваться.</translation>
     </message>
     <message>
         <source>Cannot start</source>
@@ -10426,10 +10744,6 @@ Please try again.</source>
     <message>
         <source>Failed to install the dashboard</source>
         <translation>Не удалось установить веб-панель</translation>
-    </message>
-    <message>
-        <source>Update is unavailable while a background RebConnect (PID %1) runs from this installation; stop it first.</source>
-        <translation>Обновление недоступно, пока из этой установки работает фоновый RebConnect (PID %1); сначала остановите его.</translation>
     </message>
     <message>
         <source>Last download request has not finished yet</source>
@@ -10460,10 +10774,6 @@ Please try again.</source>
         <translation>Тест скорости профиля прерван</translation>
     </message>
     <message>
-        <source>[%1] speed test: down %2, up %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>[%1] speed test error: %2</source>
         <translation>[%1] ошибка теста скорости: %2</translation>
     </message>
@@ -10474,6 +10784,10 @@ Please try again.</source>
     <message>
         <source>Unable to capture screen</source>
         <translation>Не удалось сделать снимок экрана</translation>
+    </message>
+    <message>
+        <source>Please run RebConnect as admin</source>
+        <translation>Пожалуйста, запустите RebConnect от имени администратора</translation>
     </message>
     <message>
         <source>Import from file</source>
@@ -10560,10 +10874,6 @@ Name: %1</source>
     <message>
         <source>Failed to close connections: %1</source>
         <translation>Не удалось закрыть подключения: %1</translation>
-    </message>
-    <message>
-        <source>IPC error</source>
-        <translation>Ошибка IPC</translation>
     </message>
     <message>
         <source>Collapse all</source>
@@ -10740,8 +11050,8 @@ Name: %1</source>
         <translation>Показать/скрыть главное окно</translation>
     </message>
     <message>
-        <source>Open Routing Settings</source>
-        <translation>Открыть настройки маршрутизации</translation>
+        <source>Open Network Settings</source>
+        <translation>Открыть настройки сети</translation>
     </message>
     <message>
         <source>Proxy mode</source>
@@ -10792,6 +11102,10 @@ Name: %1</source>
         <translation>Файлы геоданных уже загружаются.</translation>
     </message>
     <message>
+        <source>Update is unavailable while a background RebConnect (PID %1) runs from this installation; stop it first.</source>
+        <translation>Обновление недоступно, пока из этой установки работает фоновый RebConnect (PID %1); сначала остановите его.</translation>
+    </message>
+    <message>
         <source>Kill switch is blocking traffic</source>
         <translation>Kill switch блокирует трафик</translation>
     </message>
@@ -10832,6 +11146,18 @@ Name: %1</source>
         <translation>Ядро не ответило на проверку</translation>
     </message>
     <message>
+        <source>Tun mode and the kill switch need the core to run with administrator rights.
+
+Grant them once with a Windows confirmation; RebConnect itself keeps running as a standard user.</source>
+        <translation>Для режима Tun и kill switch ядру нужны права администратора.
+
+Предоставьте их один раз с подтверждением Windows; сам RebConnect продолжит работать как обычный пользователь.</translation>
+    </message>
+    <message>
+        <source>The update was cancelled, RebConnect keeps running</source>
+        <translation>Обновление отменено, RebConnect продолжает работу</translation>
+    </message>
+    <message>
         <source>Service check</source>
         <translation>Проверка сервисов</translation>
     </message>
@@ -10854,6 +11180,18 @@ Name: %1</source>
     <message>
         <source>Service check failed: %1</source>
         <translation>Не удалось проверить сервисы: %1</translation>
+    </message>
+    <message>
+        <source>The core did not get administrator rights, although they were granted. The log shows why.
+
+Start the core again, or restart RebConnect as administrator to use Tun mode and the kill switch.</source>
+        <translation>Ядро не получило права администратора, хотя они были предоставлены. Причина указана в журнале.
+
+Запустите ядро снова или перезапустите RebConnect от имени администратора, чтобы использовать режим Tun и kill switch.</translation>
+    </message>
+    <message>
+        <source>RebConnect can restart as administrator instead.</source>
+        <translation>Вместо этого RebConnect можно перезапустить от имени администратора.</translation>
     </message>
     <message>
         <source>Pin to top</source>
@@ -10896,16 +11234,16 @@ Name: %1</source>
         <translation>Открыто окно настроек; закройте его и повторите попытку.</translation>
     </message>
     <message>
-        <source>Routing Settings is open; close it and try again.</source>
-        <translation>Открыты настройки маршрутизации; закройте их и повторите попытку.</translation>
+        <source>Network Settings is open; close it and try again.</source>
+        <translation>Открыты настройки сети; закройте их и повторите попытку.</translation>
     </message>
     <message>
         <source>One of the profiles to delete is open in an editor. Close it first.</source>
         <translation>Один из удаляемых профилей открыт в редакторе. Сначала закройте его.</translation>
     </message>
     <message>
-        <source>WARP has no config yet: click Generate WARP config in Routing Settings &gt; Exit.</source>
-        <translation>У WARP еще нет конфигурации: нажмите «Сгенерировать конфигурацию WARP» в разделе «Настройки маршрутизации &gt; Выход».</translation>
+        <source>WARP has no config yet: click Generate WARP config in Network Settings &gt; WARP.</source>
+        <translation>У WARP еще нет конфигурации: нажмите «Сгенерировать конфигурацию WARP» в разделе «Настройки сети &gt; WARP».</translation>
     </message>
     <message>
         <source>Another test is still running. Wait for it to finish, or stop it first.</source>
@@ -10916,8 +11254,8 @@ Name: %1</source>
         <translation>Китай</translation>
     </message>
     <message>
-        <source>Close Routing Settings before switching the routing profile.</source>
-        <translation>Закройте настройки маршрутизации, прежде чем переключать профиль маршрутизации.</translation>
+        <source>Close Network Settings before switching the routing profile.</source>
+        <translation>Закройте настройки сети, прежде чем переключать профиль маршрутизации.</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -10952,6 +11290,10 @@ Name: %1</source>
         <translation>Выполняется тест задержки</translation>
     </message>
     <message>
+        <source>Checking for stalls</source>
+        <translation>Проверка на зависание</translation>
+    </message>
+    <message>
         <source>Running service check</source>
         <translation>Выполняется проверка сервисов</translation>
     </message>
@@ -10976,12 +11318,20 @@ Name: %1</source>
         <translation>%1 ок</translation>
     </message>
     <message>
+        <source>%1 stall</source>
+        <translation>%1 с зависанием</translation>
+    </message>
+    <message>
         <source>%1 failed</source>
         <translation>%1 с ошибкой</translation>
     </message>
     <message>
         <source>%1 under 100 ms · %2 under 300 ms · %3 slower · %4 failed</source>
         <translation>%1 до 100 мс · %2 до 300 мс · %3 медленнее · %4 с ошибкой</translation>
+    </message>
+    <message>
+        <source>%1 under 100 ms · %2 under 300 ms · %3 slower · %4 stall · %5 failed</source>
+        <translation>%1 до 100 мс · %2 до 300 мс · %3 медленнее · %4 с зависанием · %5 с ошибкой</translation>
     </message>
     <message>
         <source>URL test done</source>
@@ -11040,38 +11390,6 @@ Name: %1</source>
         <translation>Предупреждения %1</translation>
     </message>
     <message>
-        <source>All</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>App</source>
-        <translation type="unfinished">Приложение</translation>
-    </message>
-    <message>
-        <source>Tests</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Core</source>
-        <translation type="unfinished">Ядро</translation>
-    </message>
-    <message>
-        <source>Xray</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>sing-box</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>System</source>
-        <translation>Система</translation>
-    </message>
-    <message>
-        <source>API</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Info %1</source>
         <translation>Инфо %1</translation>
     </message>
@@ -11098,10 +11416,6 @@ Name: %1</source>
     <message>
         <source>Move to group</source>
         <translation>Переместить в группу</translation>
-    </message>
-    <message>
-        <source>Selected profile</source>
-        <translation>Выбранный профиль</translation>
     </message>
     <message>
         <source>Edit current profile</source>
@@ -11194,6 +11508,14 @@ Error: %2</source>
     <message>
         <source>Export Config</source>
         <translation>Экспортировать конфиг</translation>
+    </message>
+    <message>
+        <source>Connection list options</source>
+        <translation>Параметры списка подключений</translation>
+    </message>
+    <message>
+        <source>Show recently closed connections</source>
+        <translation>Показывать недавно закрытые подключения</translation>
     </message>
     <message>
         <source>Graph options</source>
@@ -11302,6 +11624,134 @@ Error: %2</source>
     <message>
         <source>Search logs</source>
         <translation>Поиск по логам</translation>
+    </message>
+    <message>
+        <source>Domains are already being resolved; try again when that finishes.</source>
+        <translation>Домены уже разрешаются; повторите попытку после завершения.</translation>
+    </message>
+    <message>
+        <source>The %1 list is turned off in this routing profile; turn it on and try again.</source>
+        <translation>Список «%1» отключён в этом профиле маршрутизации; включите его и повторите попытку.</translation>
+    </message>
+    <message>
+        <source>Exit IP of %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Config</source>
+        <translation type="unfinished">Конфигурация</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Subscriptions</source>
+        <translation type="unfinished">Подписки</translation>
+    </message>
+    <message>
+        <source>Groups hold your configs. A subscription group refreshes itself from a link.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update all</source>
+        <translation type="unfinished">Обновить все</translation>
+    </message>
+    <message>
+        <source>Updating all subscriptions…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation type="unfinished">Добавить</translation>
+    </message>
+    <message>
+        <source>Subscription (from a link)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Empty group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation type="unfinished">По умолчанию</translation>
+    </message>
+    <message>
+        <source>Update now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy subscription link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show configs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update interval, request options and notifications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Subscription settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] Exit IP test: %2 %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] service check finished</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] URL test: %2 ms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] URL test: connected (no latency)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>[%1] speed test: down %2, up %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>App</source>
+        <translation type="unfinished">Приложение</translation>
+    </message>
+    <message>
+        <source>Tests</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Core</source>
+        <translation type="unfinished">Ядро</translation>
+    </message>
+    <message>
+        <source>Xray</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>sing-box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>Система</translation>
+    </message>
+    <message>
+        <source>API</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Remove insecure</source>
@@ -11603,6 +12053,18 @@ Error: %2</source>
         <source>A route is broken and needs repair: %1</source>
         <translation>Маршрут не работает и требует исправления: %1</translation>
     </message>
+    <message>
+        <source>IPC error</source>
+        <translation>Ошибка IPC</translation>
+    </message>
+    <message>
+        <source>Routing Settings is open; close it and try again.</source>
+        <translation>Открыты настройки маршрутизации; закройте их и повторите попытку.</translation>
+    </message>
+    <message>
+        <source>Selected profile</source>
+        <translation>Выбранный профиль</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -11684,6 +12146,29 @@ Error: %2</source>
     <message>
         <source>%1s</source>
         <translation>%1 сек.</translation>
+    </message>
+</context>
+<context>
+    <name>PemDialog</name>
+    <message>
+        <source>Choose file</source>
+        <translation>Выбрать файл</translation>
+    </message>
+    <message>
+        <source>Certificates and keys (*.pem *.crt *.cer *.der *.key);;All files (*)</source>
+        <translation>Сертификаты и ключи (*.pem *.crt *.cer *.der *.key);;Все файлы (*)</translation>
+    </message>
+    <message>
+        <source>This file holds no certificate.</source>
+        <translation>В этом файле нет сертификата.</translation>
+    </message>
+    <message>
+        <source>This file holds no private key.</source>
+        <translation>В этом файле нет закрытого ключа.</translation>
+    </message>
+    <message>
+        <source>This file holds no OpenVPN key.</source>
+        <translation>В этом файле нет ключа OpenVPN.</translation>
     </message>
 </context>
 <context>
@@ -11908,8 +12393,8 @@ Error: %2</source>
         <translation>Фильтр по стране или сервису...</translation>
     </message>
     <message>
-        <source>Countries or working services, e.g. &quot;!RU gemini+US&quot; (Gemini sees US); &quot;!netflix&quot; finds refusals.</source>
-        <translation>Страны или работающие сервисы, например «!RU gemini+US» (Gemini видит US); «!netflix» находит отказы.</translation>
+        <source>Countries or working services, e.g. &quot;!RU gemini+US&quot; (Gemini sees US); &quot;=netflix&quot; skips partial; &quot;!netflix&quot; finds refusals.</source>
+        <translation>Страны или работающие сервисы, например «!RU gemini+US» (Gemini видит US); «=netflix» исключает частичный доступ; «!netflix» находит отказы.</translation>
     </message>
     <message>
         <source>Disable Filter</source>
@@ -11977,6 +12462,10 @@ Error: %2</source>
     <message>
         <source>The network was down during the test, so it says nothing about this profile.</source>
         <translation>Во время теста сеть была недоступна, поэтому о профиле ничего не известно.</translation>
+    </message>
+    <message>
+        <source>Passes the test, but freezes once data flows.</source>
+        <translation>Проходит тест, но зависает при передаче данных.</translation>
     </message>
 </context>
 <context>
@@ -12104,6 +12593,10 @@ Error: %2</source>
         <translation>Загрузка не удалась: файл получен не полностью.</translation>
     </message>
     <message>
+        <source>Download failed: the file does not match the checksum published with the release.</source>
+        <translation>Загрузка не удалась: контрольная сумма файла не совпадает с опубликованной вместе с выпуском.</translation>
+    </message>
+    <message>
         <source>Could not open file.</source>
         <translation>Не удалось открыть файл.</translation>
     </message>
@@ -12120,6 +12613,28 @@ Error: %2</source>
 Direct: %2</source>
         <translation>Прокси: %1
 Напрямую: %2</translation>
+    </message>
+    <message>
+        <source>Add profiles to this group</source>
+        <translation>Добавить профили в эту группу</translation>
+    </message>
+    <message>
+        <source>Create new subscription group</source>
+        <translation>Создать новую группу подписки</translation>
+    </message>
+    <message>
+        <source>Import HTTP proxy profile</source>
+        <translation>Импортировать профиль HTTP-прокси</translation>
+    </message>
+    <message>
+        <source>URL detected</source>
+        <translation>Обнаружен URL</translation>
+    </message>
+    <message>
+        <source>%1
+How to update?</source>
+        <translation>%1
+Как обновить?</translation>
     </message>
     <message>
         <source>Requesting subscription: %1</source>
@@ -12156,10 +12671,6 @@ Direct: %2</source>
     <message>
         <source>Removed %1 invalid profiles:</source>
         <translation>Удалено недействительных профилей (%1):</translation>
-    </message>
-    <message>
-        <source>The running profile was kept.</source>
-        <translation>Запущенный профиль сохранён.</translation>
     </message>
     <message>
         <source>Removed %1 unavailable profiles:</source>
@@ -12220,32 +12731,8 @@ Deleted %5 Profiles:
 %1</translation>
     </message>
     <message>
-        <source>Added</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Updated</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Deleted</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Kept</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Nothing</source>
         <translation>Без изменений</translation>
-    </message>
-    <message>
-        <source>No changes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Problems</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Change of %1:</source>
@@ -12268,8 +12755,16 @@ Deleted %5 Profiles:
 
 Windows then ignores the adapter binding that keeps RebConnect&apos;s own connections out of the Tun, so they loop back into it and fail.
 
-To fix this, share the hotspot from the rebconnect-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
-        <translation type="unfinished"></translation>
+To fix this, share the hotspot from the rebconnect-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.
+
+If rebconnect-tun is missing from Windows Settings, see https://rebconnectproj.github.io/guides/recipes/#hotspot for the workaround.</source>
+        <translation>Для сетевого адаптера «%1» включена пересылка IPv4 — обычно потому, что через него раздаёт интернет мобильный хот-спот или общий доступ к подключению к Интернету (ICS).
+
+В этом случае Windows игнорирует привязку к адаптеру, которая не пускает собственные подключения RebConnect в Tun, поэтому они зацикливаются обратно в него и не работают.
+
+Чтобы это исправить, раздавайте хот-спот с адаптера rebconnect-tun вместо «%1» (Параметры &gt; Мобильный хот-спот &gt; Совместное использование подключения к Интернету) или отключайте хот-спот на время работы в режиме Tun.
+
+Если rebconnect-tun не отображается в параметрах Windows, см. обходной путь на https://rebconnectproj.github.io/guides/recipes/#hotspot.</translation>
     </message>
     <message>
         <source>System DNS not restored</source>
@@ -12362,10 +12857,6 @@ RebConnect продолжает попытки в фоне; перезапуск
     <message>
         <source>%1 is listed as a routing profile endpoint but a hop of it no longer exists</source>
         <translation>%1 указан как конечная точка профиля маршрутизации, но одно из его звеньев больше не существует</translation>
-    </message>
-    <message>
-        <source>%1 is listed as a routing profile endpoint, so its last hop must be an OpenVPN, OpenConnect or IKEv2 profile</source>
-        <translation>%1 указан как конечная точка профиля маршрутизации, поэтому его последним звеном должен быть профиль OpenVPN, OpenConnect или IKEv2</translation>
     </message>
     <message>
         <source>Hops of the routing profile endpoint %1 cannot use an extra core, a full config, or be a chain</source>
@@ -12484,6 +12975,10 @@ RebConnect продолжает попытки в фоне; перезапуск
         <translation>не удалось разобрать профиль маршрутизации из ответа</translation>
     </message>
     <message>
+        <source>The download failed (%1). The copy that came with RebConnect is used until the next update.</source>
+        <translation>Не удалось скачать (%1). До следующего обновления используется копия из комплекта RebConnect.</translation>
+    </message>
+    <message>
         <source>the remote content is a raw routing profile, which is not supported for remote profiles yet</source>
         <translation>удаленное содержимое — Raw-профиль маршрутизации, а такие профили пока не поддерживаются как удаленные</translation>
     </message>
@@ -12571,11 +13066,11 @@ RebConnect продолжает попытки в фоне; перезапуск
     </message>
     <message>
         <source>RebConnect is running in the background (PID %1). Stop the service or use rebctl.</source>
-        <translation type="unfinished"></translation>
+        <translation>RebConnect работает в фоновом режиме (PID %1). Остановите службу или используйте rebctl.</translation>
     </message>
     <message>
         <source>RebConnect is running in the background. Stop the service or use rebctl.</source>
-        <translation type="unfinished"></translation>
+        <translation>RebConnect работает в фоновом режиме. Остановите службу или используйте rebctl.</translation>
     </message>
     <message>
         <source>Another RebConnect instance (PID %1)</source>
@@ -12640,16 +13135,24 @@ RebConnect продолжает попытки в фоне; перезапуск
         <translation>профиль Tailscale</translation>
     </message>
     <message>
-        <source>OpenVPN, OpenConnect or IKEv2 profile</source>
-        <translation>профиль OpenVPN, OpenConnect или IKEv2</translation>
-    </message>
-    <message>
         <source>filtered out by name</source>
         <translation>отфильтрованы по названию</translation>
     </message>
     <message>
         <source>filtered out by country</source>
         <translation>отфильтрованы по стране</translation>
+    </message>
+    <message>
+        <source>filtered out by service</source>
+        <translation>отфильтрованы по сервису</translation>
+    </message>
+    <message>
+        <source>not checked for the chosen services</source>
+        <translation>не проверены на выбранные сервисы</translation>
+    </message>
+    <message>
+        <source>Auto selector has no usable members</source>
+        <translation>В автовыборе нет подходящих участников</translation>
     </message>
     <message>
         <source>Xray full config cannot be combined with the group&apos;s proxies</source>
@@ -12834,6 +13337,10 @@ RebConnect продолжает попытки в фоне; перезапуск
     <message>
         <source>Unknown</source>
         <translation>Неизвестно</translation>
+    </message>
+    <message>
+        <source>Stalls</source>
+        <translation>Зависает</translation>
     </message>
     <message>
         <source>Too much data to fit in a QR code.</source>
@@ -13348,20 +13855,20 @@ RebConnect продолжает попытки в фоне; перезапуск
         <translation>Загрузка остановилась: данные не поступали %1 с.</translation>
     </message>
     <message>
-        <source>This group&apos;s subscription is being updated. Try again when it finishes.</source>
-        <translation>Подписка этой группы обновляется. Повторите попытку после завершения.</translation>
-    </message>
-    <message>
         <source>RebConnect needs at least one group.</source>
         <translation>RebConnect нужна хотя бы одна группа.</translation>
+    </message>
+    <message>
+        <source>This group&apos;s subscription is being updated. Try again when it finishes.</source>
+        <translation>Подписка этой группы обновляется. Повторите попытку после завершения.</translation>
     </message>
     <message>
         <source>Close the editor of this group or of one of its profiles first.</source>
         <translation>Сначала закройте редактор этой группы или одного из её профилей.</translation>
     </message>
     <message>
-        <source>Close Routing Settings or the editor of this group&apos;s routing profile first.</source>
-        <translation>Сначала закройте настройки маршрутизации или редактор профиля маршрутизации этой группы.</translation>
+        <source>Close Network Settings or the editor of this group&apos;s routing profile first.</source>
+        <translation>Сначала закройте настройки сети или редактор профиля маршрутизации этой группы.</translation>
     </message>
     <message>
         <source>This group no longer exists.</source>
@@ -13479,16 +13986,12 @@ RebConnect продолжает попытки в фоне; перезапуск
         <source>Plaintext Replies</source>
         <translation>Ответы без шифрования</translation>
     </message>
-    <message>
-        <source>The routing profile sends traffic to %1, which holds an auto selector; such a chain can only be started, not used in routing rules</source>
-        <translation>Профиль маршрутизации направляет трафик в %1, где есть автовыбор; такую цепочку можно только запустить, но не использовать в правилах маршрутизации</translation>
-    </message>
     <message numerus="yes">
-        <source>[Auto selector] Left out %n profile(s) that cannot be reached through the hops in front of the selector (custom Xray configs, or too many switches between %1 and Xray).</source>
+        <source>[Auto selector] Left out %n profile(s) that cannot be reached through the hops in front of the selector (Direct profiles, custom Xray configs, or too many switches between %1 and Xray).</source>
         <translation>
-            <numerusform>[Автовыбор] Исключён %n профиль, недоступный через звенья перед автовыбором (пользовательские конфигурации Xray или слишком много переключений между %1 и Xray).</numerusform>
-            <numerusform>[Автовыбор] Исключено %n профиля, недоступных через звенья перед автовыбором (пользовательские конфигурации Xray или слишком много переключений между %1 и Xray).</numerusform>
-            <numerusform>[Автовыбор] Исключено %n профилей, недоступных через звенья перед автовыбором (пользовательские конфигурации Xray или слишком много переключений между %1 и Xray).</numerusform>
+            <numerusform>[Автовыбор] Исключён %n профиль, недоступный через звенья перед автовыбором (профили «Напрямую», пользовательские конфигурации Xray или слишком много переключений между %1 и Xray).</numerusform>
+            <numerusform>[Автовыбор] Исключено %n профиля, недоступных через звенья перед автовыбором (профили «Напрямую», пользовательские конфигурации Xray или слишком много переключений между %1 и Xray).</numerusform>
+            <numerusform>[Автовыбор] Исключено %n профилей, недоступных через звенья перед автовыбором (профили «Напрямую», пользовательские конфигурации Xray или слишком много переключений между %1 и Xray).</numerusform>
         </translation>
     </message>
     <message>
@@ -13502,10 +14005,6 @@ RebConnect продолжает попытки в фоне; перезапуск
     <message>
         <source>An auto selector&apos;s group cannot use an Extra Core profile or a custom config as its front or landing proxy</source>
         <translation>Группа автовыбора не может использовать профиль с доп. ядром или пользовательскую конфигурацию как фронт-прокси или выходной прокси</translation>
-    </message>
-    <message>
-        <source>The group&apos;s front or landing proxy no longer exists</source>
-        <translation>Фронт-прокси или выходной прокси группы больше не существует</translation>
     </message>
     <message>
         <source>Chains with an auto selector cannot be tested hop by hop; test its members instead</source>
@@ -13712,16 +14211,20 @@ RebConnect продолжает попытки в фоне; перезапуск
         <translation>Неверное имя пользователя или пароль.</translation>
     </message>
     <message>
+        <source>The custom Xray config uses the tag &quot;%1&quot;, which RebConnect also generates for another Xray profile; rename it in the custom config</source>
+        <translation>Пользовательская конфигурация Xray использует тег «%1», который RebConnect также создаёт для другого профиля Xray; переименуйте его в пользовательской конфигурации</translation>
+    </message>
+    <message>
+        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which RebConnect generates for another Xray profile; make the selector more specific in the custom config</source>
+        <translation>Селектор «%1» пользовательской конфигурации Xray также совпадает с «%2», который RebConnect создаёт для другого профиля Xray; уточните селектор в пользовательской конфигурации</translation>
+    </message>
+    <message>
         <source>These groups use a profile being deleted as their front or landing proxy. It will be removed from them, so they will connect without it:</source>
         <translation>Эти группы используют удаляемый профиль как фронт-прокси или выходной прокси. Он будет из них убран, и они будут подключаться без него:</translation>
     </message>
     <message>
         <source>These groups used a deleted profile as their front or landing proxy. It was removed from them, so they connect without it:</source>
         <translation>Эти группы использовали удалённый профиль как фронт-прокси или выходной прокси. Он был из них убран, и теперь они подключаются без него:</translation>
-    </message>
-    <message>
-        <source>RebConnect is shutting down, so the settings were not saved.</source>
-        <translation>RebConnect завершает работу, поэтому настройки не сохранены.</translation>
     </message>
     <message>
         <source>%1 (front proxy)</source>
@@ -13740,12 +14243,20 @@ RebConnect продолжает попытки в фоне; перезапуск
         <translation>Два из этих параметров используют один и тот же порт. Выберите другой порт и повторите попытку.</translation>
     </message>
     <message>
+        <source>RebConnect is shutting down, so the settings were not saved.</source>
+        <translation>RebConnect завершает работу, поэтому настройки не сохранены.</translation>
+    </message>
+    <message>
         <source>the routing profiles are open for editing</source>
         <translation>профили маршрутизации открыты для редактирования</translation>
     </message>
     <message>
         <source>%1 suspect</source>
         <translation>под подозрением %1</translation>
+    </message>
+    <message>
+        <source>%1 stalling</source>
+        <translation>зависает %1</translation>
     </message>
     <message>
         <source>Auto selector on %1, tier %2 (%3 of %4 working)</source>
@@ -13800,6 +14311,10 @@ RebConnect продолжает попытки в фоне; перезапуск
         <translation>реальные подключения не проходят — скоро повтор</translation>
     </message>
     <message>
+        <source>connections freeze once data flows</source>
+        <translation>соединения зависают при передаче данных</translation>
+    </message>
+    <message>
         <source>recovering</source>
         <translation>восстанавливается</translation>
     </message>
@@ -13844,6 +14359,106 @@ RebConnect продолжает попытки в фоне; перезапуск
         <translation>IPsec</translation>
     </message>
     <message>
+        <source>%1 is listed as a routing profile endpoint, so its last hop must be an OpenVPN, OpenConnect, IKEv2 or SSTP profile</source>
+        <translation>%1 указан как конечная точка профиля маршрутизации, поэтому его последним звеном должен быть профиль OpenVPN, OpenConnect, IKEv2 или SSTP</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2 or SSTP profile</source>
+        <translation>профиль OpenVPN, OpenConnect, IKEv2 или SSTP</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Выкл.</translation>
+    </message>
+    <message>
+        <source>Segment</source>
+        <translation>Сегмент</translation>
+    </message>
+    <message>
+        <source>Disorder</source>
+        <translation>Перестановка</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <translation>Запись</translation>
+    </message>
+    <message>
+        <source>The changes could not be saved.</source>
+        <translation>Не удалось сохранить изменения.</translation>
+    </message>
+    <message>
+        <source>Group &quot;%1&quot; cannot use &quot;%2&quot; as its front proxy; pick another one in the group&apos;s settings.</source>
+        <translation>Группа «%1» не может использовать «%2» как фронт-прокси; выберите другой в настройках группы.</translation>
+    </message>
+    <message>
+        <source>Group &quot;%1&quot; cannot use &quot;%2&quot; as its landing proxy; pick another one in the group&apos;s settings.</source>
+        <translation>Группа «%1» не может использовать «%2» как выходной прокси; выберите другой в настройках группы.</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; does not work with the front or landing proxy of its group &quot;%2&quot;. %3</source>
+        <translation>«%1» не работает с фронт-прокси или выходным прокси своей группы «%2». %3</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; can only be dialed directly, so it cannot run behind the front proxy of its group &quot;%2&quot;.</source>
+        <translation>К «%1» можно подключаться только напрямую, поэтому он не может работать за фронт-прокси своей группы «%2».</translation>
+    </message>
+    <message>
+        <source>behind a group proxy that cannot be used</source>
+        <translation>за прокси группы, который нельзя использовать</translation>
+    </message>
+    <message>
+        <source>[Auto selector] Left out %1, because the other profiles already run through it.</source>
+        <translation>[Автовыбор] %1 исключён: остальные профили уже работают через него.</translation>
+    </message>
+    <message>
+        <source>it was edited or deleted during the download</source>
+        <translation>он был изменён или удалён во время загрузки</translation>
+    </message>
+    <message>
+        <source>%1 is left out because the core refuses it without its env section, which is used only when the profile itself is started: %2</source>
+        <translation>%1 исключён: без раздела env ядро его не принимает, а этот раздел используется только при запуске самого профиля: %2</translation>
+    </message>
+    <message>
+        <source>Direct profile behind the group&apos;s front proxy</source>
+        <translation>профиль «Напрямую» за фронт-прокси группы</translation>
+    </message>
+    <message>
+        <source>File contents not imported: %1. Paste them in the profile editor, or set the full path under Advanced.</source>
+        <translation>Содержимое файлов не импортировано: %1. Вставьте его в редакторе профиля или укажите полный путь в разделе «Дополнительно».</translation>
+    </message>
+    <message>
+        <source>`verify-hash` was ignored; the server is still checked against the CA certificate.</source>
+        <translation>`verify-hash` проигнорирован; сервер по-прежнему проверяется по сертификату CA.</translation>
+    </message>
+    <message>
+        <source>%1 is left out because a geo file or category it names is missing: %2</source>
+        <translation>%1 исключён: нет geo-файла или категории, на которые он ссылается: %2</translation>
+    </message>
+    <message>
+        <source>Added</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Problems</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Local group</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13882,14 +14497,6 @@ RebConnect продолжает попытки в фоне; перезапуск
     <message>
         <source>Auto-update off</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The custom Xray config uses the tag &quot;%1&quot;, which RebConnect also generates for another Xray profile; rename it in the custom config</source>
-        <translation>Пользовательская конфигурация Xray использует тег «%1», который RebConnect также создаёт для другого профиля Xray; переименуйте его в пользовательской конфигурации</translation>
-    </message>
-    <message>
-        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which RebConnect generates for another Xray profile; make the selector more specific in the custom config</source>
-        <translation>Селектор «%1» пользовательской конфигурации Xray также совпадает с «%2», который RebConnect создаёт для другого профиля Xray; уточните селектор в пользовательской конфигурации</translation>
     </message>
     <message>
         <source>Traffic map: &quot;%1&quot; uses the VPN, but this kind of profile cannot be tied to one adapter.</source>
@@ -14080,10 +14687,6 @@ RebConnect продолжает попытки в фоне; перезапуск
         <translation>Выключено: остается в профиле, но не попадает в конфигурацию.</translation>
     </message>
     <message>
-        <source>Nothing here yet. Add a domain, IP range, app or rule-set below.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>example.com, 10.0.0.0/8, app.exe or ruleset:name</source>
         <translation>example.com, 10.0.0.0/8, app.exe или ruleset:имя</translation>
     </message>
@@ -14134,6 +14737,10 @@ RebConnect продолжает попытки в фоне; перезапуск
     <message>
         <source>Edit %1 as text</source>
         <translation>Редактировать как текст: %1</translation>
+    </message>
+    <message>
+        <source>Nothing here yet. Add a domain, IP range, app or rule-set below.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -14221,16 +14828,16 @@ RebConnect продолжает попытки в фоне; перезапуск
         <translation>Название</translation>
     </message>
     <message>
+        <source>Use the route object as written; RebConnect adds only the rules that Xray profiles and endpoints need.</source>
+        <translation>Использовать объект route как есть; RebConnect добавляет только правила, нужные профилям Xray и конечным точкам.</translation>
+    </message>
+    <message>
         <source>Format JSON</source>
         <translation>Форматировать JSON</translation>
     </message>
     <message>
         <source>Raw Routing Profile</source>
         <translation>Raw-профиль маршрутизации</translation>
-    </message>
-    <message>
-        <source>Use the route object as written, without RebConnect&apos;s DNS and Xray additions.</source>
-        <translation>Использовать объект route как есть, без добавлений RebConnect для DNS и Xray.</translation>
     </message>
     <message>
         <source>The route must be a valid JSON object</source>
@@ -14460,6 +15067,10 @@ RebConnect продолжает попытки в фоне; перезапуск
         <translation>DNS-сервер по умолчанию</translation>
     </message>
     <message>
+        <source>auto: direct for a profile that proxies only listed sites, otherwise remote.</source>
+        <translation>auto: direct для профиля, который направляет через прокси только сайты из списков, иначе remote.</translation>
+    </message>
+    <message>
         <source>Direct DNS</source>
         <translation>DNS для прямых запросов</translation>
     </message>
@@ -14488,20 +15099,20 @@ RebConnect продолжает попытки в фоне; перезапуск
         <translation>Не выдавать FakeIP-адреса IPv6; на запросы AAAA даются пустые ответы.</translation>
     </message>
     <message>
-        <source>The resolver for DNS server names, the hosts file, predefined answers and the advanced DNS settings always come from Routing Settings &gt; DNS.</source>
-        <translation>Резолвер имен DNS-серверов, файл hosts, предопределенные ответы и дополнительные настройки DNS всегда берутся из «Настройки маршрутизации → DNS».</translation>
+        <source>The resolver for DNS server names, the hosts file, predefined answers and the advanced DNS settings always come from Network Settings &gt; DNS.</source>
+        <translation>Резолвер имен DNS-серверов, файл hosts, предопределенные ответы и дополнительные настройки DNS всегда берутся из «Настройки сети → DNS».</translation>
     </message>
     <message>
         <source>Remote DNS</source>
         <translation>Удалённый DNS</translation>
     </message>
     <message>
-        <source>Routing Settings use a custom DNS object, so that object applies instead of the values below.</source>
-        <translation>В «Настройках маршрутизации» используется собственный объект DNS, поэтому он применяется вместо значений ниже.</translation>
+        <source>Network Settings use a custom DNS object, so that object applies instead of the values below.</source>
+        <translation>В «Настройках сети» используется собственный объект DNS, поэтому он применяется вместо значений ниже.</translation>
     </message>
     <message>
-        <source>The servers set in Routing Settings &gt; DNS.</source>
-        <translation>Серверы, указанные в «Настройки маршрутизации → DNS».</translation>
+        <source>The servers set in Network Settings &gt; DNS.</source>
+        <translation>Серверы, указанные в «Настройки сети → DNS».</translation>
     </message>
     <message>
         <source>These servers replace the global ones while this routing profile is in use.</source>
@@ -14735,10 +15346,6 @@ RebConnect продолжает попытки в фоне; перезапуск
         <translation>Подключение</translation>
     </message>
     <message>
-        <source>Wi-Fi</source>
-        <translation>Wi-Fi</translation>
-    </message>
-    <message>
         <source>any private address</source>
         <translation>любой частный адрес</translation>
     </message>
@@ -14762,6 +15369,22 @@ RebConnect продолжает попытки в фоне; перезапуск
         <source>Fragment TLS</source>
         <translation>Фрагментация TLS</translation>
     </message>
+    <message>
+        <source>Gateway MAC</source>
+        <translation>MAC шлюза</translation>
+    </message>
+    <message>
+        <source>Local network</source>
+        <translation>Локальная сеть</translation>
+    </message>
+    <message>
+        <source>Only for rule matching</source>
+        <translation>Только для сопоставления правил</translation>
+    </message>
+    <message>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
 </context>
 <context>
     <name>RouteEditor::ValueChip</name>
@@ -14783,6 +15406,10 @@ RebConnect продолжает попытки в фоне; перезапуск
     <message>
         <source>URL</source>
         <translation>URL</translation>
+    </message>
+    <message>
+        <source>https://... (rebconnect://route link, base64, or JSON)</source>
+        <translation>https://... (rebconnect://route link, base64, или JSON)</translation>
     </message>
     <message>
         <source>Auto update</source>
@@ -14827,10 +15454,6 @@ RebConnect продолжает попытки в фоне; перезапуск
     <message>
         <source>Allow routing to inner hops</source>
         <translation>Разрешить маршрутизацию на внутренние звенья</translation>
-    </message>
-    <message>
-        <source>Add a rule for each OpenVPN, OpenConnect or IKEv2 hop behind this exit.</source>
-        <translation>Добавить правило для каждого звена OpenVPN, OpenConnect или IKEv2 перед этим выходом.</translation>
     </message>
     <message>
         <source>%1 route prefer</source>
@@ -14937,16 +15560,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Продолжить редактирование</translation>
     </message>
     <message>
-        <source>Final Exit</source>
-        <translation>Конечный выход</translation>
+        <source>Default outbound</source>
+        <translation>Outbound по умолчанию</translation>
     </message>
     <message>
         <source>Remote profile</source>
         <translation>Удаленный профиль</translation>
-    </message>
-    <message>
-        <source>https://... (rebconnect://route link, base64, or JSON)</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Re-fetch this profile from the URL when subscriptions auto-update.</source>
@@ -14961,12 +15580,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Каждое обновление заменяет правила, полученные по URL, поэтому правки в них сохранятся только до следующего. Добавленные здесь правила сохраняются.</translation>
     </message>
     <message>
-        <source>OpenVPN, OpenConnect and IKEv2 profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
-        <translation>Профили OpenVPN, OpenConnect и IKEv2, которые запускаются вместе с этим профилем маршрутизации. Каждый из них добавляет в список правило конечной точки: его можно перемещать, но не изменять.</translation>
-    </message>
-    <message>
         <source>Choose a profile</source>
         <translation>Выберите профиль</translation>
+    </message>
+    <message>
+        <source>Add a rule for each OpenVPN, OpenConnect, IKEv2 or SSTP hop behind this exit.</source>
+        <translation>Добавить правило для каждого звена OpenVPN, OpenConnect, IKEv2 или SSTP перед этим выходом.</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2 and SSTP profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
+        <translation>Профили OpenVPN, OpenConnect, IKEv2 и SSTP, которые запускаются вместе с этим профилем маршрутизации. Каждый из них добавляет в список правило конечной точки: его можно перемещать, но не изменять.</translation>
     </message>
 </context>
 <context>
@@ -15068,22 +15691,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Профиль этого правила больше не существует. Выберите другой, чтобы увидеть JSON.</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>Рукопожатие</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>Рукопожатие + записи</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Выкл.</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>Записи</translation>
-    </message>
-    <message>
         <source>Done</source>
         <translation>Готово</translation>
     </message>
@@ -15118,6 +15725,22 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Copy all values</source>
         <translation>Копировать все значения</translation>
+    </message>
+    <message>
+        <source>Disorder works only with a direct outbound.</source>
+        <translation>«Перестановка» работает только с прямым исходящим.</translation>
+    </message>
+    <message>
+        <source>Outbounds that take domains still get the domain, not the resolved address.</source>
+        <translation>Outbound, принимающие домены, по-прежнему получают домен, а не разрешённый адрес.</translation>
+    </message>
+    <message>
+        <source>Handshake</source>
+        <translation>Рукопожатие</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Выкл.</translation>
     </message>
 </context>
 <context>
@@ -15193,6 +15816,14 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Select a rule to edit it.</source>
         <translation>Выберите правило, чтобы изменить его.</translation>
     </message>
+    <message numerus="yes">
+        <source>%n rules selected</source>
+        <translation>
+            <numerusform>Выбрано %n правило</numerusform>
+            <numerusform>Выбрано %n правила</numerusform>
+            <numerusform>Выбрано %n правил</numerusform>
+        </translation>
+    </message>
     <message>
         <source>Rule %1 &quot;%2&quot;</source>
         <translation>Правило %1 «%2»</translation>
@@ -15224,22 +15855,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>%1 copy</source>
         <translation>%1 (копия)</translation>
-    </message>
-    <message>
-        <source>Delete rule</source>
-        <translation>Удаление правила</translation>
-    </message>
-    <message>
-        <source>Delete the rule &quot;%1&quot;?</source>
-        <translation>Удалить правило «%1»?</translation>
-    </message>
-    <message numerus="yes">
-        <source>Remove all %n entries from the %1 list?</source>
-        <translation>
-            <numerusform>Удалить %n запись из списка «%1»?</numerusform>
-            <numerusform>Удалить все %n записи из списка «%1»?</numerusform>
-            <numerusform>Удалить все %n записей из списка «%1»?</numerusform>
-        </translation>
     </message>
     <message>
         <source>Move to top</source>
@@ -16240,10 +16855,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Веб-сайт</translation>
     </message>
     <message>
-        <source>Edit group</source>
-        <translation type="unfinished">Изменить группу</translation>
-    </message>
-    <message>
         <source>Hide card</source>
         <translation>Скрыть карточку</translation>
     </message>
@@ -16262,6 +16873,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Subscription traffic usage</source>
         <translation>Использование трафика подписки</translation>
+    </message>
+    <message>
+        <source>Edit group</source>
+        <translation type="unfinished">Изменить группу</translation>
     </message>
 </context>
 <context>
@@ -16357,6 +16972,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Для kill switch ядро должно работать от имени администратора.</translation>
     </message>
     <message>
+        <source>RebConnect was updated: grant the core administrator rights again to turn the kill switch back on.</source>
+        <translation>RebConnect обновлён: выдайте ядру права администратора ещё раз, чтобы снова включить kill switch.</translation>
+    </message>
+    <message>
         <source>The kill switch needs the core to have root privileges.</source>
         <translation>Для kill switch ядру нужны права root.</translation>
     </message>
@@ -16391,10 +17010,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>[Kill switch] Warning: %1</source>
         <translation>[Kill switch] Предупреждение: %1</translation>
-    </message>
-    <message>
-        <source>RebConnect was updated: grant the core administrator rights again to turn the kill switch back on.</source>
-        <translation>RebConnect обновлён: выдайте ядру права администратора ещё раз, чтобы снова включить kill switch.</translation>
     </message>
     <message>
         <source>[Kill switch] On: only traffic through RebConnect can leave this device.</source>
@@ -16446,6 +17061,101 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
 </context>
 <context>
+    <name>TrafficAddDialog</name>
+    <message>
+        <source>Add to Traffic Map</source>
+        <translation>Добавить на карту трафика</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>Приложения</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>Сайты</translation>
+    </message>
+    <message>
+        <source>Add typed</source>
+        <translation>Добавить введённое</translation>
+    </message>
+    <message>
+        <source>Choose file...</source>
+        <translation>Выбрать файл…</translation>
+    </message>
+    <message>
+        <source>Add to:</source>
+        <translation>Добавить в:</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>Напрямую</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Блокировать</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Автоматически</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>Включите режим Tun: игры и подобные приложения игнорируют системный прокси, поэтому их карточки работают только с Tun.</translation>
+    </message>
+    <message>
+        <source>Apply now (reconnects)</source>
+        <translation>Применить сейчас (переподключение)</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>Search, or type a program name and press Enter</source>
+        <translation>Найдите или введите имя программы и нажмите Enter</translation>
+    </message>
+    <message>
+        <source>Search, or type a site and press Enter</source>
+        <translation>Найдите или введите сайт и нажмите Enter</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>Новая карточка</translation>
+    </message>
+    <message>
+        <source>on card &quot;%1&quot;</source>
+        <translation>на карточке «%1»</translation>
+    </message>
+    <message>
+        <source>used by %1</source>
+        <translation>использует %1</translation>
+    </message>
+    <message>
+        <source>Connected now</source>
+        <translation>Подключено сейчас</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*)</source>
+        <translation>Программы (*.exe);;Все файлы (*)</translation>
+    </message>
+    <message>
+        <source>Applications (*.app);;All files (*)</source>
+        <translation>Приложения (*.app);;Все файлы (*)</translation>
+    </message>
+    <message>
+        <source>Choose a program</source>
+        <translation>Выберите программу</translation>
+    </message>
+    <message>
+        <source>Add (%1)</source>
+        <translation>Добавить (%1)</translation>
+    </message>
+</context>
+<context>
     <name>TrafficChartWidget</name>
     <message>
         <source>Download</source>
@@ -16458,6 +17168,444 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>No traffic recorded for this period</source>
         <translation>Нет данных о трафике за этот период</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapPage</name>
+    <message>
+        <source>Traffic Map</source>
+        <translation>Карта трафика</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Включено</translation>
+    </message>
+    <message>
+        <source>Add sites</source>
+        <translation>Добавить сайты</translation>
+    </message>
+    <message>
+        <source>Add apps</source>
+        <translation>Добавить программы</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Применить</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Add a card, or click one to change it. You can also drag its dot onto a way or an adapter.</source>
+        <translation>Направляйте выбранные сайты и программы через VPN или в обход и выбирайте сетевой адаптер для каждого.
+
+Добавьте карточку или щёлкните по ней, чтобы изменить. Её точку можно перетащить на путь или адаптер.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Название</translation>
+    </message>
+    <message>
+        <source>Use this card</source>
+        <translation>Использовать эту карточку</translation>
+    </message>
+    <message>
+        <source>Choose apps...</source>
+        <translation>Выбрать программы…</translation>
+    </message>
+    <message>
+        <source>Remove selected</source>
+        <translation>Удалить выбранное</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>Как идёт трафик</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>Напрямую</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Блокировать</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>Выходит через</translation>
+    </message>
+    <message>
+        <source>Move up: the upper card wins when two match</source>
+        <translation>Выше: при совпадении двух побеждает верхняя карточка</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Ниже</translation>
+    </message>
+    <message>
+        <source>Delete card</source>
+        <translation>Удалить карточку</translation>
+    </message>
+    <message>
+        <source>Sites</source>
+        <translation>Сайты</translation>
+    </message>
+    <message>
+        <source>Empty card</source>
+        <translation>Пустая карточка</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>Программы</translation>
+    </message>
+    <message>
+        <source>Restart the running profile with these cards</source>
+        <translation>Перезапустить активный профиль с этими карточками</translation>
+    </message>
+    <message>
+        <source>Takes effect the next time you connect</source>
+        <translation>Вступит в силу при следующем подключении</translation>
+    </message>
+    <message>
+        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
+        <translation>Включите режим Tun: игры и подобные программы игнорируют системный прокси, их карточки работают только с Tun.</translation>
+    </message>
+    <message>
+        <source>This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.</source>
+        <translation>Этот профиль нельзя привязать к адаптеру: его VPN-карточки выходят через автоматический.</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges</source>
+        <translation>Сайты и диапазоны IP</translation>
+    </message>
+    <message>
+        <source>%1, then Enter</source>
+        <translation>%1, затем Enter</translation>
+    </message>
+    <message>
+        <source>youtube.com, then Enter</source>
+        <translation>youtube.com, затем Enter</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Автоматически</translation>
+    </message>
+    <message>
+        <source>%1 (not connected)</source>
+        <translation>%1 (не подключён)</translation>
+    </message>
+    <message>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Cable</source>
+        <translation>Кабель</translation>
+    </message>
+    <message>
+        <source>Virtual</source>
+        <translation>Виртуальный</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Отменить</translation>
+    </message>
+    <message>
+        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
+
+Click a card to change it, right-click for everything else. Drag a card up or down to reorder it, or onto a way or an adapter to rewire it.</source>
+        <translation>Направляйте выбранные сайты и приложения через VPN или в обход и выбирайте для каждого сетевой адаптер.
+
+Нажмите на карточку, чтобы изменить её; остальное — по правой кнопке. Перетаскивайте карточку вверх или вниз, чтобы поменять порядок, или на путь или адаптер, чтобы переподключить.</translation>
+    </message>
+    <message>
+        <source>From list...</source>
+        <translation>Из списка…</translation>
+    </message>
+    <message>
+        <source>Add apps to this card...</source>
+        <translation>Добавить приложения на эту карточку…</translation>
+    </message>
+    <message>
+        <source>Add sites to this card...</source>
+        <translation>Добавить сайты на эту карточку…</translation>
+    </message>
+    <message>
+        <source>Move to</source>
+        <translation>Переместить в</translation>
+    </message>
+    <message>
+        <source>A new card</source>
+        <translation>Новая карточка</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Убрать</translation>
+    </message>
+    <message>
+        <source>Turn off</source>
+        <translation>Выключить</translation>
+    </message>
+    <message>
+        <source>Turn on</source>
+        <translation>Включить</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Вверх</translation>
+    </message>
+    <message>
+        <source>Load balance</source>
+        <translation>Балансировка</translation>
+    </message>
+    <message>
+        <source>Connections take turns over the chosen adapters, in Tun and system proxy mode. One connection stays on one adapter, so the speeds add up when there are several: browsing, downloads in parts, torrents.</source>
+        <translation>Соединения по очереди распределяются по выбранным адаптерам в режимах Tun и системного прокси. Одно соединение остаётся на одном адаптере, поэтому скорости складываются, когда соединений несколько: сайты, загрузка по частям, торренты.</translation>
+    </message>
+    <message>
+        <source>Adapters...</source>
+        <translation>Адаптеры…</translation>
+    </message>
+    <message>
+        <source>Add %1 to a card...</source>
+        <translation>Добавить %1 на карточку…</translation>
+    </message>
+    <message>
+        <source>Load balancing needs two connected adapters. Choose them with the Adapters button.</source>
+        <translation>Для балансировки нужны два подключённых адаптера. Выберите их кнопкой «Адаптеры».</translation>
+    </message>
+    <message>
+        <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
+        <translation>Этот профиль не может использовать два адаптера сразу: распределяется только прямой трафик.</translation>
+    </message>
+    <message>
+        <source>Copy address</source>
+        <translation>Копировать адрес</translation>
+    </message>
+    <message>
+        <source>Direct through %1</source>
+        <translation>Напрямую через %1</translation>
+    </message>
+    <message>
+        <source>VPN through %1</source>
+        <translation>VPN через %1</translation>
+    </message>
+    <message>
+        <source>Another location...</source>
+        <translation>Другая локация…</translation>
+    </message>
+    <message>
+        <source>Deleted config</source>
+        <translation>Удалённая конфигурация</translation>
+    </message>
+    <message>
+        <source>Add location</source>
+        <translation>Добавить локацию</translation>
+    </message>
+    <message>
+        <source>Search your configs</source>
+        <translation>Поиск по конфигурациям</translation>
+    </message>
+    <message>
+        <source>Remove this location</source>
+        <translation>Удалить эту локацию</translation>
+    </message>
+    <message>
+        <source>Remove this way</source>
+        <translation>Удалить этот путь</translation>
+    </message>
+    <message>
+        <source>%1 is not connected, so the traffic wired to it cannot leave.</source>
+        <translation>%1 не подключён, поэтому направленный на него трафик не может выйти.</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges, only for %1</source>
+        <translation>Сайты и диапазоны IP, только для %1</translation>
+    </message>
+    <message>
+        <source>The core has to restart for your changes to take effect. Open connections drop for a moment.</source>
+        <translation>Чтобы изменения вступили в силу, нужно перезапустить ядро. Открытые соединения на мгновение прервутся.</translation>
+    </message>
+    <message>
+        <source>Restart core</source>
+        <translation>Перезапустить ядро</translation>
+    </message>
+    <message>
+        <source>Ping all</source>
+        <translation>Пинг всех</translation>
+    </message>
+    <message>
+        <source>Press the lightning on a group or a config to measure its ping.</source>
+        <translation>Нажмите молнию у группы или конфигурации, чтобы измерить пинг.</translation>
+    </message>
+    <message>
+        <source>Quick start</source>
+        <translation>Быстрый старт</translation>
+    </message>
+    <message>
+        <source>Send a site another way</source>
+        <translation>Пустить сайт другим путём</translation>
+    </message>
+    <message>
+        <source>Send an app another way</source>
+        <translation>Пустить приложение другим путём</translation>
+    </message>
+    <message>
+        <source>Add a second location</source>
+        <translation>Добавить вторую локацию</translation>
+    </message>
+    <message>
+        <source>1. Click a program to see its connections.</source>
+        <translation>1. Нажмите на программу, чтобы увидеть её соединения.</translation>
+    </message>
+    <message>
+        <source>2. Drag a program or one connection onto a way, or press VPN, Direct or Block.</source>
+        <translation>2. Перетащите программу или соединение на путь либо нажмите VPN, Напрямую или Блокировать.</translation>
+    </message>
+    <message>
+        <source>3. Press Restart core when you are done.</source>
+        <translation>3. Закончив, нажмите «Перезапустить ядро».</translation>
+    </message>
+    <message>
+        <source>Card settings</source>
+        <translation>Настройки карточки</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрыть</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficMapView</name>
+    <message>
+        <source>Traffic</source>
+        <translation>Трафик</translation>
+    </message>
+    <message>
+        <source>How it travels</source>
+        <translation>Как идёт трафик</translation>
+    </message>
+    <message>
+        <source>Leaves through</source>
+        <translation>Выходит через</translation>
+    </message>
+    <message>
+        <source>Nothing added yet</source>
+        <translation>Пока ничего не добавлено</translation>
+    </message>
+    <message>
+        <source>Off · %1</source>
+        <translation>Выкл. · %1</translation>
+    </message>
+    <message>
+        <source>Everything else</source>
+        <translation>Всё остальное</translation>
+    </message>
+    <message>
+        <source>Follows the Routing page</source>
+        <translation>По странице маршрутизации</translation>
+    </message>
+    <message>
+        <source>Through VPN</source>
+        <translation>Через VPN</translation>
+    </message>
+    <message>
+        <source>Direct</source>
+        <translation>Напрямую</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>Заблокировано</translation>
+    </message>
+    <message>
+        <source>only via %1</source>
+        <translation>только через %1</translation>
+    </message>
+    <message>
+        <source>the running profile</source>
+        <translation>активный профиль</translation>
+    </message>
+    <message>
+        <source>no VPN</source>
+        <translation>без VPN</translation>
+    </message>
+    <message>
+        <source>never leaves</source>
+        <translation>никуда не уходит</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Автоматически</translation>
+    </message>
+    <message>
+        <source>whatever Windows prefers</source>
+        <translation>по выбору Windows</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Не подключён</translation>
+    </message>
+    <message>
+        <source>Add apps or sites</source>
+        <translation>Добавить приложения или сайты</translation>
+    </message>
+    <message>
+        <source>whatever the system prefers</source>
+        <translation>на выбор системы</translation>
+    </message>
+    <message>
+        <source>Happening now</source>
+        <translation>Прямо сейчас</translation>
+    </message>
+    <message>
+        <source>No open connections</source>
+        <translation>Нет открытых соединений</translation>
+    </message>
+    <message>
+        <source>All of it is on your cards</source>
+        <translation>Всё это на ваших карточках</translation>
+    </message>
+    <message>
+        <source>Unknown program</source>
+        <translation>Неизвестная программа</translation>
+    </message>
+    <message>
+        <source>%1 · connections: %2</source>
+        <translation>%1 · соединений: %2</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Блок</translation>
+    </message>
+    <message>
+        <source>All of this program</source>
+        <translation>Вся программа</translation>
+    </message>
+    <message>
+        <source>+%1 more on the Connections page</source>
+        <translation>ещё %1 на странице Connections</translation>
+    </message>
+    <message>
+        <source>Not responding</source>
+        <translation>Не отвечает</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>Локация</translation>
+    </message>
+    <message>
+        <source>Add way</source>
+        <translation>Добавить путь</translation>
+    </message>
+    <message>
+        <source>Blocked: %1</source>
+        <translation>Заблокировано: %1</translation>
     </message>
 </context>
 <context>
@@ -16716,10 +17864,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Поддельный SNI должен отличаться от настоящего.</translation>
     </message>
     <message>
-        <source>TLS spoof is skipped while TLS fragment or record fragment is on with a uTLS fingerprint.</source>
-        <translation>Подмена TLS не применяется, пока при uTLS fingerprint включена фрагментация TLS или фрагментация записи TLS.</translation>
-    </message>
-    <message>
         <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. Only VLESS profiles running on Xray support it.</source>
         <translation>sing-box не может проверить ключ REALITY ML-DSA-65, а его игнорирование ослабило бы проверку сервера. Его поддерживают только профили VLESS, работающие на Xray.</translation>
     </message>
@@ -16796,8 +17940,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Значение finalmask проигнорировано: оно должно быть объектом JSON.</translation>
     </message>
     <message>
-        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.</source>
-        <translation type="unfinished"></translation>
+        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp or xdrive.</source>
+        <translation>RebConnect не поддерживает транспорт Xray «%1». Используйте raw, xhttp, ws, httpupgrade, grpc, kcp или xdrive.</translation>
     </message>
     <message>
         <source>Xray does not support the security &quot;%1&quot;. Use none, tls or reality.</source>
@@ -16964,22 +18108,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Удалено из импортированной конфигурации: открыло бы на этом компьютере порт, доступный другим устройствам.</translation>
     </message>
     <message>
-        <source>Removed the V2Ray API from the imported configuration: RebConnect&apos;s core is built without it and would not start, and it would open a statistics port on this computer.</source>
-        <translation>V2Ray API удален из импортированной конфигурации: ядро RebConnect собрано без него и не запустилось бы, а также он открыл бы на этом компьютере порт статистики.</translation>
-    </message>
-    <message>
-        <source>Removed the inbounds from the imported configuration: RebConnect adds its own local inbound, and these could let other devices connect through this computer.</source>
-        <translation>Inbound удалены из импортированной конфигурации: RebConnect добавляет собственный локальный inbound, а эти могли бы позволить другим устройствам подключаться через этот компьютер.</translation>
-    </message>
-    <message>
-        <source>Removed the environment variables from the imported configuration: they would apply to RebConnect&apos;s core and to the programs it starts.</source>
-        <translation>Переменные окружения удалены из импортированной конфигурации: они применялись бы к ядру RebConnect и запускаемым им программам.</translation>
-    </message>
-    <message>
-        <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in RebConnect&apos;s folder.</source>
-        <translation>Обновление геоданных удалено из импортированной конфигурации: оно загружало бы файлы с адресов, выбранных отправителем, и заменяло файлы в папке RebConnect.</translation>
-    </message>
-    <message>
         <source>Removed from the imported configuration: it would write a file on this computer at a path the sender chose.</source>
         <translation>Удалено из импортированной конфигурации: записало бы файл на этот компьютер по пути, выбранному отправителем.</translation>
     </message>
@@ -16994,6 +18122,22 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Removed the Clash API from the imported configuration: web pages and programs on this computer could use it to control the core, and its external_ui setting downloads files.</source>
         <translation>Clash API удален из импортированной конфигурации: веб-страницы и программы на этом компьютере могли бы управлять через него ядром, а его параметр external_ui загружает файлы.</translation>
+    </message>
+    <message>
+        <source>Removed the V2Ray API from the imported configuration: RebConnect&apos;s core is built without it and would not start, and it would open a statistics port on this computer.</source>
+        <translation>V2Ray API удален из импортированной конфигурации: ядро RebConnect собрано без него и не запустилось бы, а также он открыл бы на этом компьютере порт статистики.</translation>
+    </message>
+    <message>
+        <source>Removed the inbounds from the imported configuration: RebConnect adds its own local inbound, and these could let other devices connect through this computer.</source>
+        <translation>Inbound удалены из импортированной конфигурации: RebConnect добавляет собственный локальный inbound, а эти могли бы позволить другим устройствам подключаться через этот компьютер.</translation>
+    </message>
+    <message>
+        <source>Removed the environment variables from the imported configuration: they would apply to RebConnect&apos;s core and to the programs it starts.</source>
+        <translation>Переменные окружения удалены из импортированной конфигурации: они применялись бы к ядру RebConnect и запускаемым им программам.</translation>
+    </message>
+    <message>
+        <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in RebConnect&apos;s folder.</source>
+        <translation>Обновление геоданных удалено из импортированной конфигурации: оно загружало бы файлы с адресов, выбранных отправителем, и заменяло файлы в папке RebConnect.</translation>
     </message>
     <message>
         <source>Removed the webhook from this routing rule: it would send the details of every matching connection to an address the sender chose.</source>
@@ -17022,22 +18166,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Enter a user name too; without one the password is not sent.</source>
         <translation>Введите также имя пользователя; без него пароль не отправляется.</translation>
-    </message>
-    <message>
-        <source>HTTP/3 needs TLS.</source>
-        <translation>HTTP/3 требует TLS.</translation>
-    </message>
-    <message>
-        <source>HTTP/2 without fallback needs TLS.</source>
-        <translation>HTTP/2 без отката требует TLS.</translation>
-    </message>
-    <message>
-        <source>A path or Host header works only with HTTP/1.1.</source>
-        <translation>Путь или заголовок Host работают только с HTTP/1.1.</translation>
-    </message>
-    <message>
-        <source>uTLS is not used with HTTP/3.</source>
-        <translation>uTLS не используется с HTTP/3.</translation>
     </message>
     <message>
         <source>The headers must alternate names and values separated by commas, for example User-Agent,curl, so they were ignored.</source>
@@ -17120,22 +18248,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Должен быть ключ в base64 из регистрации WARP (стандартный base64 с дополнением =).</translation>
     </message>
     <message>
-        <source>This link is for a MASQUE server that signs in with an Authorization header. Add it as a MASQUE IP profile with the header under Extra Headers.</source>
-        <translation>Эта ссылка для сервера MASQUE со входом по заголовку Authorization. Добавьте его как профиль MASQUE IP, указав заголовок в поле «Доп. заголовки».</translation>
-    </message>
-    <message>
-        <source>Ignored; RebConnect opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
-        <translation>Проигнорировано: RebConnect открывает туннель WARP стандартным запросом Cloudflare, без пользовательских заголовков, хоста и пути.</translation>
-    </message>
-    <message>
-        <source>RebConnect has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
-        <translation>В RebConnect нет режима прокси только для TCP, поэтому это работает как полный туннель MASQUE, включая UDP.</translation>
-    </message>
-    <message>
-        <source>RebConnect always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
-        <translation>RebConnect всегда открывает туннель по адресу https://cloudflareaccess.com, поэтому сервер, которому нужен этот адрес, отклонит подключение.</translation>
-    </message>
-    <message>
         <source>At least one local address is required, for example 10.0.0.2/32.</source>
         <translation>Нужен хотя бы один локальный адрес, например 10.0.0.2/32.</translation>
     </message>
@@ -17146,10 +18258,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>The range starts after it ends; write it as %1-%2.</source>
         <translation>Начало диапазона больше его конца; укажите его как %1-%2.</translation>
-    </message>
-    <message>
-        <source>The configuration holds only a hashed password; RebConnect needs the password itself.</source>
-        <translation>В конфигурации есть только хеш пароля; RebConnect нужен сам пароль.</translation>
     </message>
     <message>
         <source>The = padding at the end is missing; copy the whole pattern.</source>
@@ -17284,8 +18392,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Ядро не поддерживает набор шифров TLS 1.2 «%1». Пример подходящего: ECDHE-RSA-AES256-GCM-SHA384.</translation>
     </message>
     <message>
-        <source>&quot;%1&quot; is not a TLS group the core supports. Use X25519, P-256, P-384 or P-521, separated by colons.</source>
-        <translation>Ядро не поддерживает группу TLS «%1». Используйте X25519, P-256, P-384 или P-521 через двоеточие.</translation>
+        <source>&quot;%1&quot; is not a TLS group the core supports. Use X25519, X25519MLKEM768, P-256, P-384 or P-521, separated by colons.</source>
+        <translation>Ядро не поддерживает группу TLS «%1». Используйте X25519, X25519MLKEM768, P-256, P-384 или P-521 через двоеточие.</translation>
     </message>
     <message>
         <source>Must be 0 (off) or at least 68.</source>
@@ -17572,14 +18680,6 @@ Remove that endpoint from this routing profile as well?</source>
         </translation>
     </message>
     <message>
-        <source>RebConnect has no OpenSSL fingerprint, so the default one is used.</source>
-        <translation>В RebConnect нет отпечатка OpenSSL, поэтому используется отпечаток по умолчанию.</translation>
-    </message>
-    <message>
-        <source>RebConnect&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
-        <translation>У TrustTunnel в RebConnect нет параметров cwnd и bbr-profile, поэтому используются значения ядра по умолчанию.</translation>
-    </message>
-    <message>
         <source>Missing UUID. TUIC v4 (token authentication) is not supported; only TUIC v5 servers work.</source>
         <translation>Отсутствует UUID. TUIC v4 (аутентификация по токену) не поддерживается; работают только серверы TUIC v5.</translation>
     </message>
@@ -17598,14 +18698,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Unknown security, so auto was used. Use auto, none, zero, aes-128-gcm, chacha20-poly1305 or aes-128-cfb.</source>
         <translation>Неизвестное значение security, поэтому использовано auto. Укажите auto, none, zero, aes-128-gcm, chacha20-poly1305 или aes-128-cfb.</translation>
-    </message>
-    <message>
-        <source>sing-box cannot send the raw TCP HTTP header over TLS, and RebConnect runs %1 only on sing-box.</source>
-        <translation>sing-box не может отправлять необработанный HTTP-заголовок TCP поверх TLS, а RebConnect запускает %1 только на sing-box.</translation>
-    </message>
-    <message>
-        <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. RebConnect runs %1 only on sing-box.</source>
-        <translation>sing-box не может проверить ключ REALITY ML-DSA-65, а его игнорирование ослабило бы проверку сервера. RebConnect запускает %1 только на sing-box.</translation>
     </message>
     <message>
         <source>Unsupported TLS mode; a VMess link can use only tls, reality or none.</source>
@@ -17648,28 +18740,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Неизвестный тег &lt;%1&gt;. Используйте &lt;b 0x...&gt;, &lt;r N&gt;, &lt;rc N&gt;, &lt;rd N&gt;, &lt;dz N&gt;, &lt;t&gt;, &lt;d&gt; или &lt;ds&gt;.</translation>
     </message>
     <message>
-        <source>RebConnect cannot build this masquerade packet, so none is sent; the server does not need it.</source>
-        <translation>RebConnect не может собрать этот маскировочный пакет, поэтому он не отправляется; серверу он не нужен.</translation>
-    </message>
-    <message>
         <source>Unknown setting, ignored.</source>
         <translation>Неизвестный параметр, игнорируется.</translation>
     </message>
     <message>
-        <source>Ignored; RebConnect sends all traffic of this profile through the tunnel.</source>
-        <translation>Игнорируется; RebConnect направляет весь трафик этого профиля через туннель.</translation>
-    </message>
-    <message>
-        <source>RebConnect sends at most five special packets, as I1 to I5; the rest were ignored.</source>
-        <translation>RebConnect отправляет не более пяти специальных пакетов, I1–I5; остальные проигнорированы.</translation>
-    </message>
-    <message>
-        <source>The link lets the app pick a WARP endpoint; RebConnect uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
-        <translation>Ссылка оставляет выбор конечной точки WARP приложению; RebConnect использует %1:%2. Если подключиться не удается, воспользуйтесь кнопкой «Найти конечную точку WARP» в редакторе.</translation>
-    </message>
-    <message>
         <source>Only one of the %1 [Peer] sections is used.</source>
         <translation>Используется только одна из %1 секций [Peer].</translation>
+    </message>
+    <message>
+        <source>Ignored; RebConnect sends all traffic of this profile through the tunnel.</source>
+        <translation>Игнорируется; RebConnect направляет весь трафик этого профиля через туннель.</translation>
     </message>
     <message>
         <source>The [Peer] section has no Endpoint such as vpn.example.com:51820.</source>
@@ -17732,10 +18812,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Ожидалось целое число; игнорируется.</translation>
     </message>
     <message>
-        <source>RebConnect runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
-        <translation>RebConnect запускает %1 поверх ShadowTLS как цепочку: добавьте профиль ShadowTLS для этого сервера, затем цепочку, где первым идет этот профиль, а вторым — профиль %1 с выключенным TLS.</translation>
-    </message>
-    <message>
         <source>Expected true or false; ignored.</source>
         <translation>Ожидалось true или false; игнорируется.</translation>
     </message>
@@ -17754,10 +18830,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Update of %1</source>
         <translation>Обновление: %1</translation>
-    </message>
-    <message>
-        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. RebConnect sends it only for the subscriptions you allow.</source>
-        <translation>Подписка %1 отдает профили только приложениям, которые отправляют идентификатор устройства (HWID), поэтому группа оставлена без изменений. RebConnect отправляет его только для разрешенных вами подписок.</translation>
     </message>
     <message>
         <source>Import</source>
@@ -17904,56 +18976,20 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Профиль VLESS не может хранить этот параметр, поэтому он проигнорирован. Такой outbound сохраняется как есть, только если в нем больше нечего исправлять.</translation>
     </message>
     <message>
-        <source>Could not be parsed.</source>
-        <translation>Не удалось разобрать.</translation>
-    </message>
-    <message>
-        <source>Not valid JSON: %1 at line %2, column %3.</source>
-        <translation>Недопустимый JSON: %1 в строке %2, столбце %3.</translation>
-    </message>
-    <message>
-        <source>RebConnect connects to MASQUE servers only over TLS, so TLS was turned on.</source>
-        <translation>RebConnect подключается к серверам MASQUE только через TLS, поэтому TLS включён.</translation>
-    </message>
-    <message>
-        <source>Must start with /, as in /.well-known/masque/ip/{target}/{ipproto}/.</source>
-        <translation>Должен начинаться с /, например /.well-known/masque/ip/{target}/{ipproto}/.</translation>
-    </message>
-    <message>
-        <source>Use printable ASCII characters without spaces.</source>
-        <translation>Используйте печатаемые символы ASCII без пробелов.</translation>
-    </message>
-    <message>
-        <source>Unsupported template expression %1; use simple ones such as {target}.</source>
-        <translation>Неподдерживаемое выражение шаблона %1; используйте простые, например {target}.</translation>
-    </message>
-    <message>
-        <source>Must be from 1280 (the minimum for IPv6) to 65535.</source>
-        <translation>Должно быть от 1280 (минимум для IPv6) до 65535.</translation>
-    </message>
-    <message>
-        <source>The headers value must be a JSON object, so it was ignored.</source>
-        <translation>Значение headers должно быть объектом JSON, поэтому оно проигнорировано.</translation>
-    </message>
-    <message>
-        <source>Unknown ALPN, so HTTP/3 with fallback to HTTP/2 is used.</source>
-        <translation>Неизвестный ALPN, поэтому используется HTTP/3 с откатом на HTTP/2.</translation>
-    </message>
-    <message>
-        <source>MASQUE does not run over REALITY, so its settings were ignored.</source>
-        <translation>MASQUE не работает поверх REALITY, поэтому настройки REALITY проигнорированы.</translation>
-    </message>
-    <message>
-        <source>RebConnect cannot store these settings, so they were ignored: %1.</source>
-        <translation>RebConnect не может сохранить эти настройки, поэтому они проигнорированы: %1.</translation>
-    </message>
-    <message>
         <source>Rename this key to &quot;%1&quot;: RebConnect reads only that spelling, and dropping its value would weaken the connection&apos;s security.</source>
         <translation>Переименуйте этот ключ в «%1»: RebConnect понимает только такое написание, а отбрасывание его значения ослабило бы безопасность соединения.</translation>
     </message>
     <message>
         <source>Rename this key to &quot;%1&quot;: RebConnect reads only that spelling, so its value was ignored.</source>
         <translation>Переименуйте этот ключ в «%1»: RebConnect понимает только такое написание, поэтому его значение проигнорировано.</translation>
+    </message>
+    <message>
+        <source>Could not be parsed.</source>
+        <translation>Не удалось разобрать.</translation>
+    </message>
+    <message>
+        <source>Not valid JSON: %1 at line %2, column %3.</source>
+        <translation>Недопустимый JSON: %1 в строке %2, столбце %3.</translation>
     </message>
     <message>
         <source>Empty object.</source>
@@ -18038,10 +19074,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>The link is damaged: it is not a valid URL.</source>
         <translation>Ссылка повреждена: это недопустимый URL.</translation>
-    </message>
-    <message>
-        <source>This %1:// link is encrypted for that app, so RebConnect cannot read it. Ask your provider for the plain subscription URL.</source>
-        <translation>Эта ссылка %1:// зашифрована для того приложения, поэтому RebConnect не может ее прочитать. Попросите у провайдера обычный URL подписки.</translation>
     </message>
     <message>
         <source>The link is damaged: its payload is not valid base64.</source>
@@ -18140,14 +19172,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Добавьте значение после «%1:».</translation>
     </message>
     <message>
-        <source>Start the line with domain:, suffix:, keyword:, regex:, ruleset: or ip:.</source>
-        <translation>Начните строку с domain:, suffix:, keyword:, regex:, ruleset: или ip:.</translation>
-    </message>
-    <message>
-        <source>Start the line with processName: or processPath:.</source>
-        <translation>Начните строку с processName: или processPath:.</translation>
-    </message>
-    <message>
         <source>Write only the domain, without a scheme such as https://; as written, this never matches.</source>
         <translation>Укажите только домен, без схемы вроде https://; в таком виде правило никогда не сработает.</translation>
     </message>
@@ -18222,18 +19246,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Unknown rule-set. Use a built-in name such as geosite-google, or an http(s) URL of a .srs or .json rule-set file.</source>
         <translation>Неизвестный набор правил. Используйте встроенное имя, например geosite-google, или http(s) URL файла набора правил .srs или .json.</translation>
-    </message>
-    <message>
-        <source>A route-options rule cannot turn on both tls_fragment and tls_record_fragment; keep one, or use a route rule, which accepts both.</source>
-        <translation>Правило route-options не может одновременно включать tls_fragment и tls_record_fragment; оставьте один из них или используйте правило route, которое принимает оба.</translation>
-    </message>
-    <message>
-        <source>A route-options rule must set at least one option: override_address, override_port, tls_fragment, tls_record_fragment or tls_spoof.</source>
-        <translation>Правило route-options должно задавать хотя бы один параметр: override_address, override_port, tls_fragment, tls_record_fragment или tls_spoof.</translation>
-    </message>
-    <message>
-        <source>Has no effect unless tls_fragment is on.</source>
-        <translation>Не действует, если не включен tls_fragment.</translation>
     </message>
     <message>
         <source>Has no effect without a tls_spoof host name.</source>
@@ -18588,10 +19600,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Укажите префикс ключей в бакете, общий для обеих сторон.</translation>
     </message>
     <message>
-        <source>This transport has no share-link format. Import the JSON configuration instead.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>The key prefix must be relative, without empty, &quot;.&quot; or &quot;..&quot; parts, backslashes or control characters.</source>
         <translation>Префикс ключей должен быть относительным, без пустых частей, «.» и «..», обратных косых черт и управляющих символов.</translation>
     </message>
@@ -18936,8 +19944,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>TCP Brutal работает только при настраиваемом мультиплексировании. Установите для параметра «Мультиплексирование» значение «Настраиваемое».</translation>
     </message>
     <message>
-        <source>The default DNS server must be remote or direct, not &quot;%1&quot;.</source>
-        <translation>DNS-сервером по умолчанию должен быть «remote» или «direct», а не «%1».</translation>
+        <source>The default DNS server must be auto, remote or direct, not &quot;%1&quot;.</source>
+        <translation>DNS-сервером по умолчанию должен быть «auto», «remote» или «direct», а не «%1».</translation>
     </message>
     <message>
         <source>The profile&apos;s own DNS settings were dropped, so it uses the global ones: %1</source>
@@ -19008,6 +20016,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Рядом с extra Xray читает только host, path и mode, поэтому эти ключи игнорируются.</translation>
     </message>
     <message>
+        <source>sing-box cannot send the raw TCP HTTP header over TLS, and RebConnect runs %1 only on sing-box.</source>
+        <translation>sing-box не может отправлять необработанный HTTP-заголовок TCP поверх TLS, а RebConnect запускает %1 только на sing-box.</translation>
+    </message>
+    <message>
         <source>sing-box&apos;s SOCKS outbound cannot run over TLS.</source>
         <translation>SOCKS outbound в sing-box не может работать поверх TLS.</translation>
     </message>
@@ -19022,6 +20034,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>%1 refused this device because the subscription&apos;s device limit is reached, so the group was left unchanged. Remove a device in your provider&apos;s panel or bot, then update the group.</source>
         <translation>Подписка %1 отклонила это устройство: достигнут лимит устройств, поэтому группа оставлена без изменений. Удалите одно из устройств в панели или боте провайдера, затем обновите группу.</translation>
+    </message>
+    <message>
+        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. RebConnect sends it only for the subscriptions you allow.</source>
+        <translation>Подписка %1 отдает профили только приложениям, которые отправляют идентификатор устройства (HWID), поэтому группа оставлена без изменений. RebConnect отправляет его только для разрешенных вами подписок.</translation>
     </message>
     <message>
         <source>A realm link carries the Hysteria password in its auth parameter, and it is missing.</source>
@@ -19050,6 +20066,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Each query would carry %1 bytes, fewer than the %2 the tunnel needs: use a shorter domain.</source>
         <translation>Каждый запрос нес бы %1 байт — меньше %2, нужных туннелю: используйте более короткий домен.</translation>
+    </message>
+    <message>
+        <source>Ignored; RebConnect opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
+        <translation>Проигнорировано: RebConnect открывает туннель WARP стандартным запросом Cloudflare, без пользовательских заголовков, хоста и пути.</translation>
     </message>
     <message>
         <source>Its packetSize turns the link&apos;s salamander obfuscation into gecko, as Xray runs it.</source>
@@ -19120,8 +20140,16 @@ Remove that endpoint from this routing profile as well?</source>
         </translation>
     </message>
     <message>
+        <source>The configuration holds only a hashed password; RebConnect needs the password itself.</source>
+        <translation>В конфигурации есть только хеш пароля; RebConnect нужен сам пароль.</translation>
+    </message>
+    <message>
         <source>The link has no WARP device key. Create a MASQUE profile and use Generate WARP identity instead.</source>
         <translation>В ссылке нет ключа устройства WARP. Вместо этого создайте профиль MASQUE и воспользуйтесь кнопкой «Сгенерировать учётные данные WARP».</translation>
+    </message>
+    <message>
+        <source>The link lets the app pick a WARP endpoint; RebConnect uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
+        <translation>Ссылка оставляет выбор конечной точки WARP приложению; RebConnect использует %1:%2. Если подключиться не удается, воспользуйтесь кнопкой «Найти конечную точку WARP» в редакторе.</translation>
     </message>
     <message>
         <source>The mode is used only by Snell v6; set the version to 6 or remove the mode.</source>
@@ -19180,6 +20208,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Эта ссылка %1:// не содержит URL подписки http или https.</translation>
     </message>
     <message>
+        <source>This %1:// link is encrypted for that app, so RebConnect cannot read it. Ask your provider for the plain subscription URL.</source>
+        <translation>Эта ссылка %1:// зашифрована для того приложения, поэтому RebConnect не может ее прочитать. Попросите у провайдера обычный URL подписки.</translation>
+    </message>
+    <message>
         <source>This finalmask entry has no mask type, so it was ignored.</source>
         <translation>Запись finalmask проигнорирована: в ней нет типа маски.</translation>
     </message>
@@ -19200,12 +20232,48 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Эта ссылка содержит только адрес подписки; добавьте этот адрес как подписку или попросите у провайдера полную ссылку.</translation>
     </message>
     <message>
+        <source>This link is for a MASQUE server that signs in with an Authorization header. Add it as a MASQUE IP profile with the header under Extra Headers.</source>
+        <translation>Эта ссылка для сервера MASQUE со входом по заголовку Authorization. Добавьте его как профиль MASQUE IP, указав заголовок в поле «Доп. заголовки».</translation>
+    </message>
+    <message>
         <source>This noise mode is not available, so it was ignored.</source>
         <translation>Этот режим шума недоступен, поэтому проигнорирован.</translation>
     </message>
     <message>
         <source>This profile connects to the server directly, not through &quot;%1&quot;. To keep that, build a chain profile with &quot;%1&quot; first and this profile last.</source>
         <translation>Этот профиль подключается к серверу напрямую, а не через «%1». Чтобы это сохранить, создайте профиль цепочки: первым — «%1», последним — этот профиль.</translation>
+    </message>
+    <message>
+        <source>RebConnect always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
+        <translation>RebConnect всегда открывает туннель по адресу https://cloudflareaccess.com, поэтому сервер, которому нужен этот адрес, отклонит подключение.</translation>
+    </message>
+    <message>
+        <source>RebConnect cannot build this masquerade packet, so none is sent; the server does not need it.</source>
+        <translation>RebConnect не может собрать этот маскировочный пакет, поэтому он не отправляется; серверу он не нужен.</translation>
+    </message>
+    <message>
+        <source>RebConnect cannot store these settings, so they were ignored: %1.</source>
+        <translation>RebConnect не может сохранить эти настройки, поэтому они проигнорированы: %1.</translation>
+    </message>
+    <message>
+        <source>RebConnect has no OpenSSL fingerprint, so the default one is used.</source>
+        <translation>В RebConnect нет отпечатка OpenSSL, поэтому используется отпечаток по умолчанию.</translation>
+    </message>
+    <message>
+        <source>RebConnect has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
+        <translation>В RebConnect нет режима прокси только для TCP, поэтому это работает как полный туннель MASQUE, включая UDP.</translation>
+    </message>
+    <message>
+        <source>RebConnect runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
+        <translation>RebConnect запускает Shadowsocks поверх ShadowTLS как цепочку: добавьте профиль ShadowTLS для этого сервера, затем цепочку, где первым идет этот профиль, а вторым — профиль Shadowsocks с этим методом и паролем.</translation>
+    </message>
+    <message>
+        <source>RebConnect sends at most five special packets, as I1 to I5; the rest were ignored.</source>
+        <translation>RebConnect отправляет не более пяти специальных пакетов, I1–I5; остальные проигнорированы.</translation>
+    </message>
+    <message>
+        <source>RebConnect&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
+        <translation>У TrustTunnel в RebConnect нет параметров cwnd и bbr-profile, поэтому используются значения ядра по умолчанию.</translation>
     </message>
     <message>
         <source>TrustTunnel subscription</source>
@@ -19320,10 +20388,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>v2ray-plugin в sing-box не умеет закреплять сертификат, поэтому проверяет его по системным CA; самоподписанный не пройдет проверку.</translation>
     </message>
     <message>
-        <source>RebConnect runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
-        <translation>RebConnect запускает Shadowsocks поверх ShadowTLS как цепочку: добавьте профиль ShadowTLS для этого сервера, затем цепочку, где первым идет этот профиль, а вторым — профиль Shadowsocks с этим методом и паролем.</translation>
-    </message>
-    <message>
         <source>sing-box&apos;s v2ray-plugin cannot run HTTPUpgrade, which this server uses.</source>
         <translation>v2ray-plugin в sing-box не поддерживает HTTPUpgrade, который использует этот сервер.</translation>
     </message>
@@ -19342,6 +20406,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>unsafe-raw does not encrypt traffic; anyone on the path can read or change it.</source>
         <translation>unsafe-raw не шифрует трафик; любой на пути может прочитать или изменить его.</translation>
+    </message>
+    <message>
+        <source>RebConnect runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
+        <translation>RebConnect запускает %1 поверх ShadowTLS как цепочку: добавьте профиль ShadowTLS для этого сервера, затем цепочку, где первым идет этот профиль, а вторым — профиль %1 с выключенным TLS.</translation>
     </message>
     <message>
         <source>%1 inside %2 is not supported.</source>
@@ -19442,6 +20510,138 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Only TCP fallback uses this port, so it is ignored.</source>
         <translation>Этот порт использует только резервный TCP, поэтому он игнорируется.</translation>
+    </message>
+    <message>
+        <source>A path or Host header works only with HTTP/1.1.</source>
+        <translation>Путь или заголовок Host работают только с HTTP/1.1.</translation>
+    </message>
+    <message>
+        <source>HTTP/2 without fallback needs TLS.</source>
+        <translation>HTTP/2 без отката требует TLS.</translation>
+    </message>
+    <message>
+        <source>HTTP/3 needs TLS.</source>
+        <translation>HTTP/3 требует TLS.</translation>
+    </message>
+    <message>
+        <source>MASQUE does not run over REALITY, so its settings were ignored.</source>
+        <translation>MASQUE не работает поверх REALITY, поэтому настройки REALITY проигнорированы.</translation>
+    </message>
+    <message>
+        <source>Must be from 1280 (the minimum for IPv6) to 65535.</source>
+        <translation>Должно быть от 1280 (минимум для IPv6) до 65535.</translation>
+    </message>
+    <message>
+        <source>Must start with /, as in /.well-known/masque/ip/{target}/{ipproto}/.</source>
+        <translation>Должен начинаться с /, например /.well-known/masque/ip/{target}/{ipproto}/.</translation>
+    </message>
+    <message>
+        <source>The headers value must be a JSON object, so it was ignored.</source>
+        <translation>Значение headers должно быть объектом JSON, поэтому оно проигнорировано.</translation>
+    </message>
+    <message>
+        <source>RebConnect connects to MASQUE servers only over TLS, so TLS was turned on.</source>
+        <translation>RebConnect подключается к серверам MASQUE только через TLS, поэтому TLS включён.</translation>
+    </message>
+    <message>
+        <source>Unknown ALPN, so HTTP/3 with fallback to HTTP/2 is used.</source>
+        <translation>Неизвестный ALPN, поэтому используется HTTP/3 с откатом на HTTP/2.</translation>
+    </message>
+    <message>
+        <source>Unsupported template expression %1; use simple ones such as {target}.</source>
+        <translation>Неподдерживаемое выражение шаблона %1; используйте простые, например {target}.</translation>
+    </message>
+    <message>
+        <source>Use printable ASCII characters without spaces.</source>
+        <translation>Используйте печатаемые символы ASCII без пробелов.</translation>
+    </message>
+    <message>
+        <source>uTLS is not used with HTTP/3.</source>
+        <translation>uTLS не используется с HTTP/3.</translation>
+    </message>
+    <message>
+        <source>A route-options rule must set at least one option: override_address, override_port, tls_fragment or tls_spoof.</source>
+        <translation>Правило route-options должно задавать хотя бы один параметр: override_address, override_port, tls_fragment или tls_spoof.</translation>
+    </message>
+    <message>
+        <source>Has no effect unless tls_fragment is segment.</source>
+        <translation>Не действует, если tls_fragment не segment.</translation>
+    </message>
+    <message>
+        <source>Disorder needs a direct outbound; through a proxy every connection fails.</source>
+        <translation>Для «Перестановки» нужен прямой исходящий; через прокси каждое подключение завершится ошибкой.</translation>
+    </message>
+    <message>
+        <source>EAP-TLS needs a client certificate.</source>
+        <translation>Для EAP-TLS нужен клиентский сертификат.</translation>
+    </message>
+    <message>
+        <source>Methods other than EAP-TLS and PEAP need a username and password.</source>
+        <translation>Для методов, кроме EAP-TLS и PEAP, нужны имя пользователя и пароль.</translation>
+    </message>
+    <message>
+        <source>PEAP needs a username and password or a client certificate.</source>
+        <translation>Для PEAP нужны имя пользователя и пароль или клиентский сертификат.</translation>
+    </message>
+    <message>
+        <source>Rule &quot;%1&quot;: tls_fragment and tls_record_fragment cannot both be on, so tls_record_fragment was ignored.</source>
+        <translation>Правило «%1»: tls_fragment и tls_record_fragment нельзя включить одновременно, поэтому tls_record_fragment проигнорирован.</translation>
+    </message>
+    <message>
+        <source>SSTP always runs over TLS, so TLS was turned on.</source>
+        <translation>SSTP всегда работает поверх TLS, поэтому TLS включён.</translation>
+    </message>
+    <message>
+        <source>TLS fragment and record fragment cannot both be on, so record fragment was ignored.</source>
+        <translation>Фрагментацию TLS и фрагментацию записей нельзя включить одновременно, поэтому фрагментация записей проигнорирована.</translation>
+    </message>
+    <message>
+        <source>With a client certificate the inner TLS no longer uses the TLS certificate, pin or insecure settings; set its own in Advanced.</source>
+        <translation>С клиентским сертификатом внутренний TLS больше не использует сертификат, закрепление или небезопасные настройки TLS; задайте собственные в дополнительных параметрах.</translation>
+    </message>
+    <message>
+        <source>Connection rotation needs HTTP/2 or HTTP/3.</source>
+        <translation>Смена соединения требует HTTP/2 или HTTP/3.</translation>
+    </message>
+    <message>
+        <source>These DERP server options are not supported and were ignored: %1.</source>
+        <translation>Эти параметры сервера DERP не поддерживаются и были проигнорированы: %1.</translation>
+    </message>
+    <message>
+        <source>A DERP region is one of the control server&apos;s; clear it to use your own servers.</source>
+        <translation>Регион DERP относится к управляющему серверу; очистите его, чтобы использовать свои серверы.</translation>
+    </message>
+    <message>
+        <source>Routing rules cannot use the chain &quot;%1&quot;. %2</source>
+        <translation>В правилах маршрутизации нельзя использовать цепочку «%1». %2</translation>
+    </message>
+    <message>
+        <source>Xray cannot send a client certificate, so a server that needs one refuses the connection.</source>
+        <translation>Xray не может отправить сертификат клиента, поэтому сервер, которому он нужен, отклонит подключение.</translation>
+    </message>
+    <message>
+        <source>This looks like a subscription address, so it was not added as a profile.</source>
+        <translation>Похоже, это адрес подписки, поэтому он не добавлен как профиль.</translation>
+    </message>
+    <message>
+        <source>Xray needs the ECH configuration or a DNS server to look it up, so ECH was left off.</source>
+        <translation>Xray нужна конфигурация ECH или DNS-сервер, чтобы ее получить, поэтому ECH не включен.</translation>
+    </message>
+    <message>
+        <source>This chain connects without &quot;%1&quot;, which is not in the imported text. To keep it, import the whole config.</source>
+        <translation>Эта цепочка подключается без «%1»: в импортированном тексте его нет. Чтобы его сохранить, импортируйте конфигурацию целиком.</translation>
+    </message>
+    <message>
+        <source>XTLS Vision cannot be used with the raw TCP HTTP header; clear the flow.</source>
+        <translation>XTLS Vision нельзя использовать с необработанным HTTP-заголовком TCP; очистите flow.</translation>
+    </message>
+    <message>
+        <source>RebConnect does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp, xdrive, hysteria or masque.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This transport has no share-link format. Import the JSON configuration instead.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -19911,539 +21111,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>XUDP Concurrency</source>
         <translation>Кол-во потоков XUDP</translation>
-    </message>
-</context>
-<context>
-    <name>TrafficMapPage</name>
-    <message>
-        <source>Traffic Map</source>
-        <translation>Карта трафика</translation>
-    </message>
-    <message>
-        <source>Enabled</source>
-        <translation>Включено</translation>
-    </message>
-    <message>
-        <source>Add sites</source>
-        <translation>Добавить сайты</translation>
-    </message>
-    <message>
-        <source>Add apps</source>
-        <translation>Добавить программы</translation>
-    </message>
-    <message>
-        <source>Apply</source>
-        <translation>Применить</translation>
-    </message>
-    <message>
-        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
-
-Add a card, or click one to change it. You can also drag its dot onto a way or an adapter.</source>
-        <translation>Направляйте выбранные сайты и программы через VPN или в обход и выбирайте сетевой адаптер для каждого.
-
-Добавьте карточку или щёлкните по ней, чтобы изменить. Её точку можно перетащить на путь или адаптер.</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation>Название</translation>
-    </message>
-    <message>
-        <source>Use this card</source>
-        <translation>Использовать эту карточку</translation>
-    </message>
-    <message>
-        <source>Choose apps...</source>
-        <translation>Выбрать программы…</translation>
-    </message>
-    <message>
-        <source>Remove selected</source>
-        <translation>Удалить выбранное</translation>
-    </message>
-    <message>
-        <source>How it travels</source>
-        <translation>Как идёт трафик</translation>
-    </message>
-    <message>
-        <source>VPN</source>
-        <translation>VPN</translation>
-    </message>
-    <message>
-        <source>Direct</source>
-        <translation>Напрямую</translation>
-    </message>
-    <message>
-        <source>Block</source>
-        <translation>Блокировать</translation>
-    </message>
-    <message>
-        <source>Leaves through</source>
-        <translation>Выходит через</translation>
-    </message>
-    <message>
-        <source>Move up: the upper card wins when two match</source>
-        <translation>Выше: при совпадении двух побеждает верхняя карточка</translation>
-    </message>
-    <message>
-        <source>Move down</source>
-        <translation>Ниже</translation>
-    </message>
-    <message>
-        <source>Delete card</source>
-        <translation>Удалить карточку</translation>
-    </message>
-    <message>
-        <source>Sites</source>
-        <translation>Сайты</translation>
-    </message>
-    <message>
-        <source>Empty card</source>
-        <translation>Пустая карточка</translation>
-    </message>
-    <message>
-        <source>Apps</source>
-        <translation>Программы</translation>
-    </message>
-    <message>
-        <source>Restart the running profile with these cards</source>
-        <translation>Перезапустить активный профиль с этими карточками</translation>
-    </message>
-    <message>
-        <source>Takes effect the next time you connect</source>
-        <translation>Вступит в силу при следующем подключении</translation>
-    </message>
-    <message>
-        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
-        <translation>Включите режим Tun: игры и подобные программы игнорируют системный прокси, их карточки работают только с Tun.</translation>
-    </message>
-    <message>
-        <source>This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.</source>
-        <translation>Этот профиль нельзя привязать к адаптеру: его VPN-карточки выходят через автоматический.</translation>
-    </message>
-    <message>
-        <source>Sites and IP ranges</source>
-        <translation>Сайты и диапазоны IP</translation>
-    </message>
-    <message>
-        <source>%1, then Enter</source>
-        <translation>%1, затем Enter</translation>
-    </message>
-    <message>
-        <source>youtube.com, then Enter</source>
-        <translation>youtube.com, затем Enter</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <translation>Автоматически</translation>
-    </message>
-    <message>
-        <source>%1 (not connected)</source>
-        <translation>%1 (не подключён)</translation>
-    </message>
-    <message>
-        <source>Wi-Fi</source>
-        <translation>Wi-Fi</translation>
-    </message>
-    <message>
-        <source>Cable</source>
-        <translation>Кабель</translation>
-    </message>
-    <message>
-        <source>Virtual</source>
-        <translation>Виртуальный</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation>Отменить</translation>
-    </message>
-    <message>
-        <source>Send chosen sites or apps through the VPN or around it, and pick the network adapter each one uses.
-
-Click a card to change it, right-click for everything else. Drag a card up or down to reorder it, or onto a way or an adapter to rewire it.</source>
-        <translation>Направляйте выбранные сайты и приложения через VPN или в обход и выбирайте для каждого сетевой адаптер.
-
-Нажмите на карточку, чтобы изменить её; остальное — по правой кнопке. Перетаскивайте карточку вверх или вниз, чтобы поменять порядок, или на путь или адаптер, чтобы переподключить.</translation>
-    </message>
-    <message>
-        <source>From list...</source>
-        <translation>Из списка…</translation>
-    </message>
-    <message>
-        <source>Add apps to this card...</source>
-        <translation>Добавить приложения на эту карточку…</translation>
-    </message>
-    <message>
-        <source>Add sites to this card...</source>
-        <translation>Добавить сайты на эту карточку…</translation>
-    </message>
-    <message>
-        <source>Move to</source>
-        <translation>Переместить в</translation>
-    </message>
-    <message>
-        <source>A new card</source>
-        <translation>Новая карточка</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Убрать</translation>
-    </message>
-    <message>
-        <source>Turn off</source>
-        <translation>Выключить</translation>
-    </message>
-    <message>
-        <source>Turn on</source>
-        <translation>Включить</translation>
-    </message>
-    <message>
-        <source>Move up</source>
-        <translation>Вверх</translation>
-    </message>
-    <message>
-        <source>Load balance</source>
-        <translation>Балансировка</translation>
-    </message>
-    <message>
-        <source>Connections take turns over the chosen adapters, in Tun and system proxy mode. One connection stays on one adapter, so the speeds add up when there are several: browsing, downloads in parts, torrents.</source>
-        <translation>Соединения по очереди распределяются по выбранным адаптерам в режимах Tun и системного прокси. Одно соединение остаётся на одном адаптере, поэтому скорости складываются, когда соединений несколько: сайты, загрузка по частям, торренты.</translation>
-    </message>
-    <message>
-        <source>Adapters...</source>
-        <translation>Адаптеры…</translation>
-    </message>
-    <message>
-        <source>Add %1 to a card...</source>
-        <translation>Добавить %1 на карточку…</translation>
-    </message>
-    <message>
-        <source>Load balancing needs two connected adapters. Choose them with the Adapters button.</source>
-        <translation>Для балансировки нужны два подключённых адаптера. Выберите их кнопкой «Адаптеры».</translation>
-    </message>
-    <message>
-        <source>This profile cannot use two adapters at once: only direct traffic is shared.</source>
-        <translation>Этот профиль не может использовать два адаптера сразу: распределяется только прямой трафик.</translation>
-    </message>
-    <message>
-        <source>Copy address</source>
-        <translation>Копировать адрес</translation>
-    </message>
-    <message>
-        <source>Direct through %1</source>
-        <translation>Напрямую через %1</translation>
-    </message>
-    <message>
-        <source>VPN through %1</source>
-        <translation>VPN через %1</translation>
-    </message>
-    <message>
-        <source>Another location...</source>
-        <translation>Другая локация…</translation>
-    </message>
-    <message>
-        <source>Deleted config</source>
-        <translation>Удалённая конфигурация</translation>
-    </message>
-    <message>
-        <source>Add location</source>
-        <translation>Добавить локацию</translation>
-    </message>
-    <message>
-        <source>Search your configs</source>
-        <translation>Поиск по конфигурациям</translation>
-    </message>
-    <message>
-        <source>Remove this location</source>
-        <translation>Удалить эту локацию</translation>
-    </message>
-    <message>
-        <source>Remove this way</source>
-        <translation>Удалить этот путь</translation>
-    </message>
-    <message>
-        <source>%1 is not connected, so the traffic wired to it cannot leave.</source>
-        <translation>%1 не подключён, поэтому направленный на него трафик не может выйти.</translation>
-    </message>
-    <message>
-        <source>Sites and IP ranges, only for %1</source>
-        <translation>Сайты и диапазоны IP, только для %1</translation>
-    </message>
-    <message>
-        <source>The core has to restart for your changes to take effect. Open connections drop for a moment.</source>
-        <translation>Чтобы изменения вступили в силу, нужно перезапустить ядро. Открытые соединения на мгновение прервутся.</translation>
-    </message>
-    <message>
-        <source>Restart core</source>
-        <translation>Перезапустить ядро</translation>
-    </message>
-    <message>
-        <source>Ping all</source>
-        <translation>Пинг всех</translation>
-    </message>
-    <message>
-        <source>Press the lightning on a group or a config to measure its ping.</source>
-        <translation>Нажмите молнию у группы или конфигурации, чтобы измерить пинг.</translation>
-    </message>
-    <message>
-        <source>Quick start</source>
-        <translation>Быстрый старт</translation>
-    </message>
-    <message>
-        <source>Send a site another way</source>
-        <translation>Пустить сайт другим путём</translation>
-    </message>
-    <message>
-        <source>Send an app another way</source>
-        <translation>Пустить приложение другим путём</translation>
-    </message>
-    <message>
-        <source>Add a second location</source>
-        <translation>Добавить вторую локацию</translation>
-    </message>
-    <message>
-        <source>1. Click a program to see its connections.</source>
-        <translation>1. Нажмите на программу, чтобы увидеть её соединения.</translation>
-    </message>
-    <message>
-        <source>2. Drag a program or one connection onto a way, or press VPN, Direct or Block.</source>
-        <translation>2. Перетащите программу или соединение на путь либо нажмите VPN, Напрямую или Блокировать.</translation>
-    </message>
-    <message>
-        <source>3. Press Restart core when you are done.</source>
-        <translation>3. Закончив, нажмите «Перезапустить ядро».</translation>
-    </message>
-    <message>
-        <source>Card settings</source>
-        <translation>Настройки карточки</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Закрыть</translation>
-    </message>
-</context>
-<context>
-    <name>TrafficMapView</name>
-    <message>
-        <source>Traffic</source>
-        <translation>Трафик</translation>
-    </message>
-    <message>
-        <source>How it travels</source>
-        <translation>Как идёт трафик</translation>
-    </message>
-    <message>
-        <source>Leaves through</source>
-        <translation>Выходит через</translation>
-    </message>
-    <message>
-        <source>Nothing added yet</source>
-        <translation>Пока ничего не добавлено</translation>
-    </message>
-    <message>
-        <source>Off · %1</source>
-        <translation>Выкл. · %1</translation>
-    </message>
-    <message>
-        <source>Everything else</source>
-        <translation>Всё остальное</translation>
-    </message>
-    <message>
-        <source>Follows the Routing page</source>
-        <translation>По странице маршрутизации</translation>
-    </message>
-    <message>
-        <source>Through VPN</source>
-        <translation>Через VPN</translation>
-    </message>
-    <message>
-        <source>Direct</source>
-        <translation>Напрямую</translation>
-    </message>
-    <message>
-        <source>Blocked</source>
-        <translation>Заблокировано</translation>
-    </message>
-    <message>
-        <source>only via %1</source>
-        <translation>только через %1</translation>
-    </message>
-    <message>
-        <source>the running profile</source>
-        <translation>активный профиль</translation>
-    </message>
-    <message>
-        <source>no VPN</source>
-        <translation>без VPN</translation>
-    </message>
-    <message>
-        <source>never leaves</source>
-        <translation>никуда не уходит</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <translation>Автоматически</translation>
-    </message>
-    <message>
-        <source>whatever Windows prefers</source>
-        <translation>по выбору Windows</translation>
-    </message>
-    <message>
-        <source>Not connected</source>
-        <translation>Не подключён</translation>
-    </message>
-    <message>
-        <source>Add apps or sites</source>
-        <translation>Добавить приложения или сайты</translation>
-    </message>
-    <message>
-        <source>whatever the system prefers</source>
-        <translation>на выбор системы</translation>
-    </message>
-    <message>
-        <source>Happening now</source>
-        <translation>Прямо сейчас</translation>
-    </message>
-    <message>
-        <source>No open connections</source>
-        <translation>Нет открытых соединений</translation>
-    </message>
-    <message>
-        <source>All of it is on your cards</source>
-        <translation>Всё это на ваших карточках</translation>
-    </message>
-    <message>
-        <source>Unknown program</source>
-        <translation>Неизвестная программа</translation>
-    </message>
-    <message>
-        <source>%1 · connections: %2</source>
-        <translation>%1 · соединений: %2</translation>
-    </message>
-    <message>
-        <source>VPN</source>
-        <translation>VPN</translation>
-    </message>
-    <message>
-        <source>Block</source>
-        <translation>Блок</translation>
-    </message>
-    <message>
-        <source>All of this program</source>
-        <translation>Вся программа</translation>
-    </message>
-    <message>
-        <source>+%1 more on the Connections page</source>
-        <translation>ещё %1 на странице Connections</translation>
-    </message>
-    <message>
-        <source>Not responding</source>
-        <translation>Не отвечает</translation>
-    </message>
-    <message>
-        <source>Location</source>
-        <translation>Локация</translation>
-    </message>
-    <message>
-        <source>Add way</source>
-        <translation>Добавить путь</translation>
-    </message>
-    <message>
-        <source>Blocked: %1</source>
-        <translation>Заблокировано: %1</translation>
-    </message>
-</context>
-<context>
-    <name>TrafficAddDialog</name>
-    <message>
-        <source>Add to Traffic Map</source>
-        <translation>Добавить на карту трафика</translation>
-    </message>
-    <message>
-        <source>Apps</source>
-        <translation>Приложения</translation>
-    </message>
-    <message>
-        <source>Sites</source>
-        <translation>Сайты</translation>
-    </message>
-    <message>
-        <source>Add typed</source>
-        <translation>Добавить введённое</translation>
-    </message>
-    <message>
-        <source>Choose file...</source>
-        <translation>Выбрать файл…</translation>
-    </message>
-    <message>
-        <source>Add to:</source>
-        <translation>Добавить в:</translation>
-    </message>
-    <message>
-        <source>VPN</source>
-        <translation>VPN</translation>
-    </message>
-    <message>
-        <source>Direct</source>
-        <translation>Напрямую</translation>
-    </message>
-    <message>
-        <source>Block</source>
-        <translation>Блокировать</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <translation>Автоматически</translation>
-    </message>
-    <message>
-        <source>Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.</source>
-        <translation>Включите режим Tun: игры и подобные приложения игнорируют системный прокси, поэтому их карточки работают только с Tun.</translation>
-    </message>
-    <message>
-        <source>Apply now (reconnects)</source>
-        <translation>Применить сейчас (переподключение)</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Добавить</translation>
-    </message>
-    <message>
-        <source>Search, or type a program name and press Enter</source>
-        <translation>Найдите или введите имя программы и нажмите Enter</translation>
-    </message>
-    <message>
-        <source>Search, or type a site and press Enter</source>
-        <translation>Найдите или введите сайт и нажмите Enter</translation>
-    </message>
-    <message>
-        <source>A new card</source>
-        <translation>Новая карточка</translation>
-    </message>
-    <message>
-        <source>on card &quot;%1&quot;</source>
-        <translation>на карточке «%1»</translation>
-    </message>
-    <message>
-        <source>used by %1</source>
-        <translation>использует %1</translation>
-    </message>
-    <message>
-        <source>Connected now</source>
-        <translation>Подключено сейчас</translation>
-    </message>
-    <message>
-        <source>Programs (*.exe);;All files (*)</source>
-        <translation>Программы (*.exe);;Все файлы (*)</translation>
-    </message>
-    <message>
-        <source>Applications (*.app);;All files (*)</source>
-        <translation>Приложения (*.app);;Все файлы (*)</translation>
-    </message>
-    <message>
-        <source>Choose a program</source>
-        <translation>Выберите программу</translation>
-    </message>
-    <message>
-        <source>Add (%1)</source>
-        <translation>Добавить (%1)</translation>
     </message>
 </context>
 </TS>

@@ -253,8 +253,8 @@ void MainWindow::rebuildRoutingPage() {
             const auto stored = Configs::dataManager->routesRepo->GetRouteProfile(Configs::ActiveRouteId());
             if (!stored) return;
             const auto copy = std::make_shared<Configs::RouteProfile>(*stored);
-            QString why;
-            if (!copy->AppendSimpleRule(raw, Configs::SimpleTarget{Configs::proxy, config->currentData().toInt()}, &why)) {
+            if (!copy->AppendSimpleRule(raw, Configs::SimpleTarget{Configs::proxy, config->currentData().toInt()})) {
+                const QString why = Configs::RouteProfile::CheckSimpleRule(raw).message;
                 QMessageBox::warning(this, tr("Routing"), why.isEmpty() ? tr("Failed to add routing rule: %1").arg(raw) : why);
                 return;
             }
