@@ -19838,8 +19838,8 @@ Add a card, or click one to change it. You can also drag its dot onto a way or a
         <translation>网站和 IP 段</translation>
     </message>
     <message>
-        <source>game.exe, then Enter</source>
-        <translation>game.exe，然后按回车</translation>
+        <source>%1, then Enter</source>
+        <translation>%1，然后按回车</translation>
     </message>
     <message>
         <source>youtube.com, then Enter</source>

@@ -17,15 +17,41 @@
 #include <QMenu>
 #include <QNetworkInterface>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QScrollArea>
 #include <QTimer>
 #include <QVBoxLayout>
+
+#include <algorithm>
+#include <utility>
 
 using Configs::Split::Match;
 using Configs::Split::Path;
 using Configs::Split::Rule;
 
+#ifdef Q_OS_WIN
+#define EXAMPLE_PROGRAM "game.exe"
+#else
+#define EXAMPLE_PROGRAM "firefox"
+#endif
+
 namespace {
+    // Adapters no card should leave through: our own Tun and the ones containers and virtual machines add.
+    bool isInternalAdapter(const QString &name) {
+        if (name.contains(QLatin1String("-tun"), Qt::CaseInsensitive)) return true;
+#if defined(Q_OS_WIN)
+        return name.startsWith(QLatin1String("vEthernet"));
+#elif defined(Q_OS_MACOS)
+        // macOS names every Tun utunN, ours included.
+        return name.startsWith(QLatin1String("utun"));
+#else
+        for (const auto *prefix : {"docker", "veth", "br-", "virbr"}) {
+            if (name.startsWith(QLatin1String(prefix))) return true;
+        }
+        return false;
+#endif
+    }
+
     QPushButton *button(const QString &text, const QString &icon, QWidget *parent) {
         auto *b = new QPushButton(text, parent);
         b->setCursor(Qt::PointingHandCursor);
@@ -185,11 +211,13 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
     connect(addApps, &QPushButton::clicked, this, [this, addApps] {
         QMenu menu(this);
         menu.addAction(tr("Empty card"), this, [this] { addRule({tr("Apps"), true, Match::Apps, {}, Path::Direct, {}}); });
+#ifdef Q_OS_WIN
         menu.addAction(QStringLiteral("Valorant"), this, [this] {
             addRule({QStringLiteral("Valorant"), true, Match::Apps,
                      {QStringLiteral("VALORANT-Win64-Shipping.exe"), QStringLiteral("VALORANT.exe"), QStringLiteral("RiotClientServices.exe")},
                      Path::Direct, {}});
         });
+#endif
         menu.exec(addApps->mapToGlobal(QPoint(0, addApps->height())));
     });
     connect(m_name, &QLineEdit::textEdited, this, [this](const QString &text) {
@@ -210,7 +238,7 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
     });
     connect(m_pick, &QPushButton::clicked, this, [this] {
         const int index = m_current;
-        const auto picked = ProcessPicker::Pick(this, {ProcessPicker::Match::Name, ProcessPicker::Match::Path});
+        const auto picked = ProcessPicker::Pick(this, {ProcessPicker::Match::Name, ProcessPicker::Match::Path, ProcessPicker::Match::Folder});
         if (index == m_current) addValues(picked);
     });
     connect(removeValue, &QPushButton::clicked, this, [this] {
@@ -368,7 +396,7 @@ void TrafficMapPage::refreshInspector() {
     if (m_name->text() != rule->name) m_name->setText(rule->name);
     m_ruleEnabled->setChecked(rule->enabled);
     m_valuesTitle->setText(apps ? tr("Apps") : tr("Sites and IP ranges"));
-    m_valueInput->setPlaceholderText(apps ? tr("game.exe, then Enter") : tr("youtube.com, then Enter"));
+    m_valueInput->setPlaceholderText(apps ? tr("%1, then Enter").arg(QStringLiteral(EXAMPLE_PROGRAM)) : tr("youtube.com, then Enter"));
     m_values->clear();
     m_values->addItems(rule->values);
     m_pick->setVisible(apps);
@@ -390,9 +418,9 @@ QList<TrafficAdapter> TrafficMapPage::systemAdapters() {
         const auto flags = netif.flags();
         if (!flags.testFlag(QNetworkInterface::IsUp) || !flags.testFlag(QNetworkInterface::IsRunning) ||
             flags.testFlag(QNetworkInterface::IsLoopBack)) continue;
-        // The core takes the name the system shows, not Qt's internal one on Windows.
+        // The core takes the name the system shows: the friendly one on Windows, the device name (eth0, en0) elsewhere.
         const auto name = netif.humanReadableName();
-        if (name.contains(QLatin1String("-tun"), Qt::CaseInsensitive) || name.startsWith(QLatin1String("vEthernet"))) continue;
+        if (isInternalAdapter(name)) continue;
         QString address;
         for (const auto &entry : netif.addressEntries()) {
             const auto ip = entry.ip();

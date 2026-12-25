@@ -14,7 +14,7 @@ namespace Configs::Split {
         QString name;
         bool enabled = true;
         Match match = Match::Sites;
-        // Sites: domains (subdomains included) and IP ranges. Apps: executable names or full paths.
+        // Sites: domains (subdomains included) and IP ranges. Apps: executable names, full paths, or "^..." app folder patterns.
         QStringList values;
         Path path = Path::Direct;
         // Friendly interface name; empty follows the system.

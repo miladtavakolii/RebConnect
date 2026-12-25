@@ -19996,8 +19996,8 @@ Add a card, or click one to change it. You can also drag its dot onto a way or a
         <translation>Сайты и диапазоны IP</translation>
     </message>
     <message>
-        <source>game.exe, then Enter</source>
-        <translation>game.exe, затем Enter</translation>
+        <source>%1, then Enter</source>
+        <translation>%1, затем Enter</translation>
     </message>
     <message>
         <source>youtube.com, then Enter</source>

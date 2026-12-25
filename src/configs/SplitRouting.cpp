@@ -8,6 +8,8 @@
 #include <QSet>
 #include <QUrl>
 
+#include <utility>
+
 namespace Configs::Split {
     namespace {
         constexpr auto splitDirectTag = "direct";
@@ -108,18 +110,23 @@ namespace Configs::Split {
         for (const auto &rule : rules) {
             if (!rule.enabled || rule.values.isEmpty()) continue;
 
-            QJsonObject out;
+            // One entry per rule the card turns into.
+            QList<QJsonObject> matches;
             if (rule.match == Match::Apps) {
-                QJsonArray names, paths;
+                QJsonArray names, paths, folders;
                 for (const auto &value : rule.values) {
-                    if (value.contains(u'/') || value.contains(u'\\')) paths.append(value);
+                    // The picker's "app folder" choice is a path pattern, anchored at the start.
+                    if (value.startsWith(u'^')) folders.append(value);
+                    else if (value.contains(u'/') || value.contains(u'\\')) paths.append(value);
                     else names.append(value);
                 }
-                // Both in one rule would have to match together, so each kind gets its own below.
-                if (!names.isEmpty()) out["process_name"] = names;
-                if (!paths.isEmpty()) out["process_path"] = paths;
+                // Different kinds in one rule would have to match together, so each gets its own.
+                if (!names.isEmpty()) matches.append({{"process_name", names}});
+                if (!paths.isEmpty()) matches.append({{"process_path", paths}});
+                if (!folders.isEmpty()) matches.append({{"process_path_regex", folders}});
                 plan.needsProcessLookup = true;
             } else {
+                QJsonObject destination;
                 QJsonArray suffixes, ranges;
                 for (const auto &value : rule.values) {
                     const auto site = NormalizeSite(value);
@@ -128,11 +135,13 @@ namespace Configs::Split {
                     else suffixes.append(site);
                 }
                 // Domains and addresses are one destination group in the core: either matches.
-                if (!suffixes.isEmpty()) out["domain_suffix"] = suffixes;
-                if (!ranges.isEmpty()) out["ip_cidr"] = ranges;
-                if (out.isEmpty()) continue;
+                if (!suffixes.isEmpty()) destination["domain_suffix"] = suffixes;
+                if (!ranges.isEmpty()) destination["ip_cidr"] = ranges;
+                if (destination.isEmpty()) continue;
+                matches.append(destination);
             }
 
+            QJsonObject out;
             if (rule.path == Path::Block) {
                 out["action"] = "reject";
             } else {
@@ -163,14 +172,9 @@ namespace Configs::Split {
                 out["outbound"] = target;
             }
 
-            if (out.contains("process_name") && out.contains("process_path")) {
-                auto byPath = out;
-                byPath.remove("process_name");
-                out.remove("process_path");
-                plan.rules.append(out);
-                plan.rules.append(byPath);
-            } else {
-                plan.rules.append(out);
+            for (auto match : std::as_const(matches)) {
+                for (auto it = out.constBegin(); it != out.constEnd(); ++it) match.insert(it.key(), it.value());
+                plan.rules.append(match);
             }
         }
         return plan;

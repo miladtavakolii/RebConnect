@@ -19807,8 +19807,8 @@ Add a card, or click one to change it. You can also drag its dot onto a way or a
         <translation>سایت‌ها و بازه‌های IP</translation>
     </message>
     <message>
-        <source>game.exe, then Enter</source>
-        <translation>game.exe و سپس Enter</translation>
+        <source>%1, then Enter</source>
+        <translation>%1 و سپس Enter</translation>
     </message>
     <message>
         <source>youtube.com, then Enter</source>

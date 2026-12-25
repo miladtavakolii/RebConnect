@@ -442,6 +442,17 @@ private slots:
         QVERIFY(plan.rules[2].toObject().contains("ip_cidr") && plan.rules[2].toObject().contains("domain_suffix"));
     }
 
+    void split_appKindsGetARuleEach() {
+        using namespace Configs::Split;
+        const auto plan = Build({{"a", true, Match::Apps, {"firefox", "/usr/bin/curl", "^/Applications/Google Chrome\\.app/"}, Path::Block, {}}},
+                                QJsonArray{}, "proxy");
+        QCOMPARE(plan.rules.size(), 3);
+        QVERIFY(plan.rules[0].toObject().contains("process_name"));
+        QVERIFY(plan.rules[1].toObject().contains("process_path"));
+        QVERIFY(plan.rules[2].toObject().contains("process_path_regex"));
+        for (const auto &rule : plan.rules) QCOMPARE(rule.toObject()["action"].toString(), QStringLiteral("reject"));
+    }
+
     void split_vpnAdapterCopiesTheChain() {
         using namespace Configs::Split;
         const QJsonArray outbounds{QJsonObject{{"tag", "proxy"}, {"type", "vmess"}, {"server", "a.com"}, {"detour", "hop"}},
