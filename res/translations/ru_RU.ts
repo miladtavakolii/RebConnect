@@ -20167,6 +20167,14 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Sites and IP ranges, only for %1</source>
         <translation>Сайты и диапазоны IP, только для %1</translation>
     </message>
+    <message>
+        <source>The core has to restart for your changes to take effect. Open connections drop for a moment.</source>
+        <translation>Чтобы изменения вступили в силу, нужно перезапустить ядро. Открытые соединения на мгновение прервутся.</translation>
+    </message>
+    <message>
+        <source>Restart core</source>
+        <translation>Перезапустить ядро</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20293,6 +20301,10 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Add way</source>
         <translation>Добавить путь</translation>
+    </message>
+    <message>
+        <source>Blocked: %1</source>
+        <translation>Заблокировано: %1</translation>
     </message>
 </context>
 <context>

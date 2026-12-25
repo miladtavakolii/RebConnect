@@ -487,6 +487,13 @@ namespace Configs {
             QJsonArray routedRules = profileRules;
             QString routedFinal = !routeChain->isRaw ? finalTag
                                   : rawRouteObj.contains("final") ? rawRouteObj.value("final").toString() : QString(tags::proxy);
+            if (ctx.policy.listeners && ctx.policy.fullRouting) {
+                Split::SetApplied(Split::Signature(settings.netsplit_enabled, settings.netsplit_rules, settings.netsplit_direct_adapter,
+                                                   settings.netsplit_vpn_adapter, settings.netsplit_lanes, settings.netsplit_balance,
+                                                   settings.netsplit_balance_adapters));
+                Split::SetLiveLocations({});
+                Split::SetDirectByDefault(finalTag == tags::direct);
+            }
             if (ctx.policy.listeners && ctx.policy.fullRouting && (settings.netsplit_enabled || settings.netsplit_balance)) {
                 auto outbounds = ctx.result->coreConfig["outbounds"].toArray();
                 if (settings.netsplit_enabled) {

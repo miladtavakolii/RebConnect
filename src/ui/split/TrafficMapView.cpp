@@ -139,12 +139,19 @@ TrafficMapView::Focus TrafficMapView::focus() const {
         if (const int exit = exitIndex(path, adapter); exit >= 0) f.exits.insert(exit);
     };
     if (m_open) {
-        for (const auto &flow : m_flows) {
-            if (flow.program != m_openName) continue;
+        for (const auto &program : m_programs) {
+            if (program.name != m_openName) continue;
             f.active = true;
             f.program = m_openName;
-            use(flow.path, flow.adapter);
-            if (flow.card >= 0) f.cards.insert(flow.card);
+            if (program.allBlocked) {
+                use(Path::Block, {});
+                continue;
+            }
+            for (const auto &[path, adapter] : program.ways) use(path, adapter);
+            for (const auto &flow : program.flows) {
+                use(flow.path, flow.adapter);
+                if (flow.card >= 0) f.cards.insert(flow.card);
+            }
         }
     } else if (m_selected >= 0 && m_selected < m_state.rules.size()) {
         f.active = true;
@@ -160,6 +167,10 @@ TrafficMapView::Focus TrafficMapView::focus() const {
     return f;
 }
 
+bool TrafficMapView::hidden(const Configs::Split::Rule &rule) const {
+    return rule.match == Match::Apps || !rule.apps.isEmpty();
+}
+
 void TrafficMapView::relayout() {
     const qreal available = qMax(width() / zoom() - 2 * kMargin, kContentMin);
     const qreal t = qBound<qreal>(0, (available - kContentMin) / (kContentMax - kContentMin), 1);
@@ -172,7 +183,15 @@ void TrafficMapView::relayout() {
 
     m_ruleBoxes.clear();
     qreal y = kMargin + kHeader;
-    for (int i = 0; i < m_state.rules.size(); ++i, y += kRuleH + kGap) m_ruleBoxes << QRectF(x1, y, ruleW, kRuleH);
+    for (const auto &rule : std::as_const(m_state.rules)) {
+        // A hidden card keeps its index and takes no room.
+        if (hidden(rule)) {
+            m_ruleBoxes << QRectF();
+            continue;
+        }
+        m_ruleBoxes << QRectF(x1, y, ruleW, kRuleH);
+        y += kRuleH + kGap;
+    }
     m_addBox = QRectF(x1, y, ruleW, kAddH);
     y += kAddH + kGap;
 
@@ -185,12 +204,49 @@ void TrafficMapView::relayout() {
     for (const auto &flow : std::as_const(m_flows)) {
         auto it = std::find_if(m_programs.begin(), m_programs.end(), [&](const Program &p) { return p.name == flow.program; });
         if (it == m_programs.end()) {
-            m_programs.append({flow.program, flow.programPath, 0, 0, {}, {}, {}});
+            m_programs.append({flow.program, flow.programPath});
             it = m_programs.end() - 1;
         }
         it->connections += flow.connections;
         it->speed += flow.speed;
         it->flows << flow;
+    }
+    // A program with rules of its own stays listed with no connection left, or there would be no way to change them.
+    const auto active = [this](const Configs::Split::Rule &rule) {
+        return m_state.enabled && rule.enabled && !rule.values.isEmpty() && hidden(rule);
+    };
+    for (const auto &rule : std::as_const(m_state.rules)) {
+        if (!active(rule)) continue;
+        const bool whole = rule.match == Match::Apps;
+        for (const auto &app : whole ? rule.values : rule.apps) {
+            const bool listed = std::any_of(m_programs.cbegin(), m_programs.cend(), [&](const Program &p) {
+                return Configs::Split::ProgramMatches(app, p.name, p.path);
+            });
+            if (!listed) m_programs.append({app, QString()});
+        }
+    }
+    for (auto &program : m_programs) {
+        for (const auto &rule : std::as_const(m_state.rules)) {
+            if (!active(rule)) continue;
+            const bool whole = rule.match == Match::Apps;
+            const auto &apps = whole ? rule.values : rule.apps;
+            if (std::none_of(apps.cbegin(), apps.cend(), [&](const QString &app) {
+                    return Configs::Split::ProgramMatches(app, program.name, program.path);
+                }))
+                continue;
+            if (rule.path != Path::Block) program.ways.append({rule.path, rule.adapter});
+            else if (whole) program.wholeBlocked = true;
+            else program.blockedHosts << rule.values;
+        }
+        program.blockedHosts.removeDuplicates();
+        bool open = false;
+        for (const auto &flow : std::as_const(program.flows)) {
+            for (const auto &destination : flow.destinations) {
+                const int card = Configs::Split::MatchCard(m_state.rules, program.name, program.path, destination.host);
+                open = open || card < 0 || m_state.rules[card].path != Path::Block;
+            }
+        }
+        program.allBlocked = program.wholeBlocked || (!program.blockedHosts.isEmpty() && !open);
     }
     std::stable_sort(m_programs.begin(), m_programs.end(), [&previous](const Program &a, const Program &b) {
         const auto ia = previous.indexOf(a.name), ib = previous.indexOf(b.name);
@@ -200,7 +256,8 @@ void TrafficMapView::relayout() {
         return ka != kb ? ka > kb : a.name.compare(b.name, Qt::CaseInsensitive) < 0;
     });
     for (qsizetype i = m_programs.size() - 1; m_programs.size() > kShownPrograms && i >= 0; --i) {
-        if (!m_open || m_programs[i].name != m_openName) m_programs.removeAt(i);
+        const bool ruled = m_programs[i].wholeBlocked || !m_programs[i].blockedHosts.isEmpty() || !m_programs[i].ways.isEmpty();
+        if (!ruled && (!m_open || m_programs[i].name != m_openName)) m_programs.removeAt(i);
     }
     m_nowY = y;
     y += kHeader;
@@ -223,8 +280,30 @@ void TrafficMapView::relayout() {
                     it->speed += destination.speed;
                 }
             }
-            // By name, so a row stays where it was.
-            std::sort(m_rows.begin(), m_rows.end(), [](const Row &a, const Row &b) { return a.host != b.host ? a.host < b.host : a.adapter < b.adapter; });
+            for (auto &row : m_rows) {
+                // The row shows what was chosen for it, also while the core still has to restart.
+                const int card = m_state.enabled ? Configs::Split::MatchCard(m_state.rules, program.name, program.path, row.host) : -1;
+                if (card < 0 || !hidden(m_state.rules[card])) continue;
+                row.path = m_state.rules[card].path;
+                row.adapter = m_state.rules[card].adapter;
+            }
+            for (const auto &rule : std::as_const(m_state.rules)) {
+                if (!m_state.enabled || !rule.enabled || rule.match != Match::Sites || rule.apps.isEmpty() ||
+                    std::none_of(rule.apps.cbegin(), rule.apps.cend(), [&](const QString &app) {
+                        return Configs::Split::ProgramMatches(app, program.name, program.path);
+                    }))
+                    continue;
+                for (const auto &host : rule.values) {
+                    if (std::none_of(m_rows.cbegin(), m_rows.cend(), [&](const Row &row) { return row.host == host; }))
+                        m_rows.append({host, rule.path, rule.adapter, {}, 0, {}});
+                }
+            }
+            // Blocked first so they are never cut off, then by name, so a row stays where it was.
+            std::sort(m_rows.begin(), m_rows.end(), [](const Row &a, const Row &b) {
+                const bool blockedA = a.path == Path::Block, blockedB = b.path == Path::Block;
+                if (blockedA != blockedB) return blockedA;
+                return a.host != b.host ? a.host < b.host : a.adapter < b.adapter;
+            });
             if (m_rows.size() > kShownRows) {
                 m_hiddenRows = int(m_rows.size()) - kShownRows;
                 m_rows.resize(kShownRows);
@@ -232,7 +311,7 @@ void TrafficMapView::relayout() {
             Row all;
             all.speed = program.speed;
             // Highlighted only when everything goes one way.
-            all.path = program.flows.first().path;
+            all.path = program.allBlocked ? Path::Block : program.flows.isEmpty() ? Path::Direct : program.flows.first().path;
             for (const auto &flow : std::as_const(program.flows)) {
                 for (const auto &destination : flow.destinations) all.ids << destination.ids;
             }
@@ -255,7 +334,11 @@ void TrafficMapView::relayout() {
     for (int i = 0; i < m_state.rules.size(); ++i) {
         const auto &rule = m_state.rules[i];
         const bool busy = std::any_of(m_flows.cbegin(), m_flows.cend(), [i](const TrafficFlow &flow) { return flow.card == i; });
-        if (!busy && rule.enabled && !rule.values.isEmpty()) need(rule.path, rule.adapter);
+        if (!busy && !hidden(rule) && rule.enabled && !rule.values.isEmpty()) need(rule.path, rule.adapter);
+    }
+    for (const auto &program : std::as_const(m_programs)) {
+        if (program.allBlocked) need(Path::Block, {});
+        else for (const auto &[path, adapter] : program.ways) need(path, adapter);
     }
     for (const auto &flow : std::as_const(m_flows)) need(flow.path, flow.adapter);
     for (const auto &[path, adapter] : std::as_const(m_state.ways)) need(path, adapter);
@@ -401,9 +484,18 @@ void TrafficMapView::paintEvent(QPaintEvent *) {
     for (const auto &program : std::as_const(m_programs)) {
         const bool used = f.active && program.name == f.program;
         fade(used);
+        if (program.allBlocked) {
+            route(program.box, Path::Block, {}, pathColor(Path::Block), used ? 3 : 2, true);
+            continue;
+        }
+        for (const auto &[path, adapter] : program.ways) {
+            if (std::none_of(program.flows.cbegin(), program.flows.cend(),
+                             [&](const TrafficFlow &flow) { return flow.path == path && flow.adapter == adapter; }))
+                route(program.box, path, adapter, pathColor(path), used ? 3 : 1.6, false);
+        }
         for (const auto &flow : program.flows) {
             // What a card claims is wired from the card, unless this program is the one being looked at.
-            if (flow.card >= 0 && !(used && m_open)) continue;
+            if (flow.card >= 0 && !hidden(m_state.rules.value(flow.card)) && !(used && m_open)) continue;
             auto color = pathColor(flow.path);
             color.setAlphaF(used || flow.speed > 0 ? 0.95 : 0.4);
             route(program.box, flow.path, flow.adapter, color, used || flow.speed > 200000 ? 3 : 1.6, true);
@@ -417,6 +509,7 @@ void TrafficMapView::paintEvent(QPaintEvent *) {
     if (m_selected >= 0) order << m_selected;
     for (const int i : std::as_const(order)) {
         const auto &rule = m_state.rules[i];
+        if (hidden(rule)) continue;
         const bool on = m_state.enabled && rule.enabled && !rule.values.isEmpty();
         auto color = on ? pathColor(rule.path) : c.border;
         fade(f.cards.contains(i));
@@ -433,6 +526,7 @@ void TrafficMapView::paintEvent(QPaintEvent *) {
     for (int i = 0; i < m_state.rules.size(); ++i) {
         const auto &rule = m_state.rules[i];
         const auto &box = m_ruleBoxes[i];
+        if (hidden(rule)) continue;
         const bool on = m_state.enabled && rule.enabled;
         const auto color = on ? pathColor(rule.path) : c.muted;
         fade(f.cards.contains(i));
@@ -475,9 +569,20 @@ void TrafficMapView::paintEvent(QPaintEvent *) {
         card(p, program.frame, c.window, open ? c.accent : c.border);
         p.drawPixmap(QRectF(box.left() + 12, box.center().y() - 9, 18, 18).toRect(), ProcessIcon::ForPath(program.path).pixmap(18, 18));
         icon(p, open ? "chevron-down" : "chevron-right", c.muted, QPointF(box.right() - 26, box.center().y() - 9));
-        text(p, {box.left() + 40, box.top() + 5, box.width() - 72, 21}, program.name.isEmpty() ? tr("Unknown program") : program.name, c.text, 13, true);
-        text(p, {box.left() + 40, box.top() + 26, box.width() - 72, 18},
-             tr("%1 · connections: %2").arg(speedText(program.speed)).arg(program.connections), c.muted, 12);
+        text(p, {box.left() + 40, box.top() + 5, box.width() - 72, 21}, program.name.isEmpty() ? tr("Unknown program") : Configs::Split::DisplayValue(program.name), c.text, 13, true);
+        auto usage = tr("%1 · connections: %2").arg(speedText(program.speed)).arg(program.connections);
+        const auto refused = program.allBlocked                  ? tr("Blocked")
+                             : !program.blockedHosts.isEmpty() ? tr("Blocked: %1").arg(program.blockedHosts.size())
+                                                               : QString();
+        qreal usageW = box.width() - 72;
+        if (program.allBlocked && program.connections == 0) usageW = 0;
+        if (usageW > 0) text(p, {box.left() + 40, box.top() + 26, usageW, 18}, usage, c.muted, 12);
+        if (!refused.isEmpty()) {
+            auto font = p.font();
+            font.setPixelSize(12);
+            const qreal x = usageW > 0 ? box.left() + 48 + qMin(usageW, QFontMetricsF(font).horizontalAdvance(usage)) : box.left() + 40;
+            text(p, {x, box.top() + 26, qMax<qreal>(0, box.right() - 30 - x), 18}, refused, pathColor(Path::Block), 12, true);
+        }
     }
 
     p.setOpacity(1);
@@ -616,7 +721,7 @@ bool TrafficMapView::reordering() const {
 // The place the dragged card takes, counted before it is taken out.
 int TrafficMapView::dropIndex() const {
     int to = 0;
-    while (to < m_ruleBoxes.size() && m_ruleBoxes[to].center().y() < m_dragTo.y()) ++to;
+    while (to < m_ruleBoxes.size() && (m_ruleBoxes[to].isEmpty() || m_ruleBoxes[to].center().y() < m_dragTo.y())) ++to;
     return to;
 }
 
@@ -661,7 +766,7 @@ void TrafficMapView::mousePressEvent(QMouseEvent *event) {
         m_grabProgram = program.name;
         m_grabProgramPath = program.path;
         m_grabHost.clear();
-        m_grabPath = program.flows.first().path;
+        m_grabPath = program.allBlocked || program.flows.isEmpty() ? Path::Block : program.flows.first().path;
         m_grabFrom = port(program.box, true);
         return;
     }

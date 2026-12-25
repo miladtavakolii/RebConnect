@@ -20009,6 +20009,14 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Sites and IP ranges, only for %1</source>
         <translation>网站和 IP 段，仅适用于 %1</translation>
     </message>
+    <message>
+        <source>The core has to restart for your changes to take effect. Open connections drop for a moment.</source>
+        <translation>需要重启核心才能使更改生效。现有连接会短暂中断。</translation>
+    </message>
+    <message>
+        <source>Restart core</source>
+        <translation>重启核心</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20135,6 +20143,10 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Add way</source>
         <translation>添加线路</translation>
+    </message>
+    <message>
+        <source>Blocked: %1</source>
+        <translation>已阻止：%1</translation>
     </message>
 </context>
 <context>

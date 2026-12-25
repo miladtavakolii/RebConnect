@@ -109,6 +109,19 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
     header->addWidget(addApps);
     root->addLayout(header);
 
+    m_restartBar = new QFrame(this);
+    m_restartBar->setObjectName(QStringLiteral("trafficRestart"));
+    m_restartBar->setStyleSheet(QStringLiteral("#trafficRestart{border:1px solid #3B82F6;border-radius:8px;}"));
+    auto *restartRow = new QHBoxLayout(m_restartBar);
+    restartRow->setContentsMargins(10, 6, 10, 6);
+    auto *restartText = new QLabel(tr("The core has to restart for your changes to take effect. Open connections drop for a moment."), m_restartBar);
+    restartText->setWordWrap(true);
+    restartRow->addWidget(restartText, 1);
+    auto *restart = button(tr("Restart core"), "history", m_restartBar);
+    connect(restart, &QPushButton::clicked, this, &TrafficMapPage::apply);
+    restartRow->addWidget(restart);
+    m_restartBar->hide();
+    root->addWidget(m_restartBar);
     m_notice = new QLabel(this);
     m_notice->setWordWrap(true);
     m_notice->setObjectName(QStringLiteral("trafficNotice"));
@@ -210,6 +223,7 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
     m_live = new QTimer(this);
     m_live->setInterval(1500);
     connect(m_live, &QTimer::timeout, this, &TrafficMapPage::pollFlows);
+    connect(m_live, &QTimer::timeout, this, &TrafficMapPage::updateRestartBar);
     connect(m_balance, &QCheckBox::toggled, this, [this](bool on) {
         if (m_loading) return;
         auto &settings = *Configs::dataManager->settingsRepo;
@@ -227,12 +241,6 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
         commit();
     });
     connect(m_balancePick, &QPushButton::clicked, this, &TrafficMapPage::showBalanceMenu);
-    m_autoApply = new QTimer(this);
-    m_autoApply->setSingleShot(true);
-    m_autoApply->setInterval(1500);
-    connect(m_autoApply, &QTimer::timeout, this, [this] {
-        if (m_vpnInfo().running && configSignature() != m_applied) apply();
-    });
     m_health = new QTimer(this);
     connect(m_health, &QTimer::timeout, this, &TrafficMapPage::checkLocations);
     m_health->start(15000);
@@ -327,8 +335,6 @@ void TrafficMapPage::reload() {
     m_adapters = systemAdapters();
     if (m_current >= m_rules.size()) m_current = -1;
     m_last = snapshot();
-    // Whatever connects from now on is built from these; only later changes need a reconnect.
-    if (m_applied.isEmpty() || !m_vpnInfo().running) m_applied = configSignature();
     refresh();
 }
 
@@ -433,8 +439,13 @@ void TrafficMapPage::undo() {
 }
 
 void TrafficMapPage::apply() {
-    m_applied = configSignature();
     emit applyRequested();
+    updateRestartBar();
+}
+
+void TrafficMapPage::updateRestartBar() {
+    const auto applied = Configs::Split::Applied();
+    m_restartBar->setVisible(m_vpnInfo().running && !applied.isNull() && configSignature() != applied);
 }
 
 TrafficMapPage::Snapshot TrafficMapPage::snapshot() const {
@@ -445,16 +456,9 @@ TrafficMapPage::Snapshot TrafficMapPage::snapshot() const {
 
 QString TrafficMapPage::configSignature() {
     const auto &settings = *Configs::dataManager->settingsRepo;
-    auto rules = Configs::Split::Parse(settings.netsplit_rules);
-    QStringList locationList;
-    for (const int id : Configs::Split::Locations(rules, settings.netsplit_lanes)) locationList << QString::number(id);
-    for (auto &rule : rules) rule.name.clear();
-    return QStringList{settings.netsplit_enabled ? Configs::Split::Serialize(rules) : QString(),
-                       settings.netsplit_enabled ? settings.netsplit_direct_adapter : QString(),
-                       settings.netsplit_enabled ? settings.netsplit_vpn_adapter : QString(),
-                       settings.netsplit_balance ? settings.netsplit_balance_adapters : QString(),
-                       settings.netsplit_enabled ? locationList.join(u',') : QString()}
-        .join(u'\x1f');
+    return Configs::Split::Signature(settings.netsplit_enabled, settings.netsplit_rules, settings.netsplit_direct_adapter,
+                                     settings.netsplit_vpn_adapter, settings.netsplit_lanes, settings.netsplit_balance,
+                                     settings.netsplit_balance_adapters);
 }
 
 QList<QPair<Path, QString>> TrafficMapPage::ways() {
@@ -497,9 +501,13 @@ void TrafficMapPage::rewireWay(Path path, const QString &from, const QString &to
 void TrafficMapPage::dropLive(const QString &program, const QString &programPath, const QString &host, Path path, const QString &adapter) {
     const bool site = !host.isEmpty();
     const auto app = TrafficAddDialog::ProgramValue(program, programPath);
-    const int card = Configs::Split::Put(m_rules, site ? Match::Sites : Match::Apps, site ? host : app, path, adapter,
-                                         site && !program.isEmpty() ? QStringList{app} : QStringList());
-    if (card < 0) return;
+    const auto match = site ? Match::Sites : Match::Apps;
+    const auto value = site ? host : app;
+    const auto apps = site && !program.isEmpty() ? QStringList{app} : QStringList();
+    const auto usual = Configs::Split::DirectByDefault() ? Path::Direct : Path::Vpn;
+    if (path != usual || !adapter.isEmpty() || !Configs::Split::Unroute(m_rules, match, value, path, apps)) {
+        if (Configs::Split::Put(m_rules, match, value, path, adapter, apps) < 0) return;
+    }
     Configs::dataManager->settingsRepo->netsplit_enabled = true;
     m_current = -1;
     commit();
@@ -596,7 +604,7 @@ void TrafficMapPage::checkLocations() {
         return;
     }
     // A change still waiting for its reconnect says nothing about the server yet.
-    if (m_checking || configSignature() != m_applied) return;
+    if (m_checking || configSignature() != Configs::Split::Applied()) return;
 
     const auto live = Configs::Split::LiveLocations();
     const auto built = live.values();
@@ -752,10 +760,6 @@ void TrafficMapPage::commit(bool remember) {
     settings.Save();
     m_undo->setEnabled(!m_history.isEmpty());
     refresh();
-    // A running profile picks the change up by itself, once the clicks stop.
-    if (!m_vpnInfo().running) m_applied = configSignature();
-    else if (configSignature() != m_applied) m_autoApply->start();
-    else m_autoApply->stop();
 }
 
 void TrafficMapPage::refresh() {
@@ -812,6 +816,7 @@ void TrafficMapPage::refresh() {
     m_notice->setText(notices.join(u'\n'));
     m_notice->setVisible(!notices.isEmpty() && (settings.netsplit_enabled || settings.netsplit_balance));
     refreshInspector();
+    updateRestartBar();
 }
 
 void TrafficMapPage::refreshInspector() {
@@ -855,8 +860,13 @@ void TrafficMapPage::routeLive(const QString &program, const QString &programPat
     const bool site = !host.isEmpty();
     // Under a program, a destination is that program's own: the same address may go another way for others.
     const auto app = TrafficAddDialog::ProgramValue(program, programPath);
-    Configs::Split::Route(m_rules, site ? Match::Sites : Match::Apps, site ? host : app, path,
-                          site && !program.isEmpty() ? QStringList{app} : QStringList());
+    const auto match = site ? Match::Sites : Match::Apps;
+    const auto value = site ? host : app;
+    const auto apps = site && !program.isEmpty() ? QStringList{app} : QStringList();
+    // Back to what happens anyway leaves no rule behind.
+    const auto usual = Configs::Split::DirectByDefault() ? Path::Direct : Path::Vpn;
+    if (path != usual || !Configs::Split::Unroute(m_rules, match, value, path, apps))
+        Configs::Split::Route(m_rules, match, value, path, apps);
     Configs::dataManager->settingsRepo->netsplit_enabled = true;
     m_current = -1;
     commit();

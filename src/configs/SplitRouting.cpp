@@ -130,6 +130,8 @@ namespace Configs::Split {
     namespace {
         QMutex liveMutex;
         QHash<QString, int> liveLocations;
+        QString appliedSignature;
+        bool directByDefault = false;
     }
 
     void SetLiveLocations(const QHash<QString, int> &tags) {
@@ -140,6 +142,57 @@ namespace Configs::Split {
     QHash<QString, int> LiveLocations() {
         const QMutexLocker lock(&liveMutex);
         return liveLocations;
+    }
+
+    QString Signature(bool enabled, const QString &rules, const QString &directAdapter, const QString &vpnAdapter,
+                      const QString &ways, bool balance, const QString &balanceAdapters) {
+        QStringList parts;
+        if (enabled) {
+            auto cards = Parse(rules);
+            QStringList locations;
+            for (const int id : Locations(cards, ways)) locations << QString::number(id);
+            for (auto &card : cards) card.name.clear();
+            parts = {Serialize(cards), directAdapter, vpnAdapter, locations.join(u',')};
+        }
+        if (balance) parts << balanceAdapters;
+        return parts.join(u'\x1f');
+    }
+
+    void SetApplied(const QString &signature) {
+        const QMutexLocker lock(&liveMutex);
+        appliedSignature = signature;
+    }
+
+    QString Applied() {
+        const QMutexLocker lock(&liveMutex);
+        return appliedSignature;
+    }
+
+    void SetDirectByDefault(bool direct) {
+        const QMutexLocker lock(&liveMutex);
+        directByDefault = direct;
+    }
+
+    bool DirectByDefault() {
+        const QMutexLocker lock(&liveMutex);
+        return directByDefault;
+    }
+
+    bool Unroute(QList<Rule> &rules, Match match, const QString &value, Path path, const QStringList &apps) {
+        const auto wanted = match == Match::Sites ? NormalizeSite(value) : value.trimmed();
+        bool removed = false;
+        for (int i = int(rules.size()) - 1; i >= 0; --i) {
+            auto &rule = rules[i];
+            if (rule.match != match || rule.apps != apps || (rule.path == path && rule.adapter.isEmpty())) continue;
+            if (rule.values.removeIf([&](const QString &v) { return v.compare(wanted, Qt::CaseInsensitive) == 0; }) == 0) continue;
+            removed = true;
+            if (rule.values.isEmpty()) rules.removeAt(i);
+        }
+        return removed;
+    }
+
+    bool ProgramMatches(const QString &value, const QString &program, const QString &programPath) {
+        return programMatches(value, program, programPath);
     }
 
     QList<Rule> Parse(const QString &json) {

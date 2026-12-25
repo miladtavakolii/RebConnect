@@ -20404,6 +20404,14 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Sites and IP ranges, only for %1</source>
         <translation>المواقع ونطاقات IP، فقط لـ %1</translation>
     </message>
+    <message>
+        <source>The core has to restart for your changes to take effect. Open connections drop for a moment.</source>
+        <translation>يجب إعادة تشغيل النواة لتطبيق التغييرات. ستنقطع الاتصالات المفتوحة للحظة.</translation>
+    </message>
+    <message>
+        <source>Restart core</source>
+        <translation>إعادة تشغيل النواة</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20530,6 +20538,10 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Add way</source>
         <translation>إضافة مسار</translation>
+    </message>
+    <message>
+        <source>Blocked: %1</source>
+        <translation>محظور: %1</translation>
     </message>
 </context>
 <context>

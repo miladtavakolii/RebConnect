@@ -36,6 +36,24 @@ namespace Configs::Split {
     void SetLiveLocations(const QHash<QString, int> &tags);
     QHash<QString, int> LiveLocations();
 
+    // Everything about the map that a running config is built from; card names are not part of it.
+    QString Signature(bool enabled, const QString &rules, const QString &directAdapter, const QString &vpnAdapter,
+                      const QString &ways, bool balance, const QString &balanceAdapters);
+    // The signature of the config generated last, so the page knows when a restart is still owed. Thread safe.
+    void SetApplied(const QString &signature);
+    QString Applied();
+
+    // Whether the routing profile of the config generated last sends unmatched traffic around the VPN. Thread safe.
+    void SetDirectByDefault(bool direct);
+    bool DirectByDefault();
+
+    // Takes the value off every card (of that kind and set of programs) that sends it anywhere but plain `path`, so
+    // choosing what happens anyway removes the override instead of adding another. True when something was removed.
+    bool Unroute(QList<Rule> &rules, Match match, const QString &value, Path path, const QStringList &apps);
+
+    // Whether an app card's value names this program.
+    bool ProgramMatches(const QString &value, const QString &program, const QString &programPath);
+
     QList<Rule> Parse(const QString &json);
     QString Serialize(const QList<Rule> &rules);
 

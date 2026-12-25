@@ -514,6 +514,16 @@ private slots:
         QCOMPARE(rules.size(), 3);
     }
 
+    void split_goingBackToTheUsualWayLeavesNoRule() {
+        using namespace Configs::Split;
+        QList<Rule> rules;
+        const QStringList app{QStringLiteral("firefox.exe")};
+        Put(rules, Match::Sites, "a.com", Path::Block, {}, app);
+        QVERIFY(Unroute(rules, Match::Sites, "a.com", Path::Vpn, app));
+        QVERIFY(rules.isEmpty());
+        QVERIFY(!Unroute(rules, Match::Sites, "a.com", Path::Vpn, app));
+    }
+
     void split_locationCardsUseTheirOwnOutbound() {
         using namespace Configs::Split;
         const QList<Rule> rules{{"a", true, Match::Sites, {"a.com"}, Path::Vpn, LocationKey(7)},

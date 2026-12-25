@@ -54,6 +54,8 @@ private:
     void removeRule(int index);
     void undo();
     void apply();
+    // Shown while the running core is still on the map as it was.
+    void updateRestartBar();
     // remember: false for keystrokes, so undo steps over a whole rename.
     void commit(bool remember = true);
     void rewireWay(Configs::Split::Path path, const QString &from, const QString &to);
@@ -95,7 +97,7 @@ private:
     // Only what changes the running config, so renaming a card does not reconnect.
     [[nodiscard]] static QString configSignature();
     Snapshot m_last;
-    QString m_applied;
+    QWidget *m_restartBar;
     QTimer *m_health = nullptr;
     QHash<int, int> m_misses;
     QStringList m_broken;
@@ -107,7 +109,6 @@ private:
     qint64 m_polledAt = 0;
     QTimer *m_live;
     // Waits for the clicks to stop, so several choices reconnect once.
-    QTimer *m_autoApply;
     QCheckBox *m_balance;
     QPushButton *m_balancePick;
     bool m_loading = false;

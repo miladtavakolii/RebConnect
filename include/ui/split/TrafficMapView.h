@@ -109,6 +109,12 @@ private:
         int connections = 0;
         qint64 speed = 0;
         QList<TrafficFlow> flows;
+        // What the map refuses it: the whole program, or these destinations of its.
+        bool wholeBlocked = false;
+        bool allBlocked = false;
+        QStringList blockedHosts;
+        // Where its own rules send it, drawn even before a connection goes that way.
+        QList<QPair<Configs::Split::Path, QString>> ways;
         QRectF box;   // the header, where the wires start
         QRectF frame; // the header and, when open, its connections
     };
@@ -130,6 +136,8 @@ private:
     enum class Grab { None, Card, Way, Live };
 
     void relayout();
+    // What concerns particular programs is shown on those programs; the column is for sites for everyone.
+    [[nodiscard]] bool hidden(const Configs::Split::Rule &rule) const;
     // What one program or card uses, so the rest can fade. Empty when nothing is singled out.
     struct Focus {
         bool active = false;
