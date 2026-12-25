@@ -469,7 +469,7 @@ private slots:
                          QJsonObject{{"domain", "b.ir"}, {"action", "route"}, {"outbound", "direct"}}};
         QString final = "proxy";
         QStringList warnings;
-        Balance({"Wi-Fi", "Ethernet"}, "proxy", outbounds, rules, final, warnings);
+        Spread({"Wi-Fi", "Ethernet"}, {"Wi-Fi", "Ethernet"}, "proxy", outbounds, rules, final, warnings);
         QCOMPARE(final, QStringLiteral("balance-vpn"));
         QCOMPARE(rules[0].toObject()["outbound"].toString(), QStringLiteral("direct"));
         QCOMPARE(rules[1].toObject()["outbound"].toString(), QStringLiteral("balance-direct"));
@@ -481,13 +481,64 @@ private slots:
         final = "direct";
         rules = {};
         QJsonArray plain{QJsonObject{{"tag", "proxy"}, {"type", "selector"}, {"outbounds", QJsonArray{"x"}}}};
-        Balance({"Wi-Fi", "Ethernet"}, "proxy", plain, rules, final, warnings);
+        Spread({"Wi-Fi", "Ethernet"}, {"Wi-Fi", "Ethernet"}, "proxy", plain, rules, final, warnings);
         QCOMPARE(final, QStringLiteral("balance-direct"));
         QCOMPARE(rules.size(), 1);
         final = "proxy";
-        Balance({"Wi-Fi", "Ethernet"}, "proxy", plain, rules, final, warnings);
+        Spread({"Wi-Fi", "Ethernet"}, {"Wi-Fi", "Ethernet"}, "proxy", plain, rules, final, warnings);
         QCOMPARE(final, QStringLiteral("proxy"));
         QCOMPARE(warnings.size(), 1);
+    }
+
+    void split_oneProgramCanSendTwoAddressesTwoWays() {
+        using namespace Configs::Split;
+        QList<Rule> rules;
+        const QStringList game{QStringLiteral("game.exe")};
+        QCOMPARE(Put(rules, Match::Sites, "1.2.3.4", Path::Direct, "Ethernet", game), 0);
+        QCOMPARE(Put(rules, Match::Sites, "5.6.7.8", Path::Direct, "Wi-Fi", game), 0);
+        QCOMPARE(rules.size(), 2);
+        QCOMPARE(rules[0].name, QString("game"));
+        QCOMPARE(MatchCard(rules, "game.exe", {}, "1.2.3.4"), 1);
+        QCOMPARE(MatchCard(rules, "game.exe", {}, "5.6.7.8"), 0);
+        QCOMPARE(MatchCard(rules, "browser.exe", {}, "1.2.3.4"), -1);
+        QCOMPARE(Parse(Serialize(rules)), rules);
+        const auto plan = Build(rules, {}, "proxy");
+        QCOMPARE(plan.rules.size(), 2);
+        QVERIFY(plan.needsProcessLookup);
+        const auto first = plan.rules[1].toObject();
+        QCOMPARE(first.value("process_name").toArray(), (QJsonArray{"game.exe"}));
+        QCOMPARE(first.value("ip_cidr").toArray(), (QJsonArray{"1.2.3.4"}));
+        QCOMPARE(first.value("outbound").toString(), QString("direct@Ethernet"));
+        // Everyone else's card for the same address is left alone.
+        QCOMPARE(Put(rules, Match::Sites, "1.2.3.4", Path::Block, {}), 0);
+        QCOMPARE(rules.size(), 3);
+    }
+
+    void split_locationCardsUseTheirOwnOutbound() {
+        using namespace Configs::Split;
+        const QList<Rule> rules{{"a", true, Match::Sites, {"a.com"}, Path::Vpn, LocationKey(7)},
+                                {"b", true, Match::Sites, {"b.com"}, Path::Vpn, LocationKey(9)}};
+        QCOMPARE(Locations(rules, QStringLiteral("vpn\t#3\ndirect\tWi-Fi")), (QList<int>{7, 9, 3}));
+        const auto plan = Build(rules, {}, "proxy", {{7, "route-0"}});
+        QCOMPARE(plan.rules[0].toObject().value("outbound").toString(), QString("route-0"));
+        // A location that could not be built stays behind the main VPN and says so.
+        QCOMPARE(plan.rules[1].toObject().value("outbound").toString(), QString("proxy"));
+        QCOMPARE(plan.warnings.size(), 1);
+    }
+
+    void split_oneAdapterPinsWithoutAGroup() {
+        using namespace Configs::Split;
+        QJsonArray outbounds{QJsonObject{{"tag", "direct"}, {"type", "direct"}}};
+        QJsonArray rules;
+        QString final = "direct";
+        QStringList warnings;
+        Spread({"Ethernet"}, {}, "proxy", outbounds, rules, final, warnings);
+        QCOMPARE(final, QStringLiteral("direct@Ethernet"));
+        QCOMPARE(outbounds.size(), 2);
+        QList<Rule> cards;
+        QCOMPARE(Put(cards, Match::Apps, "x.exe", Path::Direct, "Ethernet"), 0);
+        QCOMPARE(Put(cards, Match::Apps, "y.exe", Path::Direct, "Ethernet"), 0);
+        QCOMPARE(Put(cards, Match::Apps, "x.exe", Path::Direct, "Wi-Fi"), 1);
     }
 
     void split_oneClickRouting() {

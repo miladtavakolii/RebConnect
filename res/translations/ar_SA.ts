@@ -11698,6 +11698,10 @@ Error: %2</source>
         <source>Added to Traffic Map</source>
         <translation>تمت الإضافة إلى خريطة حركة البيانات</translation>
     </message>
+    <message>
+        <source>A route is broken and needs repair: %1</source>
+        <translation>أحد المسارات معطل ويحتاج إلى إصلاح: %1</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -14020,6 +14024,14 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
     <message>
         <source>Load balancing: this kind of profile cannot use two adapters at once, so only direct traffic is shared.</source>
         <translation>موازنة الحمل: لا يمكن لهذا النوع من الملفات استخدام محوّلين معاً، لذا تُوزَّع الحركة المباشرة فقط.</translation>
+    </message>
+    <message>
+        <source>Traffic map: this kind of profile cannot be tied to an adapter, so only direct traffic follows your choice.</source>
+        <translation>خريطة الحركة: لا يمكن ربط هذا النوع من الملفات بمحول، لذا تتبع اختيارك الحركة المباشرة فقط.</translation>
+    </message>
+    <message>
+        <source>Traffic map: the location of &quot;%1&quot; cannot be used, so it goes through the main VPN.</source>
+        <translation>خريطة الحركة: لا يمكن استخدام موقع «%1»، لذا يمر عبر VPN الرئيسي.</translation>
     </message>
 </context>
 <context>
@@ -20352,6 +20364,46 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Copy address</source>
         <translation>نسخ العنوان</translation>
     </message>
+    <message>
+        <source>Direct through %1</source>
+        <translation>مباشر عبر %1</translation>
+    </message>
+    <message>
+        <source>VPN through %1</source>
+        <translation>VPN عبر %1</translation>
+    </message>
+    <message>
+        <source>Another location...</source>
+        <translation>موقع آخر…</translation>
+    </message>
+    <message>
+        <source>Deleted config</source>
+        <translation>إعداد محذوف</translation>
+    </message>
+    <message>
+        <source>Add location</source>
+        <translation>إضافة موقع</translation>
+    </message>
+    <message>
+        <source>Search your configs</source>
+        <translation>ابحث في إعداداتك</translation>
+    </message>
+    <message>
+        <source>Remove this location</source>
+        <translation>إزالة هذا الموقع</translation>
+    </message>
+    <message>
+        <source>Remove this way</source>
+        <translation>إزالة هذا المسار</translation>
+    </message>
+    <message>
+        <source>%1 is not connected, so the traffic wired to it cannot leave.</source>
+        <translation>%1 غير متصل، لذا لا يمكن للحركة الموصولة به الخروج.</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges, only for %1</source>
+        <translation>المواقع ونطاقات IP، فقط لـ %1</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20466,6 +20518,18 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>+%1 more on the Connections page</source>
         <translation>+%1 أخرى في صفحة Connections</translation>
+    </message>
+    <message>
+        <source>Not responding</source>
+        <translation>لا يستجيب</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>موقع</translation>
+    </message>
+    <message>
+        <source>Add way</source>
+        <translation>إضافة مسار</translation>
     </message>
 </context>
 <context>

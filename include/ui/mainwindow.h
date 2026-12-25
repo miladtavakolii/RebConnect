@@ -443,6 +443,7 @@ private:
     QTimer *m_testErrorTimer = nullptr;
     // The sidebar status card and its labels, made in setupShell.
     class QFrame *m_sidebarStatus = nullptr;
+    class QLabel *m_brokenRoutes = nullptr;
     class DataView *m_sidebarActivity = nullptr;
     class QLabel *m_sidebarTestError = nullptr;
     class QLabel *m_sidebarExitInfo = nullptr;

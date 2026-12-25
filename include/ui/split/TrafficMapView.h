@@ -48,6 +48,14 @@ public:
         bool running = false;
         // Adapters taking turns; empty when load balancing is off.
         QStringList balanced;
+        // Where the plain "Direct" and "Through VPN" ways are wired; empty follows the system.
+        QString directAdapter;
+        QString vpnAdapter;
+        // Ways added by hand, shown before anything uses them.
+        QList<QPair<Configs::Split::Path, QString>> ways;
+        // What each "#<id>" way is called, and the ones whose server is not answering.
+        QHash<QString, QString> locations;
+        QStringList broken;
     };
 
     explicit TrafficMapView(QWidget *parent = nullptr);
@@ -67,6 +75,13 @@ signals:
     // host empty: the whole program.
     void routeRequested(const QString &program, const QString &programPath, const QString &host, Configs::Split::Path path);
     void closeRequested(const QStringList &ids);
+    // Every card and all other traffic on one way moves to another adapter.
+    void wayRewired(Configs::Split::Path path, const QString &from, const QString &to);
+    // A running program (host empty) or one of its destinations was dragged onto a way or an adapter.
+    void liveDropped(const QString &program, const QString &programPath, const QString &host, Configs::Split::Path path,
+                     const QString &adapter);
+    void addWayRequested(const QPoint &globalPos);
+    void wayMenuRequested(Configs::Split::Path path, const QString &adapter, const QPoint &globalPos);
     void liveMenuRequested(const QString &program, const QString &programPath, const QString &host, const QPoint &globalPos);
     // The user dragged a rule's wire onto a lane or an adapter.
     void ruleRewired(int index, Configs::Split::Path path, const QString &adapter);
@@ -112,7 +127,18 @@ private:
         qint64 speed = 0;
     };
 
+    enum class Grab { None, Card, Way, Live };
+
     void relayout();
+    // What one program or card uses, so the rest can fade. Empty when nothing is singled out.
+    struct Focus {
+        bool active = false;
+        QSet<int> lanes, exits, cards;
+        QString program;
+    };
+    [[nodiscard]] Focus focus() const;
+    [[nodiscard]] QString fallback(Configs::Split::Path path) const;
+    [[nodiscard]] int wayAt(const QPointF &point) const;
     [[nodiscard]] qreal zoom() const;
     [[nodiscard]] QPointF logical(const QPointF &pos) const;
     [[nodiscard]] QPointF port(const QRectF &box, bool right) const;
@@ -123,9 +149,9 @@ private:
     [[nodiscard]] static QRectF buttonBox(const QRectF &row, int button);
     [[nodiscard]] int buttonAt(const QRectF &row, const QPointF &point) const;
     [[nodiscard]] int laneIndex(Configs::Split::Path path, const QString &adapter) const;
-    [[nodiscard]] int exitIndex(const QString &adapter) const;
-    // What the system picks is known when there is only one adapter to pick.
-    [[nodiscard]] QString resolved(const QString &adapter) const;
+    [[nodiscard]] int exitIndex(Configs::Split::Path path, const QString &adapter) const;
+    // The adapter a way really uses: its own, the one it is wired to, or the only one there is.
+    [[nodiscard]] QString resolved(Configs::Split::Path path, const QString &adapter) const;
     // While a card is dragged inside its own column it changes place; anywhere else it is being wired.
     [[nodiscard]] bool reordering() const;
     [[nodiscard]] int dropIndex() const;
@@ -143,6 +169,15 @@ private:
     qreal m_nowY = 0;
     qreal m_columnRight = 0;
     QList<Lane> m_lanes;
+    QRectF m_addWayBox;
+    // What the pressed mouse button holds.
+    Grab m_grab = Grab::None;
+    Configs::Split::Path m_grabPath = Configs::Split::Path::Direct;
+    QString m_grabAdapter;
+    QString m_grabProgram;
+    QString m_grabProgramPath;
+    QString m_grabHost;
+    QPointF m_grabFrom;
     QList<Exit> m_exits;
     QSizeF m_size;
 

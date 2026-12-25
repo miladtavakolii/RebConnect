@@ -39,6 +39,8 @@ public:
 signals:
     // Restart the running profile so the map takes effect.
     void applyRequested();
+    // Names of the locations that stopped answering; empty when all is well.
+    void brokenChanged(const QStringList &names);
 
 protected:
     void showEvent(QShowEvent *event) override;
@@ -54,6 +56,19 @@ private:
     void apply();
     // remember: false for keystrokes, so undo steps over a whole rename.
     void commit(bool remember = true);
+    void rewireWay(Configs::Split::Path path, const QString &from, const QString &to);
+    void dropLive(const QString &program, const QString &programPath, const QString &host, Configs::Split::Path path,
+                  const QString &adapter);
+    void showAddWayMenu(const QPoint &globalPos);
+    void addLocation();
+    void removeWay(Configs::Split::Path path, const QString &adapter);
+    [[nodiscard]] static QString locationName(int id);
+    // Asks each location's server for a page; two misses in a row make it broken.
+    void checkLocations();
+    void publishBroken();
+    void showWayMenu(Configs::Split::Path path, const QString &adapter, const QPoint &globalPos);
+    [[nodiscard]] static QList<QPair<Configs::Split::Path, QString>> ways();
+    static void setWays(const QList<QPair<Configs::Split::Path, QString>> &list);
     void refresh();
     void refreshInspector();
     void placeInspector();
@@ -69,7 +84,23 @@ private:
     QList<Configs::Split::Rule> m_rules;
     QList<TrafficAdapter> m_adapters;
     int m_current = -1;
-    bool m_dirty = false;
+    // Everything undo brings back.
+    struct Snapshot {
+        QString rules, directAdapter, vpnAdapter, ways, balanceAdapters;
+        bool balance = false;
+
+        bool operator==(const Snapshot &) const = default;
+    };
+    [[nodiscard]] Snapshot snapshot() const;
+    // Only what changes the running config, so renaming a card does not reconnect.
+    [[nodiscard]] static QString configSignature();
+    Snapshot m_last;
+    QString m_applied;
+    QTimer *m_health = nullptr;
+    QHash<int, int> m_misses;
+    QStringList m_broken;
+    QStringList m_brokenNames;
+    bool m_checking = false;
     bool m_polling = false;
     // Bytes each connection had carried at the last poll, for its speed.
     QHash<QString, qint64> m_bytes;
@@ -80,7 +111,7 @@ private:
     QCheckBox *m_balance;
     QPushButton *m_balancePick;
     bool m_loading = false;
-    QStringList m_history;
+    QList<Snapshot> m_history;
     QPushButton *m_undo;
 
     TrafficMapView *m_view;
@@ -88,7 +119,6 @@ private:
     QScrollArea *m_side;
     bool m_narrow = false;
     QCheckBox *m_enabled;
-    QPushButton *m_apply;
     QLabel *m_notice;
     QWidget *m_emptyPanel;
     QWidget *m_panel;

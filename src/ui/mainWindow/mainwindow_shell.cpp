@@ -468,6 +468,23 @@ void MainWindow::setupShell() {
     connect(traffic, &TrafficMapPage::applyRequested, this, [this] {
         if (const auto running = runningSnapshot()) profile_start(running->id);
     });
+    // A location that stopped answering is said above the status card, where it is seen from any page.
+    connect(traffic, &TrafficMapPage::brokenChanged, this, [this](const QStringList &names) {
+        if (m_brokenRoutes == nullptr) {
+            m_brokenRoutes = new QLabel(ui->sidebar);
+            m_brokenRoutes->setObjectName(QStringLiteral("sidebarBrokenRoutes"));
+            m_brokenRoutes->setWordWrap(true);
+            m_brokenRoutes->setContentsMargins(10, 6, 10, 6);
+            m_brokenRoutes->setStyleSheet(QStringLiteral("font-size:11px;"));
+            connect(m_brokenRoutes, &QLabel::linkActivated, this, [this] { sideBtnTraffic->click(); });
+            ui->sidebarLayout->insertWidget(ui->sidebarLayout->indexOf(m_sidebarStatus), m_brokenRoutes);
+        }
+        const auto text = tr("A route is broken and needs repair: %1").arg(names.join(QStringLiteral(", ")));
+        m_brokenRoutes->setText(QStringLiteral("<a href=\"map\" style=\"color:#FF453A;\">%1</a>").arg(text.toHtmlEscaped()));
+        m_brokenRoutes->setProperty("broken", !names.isEmpty());
+        m_brokenRoutes->setVisible(!names.isEmpty() && m_sidebarStatus->isVisibleTo(ui->sidebar));
+        if (!names.isEmpty()) MW_show_log(text);
+    });
     pageTraffic = traffic;
     ui->pages->addWidget(pageTraffic);
     ui->rootLayout->setContentsMargins(4, 0, 0, 0);
@@ -585,6 +602,7 @@ void MainWindow::applyCompactSidebar() {
     }
     ui->sidebar->setFixedWidth(compact ? 52 : 200);
     if (m_sidebarStatus != nullptr) m_sidebarStatus->setVisible(!compact);
+    if (m_brokenRoutes != nullptr) m_brokenRoutes->setVisible(!compact && m_brokenRoutes->property("broken").toBool());
 }
 
 void MainWindow::syncSidebar() {

@@ -4,6 +4,7 @@
 #include <QHostAddress>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QMutex>
 #include <QObject>
 #include <QRegularExpression>
 #include <QSet>
@@ -54,6 +55,28 @@ namespace Configs::Split {
             return {};
         }
 
+        // One matcher per kind of program value; in one rule they would have to match together.
+        QList<QJsonObject> processMatches(const QStringList &values) {
+            QJsonArray names, paths, folders;
+            for (const auto &value : values) {
+                // The picker's "app folder" choice is a path pattern, anchored at the start.
+                if (value.startsWith(u'^')) folders.append(value);
+                else if (value.contains(u'/') || value.contains(u'\\')) paths.append(value);
+                else names.append(value);
+            }
+            QList<QJsonObject> matches;
+            if (!names.isEmpty()) matches.append({{"process_name", names}});
+            if (!paths.isEmpty()) matches.append({{"process_path", paths}});
+            if (!folders.isEmpty()) matches.append({{"process_path_regex", folders}});
+            return matches;
+        }
+
+        bool programMatches(const QString &value, const QString &program, const QString &programPath) {
+            if (value.startsWith(u'^')) return QRegularExpression(value).match(programPath).hasMatch();
+            const bool isPath = value.contains(u'/') || value.contains(u'\\');
+            return value.compare(isPath ? programPath : program, Qt::CaseInsensitive) == 0;
+        }
+
         // A second copy of the proxy whose first hop leaves through `adapter`. Empty when the proxy cannot be copied:
         // groups and endpoints share state, and an Xray proxy is only a loopback bridge here.
         QJsonArray pinnedCopy(const QJsonArray &outbounds, const QString &vpnTag, const QString &adapter, const QString &suffix) {
@@ -81,6 +104,44 @@ namespace Configs::Split {
         }
     } // namespace
 
+    QString LocationKey(int profile) {
+        return u'#' + QString::number(profile);
+    }
+
+    int LocationOf(const QString &adapter) {
+        if (!adapter.startsWith(u'#')) return -1;
+        bool ok = false;
+        const int id = adapter.mid(1).toInt(&ok);
+        return ok && id >= 0 ? id : -1;
+    }
+
+    QList<int> Locations(const QList<Rule> &rules, const QString &ways) {
+        QList<int> ids;
+        const auto take = [&](const QString &adapter) {
+            if (const int id = LocationOf(adapter); id >= 0 && !ids.contains(id)) ids << id;
+        };
+        for (const auto &rule : rules) {
+            if (rule.enabled && rule.path == Path::Vpn) take(rule.adapter);
+        }
+        for (const auto &line : ways.split(u'\n', Qt::SkipEmptyParts)) take(line.section(u'\t', 1));
+        return ids;
+    }
+
+    namespace {
+        QMutex liveMutex;
+        QHash<QString, int> liveLocations;
+    }
+
+    void SetLiveLocations(const QHash<QString, int> &tags) {
+        const QMutexLocker lock(&liveMutex);
+        liveLocations = tags;
+    }
+
+    QHash<QString, int> LiveLocations() {
+        const QMutexLocker lock(&liveMutex);
+        return liveLocations;
+    }
+
     QList<Rule> Parse(const QString &json) {
         QList<Rule> rules;
         for (const auto &item : QJsonDocument::fromJson(json.toUtf8()).array()) {
@@ -95,6 +156,9 @@ namespace Configs::Split {
             const auto path = object.value("path").toString();
             rule.path = path == "vpn" ? Path::Vpn : path == "block" ? Path::Block : Path::Direct;
             rule.adapter = object.value("adapter").toString();
+            for (const auto &value : object.value("apps").toArray()) {
+                if (const auto text = value.toString().trimmed(); !text.isEmpty()) rule.apps << text;
+            }
             rules << rule;
         }
         return rules;
@@ -103,14 +167,16 @@ namespace Configs::Split {
     QString Serialize(const QList<Rule> &rules) {
         QJsonArray array;
         for (const auto &rule : rules) {
-            array.append(QJsonObject{
+            QJsonObject object{
                 {"name", rule.name},
                 {"enabled", rule.enabled},
                 {"match", rule.match == Match::Apps ? "apps" : "sites"},
                 {"values", QJsonArray::fromStringList(rule.values)},
                 {"path", pathName(rule.path)},
                 {"adapter", rule.adapter},
-            });
+            };
+            if (!rule.apps.isEmpty()) object.insert("apps", QJsonArray::fromStringList(rule.apps));
+            array.append(object);
         }
         return QString::fromUtf8(QJsonDocument(array).toJson(QJsonDocument::Compact));
     }
@@ -137,31 +203,32 @@ namespace Configs::Split {
         return at < 0 ? QString() : tag.mid(at + 1);
     }
 
-    void Balance(const QStringList &adapters, const QString &vpnTag, QJsonArray &outbounds, QJsonArray &rules,
-                 QString &finalTag, QStringList &warnings) {
-        if (adapters.size() < 2) return;
-        const auto names = QJsonArray::fromStringList(adapters);
+    void Spread(const QStringList &directAdapters, const QStringList &vpnAdapters, const QString &vpnTag,
+                QJsonArray &outbounds, QJsonArray &rules, QString &finalTag, QStringList &warnings) {
+        if (directAdapters.isEmpty() && vpnAdapters.isEmpty()) return;
         QString directGroup, vpnGroup;
         bool vpnTried = false;
 
-        const auto group = [&](const QString &tag, const QJsonArray &members) {
+        const auto group = [&](const QString &tag, const QJsonArray &members, const QStringList &adapters) {
+            if (members.size() == 1) return members.first().toString();
+            const auto names = QJsonArray::fromStringList(adapters);
             outbounds.append(QJsonObject{{"type", "balance"}, {"tag", tag}, {"outbounds", members}, {"interfaces", names}});
             return tag;
         };
         const auto balanced = [&](const QString &tag) {
-            if (tag == QLatin1String(splitDirectTag)) {
+            if (tag == QLatin1String(splitDirectTag) && !directAdapters.isEmpty()) {
                 if (directGroup.isEmpty()) {
                     QJsonArray added, members;
-                    for (const auto &adapter : adapters) members.append(directFor(adapter, added, outbounds));
+                    for (const auto &adapter : directAdapters) members.append(directFor(adapter, added, outbounds));
                     for (const auto &item : std::as_const(added)) outbounds.append(item);
-                    directGroup = group(QStringLiteral("balance-direct"), members);
+                    directGroup = group(QStringLiteral("balance-direct"), members, directAdapters);
                 }
                 return directGroup;
             }
-            if (tag == vpnTag && !vpnTried) {
+            if (tag == vpnTag && !vpnTried && !vpnAdapters.isEmpty()) {
                 vpnTried = true;
                 QJsonArray added, members;
-                for (const auto &adapter : adapters) {
+                for (const auto &adapter : vpnAdapters) {
                     const auto suffix = u'@' + adapter;
                     if (find(outbounds, vpnTag + suffix).isEmpty()) {
                         const auto copy = pinnedCopy(outbounds, vpnTag, adapter, suffix);
@@ -170,11 +237,11 @@ namespace Configs::Split {
                     }
                     members.append(vpnTag + suffix);
                 }
-                if (members.size() == adapters.size()) {
+                if (members.size() == vpnAdapters.size()) {
                     for (const auto &item : std::as_const(added)) outbounds.append(item);
-                    vpnGroup = group(QStringLiteral("balance-vpn"), members);
+                    vpnGroup = group(QStringLiteral("balance-vpn"), members, vpnAdapters);
                 } else {
-                    warnings << QObject::tr("Load balancing: this kind of profile cannot use two adapters at once, so only direct traffic is shared.");
+                    warnings << QObject::tr("Traffic map: this kind of profile cannot be tied to an adapter, so only direct traffic follows your choice.");
                 }
             }
             return tag == vpnTag && !vpnGroup.isEmpty() ? vpnGroup : tag;
@@ -190,7 +257,7 @@ namespace Configs::Split {
             }
         }
         const auto last = balanced(finalTag);
-        if (finalTag == QLatin1String(splitDirectTag)) {
+        if (finalTag == QLatin1String(splitDirectTag) && last != finalTag) {
             rules.append(QJsonObject{{"ip_is_private", true}, {"action", "route"}, {"outbound", QString(splitDirectTag)}});
         }
         finalTag = last;
@@ -205,8 +272,9 @@ namespace Configs::Split {
         if (values.isEmpty()) return -1;
 
         int card = addition.card >= 0 && addition.card < rules.size() && rules[addition.card].match == addition.match ? addition.card : -1;
+        const auto apps = card >= 0 ? rules[card].apps : addition.apps;
         for (int i = int(rules.size()) - 1; i >= 0; --i) {
-            if (i == card || rules[i].match != addition.match) continue;
+            if (i == card || rules[i].match != addition.match || rules[i].apps != apps) continue;
             const auto moved = rules[i].values.removeIf([&](const QString &v) { return values.contains(v, Qt::CaseInsensitive); });
             if (moved > 0 && rules[i].values.isEmpty()) {
                 rules.removeAt(i);
@@ -216,11 +284,15 @@ namespace Configs::Split {
 
         if (card < 0) {
             auto name = addition.name.trimmed();
-            if (name.isEmpty()) {
+            if (name.isEmpty() && !addition.apps.isEmpty()) {
+                // A program's own destinations are filed under the program.
+                name = DisplayValue(addition.apps.first()).section(u'/', -1).section(u'\\', -1);
+                if (name.endsWith(QLatin1String(".exe"), Qt::CaseInsensitive)) name.chop(4);
+            } else if (name.isEmpty()) {
                 name = DisplayValue(values.first());
                 if (values.size() > 1) name += QStringLiteral(" +%1").arg(values.size() - 1);
             }
-            rules.append({name, true, addition.match, values, addition.path, addition.adapter});
+            rules.append({name, true, addition.match, values, addition.path, addition.adapter, addition.apps});
             return int(rules.size()) - 1;
         }
         for (const auto &value : std::as_const(values)) {
@@ -229,21 +301,28 @@ namespace Configs::Split {
         return card;
     }
 
-    int Route(QList<Rule> &rules, Match match, const QString &value, Path path) {
+    int Route(QList<Rule> &rules, Match match, const QString &value, Path path, const QStringList &apps) {
         const auto wanted = match == Match::Sites ? NormalizeSite(value) : value.trimmed();
         if (wanted.isEmpty()) return -1;
-        int target = -1;
         for (int i = 0; i < rules.size(); ++i) {
             auto &rule = rules[i];
-            if (rule.match != match || rule.path != path || !rule.enabled) continue;
-            if (rule.values.contains(wanted, Qt::CaseInsensitive)) {
-                rule.values.removeIf([&](const QString &v) { return v.compare(wanted, Qt::CaseInsensitive) == 0; });
-                if (rule.values.isEmpty()) rules.removeAt(i);
-                return -1;
-            }
-            if (target < 0 && rule.adapter.isEmpty()) target = i;
+            if (rule.match != match || rule.path != path || rule.apps != apps || !rule.enabled || !rule.values.contains(wanted, Qt::CaseInsensitive)) continue;
+            rule.values.removeIf([&](const QString &v) { return v.compare(wanted, Qt::CaseInsensitive) == 0; });
+            if (rule.values.isEmpty()) rules.removeAt(i);
+            return -1;
         }
-        int card = Add(rules, {match, {wanted}, target, {}, path, {}});
+        return Put(rules, match, wanted, path, {}, apps);
+    }
+
+    int Put(QList<Rule> &rules, Match match, const QString &value, Path path, const QString &adapter, const QStringList &apps) {
+        const auto wanted = match == Match::Sites ? NormalizeSite(value) : value.trimmed();
+        if (wanted.isEmpty()) return -1;
+        const auto through = path == Path::Block ? QString() : adapter;
+        int target = -1;
+        for (int i = 0; i < rules.size() && target < 0; ++i) {
+            if (rules[i].match == match && rules[i].path == path && rules[i].enabled && rules[i].adapter == through && rules[i].apps == apps) target = i;
+        }
+        int card = Add(rules, {match, {wanted}, target, {}, path, through, apps});
         if (card > 0 && match == Match::Sites) {
             rules.move(card, 0);
             card = 0;
@@ -255,11 +334,7 @@ namespace Configs::Split {
         const auto name = host.toLower();
         const QHostAddress address(name);
         const auto matches = [&](const Rule &rule, const QString &value) {
-            if (rule.match == Match::Apps) {
-                if (value.startsWith(u'^')) return QRegularExpression(value).match(programPath).hasMatch();
-                const bool isPath = value.contains(u'/') || value.contains(u'\\');
-                return value.compare(isPath ? programPath : program, Qt::CaseInsensitive) == 0;
-            }
+            if (rule.match == Match::Apps) return programMatches(value, program, programPath);
             const auto site = NormalizeSite(value);
             if (site.isEmpty()) return false;
             if (isAddressRange(site)) return site.contains(u'/') ? address.isInSubnet(QHostAddress::parseSubnet(site)) : address == QHostAddress(site);
@@ -267,6 +342,9 @@ namespace Configs::Split {
         };
         for (int i = 0; i < rules.size(); ++i) {
             if (!rules[i].enabled) continue;
+            const auto &apps = rules[i].apps;
+            if (!apps.isEmpty() && std::none_of(apps.cbegin(), apps.cend(), [&](const QString &app) { return programMatches(app, program, programPath); }))
+                continue;
             for (const auto &value : rules[i].values) {
                 if (matches(rules[i], value)) return i;
             }
@@ -292,7 +370,7 @@ namespace Configs::Split {
         return folder.section(u'/', -1);
     }
 
-    Plan Build(const QList<Rule> &rules, const QJsonArray &outbounds, const QString &vpnTag) {
+    Plan Build(const QList<Rule> &rules, const QJsonArray &outbounds, const QString &vpnTag, const QHash<int, QString> &locations) {
         Plan plan;
         QHash<QString, QString> vpnByAdapter;
         for (const auto &rule : rules) {
@@ -301,17 +379,7 @@ namespace Configs::Split {
             // One entry per rule the card turns into.
             QList<QJsonObject> matches;
             if (rule.match == Match::Apps) {
-                QJsonArray names, paths, folders;
-                for (const auto &value : rule.values) {
-                    // The picker's "app folder" choice is a path pattern, anchored at the start.
-                    if (value.startsWith(u'^')) folders.append(value);
-                    else if (value.contains(u'/') || value.contains(u'\\')) paths.append(value);
-                    else names.append(value);
-                }
-                // Different kinds in one rule would have to match together, so each gets its own.
-                if (!names.isEmpty()) matches.append({{"process_name", names}});
-                if (!paths.isEmpty()) matches.append({{"process_path", paths}});
-                if (!folders.isEmpty()) matches.append({{"process_path_regex", folders}});
+                matches = processMatches(rule.values);
                 plan.needsProcessLookup = true;
             } else {
                 QJsonObject destination;
@@ -326,7 +394,16 @@ namespace Configs::Split {
                 if (!suffixes.isEmpty()) destination["domain_suffix"] = suffixes;
                 if (!ranges.isEmpty()) destination["ip_cidr"] = ranges;
                 if (destination.isEmpty()) continue;
-                matches.append(destination);
+                if (rule.apps.isEmpty()) {
+                    matches.append(destination);
+                } else {
+                    // This destination, but only when one of these programs is asking.
+                    for (auto match : processMatches(rule.apps)) {
+                        for (auto it = destination.constBegin(); it != destination.constEnd(); ++it) match.insert(it.key(), it.value());
+                        matches.append(match);
+                    }
+                    plan.needsProcessLookup = true;
+                }
             }
 
             QJsonObject out;
@@ -334,7 +411,12 @@ namespace Configs::Split {
                 out["action"] = "reject";
             } else {
                 QString target = rule.path == Path::Vpn ? vpnTag : QString(splitDirectTag);
-                if (!rule.adapter.isEmpty()) {
+                if (const int location = LocationOf(rule.adapter); location >= 0) {
+                    // Without its server the card still has to stay behind a VPN, so the main one takes it.
+                    if (rule.path == Path::Vpn) target = locations.value(location, vpnTag);
+                    if (rule.path == Path::Vpn && !locations.contains(location))
+                        plan.warnings << QObject::tr("Traffic map: the location of \"%1\" cannot be used, so it goes through the main VPN.").arg(rule.name);
+                } else if (!rule.adapter.isEmpty()) {
                     if (rule.path == Path::Direct) {
                         target = directFor(rule.adapter, plan.outbounds, outbounds);
                     } else {

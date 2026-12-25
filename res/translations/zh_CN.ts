@@ -11533,6 +11533,10 @@ Error: %2</source>
         <source>Added to Traffic Map</source>
         <translation>已添加到流量地图</translation>
     </message>
+    <message>
+        <source>A route is broken and needs repair: %1</source>
+        <translation>有线路已损坏，需要修复：%1</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -13810,6 +13814,14 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
     <message>
         <source>Load balancing: this kind of profile cannot use two adapters at once, so only direct traffic is shared.</source>
         <translation>负载均衡：此类配置无法同时使用两个适配器，因此仅分担直连流量。</translation>
+    </message>
+    <message>
+        <source>Traffic map: this kind of profile cannot be tied to an adapter, so only direct traffic follows your choice.</source>
+        <translation>流量地图：此类配置无法绑定到网络适配器，仅直连流量按您的选择走。</translation>
+    </message>
+    <message>
+        <source>Traffic map: the location of &quot;%1&quot; cannot be used, so it goes through the main VPN.</source>
+        <translation>流量地图：“%1”的节点无法使用，改走主 VPN。</translation>
     </message>
 </context>
 <context>
@@ -19957,6 +19969,46 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Copy address</source>
         <translation>复制地址</translation>
     </message>
+    <message>
+        <source>Direct through %1</source>
+        <translation>经 %1 直连</translation>
+    </message>
+    <message>
+        <source>VPN through %1</source>
+        <translation>经 %1 走 VPN</translation>
+    </message>
+    <message>
+        <source>Another location...</source>
+        <translation>其他节点…</translation>
+    </message>
+    <message>
+        <source>Deleted config</source>
+        <translation>已删除的配置</translation>
+    </message>
+    <message>
+        <source>Add location</source>
+        <translation>添加节点</translation>
+    </message>
+    <message>
+        <source>Search your configs</source>
+        <translation>搜索配置</translation>
+    </message>
+    <message>
+        <source>Remove this location</source>
+        <translation>移除此节点</translation>
+    </message>
+    <message>
+        <source>Remove this way</source>
+        <translation>移除此线路</translation>
+    </message>
+    <message>
+        <source>%1 is not connected, so the traffic wired to it cannot leave.</source>
+        <translation>%1 未连接，接到它的流量无法发出。</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges, only for %1</source>
+        <translation>网站和 IP 段，仅适用于 %1</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20071,6 +20123,18 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>+%1 more on the Connections page</source>
         <translation>另有 %1 项见 Connections 页面</translation>
+    </message>
+    <message>
+        <source>Not responding</source>
+        <translation>无响应</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>节点位置</translation>
+    </message>
+    <message>
+        <source>Add way</source>
+        <translation>添加线路</translation>
     </message>
 </context>
 <context>

@@ -490,15 +490,32 @@ namespace Configs {
             if (ctx.policy.listeners && ctx.policy.fullRouting && (settings.netsplit_enabled || settings.netsplit_balance)) {
                 auto outbounds = ctx.result->coreConfig["outbounds"].toArray();
                 if (settings.netsplit_enabled) {
-                    split = Split::Build(Split::Parse(settings.netsplit_rules), outbounds, tags::proxy);
+                    const auto cards = Split::Parse(settings.netsplit_rules);
+                    QHash<int, QString> locations;
+                    QHash<QString, int> live;
+                    for (const int id : Split::Locations(cards, settings.netsplit_lanes)) {
+                        const auto it = routeDeps.outboundMap.find(id);
+                        if (it == routeDeps.outboundMap.end()) continue;
+                        locations.insert(id, it->second);
+                        live.insert(it->second, id);
+                    }
+                    Split::SetLiveLocations(live);
+                    split = Split::Build(cards, outbounds, tags::proxy, locations);
                     for (const auto &outbound : std::as_const(split.outbounds)) outbounds.append(outbound);
                 }
-                if (settings.netsplit_balance) {
+                QStringList directAdapters, vpnAdapters;
+                if (settings.netsplit_balance) directAdapters = vpnAdapters = settings.netsplit_balance_adapters.split(u'\n', Qt::SkipEmptyParts);
+                if (directAdapters.size() < 2) {
+                    // Not balancing: the adapter the map's plain ways are wired to, if any.
+                    directAdapters = vpnAdapters = {};
+                    if (settings.netsplit_enabled && !settings.netsplit_direct_adapter.isEmpty()) directAdapters << settings.netsplit_direct_adapter;
+                    if (settings.netsplit_enabled && !settings.netsplit_vpn_adapter.isEmpty()) vpnAdapters << settings.netsplit_vpn_adapter;
+                }
+                if (!directAdapters.isEmpty() || !vpnAdapters.isEmpty()) {
                     // Cards first, then the profile's own rules, shared out in one go so the group is made once.
                     QJsonArray all = split.rules;
                     for (const auto &r : std::as_const(profileRules)) all.append(r);
-                    Split::Balance(settings.netsplit_balance_adapters.split(u'\n', Qt::SkipEmptyParts), tags::proxy,
-                                   outbounds, all, routedFinal, split.warnings);
+                    Split::Spread(directAdapters, vpnAdapters, tags::proxy, outbounds, all, routedFinal, split.warnings);
                     const auto cards = split.rules.size();
                     split.rules = {};
                     routedRules = {};

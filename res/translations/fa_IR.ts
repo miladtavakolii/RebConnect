@@ -11520,6 +11520,10 @@ Error: %2</source>
         <source>Added to Traffic Map</source>
         <translation>به نقشهٔ ترافیک اضافه شد</translation>
     </message>
+    <message>
+        <source>A route is broken and needs repair: %1</source>
+        <translation>یکی از مسیرها خراب است و باید تعمیر شود: %1</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -13795,6 +13799,14 @@ Deleted %5 Profiles:
     <message>
         <source>Load balancing: this kind of profile cannot use two adapters at once, so only direct traffic is shared.</source>
         <translation>لودبالانس: این نوع پروفایل نمی‌تواند هم‌زمان از دو کارت‌شبکه استفاده کند، پس فقط ترافیک مستقیم تقسیم می‌شود.</translation>
+    </message>
+    <message>
+        <source>Traffic map: this kind of profile cannot be tied to an adapter, so only direct traffic follows your choice.</source>
+        <translation>نقشهٔ ترافیک: این نوع پروفایل را نمی‌شود به یک آداپتور بست، پس فقط ترافیک مستقیم از انتخاب شما پیروی می‌کند.</translation>
+    </message>
+    <message>
+        <source>Traffic map: the location of &quot;%1&quot; cannot be used, so it goes through the main VPN.</source>
+        <translation>نقشهٔ ترافیک: لوکیشنِ «%1» قابل استفاده نیست، پس از وی‌پی‌ان اصلی رد می‌شود.</translation>
     </message>
 </context>
 <context>
@@ -19926,6 +19938,46 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Copy address</source>
         <translation>کپی نشانی</translation>
     </message>
+    <message>
+        <source>Direct through %1</source>
+        <translation>مستقیم از %1</translation>
+    </message>
+    <message>
+        <source>VPN through %1</source>
+        <translation>وی‌پی‌ان از %1</translation>
+    </message>
+    <message>
+        <source>Another location...</source>
+        <translation>لوکیشن دیگر…</translation>
+    </message>
+    <message>
+        <source>Deleted config</source>
+        <translation>کانفیگ حذف‌شده</translation>
+    </message>
+    <message>
+        <source>Add location</source>
+        <translation>افزودن لوکیشن</translation>
+    </message>
+    <message>
+        <source>Search your configs</source>
+        <translation>جست‌وجو در کانفیگ‌ها</translation>
+    </message>
+    <message>
+        <source>Remove this location</source>
+        <translation>حذف این لوکیشن</translation>
+    </message>
+    <message>
+        <source>Remove this way</source>
+        <translation>حذف این مسیر</translation>
+    </message>
+    <message>
+        <source>%1 is not connected, so the traffic wired to it cannot leave.</source>
+        <translation>%1 وصل نیست، پس ترافیکی که به آن سیم‌کشی شده بیرون نمی‌رود.</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges, only for %1</source>
+        <translation>سایت‌ها و بازه‌های IP، فقط برای %1</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20040,6 +20092,18 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>+%1 more on the Connections page</source>
         <translation>+%1 مورد دیگر در صفحهٔ Connections</translation>
+    </message>
+    <message>
+        <source>Not responding</source>
+        <translation>پاسخ نمی‌دهد</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>لوکیشن</translation>
+    </message>
+    <message>
+        <source>Add way</source>
+        <translation>افزودن مسیر</translation>
     </message>
 </context>
 <context>

@@ -8,6 +8,9 @@
 #include "include/ui/utils/LucideIcon.h"
 #include "include/ui/utils/ShellColors.h"
 
+#include "include/database/ProfilesRepo.h"
+#include <QDialogButtonBox>
+#include <QDialog>
 #include <QApplication>
 #include <QButtonGroup>
 #include <QCheckBox>
@@ -101,11 +104,9 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
     m_undo->setEnabled(false);
     auto *addSites = button(tr("Add sites"), "globe", this);
     auto *addApps = button(tr("Add apps"), "layout-dashboard", this);
-    m_apply = button(tr("Apply"), "check", this);
     header->addWidget(m_undo);
     header->addWidget(addSites);
     header->addWidget(addApps);
-    header->addWidget(m_apply);
     root->addLayout(header);
 
     m_notice = new QLabel(this);
@@ -223,16 +224,22 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
             }
             settings.netsplit_balance_adapters = physical.join(u'\n');
         }
-        m_dirty = settings.Save() || m_dirty;
-        refresh();
+        commit();
     });
     connect(m_balancePick, &QPushButton::clicked, this, &TrafficMapPage::showBalanceMenu);
     m_autoApply = new QTimer(this);
     m_autoApply->setSingleShot(true);
     m_autoApply->setInterval(1500);
     connect(m_autoApply, &QTimer::timeout, this, [this] {
-        if (m_dirty && m_vpnInfo().running) apply();
+        if (m_vpnInfo().running && configSignature() != m_applied) apply();
     });
+    m_health = new QTimer(this);
+    connect(m_health, &QTimer::timeout, this, &TrafficMapPage::checkLocations);
+    m_health->start(15000);
+    connect(m_view, &TrafficMapView::wayRewired, this, &TrafficMapPage::rewireWay);
+    connect(m_view, &TrafficMapView::liveDropped, this, &TrafficMapPage::dropLive);
+    connect(m_view, &TrafficMapView::addWayRequested, this, &TrafficMapPage::showAddWayMenu);
+    connect(m_view, &TrafficMapView::wayMenuRequested, this, &TrafficMapPage::showWayMenu);
     connect(m_view, &TrafficMapView::routeRequested, this, &TrafficMapPage::routeLive);
     connect(m_view, &TrafficMapView::closeRequested, this, [this](const QStringList &ids) {
         Engine::StatsService::closeConnections(ids);
@@ -263,7 +270,6 @@ TrafficMapPage::TrafficMapPage(std::function<VpnInfo()> vpnInfo, QWidget *parent
         Configs::dataManager->settingsRepo->netsplit_enabled = on;
         commit();
     });
-    connect(m_apply, &QPushButton::clicked, this, &TrafficMapPage::apply);
     connect(m_undo, &QPushButton::clicked, this, &TrafficMapPage::undo);
     connect(addSites, &QPushButton::clicked, this, [this] { openAdd(Match::Sites); });
     connect(addApps, &QPushButton::clicked, this, [this] { openAdd(Match::Apps); });
@@ -320,6 +326,9 @@ void TrafficMapPage::reload() {
     m_rules = Configs::Split::Parse(settings.netsplit_rules);
     m_adapters = systemAdapters();
     if (m_current >= m_rules.size()) m_current = -1;
+    m_last = snapshot();
+    // Whatever connects from now on is built from these; only later changes need a reconnect.
+    if (m_applied.isEmpty() || !m_vpnInfo().running) m_applied = configSignature();
     refresh();
 }
 
@@ -389,7 +398,7 @@ bool TrafficMapPage::openAdd(Match kind, const QStringList &preset, int card) {
 void TrafficMapPage::addValues(const QStringList &values) {
     const auto *rule = current();
     if (!rule) return;
-    const int changed = Configs::Split::Add(m_rules, {rule->match, values, m_current, {}, rule->path, rule->adapter});
+    const int changed = Configs::Split::Add(m_rules, {rule->match, values, m_current, {}, rule->path, rule->adapter, rule->apps});
     if (changed < 0) return;
     m_current = changed;
     commit();
@@ -411,15 +420,253 @@ void TrafficMapPage::removeRule(int index) {
 
 void TrafficMapPage::undo() {
     if (m_history.isEmpty()) return;
-    m_rules = Configs::Split::Parse(m_history.takeLast());
+    const auto back = m_history.takeLast();
+    auto &settings = *Configs::dataManager->settingsRepo;
+    m_rules = Configs::Split::Parse(back.rules);
+    settings.netsplit_direct_adapter = back.directAdapter;
+    settings.netsplit_vpn_adapter = back.vpnAdapter;
+    settings.netsplit_lanes = back.ways;
+    settings.netsplit_balance = back.balance;
+    settings.netsplit_balance_adapters = back.balanceAdapters;
     if (m_current >= m_rules.size()) m_current = -1;
     commit(false);
 }
 
 void TrafficMapPage::apply() {
-    m_dirty = false;
-    refresh();
+    m_applied = configSignature();
     emit applyRequested();
+}
+
+TrafficMapPage::Snapshot TrafficMapPage::snapshot() const {
+    const auto &settings = *Configs::dataManager->settingsRepo;
+    return {Configs::Split::Serialize(m_rules), settings.netsplit_direct_adapter, settings.netsplit_vpn_adapter,
+            settings.netsplit_lanes, settings.netsplit_balance_adapters, settings.netsplit_balance};
+}
+
+QString TrafficMapPage::configSignature() {
+    const auto &settings = *Configs::dataManager->settingsRepo;
+    auto rules = Configs::Split::Parse(settings.netsplit_rules);
+    QStringList locationList;
+    for (const int id : Configs::Split::Locations(rules, settings.netsplit_lanes)) locationList << QString::number(id);
+    for (auto &rule : rules) rule.name.clear();
+    return QStringList{settings.netsplit_enabled ? Configs::Split::Serialize(rules) : QString(),
+                       settings.netsplit_enabled ? settings.netsplit_direct_adapter : QString(),
+                       settings.netsplit_enabled ? settings.netsplit_vpn_adapter : QString(),
+                       settings.netsplit_balance ? settings.netsplit_balance_adapters : QString(),
+                       settings.netsplit_enabled ? locationList.join(u',') : QString()}
+        .join(u'\x1f');
+}
+
+QList<QPair<Path, QString>> TrafficMapPage::ways() {
+    QList<QPair<Path, QString>> list;
+    for (const auto &line : Configs::dataManager->settingsRepo->netsplit_lanes.split(u'\n', Qt::SkipEmptyParts)) {
+        list.append({line.section(u'\t', 0, 0) == QLatin1String("vpn") ? Path::Vpn : Path::Direct, line.section(u'\t', 1)});
+    }
+    return list;
+}
+
+void TrafficMapPage::setWays(const QList<QPair<Path, QString>> &list) {
+    QStringList lines;
+    for (const auto &[path, adapter] : list) {
+        const auto line = (path == Path::Vpn ? QStringLiteral("vpn\t") : QStringLiteral("direct\t")) + adapter;
+        if (!adapter.isEmpty() && !lines.contains(line)) lines << line;
+    }
+    Configs::dataManager->settingsRepo->netsplit_lanes = lines.join(u'\n');
+}
+
+void TrafficMapPage::rewireWay(Path path, const QString &from, const QString &to) {
+    auto &settings = *Configs::dataManager->settingsRepo;
+    settings.netsplit_enabled = true;
+    if (from.isEmpty()) {
+        // The plain way: everything that names no adapter follows it, which one choice of adapter replaces balancing for.
+        (path == Path::Vpn ? settings.netsplit_vpn_adapter : settings.netsplit_direct_adapter) = to;
+        if (!to.isEmpty()) settings.netsplit_balance = false;
+    } else {
+        for (auto &rule : m_rules) {
+            if (rule.path == path && rule.adapter == from) rule.adapter = to;
+        }
+        auto list = ways();
+        for (auto &way : list) {
+            if (way.first == path && way.second == from) way.second = to;
+        }
+        setWays(list);
+    }
+    commit();
+}
+
+void TrafficMapPage::dropLive(const QString &program, const QString &programPath, const QString &host, Path path, const QString &adapter) {
+    const bool site = !host.isEmpty();
+    const auto app = TrafficAddDialog::ProgramValue(program, programPath);
+    const int card = Configs::Split::Put(m_rules, site ? Match::Sites : Match::Apps, site ? host : app, path, adapter,
+                                         site && !program.isEmpty() ? QStringList{app} : QStringList());
+    if (card < 0) return;
+    Configs::dataManager->settingsRepo->netsplit_enabled = true;
+    m_current = -1;
+    commit();
+    pollFlows();
+}
+
+void TrafficMapPage::showAddWayMenu(const QPoint &globalPos) {
+    QMenu menu(this);
+    for (const auto path : {Path::Direct, Path::Vpn}) {
+        for (const auto &adapter : std::as_const(m_adapters)) {
+            const auto label = path == Path::Direct ? tr("Direct through %1") : tr("VPN through %1");
+            menu.addAction(label.arg(adapter.name), this, [this, path, name = adapter.name] {
+                auto list = ways();
+                list.append({path, name});
+                setWays(list);
+                commit();
+            })->setEnabled(!ways().contains({path, adapter.name}));
+        }
+        menu.addSeparator();
+    }
+    menu.addAction(tr("Another location..."), this, &TrafficMapPage::addLocation);
+    menu.exec(globalPos);
+}
+
+QString TrafficMapPage::locationName(int id) {
+    const auto profile = Configs::dataManager->profilesRepo->GetProfile(id);
+    return profile && profile->outbound ? profile->outbound->DisplayName() : tr("Deleted config");
+}
+
+void TrafficMapPage::addLocation() {
+    QDialog dialog(window());
+    dialog.setWindowTitle(tr("Add location"));
+    auto *layout = new QVBoxLayout(&dialog);
+    auto *search = new QLineEdit(&dialog);
+    search->setPlaceholderText(tr("Search your configs"));
+    auto *list = new QListWidget(&dialog);
+    for (const auto &[id, name] : Configs::dataManager->profilesRepo->GetAllProfileIDNameMapped()) {
+        auto *item = new QListWidgetItem(name, list);
+        item->setData(Qt::UserRole, id);
+    }
+    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
+    layout->addWidget(search);
+    layout->addWidget(list);
+    layout->addWidget(buttons);
+    connect(search, &QLineEdit::textChanged, list, [list](const QString &text) {
+        bool picked = false;
+        for (int i = 0; i < list->count(); ++i) {
+            auto *item = list->item(i);
+            const bool shown = item->text().contains(text.trimmed(), Qt::CaseInsensitive);
+            item->setHidden(!shown);
+            if (shown && !picked) {
+                list->setCurrentItem(item);
+                picked = true;
+            }
+        }
+        if (!picked) list->setCurrentItem(nullptr);
+    });
+    connect(list, &QListWidget::itemActivated, &dialog, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    dialog.resize(360, 440);
+    search->setFocus();
+    if (dialog.exec() != QDialog::Accepted || !list->currentItem()) return;
+
+    auto next = ways();
+    next.append({Path::Vpn, Configs::Split::LocationKey(list->currentItem()->data(Qt::UserRole).toInt())});
+    setWays(next);
+    Configs::dataManager->settingsRepo->netsplit_enabled = true;
+    commit();
+}
+
+void TrafficMapPage::removeWay(Path path, const QString &adapter) {
+    auto list = ways();
+    list.removeAll({path, adapter});
+    setWays(list);
+    // Cards on a removed location fall back to the main VPN rather than bringing it back.
+    if (Configs::Split::LocationOf(adapter) >= 0) {
+        for (auto &rule : m_rules) {
+            if (rule.path == path && rule.adapter == adapter) rule.adapter.clear();
+        }
+    }
+    commit();
+}
+
+void TrafficMapPage::checkLocations() {
+    const auto &settings = *Configs::dataManager->settingsRepo;
+    const bool running = m_vpnInfo().running && API::defaultClient != nullptr && API::defaultClient->IsConnected();
+    const auto wanted = settings.netsplit_enabled
+                            ? Configs::Split::Locations(Configs::Split::Parse(settings.netsplit_rules), settings.netsplit_lanes)
+                            : QList<int>();
+    if (!running || wanted.isEmpty()) {
+        m_misses.clear();
+        publishBroken();
+        return;
+    }
+    // A change still waiting for its reconnect says nothing about the server yet.
+    if (m_checking || configSignature() != m_applied) return;
+
+    const auto live = Configs::Split::LiveLocations();
+    const auto built = live.values();
+    // One the config could not be built with is broken for sure.
+    for (const int id : wanted) {
+        if (!built.contains(id)) m_misses[id] = 2;
+    }
+    publishBroken();
+    if (live.isEmpty()) return;
+
+    m_checking = true;
+    const QPointer<TrafficMapPage> self(this);
+    const auto url = settings.test_latency_url.toStdString();
+    runOnNewThread([self, live, url] {
+        libcore::TestReq request;
+        request.test_current = true;
+        request.url = url;
+        for (auto it = live.cbegin(); it != live.cend(); ++it) request.outbound_tags.push_back(it.key().toStdString());
+        bool ok = false;
+        const auto reply = API::defaultClient->Test(&ok, request);
+        runOnUiThread([self, live, ok, reply] {
+            if (!self) return;
+            self->m_checking = false;
+            if (!ok) return;
+            for (const auto &result : reply.results) {
+                const int id = live.value(QString::fromStdString(result.outbound_tag.value_or("")), -1);
+                // Inconclusive: the local network was down, which is not the location's fault.
+                if (id < 0 || result.inconclusive.value_or(false)) continue;
+                if (result.error.value_or("").empty()) self->m_misses.remove(id);
+                else ++self->m_misses[id];
+            }
+            self->publishBroken();
+        });
+    });
+}
+
+void TrafficMapPage::publishBroken() {
+    QStringList keys, names;
+    for (auto it = m_misses.cbegin(); it != m_misses.cend(); ++it) {
+        if (it.value() < 2) continue;
+        keys << Configs::Split::LocationKey(it.key());
+        names << locationName(it.key());
+    }
+    keys.sort();
+    names.sort();
+    if (keys == m_broken && names == m_brokenNames) return;
+    m_broken = keys;
+    m_brokenNames = names;
+    refresh();
+    emit brokenChanged(names);
+}
+
+void TrafficMapPage::showWayMenu(Path path, const QString &adapter, const QPoint &globalPos) {
+    if (path == Path::Block) return;
+    QMenu menu(this);
+    if (Configs::Split::LocationOf(adapter) >= 0) {
+        menu.addAction(tr("Remove this location"), this, [this, path, adapter] { removeWay(path, adapter); });
+    } else {
+        auto *move = menu.addMenu(tr("Leaves through"));
+        const auto option = [&](const QString &label, const QString &name) {
+            auto *action = move->addAction(label, this, [this, path, adapter, name] { rewireWay(path, adapter, name); });
+            action->setCheckable(true);
+            const auto &settings = *Configs::dataManager->settingsRepo;
+            action->setChecked(name == (!adapter.isEmpty() ? adapter : path == Path::Vpn ? settings.netsplit_vpn_adapter : settings.netsplit_direct_adapter));
+        };
+        option(tr("Automatic"), {});
+        for (const auto &it : std::as_const(m_adapters)) option(it.name, it.name);
+        if (ways().contains({path, adapter})) menu.addAction(tr("Remove this way"), this, [this, path, adapter] { removeWay(path, adapter); });
+    }
+    menu.exec(globalPos);
 }
 
 // Everything a card can do, without leaving the map.
@@ -495,15 +742,20 @@ void TrafficMapPage::showMenu(int index, const QPoint &globalPos) {
 
 void TrafficMapPage::commit(bool remember) {
     auto &settings = *Configs::dataManager->settingsRepo;
-    const auto next = Configs::Split::Serialize(m_rules);
-    if (remember && next != settings.netsplit_rules) {
-        m_history << settings.netsplit_rules;
+    settings.netsplit_rules = Configs::Split::Serialize(m_rules);
+    const auto next = snapshot();
+    if (remember && next != m_last) {
+        m_history << m_last;
         if (m_history.size() > 30) m_history.removeFirst();
     }
-    settings.netsplit_rules = next;
-    m_dirty = settings.Save() || m_dirty;
+    m_last = next;
+    settings.Save();
     m_undo->setEnabled(!m_history.isEmpty());
     refresh();
+    // A running profile picks the change up by itself, once the clicks stop.
+    if (!m_vpnInfo().running) m_applied = configSignature();
+    else if (configSignature() != m_applied) m_autoApply->start();
+    else m_autoApply->stop();
 }
 
 void TrafficMapPage::refresh() {
@@ -512,29 +764,35 @@ void TrafficMapPage::refresh() {
     m_loading = true;
     m_enabled->setChecked(settings.netsplit_enabled);
     m_loading = false;
-    m_apply->setEnabled(m_dirty && vpn.running);
-    m_apply->setToolTip(vpn.running ? tr("Restart the running profile with these cards") : tr("Takes effect the next time you connect"));
 
     // Adapters a card names but the system no longer has stay on the map, marked as gone.
     auto adapters = m_adapters;
     for (const auto &rule : std::as_const(m_rules)) {
         const bool known = std::any_of(adapters.cbegin(), adapters.cend(), [&](const TrafficAdapter &a) { return a.name == rule.adapter; });
-        if (!rule.adapter.isEmpty() && !known) adapters.append({rule.adapter, {}, {}, false, false});
+        if (!rule.adapter.isEmpty() && !rule.adapter.startsWith(u'#') && !known) adapters.append({rule.adapter, {}, {}, false, false});
     }
     const auto shared = balanceAdapters();
     m_loading = true;
     m_balance->setChecked(settings.netsplit_balance);
     m_loading = false;
     m_balancePick->setVisible(settings.netsplit_balance);
+    QHash<QString, QString> locations;
+    for (const int id : Configs::Split::Locations(m_rules, settings.netsplit_lanes))
+        locations.insert(Configs::Split::LocationKey(id), locationName(id));
+    for (const auto &rule : std::as_const(m_rules)) {
+        if (const int id = Configs::Split::LocationOf(rule.adapter); id >= 0) locations.insert(rule.adapter, locationName(id));
+    }
     m_view->setData({m_rules, adapters, vpn.name, settings.netsplit_enabled, vpn.running,
-                     settings.netsplit_balance && shared.size() > 1 ? shared : QStringList()});
+                     settings.netsplit_balance && shared.size() > 1 ? shared : QStringList(),
+                     settings.netsplit_enabled ? settings.netsplit_direct_adapter : QString(),
+                     settings.netsplit_enabled && vpn.pinnable ? settings.netsplit_vpn_adapter : QString(), ways(), locations, m_broken});
     m_view->select(m_current);
 
     QStringList notices;
     const auto used = [this](const auto &test) { return std::any_of(m_rules.cbegin(), m_rules.cend(), [&](const Rule &r) { return r.enabled && test(r); }); };
-    if (!settings.spmode_vpn && used([](const Rule &r) { return r.match == Match::Apps; }))
+    if (!settings.spmode_vpn && used([](const Rule &r) { return r.match == Match::Apps || !r.apps.isEmpty(); }))
         notices << tr("Turn Tun mode on: apps such as games ignore the system proxy, so their cards only work with Tun.");
-    if (!vpn.pinnable && used([](const Rule &r) { return r.path == Path::Vpn && !r.adapter.isEmpty(); }))
+    if (!vpn.pinnable && used([](const Rule &r) { return r.path == Path::Vpn && !r.adapter.isEmpty() && !r.adapter.startsWith(u'#'); }))
         notices << tr("This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.");
     if (settings.netsplit_balance) {
         const auto up = std::count_if(shared.cbegin(), shared.cend(), [this](const QString &name) {
@@ -543,6 +801,14 @@ void TrafficMapPage::refresh() {
         if (up < 2) notices << tr("Load balancing needs two connected adapters. Choose them with the Adapters button.");
         else if (!vpn.pinnable) notices << tr("This profile cannot use two adapters at once: only direct traffic is shared.");
     }
+    for (const auto &wired : {settings.netsplit_direct_adapter, settings.netsplit_vpn_adapter}) {
+        if (wired.isEmpty() || !settings.netsplit_enabled || settings.netsplit_balance) continue;
+        if (std::none_of(m_adapters.cbegin(), m_adapters.cend(), [&](const TrafficAdapter &a) { return a.name == wired; }))
+            notices << tr("%1 is not connected, so the traffic wired to it cannot leave.").arg(wired);
+    }
+    if (!vpn.pinnable && !settings.netsplit_vpn_adapter.isEmpty() && !settings.netsplit_balance)
+        notices << tr("This profile cannot be tied to one adapter: its VPN cards leave through the automatic one.");
+    notices.removeDuplicates();
     m_notice->setText(notices.join(u'\n'));
     m_notice->setVisible(!notices.isEmpty() && (settings.netsplit_enabled || settings.netsplit_balance));
     refreshInspector();
@@ -558,7 +824,12 @@ void TrafficMapPage::refreshInspector() {
     const bool apps = rule->match == Match::Apps;
     if (m_name->text() != rule->name) m_name->setText(rule->name);
     m_ruleEnabled->setChecked(rule->enabled);
-    m_valuesTitle->setText(apps ? tr("Apps") : tr("Sites and IP ranges"));
+    QStringList only;
+    for (const auto &app : std::as_const(rule->apps)) only << Configs::Split::DisplayValue(app);
+    m_valuesTitle->setText(apps           ? tr("Apps")
+                           : only.isEmpty() ? tr("Sites and IP ranges")
+                                            : tr("Sites and IP ranges, only for %1").arg(only.join(QStringLiteral(", "))));
+    m_valuesTitle->setWordWrap(true);
     m_valueInput->setPlaceholderText(apps ? tr("%1, then Enter").arg(QStringLiteral(EXAMPLE_PROGRAM)) : tr("youtube.com, then Enter"));
     m_values->clear();
     for (const auto &value : std::as_const(rule->values)) {
@@ -572,6 +843,7 @@ void TrafficMapPage::refreshInspector() {
     m_adapter->addItem(tr("Automatic"), QString());
     for (const auto &adapter : std::as_const(m_adapters))
         m_adapter->addItem(QStringLiteral("%1 (%2)").arg(adapter.name, adapter.kind), adapter.name);
+    if (const int id = Configs::Split::LocationOf(rule->adapter); id >= 0) m_adapter->addItem(locationName(id), rule->adapter);
     if (!rule->adapter.isEmpty() && m_adapter->findData(rule->adapter) < 0)
         m_adapter->addItem(tr("%1 (not connected)").arg(rule->adapter), rule->adapter);
     m_adapter->setCurrentIndex(m_adapter->findData(rule->adapter));
@@ -581,12 +853,13 @@ void TrafficMapPage::refreshInspector() {
 
 void TrafficMapPage::routeLive(const QString &program, const QString &programPath, const QString &host, Path path) {
     const bool site = !host.isEmpty();
-    Configs::Split::Route(m_rules, site ? Match::Sites : Match::Apps,
-                                           site ? host : TrafficAddDialog::ProgramValue(program, programPath), path);
+    // Under a program, a destination is that program's own: the same address may go another way for others.
+    const auto app = TrafficAddDialog::ProgramValue(program, programPath);
+    Configs::Split::Route(m_rules, site ? Match::Sites : Match::Apps, site ? host : app, path,
+                          site && !program.isEmpty() ? QStringList{app} : QStringList());
     Configs::dataManager->settingsRepo->netsplit_enabled = true;
     m_current = -1;
     commit();
-    if (m_vpnInfo().running) m_autoApply->start();
     // Blocking should bite now, not at the next connection.
     pollFlows();
 }
@@ -612,8 +885,7 @@ void TrafficMapPage::showBalanceMenu() {
             if (on) next << name;
             auto &settings = *Configs::dataManager->settingsRepo;
             settings.netsplit_balance_adapters = next.join(u'\n');
-            m_dirty = settings.Save() || m_dirty;
-            refresh();
+            commit();
         });
     }
     menu.exec(m_balancePick->mapToGlobal(QPoint(0, m_balancePick->height())));
@@ -637,6 +909,7 @@ void TrafficMapPage::pollFlows() {
             const auto elapsed = self->m_polledAt > 0 ? now - self->m_polledAt : 0;
             self->m_polledAt = now;
             const auto &settings = *Configs::dataManager->settingsRepo;
+            const auto locations = Configs::Split::LiveLocations();
             QHash<QString, qint64> bytes;
             QHash<QString, TrafficFlow> flows;
             for (const auto &conn : reply.active) {
@@ -651,11 +924,17 @@ void TrafficMapPage::pollFlows() {
                 TrafficFlow flow;
                 flow.path = base == QLatin1String("direct") ? Path::Direct : base == QLatin1String("block") ? Path::Block : Path::Vpn;
                 flow.adapter = Configs::Split::TagAdapter(tag);
+                if (const int id = locations.value(tag, -1); id >= 0) flow.adapter = Configs::Split::LocationKey(id);
                 flow.program = QString::fromStdString(conn.process.value_or(""));
                 flow.programPath = QString::fromStdString(conn.process_path.value_or(""));
                 auto host = QString::fromStdString(conn.domain.value_or(""));
                 if (host.isEmpty()) host = Stats::EndpointHost(QString::fromStdString(conn.dest.value_or("")));
                 if (settings.netsplit_enabled) flow.card = Configs::Split::MatchCard(self->m_rules, flow.program, flow.programPath, host);
+                // Traffic on the adapter a plain way is wired to belongs to that way, not to one of its own.
+                const bool named = flow.card >= 0 && !self->m_rules[flow.card].adapter.isEmpty();
+                if (!named && !settings.netsplit_balance && !flow.adapter.isEmpty() &&
+                    flow.adapter == (flow.path == Path::Vpn ? settings.netsplit_vpn_adapter : settings.netsplit_direct_adapter))
+                    flow.adapter.clear();
 
                 const auto key = QStringLiteral("%1|%2|%3|%4").arg(flow.card).arg(flow.program).arg(int(flow.path)).arg(flow.adapter);
                 auto &sum = flows[key];

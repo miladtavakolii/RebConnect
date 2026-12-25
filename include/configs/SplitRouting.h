@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QHash>
 #include <QJsonArray>
 #include <QList>
 #include <QString>
@@ -17,11 +18,23 @@ namespace Configs::Split {
         // Sites: domains (subdomains included) and IP ranges. Apps: executable names, full paths, or "^..." app folder patterns.
         QStringList values;
         Path path = Path::Direct;
-        // Friendly interface name; empty follows the system.
+        // Friendly interface name; empty follows the system. On a VPN card "#<id>" is a location: that profile instead.
         QString adapter;
+        // Sites only: the card counts for these programs alone, written like an app card's values. Empty is everyone.
+        QStringList apps;
 
         bool operator==(const Rule &) const = default;
     };
+
+    QString LocationKey(int profile);
+    // The profile a "#<id>" adapter names, or -1.
+    int LocationOf(const QString &adapter);
+    // Every profile the cards and the hand-added ways ("path<TAB>adapter" lines) send traffic through.
+    QList<int> Locations(const QList<Rule> &rules, const QString &ways);
+
+    // Outbound tag to profile, for the locations of the config generated last. Thread safe.
+    void SetLiveLocations(const QHash<QString, int> &tags);
+    QHash<QString, int> LiveLocations();
 
     QList<Rule> Parse(const QString &json);
     QString Serialize(const QList<Rule> &rules);
@@ -38,14 +51,18 @@ namespace Configs::Split {
         QString name;
         Path path = Path::Direct;
         QString adapter;
+        QStringList apps;
     };
 
-    // A value lives on one card only, so it moves off the others (a card emptied that way goes). Returns the card, or -1.
+    // A value lives on one card only (per set of programs), so it moves off the others (a card emptied that way goes). Returns the card, or -1.
     int Add(QList<Rule> &rules, const Addition &addition);
+
+    // Puts the value on the card for that way and adapter, making one if needed. Returns the card, or -1.
+    int Put(QList<Rule> &rules, Match match, const QString &value, Path path, const QString &adapter, const QStringList &apps = {});
 
     // The one-click VPN / Direct / Block of a live connection: puts the value on a card of that way, or takes it off
     // when it is already there. Site cards go to the top, so they win over an app card. Returns the card, or -1.
-    int Route(QList<Rule> &rules, Match match, const QString &value, Path path);
+    int Route(QList<Rule> &rules, Match match, const QString &value, Path path, const QStringList &apps = {});
 
     // The enabled card that claims a connection, the first one winning; -1 for none.
     int MatchCard(const QList<Rule> &rules, const QString &program, const QString &programPath, const QString &host);
@@ -64,15 +81,16 @@ namespace Configs::Split {
         bool needsProcessLookup = false;
     };
 
-    // Load balancing: whatever would leave by "direct" or the proxy with no adapter of its own now takes turns over
-    // `adapters`. Rewrites `rules` and `finalTag`, appending the outbounds it needs. No-op under two adapters.
-    void Balance(const QStringList &adapters, const QString &vpnTag, QJsonArray &outbounds, QJsonArray &rules,
-                 QString &finalTag, QStringList &warnings);
+    // Where whatever would leave by "direct" or the proxy with no adapter of its own goes instead: none keeps the
+    // system's choice, one pins it there, several take turns (load balancing). Rewrites `rules` and `finalTag`,
+    // appending the outbounds it needs.
+    void Spread(const QStringList &directAdapters, const QStringList &vpnAdapters, const QString &vpnTag,
+                QJsonArray &outbounds, QJsonArray &rules, QString &finalTag, QStringList &warnings);
 
     // Tags of per-adapter outbounds read "base@adapter"; the adapter is empty for any other tag.
     QString TagBase(const QString &tag);
     QString TagAdapter(const QString &tag);
 
-    // outbounds: the generated config's list, vpnTag the one carrying the proxy.
-    Plan Build(const QList<Rule> &rules, const QJsonArray &outbounds, const QString &vpnTag);
+    // outbounds: the generated config's list, vpnTag the one carrying the proxy, locations the tag of each built one.
+    Plan Build(const QList<Rule> &rules, const QJsonArray &outbounds, const QString &vpnTag, const QHash<int, QString> &locations = {});
 }

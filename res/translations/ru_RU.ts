@@ -11599,6 +11599,10 @@ Error: %2</source>
         <source>Added to Traffic Map</source>
         <translation>Добавлено на карту трафика</translation>
     </message>
+    <message>
+        <source>A route is broken and needs repair: %1</source>
+        <translation>Маршрут не работает и требует исправления: %1</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -13894,6 +13898,14 @@ RebConnect продолжает попытки в фоне; перезапуск
     <message>
         <source>Load balancing: this kind of profile cannot use two adapters at once, so only direct traffic is shared.</source>
         <translation>Балансировка: такой профиль не может использовать два адаптера сразу, поэтому распределяется только прямой трафик.</translation>
+    </message>
+    <message>
+        <source>Traffic map: this kind of profile cannot be tied to an adapter, so only direct traffic follows your choice.</source>
+        <translation>Карта трафика: такой профиль нельзя привязать к адаптеру, поэтому вашему выбору следует только прямой трафик.</translation>
+    </message>
+    <message>
+        <source>Traffic map: the location of &quot;%1&quot; cannot be used, so it goes through the main VPN.</source>
+        <translation>Карта трафика: локацию «%1» нельзя использовать, поэтому трафик идёт через основной VPN.</translation>
     </message>
 </context>
 <context>
@@ -20115,6 +20127,46 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Copy address</source>
         <translation>Копировать адрес</translation>
     </message>
+    <message>
+        <source>Direct through %1</source>
+        <translation>Напрямую через %1</translation>
+    </message>
+    <message>
+        <source>VPN through %1</source>
+        <translation>VPN через %1</translation>
+    </message>
+    <message>
+        <source>Another location...</source>
+        <translation>Другая локация…</translation>
+    </message>
+    <message>
+        <source>Deleted config</source>
+        <translation>Удалённая конфигурация</translation>
+    </message>
+    <message>
+        <source>Add location</source>
+        <translation>Добавить локацию</translation>
+    </message>
+    <message>
+        <source>Search your configs</source>
+        <translation>Поиск по конфигурациям</translation>
+    </message>
+    <message>
+        <source>Remove this location</source>
+        <translation>Удалить эту локацию</translation>
+    </message>
+    <message>
+        <source>Remove this way</source>
+        <translation>Удалить этот путь</translation>
+    </message>
+    <message>
+        <source>%1 is not connected, so the traffic wired to it cannot leave.</source>
+        <translation>%1 не подключён, поэтому направленный на него трафик не может выйти.</translation>
+    </message>
+    <message>
+        <source>Sites and IP ranges, only for %1</source>
+        <translation>Сайты и диапазоны IP, только для %1</translation>
+    </message>
 </context>
 <context>
     <name>TrafficMapView</name>
@@ -20229,6 +20281,18 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>+%1 more on the Connections page</source>
         <translation>ещё %1 на странице Connections</translation>
+    </message>
+    <message>
+        <source>Not responding</source>
+        <translation>Не отвечает</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>Локация</translation>
+    </message>
+    <message>
+        <source>Add way</source>
+        <translation>Добавить путь</translation>
     </message>
 </context>
 <context>

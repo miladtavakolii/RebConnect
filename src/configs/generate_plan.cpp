@@ -1,5 +1,6 @@
 #include "include/configs/generate.h"
 #include "include/configs/generate_internal.h"
+#include "include/configs/SplitRouting.h"
 #include "include/api/RPC.h"
 #include "include/configs/AutoSelectorPlan.h"
 #include "include/configs/common/Protocols.h"
@@ -231,6 +232,18 @@ namespace Configs {
             }
 
             auto neededOutbounds = routeChain->get_used_outbounds();
+            // The Traffic Map's locations are built like a routing rule's outbounds. One that cannot be is left out,
+            // so a broken location never keeps the main connection from starting.
+            if (settings.netsplit_enabled && ctx.policy.listeners && ctx.policy.fullRouting) {
+                for (const int id : Split::Locations(Split::Parse(settings.netsplit_rules), settings.netsplit_lanes)) {
+                    const auto location = getProfile(id);
+                    if (location == nullptr || location->outbound == nullptr || location->outbound->IsExtraCore() ||
+                        isCustomFullConfig(location) || isXrayFullConfig(location) || location->type == "autoselector" ||
+                        location->type == "chain")
+                        continue;
+                    if (!neededOutbounds->contains(id)) neededOutbounds->append(id);
+                }
+            }
             preReqs.routing.outboundMap[-1] = tags::proxy;
             preReqs.routing.outboundMap[-2] = tags::direct;
             preReqs.routing.outboundMap[warpBypassID] = exitWrapperOn() ? tags::warpBypass : tags::proxy;

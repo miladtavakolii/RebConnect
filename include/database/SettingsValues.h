@@ -350,6 +350,11 @@ namespace Configs {
         // Load balancing over several adapters; the names are one per line.
         bool netsplit_balance = false;
         QString netsplit_balance_adapters = "";
+        // Adapter for direct and VPN traffic no card names; empty follows the system.
+        QString netsplit_direct_adapter = "";
+        QString netsplit_vpn_adapter = "";
+        // Ways added on the map that nothing uses yet, "direct<TAB>adapter" per line.
+        QString netsplit_lanes = "";
         QStringList dial_inet4_bind_address_history = {};
         QStringList dial_inet6_bind_address_history = {};
     };
