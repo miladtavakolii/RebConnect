@@ -189,7 +189,7 @@ void MainWindow::setupShell() {
     // Top bar: title and the "+" menu for adding configs and subscriptions.
     {
         auto *bar = new QHBoxLayout;
-        bar->setContentsMargins(6, 2, 6, 10);
+        bar->setContentsMargins(0, 0, 0, 0);
         auto *scan = new QToolButton(ui->pageHome);
         scan->setObjectName(QStringLiteral("plusButton"));
         scan->setCursor(Qt::PointingHandCursor);
@@ -302,14 +302,25 @@ void MainWindow::setupShell() {
         });
         bar->addWidget(homeSearchButton);
         bar->addWidget(plus);
-        // The title bar belongs to the window chrome (it sits above every page), not to the Home page.
         auto *header = new QWidget(ui->contentPane);
         header->setObjectName(QStringLiteral("headerBar"));
-        header->setLayout(bar);
-        bar->setContentsMargins(10, 6, 6, 6);
-        setupFramelessChrome(bar);
+        auto *row = new QHBoxLayout(header);
+        row->setContentsMargins(10, 6, 6, 6);
+        auto *homeTools = new QWidget(header);
+        homeTools->setLayout(bar);
+        row->addWidget(homeTools, 1);
+        // Keep the Windows title buttons and draggable area on every page.
+        row->addStretch(0);
+        setupFramelessChrome(row);
         if (m_frameless) header->installEventFilter(new DragFilter(this));
         ui->verticalLayout_3->insertWidget(1, header);
+        const auto syncHeader = [this, header, homeTools] {
+            const bool home = ui->pages->currentWidget() == ui->pageHome;
+            homeTools->setVisible(home);
+            header->setVisible(home || m_frameless);
+        };
+        connect(ui->pages, &QStackedWidget::currentChanged, this, syncHeader);
+        syncHeader();
         applyHomeView();
         ui->verticalLayout_3->setContentsMargins(0, 0, 0, 0);
         ui->verticalLayout_3->setSpacing(0);
