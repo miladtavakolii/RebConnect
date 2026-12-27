@@ -443,10 +443,11 @@ private:
     class DataView *m_sidebarActivity = nullptr;
     class QLabel *m_sidebarTestError = nullptr;
     class QLabel *m_sidebarExitInfo = nullptr;
+    class QLabel *m_runningExitIp = nullptr;
     QWidget *pageConnections = nullptr;
     QPushButton *sideBtnConnections = nullptr;
     QHash<int, QString> m_exitShown;
-    void showSidebarExitInfo(const QString &text);
+    void showSidebarExitInfo(const QString &title, const QString &result);
     void runUrlTestsWithExit(const QList<int> &ids);
     void showSidebarTestError(const QString &text);
     void clearSidebarTestError();

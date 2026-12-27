@@ -9526,6 +9526,10 @@ Close without saving?</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Test: %1</source>
+        <translation>تست: %1</translation>
+    </message>
+    <message>
         <source>Find a setting or command with Ctrl+K</source>
         <translation>جست‌وجوی تنظیمات و فرمان‌ها با Ctrl+K</translation>
     </message>

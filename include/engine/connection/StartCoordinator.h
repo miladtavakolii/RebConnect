@@ -190,6 +190,7 @@ namespace Engine {
 
         // Main thread only.
         quint64 m_startSerial = 0;
+        quint64 m_exitRun = 0;
         PendingStarts m_pending;
         // A whenSettled callback is registered for the current Arming wait.
         bool m_killSwitchWaiting = false;

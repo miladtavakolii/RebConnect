@@ -11,6 +11,7 @@
 #include "include/ui/mainwindow.h"
 
 #include <QApplication>
+#include <QClipboard>
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QCoreApplication>
@@ -344,34 +345,60 @@ void MainWindow::setupShell() {
 
     // Running state, inbound address and traffic live in the sidebar now.
     {
-        auto *box = new QFrame(ui->sidebar);
-        m_sidebarStatus = box;
+        // A short window can run out of space during tests. Scroll the status
+        // area instead of squeezing the labels below their line heights.
+        auto *status = new QScrollArea(ui->sidebar);
+        m_sidebarStatus = status;
+        status->setFrameShape(QFrame::NoFrame);
+        status->setWidgetResizable(true);
+        status->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        status->setStyleSheet(QStringLiteral("QScrollArea { background: transparent; }"));
+        auto *body = new QWidget;
+        status->setWidget(body);
+        body->setAutoFillBackground(false);
+        auto *stack = new QVBoxLayout(body);
+        stack->setContentsMargins(0, 0, 0, 0);
+        stack->setSpacing(0);
+        stack->addStretch();
+        auto *box = new QFrame(body);
         box->setObjectName(QStringLiteral("sidebarStatus"));
-        // Keep the card at its natural height at the bottom of the sidebar;
-        // without this it stretches over the whole empty sidebar area.
-        box->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
+        stack->addWidget(box);
         auto *sl = new QVBoxLayout(box);
-        sl->setContentsMargins(10, 8, 10, 8);
-        sl->setSpacing(2);
+        sl->setContentsMargins(7, 6, 7, 6);
+        sl->setSpacing(1);
         for (QLabel *l : {static_cast<QLabel *>(ui->label_running), ui->label_inbound, ui->label_speed}) {
             l->setParent(box);
-            l->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
+            l->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
             l->setWordWrap(l != static_cast<QLabel *>(ui->label_running));
             sl->addWidget(l);
         }
+        m_runningExitIp = new QLabel(box);
+        m_runningExitIp->setTextFormat(Qt::PlainText);
+        m_runningExitIp->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
+        m_runningExitIp->setWordWrap(true);
+        m_runningExitIp->setContextMenuPolicy(Qt::ActionsContextMenu);
+        auto *copyExit = new QAction(tr("Copy"), m_runningExitIp);
+        m_runningExitIp->addAction(copyExit);
+        connect(copyExit, &QAction::triggered, this, [this] {
+            if (const auto running = runningSnapshot(); running && !running->runningExitIp.isEmpty())
+                QApplication::clipboard()->setText(running->runningExitIp);
+        });
+        m_runningExitIp->hide();
+        sl->insertWidget(1, m_runningExitIp);
         // What the app is busy with (tests, downloads, scans) with its progress; hidden while idle.
         auto *activity = new DataView(box);
         m_sidebarActivity = activity;
         activity->setObjectName(QStringLiteral("sidebarActivity"));
+        activity->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
         activity->hide();
         // Its links (stop tests, restart…) go through the same handler as the top bar's view.
         connect(activity, &DataView::actionTriggered, ui->data_view, &DataView::actionTriggered);
-        sl->addSpacing(4);
         sl->addWidget(activity);
         // The latest test failure (e.g. a timeout); clears itself.
         auto *testError = new QLabel(box);
         m_sidebarTestError = testError;
         testError->setObjectName(QStringLiteral("sidebarTestError"));
+        testError->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
         testError->setWordWrap(true);
         testError->setTextFormat(Qt::RichText);
         testError->setStyleSheet(QStringLiteral("color:#FF453A;font-size:11px;"));
@@ -381,19 +408,18 @@ void MainWindow::setupShell() {
         auto *exitInfo = new QLabel(box);
         m_sidebarExitInfo = exitInfo;
         exitInfo->setObjectName(QStringLiteral("sidebarExitInfo"));
+        exitInfo->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
         exitInfo->setWordWrap(true);
         exitInfo->setTextFormat(Qt::PlainText);
         exitInfo->setStyleSheet(QStringLiteral("color:#30D158;font-size:11px;"));
         exitInfo->hide();
         sl->addWidget(exitInfo);
         ui->label_running->setProperty("statusRole", "title");
-        // The spacer from the .ui file does not expand, so without an explicit
-        // stretch the layout spreads the nav buttons over the whole sidebar.
         ui->sidebarLayout->setContentsMargins(7, 8, 7, 8);
         ui->sidebarLayout->setSpacing(4);
         ui->sidebarLayout->removeWidget(ui->sideBtn_settings);
-        ui->sidebarLayout->addStretch(1);
-        ui->sidebarLayout->addWidget(box);
+        ui->sidebarSpacer->changeSize(0, 0, QSizePolicy::Minimum, QSizePolicy::Fixed);
+        ui->sidebarLayout->addWidget(status, 1);
         ui->sidebarLayout->addWidget(ui->sideBtn_settings);
         ui->horizontalLayout->setContentsMargins(0, 0, 0, 0);
     }
@@ -657,6 +683,7 @@ void MainWindow::applyCompactSidebar() {
     }
     ui->sidebar->setFixedWidth(compact ? 64 : 200);
     if (m_sidebarStatus != nullptr) m_sidebarStatus->setVisible(!compact);
+    ui->sidebarSpacer->changeSize(0, 0, QSizePolicy::Minimum, compact ? QSizePolicy::Expanding : QSizePolicy::Fixed);
     if (m_brokenRoutes != nullptr) m_brokenRoutes->setVisible(!compact && m_brokenRoutes->property("broken").toBool());
 }
 

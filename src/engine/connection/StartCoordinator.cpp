@@ -348,7 +348,9 @@ namespace Engine {
             runOnUiThread([=, this] {
                 m_geoRetriedProfile = -1;
                 // The profile object outlives the run, so an earlier run's answer would linger, for good with the lookup off.
+                ++m_exitRun;
                 ent->runningCountryInfo.clear();
+                ent->runningExitIp.clear();
                 clearRestartNotedBy(hintEpoch);
                 m_vpnAuth->noteRunStarted();
                 emit statusChanged();
@@ -790,19 +792,21 @@ namespace Engine {
         ENGINE_CHECK_MAIN_THREAD();
         const auto &settings = Configs::dataManager->settingsRepo;
         if (!m_options.exitCountryLookup || !settings->exit_country_lookup) return;
+        const auto run = m_exitRun;
         const QString provider = settings->exit_lookup_provider;
         // Off the UI thread: HttpGet spins a nested event loop that would re-enter API dispatch.
         runOnNewThread([=, this] {
             QString error;
             const auto info = Configs_network::LookupExit(provider, &error);
-            if (!info.hasCountry()) {
+            if (!info.hasCountry() && info.ip.isEmpty()) {
                 LOG_DEBUG(QStringLiteral("[ExitLookup] no exit country: %1").arg(error));
                 return;
             }
             const QString text = Configs_network::ExitLocationText(info);
             runOnUiThread([=, this] {
-                if (m_state->running() != ent) return;
+                if (run != m_exitRun || m_state->running() != ent) return;
                 ent->runningCountryInfo = text;
+                ent->runningExitIp = info.ip;
                 emit statusChanged();
             });
         });
