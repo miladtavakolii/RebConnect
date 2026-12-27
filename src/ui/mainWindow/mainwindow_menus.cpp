@@ -223,9 +223,12 @@ void MainWindow::setupRoutingMenu() {
         const QString country = entry.first;
         const QString label = entry.second;
         auto *action = downloadMenu->addAction(label);
+        action->setData(country);
+        action->setProperty("presetName", label);
         connect(action, &QAction::triggered, this, [this, action, country, label] {
             action->setEnabled(false);
-            action->setText(tr("%1 (downloading)").arg(label));
+            action->setText((presetProfiles(country).isEmpty() ? tr("%1 (downloading)") : tr("%1 (checking)")).arg(label));
+            if (ui->pages->currentWidget() == pageRouting) rebuildRoutingPage();
             runOnNewThread([this, guard = QPointer<QAction>(action), country, label] {
                 const QString url = Configs::routeProfilesUrl + QStringLiteral("Profile_") + country;
                 auto resp = NetworkRequestHelper::HttpGet(Configs::get_jsdelivr_link(url), {.maxBytes = RouteUpdate::kMaxDownloadBytes});
@@ -236,15 +239,21 @@ void MainWindow::setupRoutingMenu() {
                         resp.data = copy.toUtf8();
                     }
                 }
-                runOnUiThread([this, guard, label, resp] {
+                runOnUiThread([this, guard, country, label, resp] {
                     if (!guard) return;
                     guard->setText(label);
                     guard->setEnabled(true);
+                    // Downloaded once already: never a second copy, only a look for something newer.
+                    if (!presetProfiles(country).isEmpty()) {
+                        checkPresetUpdates(country, label, resp.error.isEmpty() ? resp.data : QByteArray());
+                        return;
+                    }
                     if (!resp.error.isEmpty()) {
                         MessageBoxWarning(tr("Download routing profile"), QObject::tr("Requesting profile error: %1").arg(resp.error + "\n" + resp.data));
                         return;
                     }
                     handle_add_remote_routes(resp.data);
+                    if (ui->pages->currentWidget() == pageRouting) rebuildRoutingPage();
                 });
             });
         });

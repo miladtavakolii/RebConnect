@@ -11807,6 +11807,56 @@ Error: %2</source>
         <source>Selected profile</source>
         <translation>نمایهٔ انتخاب‌شده</translation>
     </message>
+    <message>
+        <source>%1 (checking)</source>
+        <translation>%1 (در حال بررسی)</translation>
+    </message>
+    <message>
+        <source>Not downloaded</source>
+        <translation>دانلود نشده</translation>
+    </message>
+    <message>
+        <source>Checking for updates...</source>
+        <translation>در حال بررسی به‌روزرسانی...</translation>
+    </message>
+    <message>
+        <source>Downloading...</source>
+        <translation>در حال دانلود...</translation>
+    </message>
+    <message>
+        <source>Downloaded, never updated</source>
+        <translation>دانلود شده، هنوز به‌روز نشده</translation>
+    </message>
+    <message>
+        <source>Downloaded · last checked %1</source>
+        <translation>دانلود شده · آخرین بررسی %1</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>دانلود</translation>
+    </message>
+    <message>
+        <source>Routing profile: %1</source>
+        <translation>پروفایل مسیریابی: %1</translation>
+    </message>
+    <message>
+        <source>A newer version is published:
+%1
+
+Update now?</source>
+        <translation>نسخهٔ جدیدتری منتشر شده است:
+%1
+
+الان به‌روز شود؟</translation>
+    </message>
+    <message>
+        <source>No update has been published; you already have the latest version.</source>
+        <translation>به‌روزرسانی‌ای منتشر نشده؛ آخرین نسخه را دارید.</translation>
+    </message>
+    <message>
+        <source>These routing profiles are already added.</source>
+        <translation>این پروفایل‌های مسیریابی قبلاً اضافه شده‌اند.</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>

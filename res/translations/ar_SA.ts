@@ -11985,6 +11985,56 @@ Error: %2</source>
         <source>Selected profile</source>
         <translation>ملف التعريف المحدد</translation>
     </message>
+    <message>
+        <source>%1 (checking)</source>
+        <translation>%1 (جارٍ التحقق)</translation>
+    </message>
+    <message>
+        <source>Not downloaded</source>
+        <translation>غير منزّل</translation>
+    </message>
+    <message>
+        <source>Checking for updates...</source>
+        <translation>جارٍ التحقق من التحديثات...</translation>
+    </message>
+    <message>
+        <source>Downloading...</source>
+        <translation>جارٍ التنزيل...</translation>
+    </message>
+    <message>
+        <source>Downloaded, never updated</source>
+        <translation>تم التنزيل ولم يُحدَّث بعد</translation>
+    </message>
+    <message>
+        <source>Downloaded · last checked %1</source>
+        <translation>تم التنزيل · آخر تحقق %1</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>تنزيل</translation>
+    </message>
+    <message>
+        <source>Routing profile: %1</source>
+        <translation>ملف التوجيه: %1</translation>
+    </message>
+    <message>
+        <source>A newer version is published:
+%1
+
+Update now?</source>
+        <translation>نُشرت نسخة أحدث:
+%1
+
+هل تريد التحديث الآن؟</translation>
+    </message>
+    <message>
+        <source>No update has been published; you already have the latest version.</source>
+        <translation>لم يُنشر أي تحديث؛ لديك أحدث نسخة.</translation>
+    </message>
+    <message>
+        <source>These routing profiles are already added.</source>
+        <translation>ملفات التوجيه هذه مضافة بالفعل.</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>

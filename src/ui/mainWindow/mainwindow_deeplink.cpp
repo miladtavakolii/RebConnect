@@ -245,6 +245,17 @@ void MainWindow::handle_add_remote_routes(const QString &url) {
 
     ActivateWindow(this);
 
+    // A URL that is already downloaded is updated in place, never added a second time.
+    QSet<QString> have;
+    for (const auto &profile : Configs::dataManager->routesRepo->GetAllRouteProfiles()) {
+        if (profile->isRemote) have.insert(profile->remoteURL.trimmed());
+    }
+    profiles.removeIf([&have](const auto &profile) { return have.contains(profile->remoteURL.trimmed()); });
+    if (profiles.isEmpty()) {
+        MessageBoxInfo(tr("Add remote routing profiles"), tr("These routing profiles are already added."));
+        return;
+    }
+
     QString prompt = tr("Add these remote routing profiles?") + "\n";
     for (int i = 0; i < profiles.size(); ++i) {
         prompt += QString("\n%1. %2")

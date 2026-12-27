@@ -11999,6 +11999,56 @@ Error: %2</source>
         <source>Selected profile</source>
         <translation>选定的配置档</translation>
     </message>
+    <message>
+        <source>%1 (checking)</source>
+        <translation>%1（检查中）</translation>
+    </message>
+    <message>
+        <source>Not downloaded</source>
+        <translation>未下载</translation>
+    </message>
+    <message>
+        <source>Checking for updates...</source>
+        <translation>正在检查更新…</translation>
+    </message>
+    <message>
+        <source>Downloading...</source>
+        <translation>正在下载…</translation>
+    </message>
+    <message>
+        <source>Downloaded, never updated</source>
+        <translation>已下载，尚未更新</translation>
+    </message>
+    <message>
+        <source>Downloaded · last checked %1</source>
+        <translation>已下载 · 上次检查 %1</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <source>Routing profile: %1</source>
+        <translation>路由配置：%1</translation>
+    </message>
+    <message>
+        <source>A newer version is published:
+%1
+
+Update now?</source>
+        <translation>已发布新版本：
+%1
+
+现在更新吗？</translation>
+    </message>
+    <message>
+        <source>No update has been published; you already have the latest version.</source>
+        <translation>没有发布更新；您已是最新版本。</translation>
+    </message>
+    <message>
+        <source>These routing profiles are already added.</source>
+        <translation>这些路由配置已经添加。</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>

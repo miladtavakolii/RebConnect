@@ -92,6 +92,10 @@ enum class RefreshAnchor {
 
 using ExitReason = Engine::ExitReason;
 
+namespace Configs {
+    class RouteProfile;
+}
+
 class MainWindow : public QMainWindow, public Engine::EnginePolicy, public Engine::TestObserver {
     Q_OBJECT
 
@@ -136,6 +140,10 @@ public:
     void editGroupEmbedded(int gid);
     void openSubscriptionSettings();
     void rebuildRoutingPage();
+    // The downloaded ready-made profiles of one country.
+    QList<std::shared_ptr<Configs::RouteProfile>> presetProfiles(const QString &country) const;
+    // Asks the source whether it published something newer than the downloaded copies, and applies it on request.
+    void checkPresetUpdates(const QString &country, const QString &label, const QByteArray &manifest);
     void openNewRouteProfileEditor(int kind); // 0 structured, 1 raw, 2 remote
     QWidget *pageDialog = nullptr;
     QWidget *pageBeforeDialog = nullptr;

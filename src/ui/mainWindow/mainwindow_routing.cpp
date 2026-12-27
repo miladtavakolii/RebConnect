@@ -1,10 +1,14 @@
 #include "include/ui/mainwindow.h"
 #include "include/configs/ExitThrough.h"
+#include "include/configs/sub/RouteUpdater.hpp"
 
 #include <QAction>
 #include <QApplication>
 #include <QClipboard>
 #include <QComboBox>
+#include <QDateTime>
+#include <QLocale>
+#include <QPointer>
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QFormLayout>
@@ -25,6 +29,7 @@
 #include "include/database/GroupsRepo.h"
 #include "include/database/ProfilesRepo.h"
 #include "include/database/RoutesRepo.h"
+#include "include/engine/EngineEvents.h"
 #include "include/engine/connection/ConnectionManager.h"
 #include "include/engine/services/RouteService.h"
 #include "include/global/Configs.hpp"
@@ -179,7 +184,31 @@ void MainWindow::rebuildRoutingPage() {
     if (!presets.isEmpty()) {
         routingBody->addSpacing(8);
         routingBody->addWidget(SettingsPage::heading(tr("Download a ready-made profile"), body));
-        routingBody->addWidget(SettingsPage::cardOf(presets, body));
+        auto *presetCard = SettingsPage::newCard(body);
+        auto *pl = static_cast<QVBoxLayout *>(presetCard->layout());
+        for (QAction *preset : std::as_const(presets)) {
+            if (preset != presets.first()) SettingsPage::addCardSeparator(pl, 50);
+            const QString country = preset->data().toString();
+            const auto downloaded = presetProfiles(country);
+            const bool have = !downloaded.isEmpty();
+            qint64 updatedAt = 0;
+            for (const auto &route : downloaded) updatedAt = std::max(updatedAt, route->remoteLastUpdate);
+            QString detail = tr("Not downloaded");
+            if (!preset->isEnabled()) detail = have ? tr("Checking for updates...") : tr("Downloading...");
+            else if (have && updatedAt == 0) detail = tr("Downloaded, never updated");
+            else if (have) detail = tr("Downloaded · last checked %1").arg(QLocale().toString(QDateTime::fromSecsSinceEpoch(updatedAt), QLocale::ShortFormat));
+            auto *row = new ListRow(Lucide::pixmap(have ? QStringLiteral("circle-check") : QStringLiteral("cloud-download"), have ? sc.accent : sc.muted, 20),
+                                    preset->property("presetName").toString(), detail, 54, false, QString(), presetCard);
+            const QPointer<QAction> action(preset);
+            const auto run = [action] { if (action) action->trigger(); };
+            row->onClick = run;
+            auto *button = row->addButton(have ? QStringLiteral("refresh-cw") : QStringLiteral("cloud-download"), have ? tr("Check for updates") : tr("Download"));
+            button->setEnabled(preset->isEnabled());
+            // Queued: the action rebuilds this page, the button included.
+            connect(button, &QToolButton::clicked, this, run, Qt::QueuedConnection);
+            pl->addWidget(row);
+        }
+        routingBody->addWidget(presetCard);
     }
 
     // Traffic that leaves through another config than the selected one, all inside the same running core.
@@ -282,4 +311,76 @@ void MainWindow::rebuildRoutingPage() {
     connect(ui->pages, &QStackedWidget::currentChanged, this, [this](int) { syncRoutingActionStates(); });
     syncRoutingActionStates();
     routingBody->addStretch(1);
+}
+
+QList<std::shared_ptr<Configs::RouteProfile>> MainWindow::presetProfiles(const QString &country) const {
+    QList<std::shared_ptr<Configs::RouteProfile>> found;
+    for (const auto &route : Configs::dataManager->routesRepo->GetAllRouteProfiles()) {
+        const QString url = route->remoteURL.trimmed();
+        // ".../routeprofiles/profile/Proxy_China_Blocked" belongs to China.
+        if (route->isRemote && url.contains(QStringLiteral("/routeprofiles/")) && url.section('/', -1).split('_').contains(country)) found << route;
+    }
+    return found;
+}
+
+void MainWindow::checkPresetUpdates(const QString &country, const QString &label, const QByteArray &manifest) {
+    const auto originals = presetProfiles(country);
+    QList<std::shared_ptr<Configs::RouteProfile>> copies;
+    for (const auto &route : originals) copies << std::make_shared<Configs::RouteProfile>(*route);
+
+    // The source may have added a profile to this country since the download.
+    bool isLink = false;
+    bool hasNew = false;
+    QString ignored;
+    for (const auto &offered : Configs::RouteProfile::FromRemoteRoutesLink(QString::fromUtf8(manifest), &isLink, &ignored)) {
+        bool known = false;
+        for (const auto &route : Configs::dataManager->routesRepo->GetAllRouteProfiles()) {
+            known = known || (route->isRemote && route->remoteURL.trimmed() == offered->remoteURL.trimmed());
+        }
+        hasNew = hasNew || !known;
+    }
+
+    QPointer<QAction> action;
+    for (QAction *menuAction : ui->menuRouting_Menu->actions()) {
+        if (menuAction->menu() == nullptr) continue;
+        for (QAction *item : menuAction->menu()->actions()) {
+            if (item->data().toString() == country) action = item;
+        }
+    }
+    const QString title = tr("Routing profile: %1").arg(label);
+    if (action) action->setEnabled(false);
+    if (ui->pages->currentWidget() == pageRouting) rebuildRoutingPage();
+
+    runOnNewThread([this, originals, copies, manifest, hasNew, action, title] {
+        QStringList errors;
+        QList<int> fetched;
+        for (int i = 0; i < copies.size(); ++i) {
+            if (const QString error = RouteUpdate::UpdateProfile(copies[i], nullptr); !error.isEmpty()) errors << copies[i]->name + ": " + error;
+            else fetched << i;
+        }
+        runOnUiThread([this, originals, copies, manifest, hasNew, action, title, errors, fetched] {
+            QStringList failures = errors;
+            QStringList newer;
+            const auto commit = [&](int i) {
+                if (const QString error = RouteUpdate::CommitFetched(originals[i], copies[i]); !error.isEmpty()) failures << copies[i]->name + ": " + error;
+            };
+            for (const int i : fetched) {
+                if (copies[i]->SameRouting(*originals[i])) commit(i);
+                else newer << copies[i]->name;
+            }
+            const bool update = !newer.isEmpty()
+                && QMessageBox::question(this, title, tr("A newer version is published:\n%1\n\nUpdate now?").arg(newer.join('\n'))) == QMessageBox::Yes;
+            if (update) {
+                for (const int i : fetched) {
+                    if (newer.contains(copies[i]->name)) commit(i);
+                }
+            }
+            Engine::EngineEvents::RoutesChanged();
+            if (action) action->setEnabled(true);
+            if (!failures.isEmpty()) MessageBoxWarning(title, failures.join('\n'));
+            else if (newer.isEmpty() && !hasNew) MessageBoxInfo(title, tr("No update has been published; you already have the latest version."));
+            if (hasNew) handle_add_remote_routes(QString::fromUtf8(manifest));
+            if (ui->pages->currentWidget() == pageRouting) rebuildRoutingPage();
+        });
+    });
 }

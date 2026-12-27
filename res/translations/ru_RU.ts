@@ -12065,6 +12065,56 @@ Error: %2</source>
         <source>Selected profile</source>
         <translation>Выбранный профиль</translation>
     </message>
+    <message>
+        <source>%1 (checking)</source>
+        <translation>%1 (проверка)</translation>
+    </message>
+    <message>
+        <source>Not downloaded</source>
+        <translation>Не загружен</translation>
+    </message>
+    <message>
+        <source>Checking for updates...</source>
+        <translation>Проверка обновлений...</translation>
+    </message>
+    <message>
+        <source>Downloading...</source>
+        <translation>Загрузка...</translation>
+    </message>
+    <message>
+        <source>Downloaded, never updated</source>
+        <translation>Загружен, ещё не обновлялся</translation>
+    </message>
+    <message>
+        <source>Downloaded · last checked %1</source>
+        <translation>Загружен · последняя проверка %1</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Загрузить</translation>
+    </message>
+    <message>
+        <source>Routing profile: %1</source>
+        <translation>Профиль маршрутизации: %1</translation>
+    </message>
+    <message>
+        <source>A newer version is published:
+%1
+
+Update now?</source>
+        <translation>Опубликована новая версия:
+%1
+
+Обновить сейчас?</translation>
+    </message>
+    <message>
+        <source>No update has been published; you already have the latest version.</source>
+        <translation>Обновлений нет; у вас уже последняя версия.</translation>
+    </message>
+    <message>
+        <source>These routing profiles are already added.</source>
+        <translation>Эти профили маршрутизации уже добавлены.</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
