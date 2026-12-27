@@ -4,6 +4,7 @@
 #include <QApplication>
 #include <QAbstractButton>
 #include <QComboBox>
+#include <QCursor>
 #include <QStyleFactory>
 #include <QAction>
 #include <QFrame>
@@ -51,11 +52,29 @@ namespace {
         return text.trimmed();
     }
 
+    class SettingsScrollArea : public QScrollArea {
+    public:
+        using QScrollArea::QScrollArea;
+
+    protected:
+        void scrollContentsBy(int dx, int dy) override {
+            // Qt can move cached pixels without sending a mouse move to the rows.
+            const QPoint pos = viewport()->mapFromGlobal(QCursor::pos());
+            QPointer<QWidget> previous = viewport()->childAt(pos);
+            QScrollArea::scrollContentsBy(dx, dy);
+            auto *current = viewport()->childAt(pos);
+            if (previous == current) return;
+            if (previous) previous->update();
+            if (current) current->update();
+        }
+    };
+
     class Row : public QAbstractButton {
     public:
         Row(QAction *action, QWidget *parent) : QAbstractButton(parent), m_action(action) {
             setCursor(Qt::PointingHandCursor);
             setFocusPolicy(Qt::NoFocus);
+            setAttribute(Qt::WA_Hover);
             m_detail = action->property("settingsDetail").toString();
             m_icon = action->property("settingsIcon").toString();
             if (m_icon.isEmpty()) m_icon = iconFor(action->objectName());
@@ -78,7 +97,8 @@ namespace {
         void paintEvent(QPaintEvent *) override {
             QPainter p(this);
             p.setRenderHint(QPainter::Antialiasing);
-            if (underMouse() || isDown()) {
+            const bool hovered = window()->underMouse() && rect().contains(mapFromGlobal(QCursor::pos()));
+            if (hovered || isDown()) {
                 p.fillRect(rect(), palette().color(QPalette::Button).lighter(isDown() ? 125 : 108));
             }
             const QColor text = isEnabled() ? palette().color(QPalette::Text) : palette().color(QPalette::PlaceholderText);
@@ -163,7 +183,7 @@ QWidget *SettingsPage::newScrollPage(QStackedWidget *pages, QVBoxLayout *&body) 
     page->setObjectName(QStringLiteral("settingsPage"));
     auto *outer = new QVBoxLayout(page);
     outer->setContentsMargins(0, 0, 0, 0);
-    auto *scroll = new QScrollArea(page);
+    auto *scroll = new SettingsScrollArea(page);
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -196,7 +216,7 @@ SettingsPage::SettingsPage(const QList<Section> &sections, QWidget *parent) : QW
     auto *outer = new QVBoxLayout(this);
     outer->setContentsMargins(0, 0, 0, 0);
 
-    auto *scroll = new QScrollArea(this);
+    auto *scroll = new SettingsScrollArea(this);
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
