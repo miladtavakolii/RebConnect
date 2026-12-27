@@ -8,6 +8,7 @@
 #include <QGroupBox>
 #include <QTimer>
 #include "include/ui/widget/DataView.hpp"
+#include "include/ui/widget/ElidingLabel.hpp"
 #include "include/ui/mainwindow.h"
 
 #include <QApplication>
@@ -208,6 +209,7 @@ void MainWindow::setupShell() {
         bar->addWidget(scan);
         bar->addStretch(1);
         auto *title = new QLabel(software_name, ui->pageHome);
+        homeTitle = title;
         title->setObjectName(QStringLiteral("appTitle"));
         title->setAlignment(Qt::AlignCenter);
         bar->addWidget(title);
@@ -343,6 +345,19 @@ void MainWindow::setupShell() {
         auto *row = connectCard->routingRow();
         menu.exec(row->mapToGlobal(QPoint(row->width() - menu.sizeHint().width() - 8, row->height())));
     });
+
+    // Retain the running profile and exit address when the sidebar folds to icons.
+    m_compactStatus = new ElidingLabel(ui->contentPane);
+    m_compactExitIp = new QLabel(ui->contentPane);
+    m_compactExitIp->setWordWrap(true);
+    for (auto *label : {m_compactStatus, m_compactExitIp}) {
+        label->setTextFormat(Qt::PlainText);
+        label->setObjectName(QStringLiteral("cardSubtitle"));
+        label->setMargin(3);
+        label->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
+        label->hide();
+        ui->verticalLayout_3->addWidget(label);
+    }
 
     // Running state, inbound address and traffic live in the sidebar now.
     {
@@ -515,7 +530,10 @@ void MainWindow::setupShell() {
         },
         ui->pages);
     pageSettings = settingsPage;
-    settingsPage->setCurrentTheme(Configs::dataManager->settingsRepo->theme);
+    settingsPage->setCurrentTheme(themeManager()->current_theme);
+    connect(ui->pages, &QStackedWidget::currentChanged, settingsPage, [this, settingsPage] {
+        if (ui->pages->currentWidget() == settingsPage) settingsPage->setCurrentTheme(themeManager()->current_theme);
+    });
     connect(themeManager(), &ThemeManager::themeChanged, settingsPage, [settingsPage](const QString &theme) {
         settingsPage->setCurrentTheme(theme);
     });
@@ -649,8 +667,17 @@ void MainWindow::setupShell() {
             e.button->setIconSize(QSize(18, 18));
         }
     };
+    QPushButton *previous = nullptr;
     for (const auto &e : entries) {
+        // Qt treats auto-exclusive siblings as a single Tab stop.
+        e.button->setAutoExclusive(false);
+        if (previous) QWidget::setTabOrder(previous, e.button);
+        previous = e.button;
+        connect(e.button, &QPushButton::clicked, this, &MainWindow::syncSidebar);
         e.button->setText(e.text);
+        e.button->setAccessibleName(e.text);
+        e.button->setFocusPolicy(Qt::StrongFocus);
+        e.button->installEventFilter(this);
         e.button->setCursor(Qt::PointingHandCursor);
     }
     paintIcons();
@@ -694,6 +721,8 @@ void MainWindow::applyCompactSidebar() {
     }
     ui->sidebar->setFixedWidth(compact ? 64 : 200);
     if (m_sidebarStatus != nullptr) m_sidebarStatus->setVisible(!compact);
+    if (m_compactStatus) m_compactStatus->setVisible(compact);
+    if (m_compactExitIp) m_compactExitIp->setVisible(compact && !m_compactExitIp->text().isEmpty());
     ui->sidebarSpacer->changeSize(0, 0, QSizePolicy::Minimum, compact ? QSizePolicy::Expanding : QSizePolicy::Fixed);
     if (m_brokenRoutes != nullptr) m_brokenRoutes->setVisible(!compact && m_brokenRoutes->property("broken").toBool());
 }
@@ -701,15 +730,13 @@ void MainWindow::applyCompactSidebar() {
 void MainWindow::syncSidebar() {
     QWidget *page = ui->pages->currentWidget();
     if (page == pageDialog) page = pageBeforeDialog;
-    if (page == ui->pageHome) ui->sideBtn_home->setChecked(true);
-    else if (page == pageSettings) ui->sideBtn_settings->setChecked(true);
-    else if (page == pageRouting) ui->sideBtn_config->setChecked(true);
-    else if (page == pageTraffic && sideBtnTraffic) sideBtnTraffic->setChecked(true);
-    else if (page == pageSubscriptions) ui->sideBtn_data->setChecked(true);
-    else if (page == pageConnections && sideBtnConnections) sideBtnConnections->setChecked(true);
-    else if (page == ui->pageLogs) {
-        ui->sideBtn_logs->setChecked(true);
-    }
+    ui->sideBtn_home->setChecked(page == ui->pageHome);
+    ui->sideBtn_settings->setChecked(page == pageSettings);
+    ui->sideBtn_config->setChecked(page == pageRouting);
+    sideBtnTraffic->setChecked(page == pageTraffic);
+    ui->sideBtn_data->setChecked(page == pageSubscriptions);
+    sideBtnConnections->setChecked(page == pageConnections);
+    ui->sideBtn_logs->setChecked(page == ui->pageLogs);
 }
 
 namespace {
@@ -794,11 +821,6 @@ void MainWindow::embedDialog(QDialog *dialog) {
     connect(dialog, &QDialog::finished, this, [this, dialog] {
         // Apply on an existing item: the callers' handlers already ran (and queued the dialog's deletion); keep it.
         if (dialogStayAfterAccept) {
-            // Saving reshapes a routing profile (empty rules are dropped), so its editor is opened afresh on the saved one.
-            if (const auto route = dialog->property("rebconnectReloadRoute"); route.isValid()) {
-                QTimer::singleShot(0, this, [this, id = route.toInt()] { openRouteProfileEditor(id); });
-                return;
-            }
             QCoreApplication::removePostedEvents(dialog, QEvent::DeferredDelete);
             dialog->show();
             dialogStayPending = true;
@@ -829,6 +851,10 @@ void MainWindow::updateConnectCard() {
 
     if (running != nullptr && !connecting && !disconnecting) {
         subtitle = settings->spmode_vpn ? tr("Tun mode") : settings->spmode_system_proxy ? tr("System proxy") : tr("Local proxy only");
+    }
+    if (m_compactStatus) {
+        m_compactStatus->setText(subtitle.isEmpty() ? title : title + QStringLiteral(" · ") + subtitle);
+        m_compactStatus->setToolTip(title.toHtmlEscaped());
     }
     {
         auto name = Configs::dataManager->routesRepo->GetRouteProfileName(Configs::ActiveRouteId());

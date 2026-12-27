@@ -168,6 +168,7 @@ public:
     // Home shows either the card list or the profile table with its sorting, filters and columns; the user picks.
     void applyHomeView();
     class QToolButton *homeSearchButton = nullptr;
+    class QLabel *homeTitle = nullptr;
     class QLineEdit *homeSearch = nullptr;
     void scheduleServerListSync(bool structural);
     void syncServerSelectionToTable();
@@ -444,6 +445,8 @@ private:
     class QLabel *m_sidebarTestError = nullptr;
     class QLabel *m_sidebarExitInfo = nullptr;
     class QLabel *m_runningExitIp = nullptr;
+    class QLabel *m_compactStatus = nullptr;
+    class QLabel *m_compactExitIp = nullptr;
     QWidget *pageConnections = nullptr;
     QPushButton *sideBtnConnections = nullptr;
     QHash<int, QString> m_exitShown;

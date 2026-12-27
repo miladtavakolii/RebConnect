@@ -6,6 +6,7 @@
 #include <QScopedValueRollback>
 #include <QItemSelectionModel>
 #include <QMenu>
+#include <QLabel>
 #include <QVBoxLayout>
 #include <utility>
 
@@ -109,6 +110,7 @@ void MainWindow::applyHomeView() {
     if (table) {
         homeSearch->clear();
         homeSearch->hide();
+        homeTitle->show();
     }
     homeSearchButton->setVisible(!table);
     ui->splitter->setVisible(table);

@@ -378,6 +378,9 @@ void MainWindow::refresh_status(const QString &traffic_update) {
         m_runningExitIp->setText(tr("Exit IP") + QStringLiteral(": ") + sidebarIp(ip));
         m_runningExitIp->setToolTip(ip);
         m_runningExitIp->setVisible(!ip.isEmpty());
+        m_compactExitIp->setText(ip.isEmpty() ? QString() : m_runningExitIp->text());
+        m_compactExitIp->setToolTip(ip);
+        m_compactExitIp->setVisible(m_compactSidebar && !ip.isEmpty());
     }
 
     if (QDateTime::currentSecsSinceEpoch() - last_test_time > 2) {

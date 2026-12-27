@@ -13,6 +13,7 @@
 #include <functional>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QKeyEvent>
 #include <QMenu>
 #include <QMouseEvent>
 #include <QPainter>
@@ -74,7 +75,7 @@ namespace {
     public:
         Row(QAction *action, QWidget *parent) : QAbstractButton(parent), m_action(action) {
             setCursor(Qt::PointingHandCursor);
-            setFocusPolicy(Qt::NoFocus);
+            setFocusPolicy(Qt::StrongFocus);
             setAttribute(Qt::WA_Hover);
             m_detail = action->property("settingsDetail").toString();
             m_icon = action->property("settingsIcon").toString();
@@ -95,12 +96,28 @@ namespace {
         QSize sizeHint() const override { return {200, m_detail.isEmpty() ? 38 : 54}; }
 
     protected:
+        bool event(QEvent *event) override {
+            if (event->type() == QEvent::ShortcutOverride || event->type() == QEvent::KeyPress) {
+                auto *key = static_cast<QKeyEvent *>(event);
+                if (key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter) {
+                    event->accept();
+                    if (event->type() == QEvent::KeyPress && !key->isAutoRepeat()) click();
+                    return true;
+                }
+            }
+            return QAbstractButton::event(event);
+        }
+
         void paintEvent(QPaintEvent *) override {
             QPainter p(this);
             p.setRenderHint(QPainter::Antialiasing);
             const bool hovered = window()->underMouse() && rect().contains(mapFromGlobal(QCursor::pos()));
             if (hovered || isDown()) {
                 p.fillRect(rect(), palette().color(QPalette::Button).lighter(isDown() ? 125 : 108));
+            }
+            if (hasFocus()) {
+                p.setPen(QPen(palette().color(QPalette::Link), 2));
+                p.drawRoundedRect(rect().adjusted(2, 2, -2, -2), 7, 7);
             }
             const QColor text = isEnabled() ? palette().color(QPalette::Text) : palette().color(QPalette::PlaceholderText);
             QFont f = font();

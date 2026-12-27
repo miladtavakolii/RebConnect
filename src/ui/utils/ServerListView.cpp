@@ -15,6 +15,8 @@
 #include <QPainterPath>
 #include <QRegularExpression>
 #include <QScrollBar>
+#include <QResizeEvent>
+#include <QStyle>
 
 #include "include/configs/common/Outbound.h"
 #include "include/database/GroupsRepo.h"
@@ -36,7 +38,9 @@
 namespace {
     constexpr int kGroupHeight = 56;   // includes the 6px gap above the card
     constexpr int kGroupGap = 6;
-    constexpr int kProfileHeight = 50;
+    int profileHeight(int width) {
+        return width < 440 ? 68 : 50;
+    }
     constexpr int kRadius = 12;
 
     // A leading regional-indicator pair (an emoji flag) and the spaces after it.
@@ -109,22 +113,31 @@ namespace {
     }
 
     // A row's two text lines: a semi-bold title and a small muted subtitle, each elided to the space between left and right.
-    void drawTitleAndSubtitle(QPainter *p, const QFont &base, int left, int right, int titleTop, int subtitleTop,
-                              const QColor &titleColor, const QColor &subtitleColor, const QString &title, const QString &subtitle) {
+    void drawTitleAndSubtitle(QPainter *p, const QFont &base, QRect area, int titleTop, int subtitleTop,
+                              const QColor &titleColor, const QColor &subtitleColor, const QString &title, const QString &subtitle, const QString &traffic = {}) {
         QFont titleFont = base;
         titleFont.setWeight(QFont::DemiBold);
         titleFont.setPixelSize(14);
         p->setFont(titleFont);
         p->setPen(titleColor);
-        const QRect titleRect(left, titleTop, right - left, 19);
-        p->drawText(titleRect, Qt::AlignLeft | Qt::AlignVCenter, QFontMetrics(titleFont).elidedText(title, Qt::ElideRight, titleRect.width()));
+        const bool rtl = p->layoutDirection() == Qt::RightToLeft;
+        const auto align = Qt::AlignAbsolute | (rtl ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignVCenter;
+        const QRect titleRect(area.left(), titleTop, area.width(), 19);
+        p->drawText(titleRect, align, QFontMetrics(titleFont).elidedText(title, Qt::ElideRight, titleRect.width()));
 
         QFont subFont = base;
         subFont.setPixelSize(11);
         p->setFont(subFont);
         p->setPen(subtitleColor);
-        const QRect subRect(left, subtitleTop, right - left, 15);
-        p->drawText(subRect, Qt::AlignLeft | Qt::AlignVCenter, QFontMetrics(subFont).elidedText(subtitle, Qt::ElideRight, subRect.width()));
+        QRect subRect(area.left(), subtitleTop, area.width(), 15);
+        if (!traffic.isEmpty()) {
+            const int width = p->fontMetrics().horizontalAdvance(traffic);
+            const QRect trailing(subRect.right() - width + 1, subRect.top(), width, subRect.height());
+            const QRect usage = QStyle::visualRect(p->layoutDirection(), subRect, trailing);
+            subRect.adjust(rtl ? width + 10 : 0, 0, rtl ? 0 : -width - 10, 0);
+            p->drawText(usage, align, traffic);
+        }
+        p->drawText(subRect, align, QFontMetrics(subFont).elidedText(subtitle, Qt::ElideRight, subRect.width()));
     }
 }
 
@@ -229,6 +242,7 @@ QVariant ServerListModel::data(const QModelIndex &index, int role) const {
 
     const auto profile = profileOf(id);
     if (!profile) return {};
+    if (role == TrafficRole) return profile->DisplayTraffic();
     const QString rawName = profile->outbound ? profile->outbound->name : QString();
     QString flag, rest;
     splitFlag(rawName, &flag, &rest);
@@ -251,8 +265,6 @@ QVariant ServerListModel::data(const QModelIndex &index, int role) const {
         const QString sec = profile->outbound->DisplaySecurity();
         if (!sec.isEmpty()) text += QStringLiteral(" / ") + sec;
         text = text.replace(QLatin1Char('+'), QStringLiteral(" / ")).toUpper();
-        const auto traffic = profile->DisplayTraffic();
-        if (!traffic.isEmpty()) text += QStringLiteral("  ·  ") + traffic;
         return text;
     }
     case LatencyTextRole: {
@@ -388,8 +400,9 @@ void ServerListModel::syncAll() {
 
 // ---------------------------------------------------------------- delegate
 
-QSize ServerItemDelegate::sizeHint(const QStyleOptionViewItem &, const QModelIndex &index) const {
-    return QSize(100, ServerListModel::isGroup(index) ? kGroupHeight : kProfileHeight);
+QSize ServerItemDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const {
+    const auto *view = qobject_cast<const QTreeView *>(option.widget);
+    return QSize(100, ServerListModel::isGroup(index) ? kGroupHeight : profileHeight(view ? view->viewport()->width() : option.rect.width()));
 }
 
 QRect ServerItemDelegate::refreshButtonRect(const QRect &content) {
@@ -423,6 +436,9 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
     p->save();
     p->setRenderHint(QPainter::Antialiasing);
 
+    p->setLayoutDirection(option.direction);
+    const bool rtl = option.direction == Qt::RightToLeft;
+    const auto visual = [&](const QRect &logical) { return QStyle::visualRect(option.direction, option.rect, logical); };
     QFont base = option.font;
     base.setPixelSize(12);
 
@@ -433,7 +449,14 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
         if (selected) fillCard(p, r, accentTint, true, !open);
         else if (hovered) fillCard(p, r, hoverTint, true, !open);
 
-        drawLucide(p, open ? QStringLiteral("chevron-down") : QStringLiteral("chevron-right"), QRect(r.left() + 8, r.top(), 20, r.height()), muted);
+        const auto arrow = visual(QRect(r.left() + 8, r.top(), 20, r.height()));
+        p->save();
+        if (rtl && !open) {
+            p->translate(2 * arrow.center().x() + 2, 0);
+            p->scale(-1, 1);
+        }
+        drawLucide(p, open ? QStringLiteral("chevron-down") : QStringLiteral("chevron-right"), arrow, muted);
+        p->restore();
 
         const int textLeft = r.left() + 34;
         const bool picker = option.widget != nullptr && option.widget->property("picker").toBool();
@@ -441,7 +464,7 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
         // Headers: update (subscriptions only), test every config, details. A picker has just its test button.
         const QRect firstButton = picker ? infoButtonRect(r) : isSubscription ? updateButtonRect(r) : refreshButtonRect(r);
         const int textRight = firstButton.left() - 6;
-        drawTitleAndSubtitle(p, base, textLeft, textRight, r.top() + 9, r.top() + 29,
+        drawTitleAndSubtitle(p, base, visual(QRect(textLeft, r.top(), textRight - textLeft, r.height())), r.top() + 9, r.top() + 29,
                              index.data(ServerListModel::ExpiredRole).toBool() ? pal.color(QPalette::BrightText) : text, muted,
                              index.data(Qt::DisplayRole).toString(), index.data(ServerListModel::SubtitleRole).toString());
 
@@ -451,7 +474,7 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
             // A plain group (Default, or one made by hand) has nothing to update from.
         } else if (listView != nullptr && listView->updatingAngle(index, &angle)) {
             // Updating: the icon turns and takes the accent colour so it is clear something is happening.
-            const QRect box = updateButtonRect(r);
+            const QRect box = visual(updateButtonRect(r));
             p->save();
             p->translate(box.center().x() + 1, box.center().y() + 1);
             p->rotate(angle);
@@ -459,11 +482,11 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
             drawLucide(p, QStringLiteral("refresh-cw"), box, QColor(0x0A, 0x84, 0xFF), 15);
             p->restore();
         } else {
-            drawRowButton(p, option, index, ServerListView::RowButton::Update, QStringLiteral("refresh-cw"), updateButtonRect(r), muted);
+            drawRowButton(p, option, index, ServerListView::RowButton::Update, QStringLiteral("refresh-cw"), visual(updateButtonRect(r)), muted);
         }
-        if (!picker) drawRowButton(p, option, index, ServerListView::RowButton::Test, QStringLiteral("zap"), refreshButtonRect(r), muted);
+        if (!picker) drawRowButton(p, option, index, ServerListView::RowButton::Test, QStringLiteral("zap"), visual(refreshButtonRect(r)), muted);
         const bool announcement = !picker && index.data(ServerListModel::AnnouncementUnseenRole).toBool();
-        const QRect infoBox = infoButtonRect(r);
+        const QRect infoBox = visual(infoButtonRect(r));
         drawRowButton(p, option, index, ServerListView::RowButton::Info, picker ? QStringLiteral("zap") : QStringLiteral("info"), infoBox,
                       announcement ? QColor(0x0A, 0x84, 0xFF) : muted);
         if (announcement) {
@@ -471,7 +494,7 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
             p->setRenderHint(QPainter::Antialiasing, true);
             p->setPen(Qt::NoPen);
             p->setBrush(QColor(0xFF, 0x45, 0x3A));
-            p->drawEllipse(QPointF(infoBox.center().x() + 7, infoBox.center().y() - 7), 3.5, 3.5);
+            p->drawEllipse(QPointF(infoBox.center().x() + (rtl ? -7 : 7), infoBox.center().y() - 7), 3.5, 3.5);
         }
         p->restore();
         return;
@@ -497,14 +520,17 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
                              ? index.data(ServerListModel::ProfileIdRole).toInt() == connectedId
                              : index.data(ServerListModel::RunningRole).toBool() ||
                                    (selected && option.widget != nullptr && static_cast<const QAbstractItemView *>(option.widget)->currentIndex() == index);
+    const auto traffic = index.data(ServerListModel::TrafficRole).toString();
+    const bool separateLine = r.height() > 50 && !traffic.isEmpty();
+    const int badgeY = separateLine ? r.top() + 25 : r.center().y();
     if (running) {
         p->setPen(Qt::NoPen);
         p->setBrush(QColor(0xFF, 0x9F, 0x0A));
-        p->drawEllipse(QPointF(r.left() + 8, r.center().y()), 3.5, 3.5);
+        p->drawEllipse(QPointF(rtl ? r.right() - 8 : r.left() + 8, badgeY), 3.5, 3.5);
     }
 
     // Flag badge
-    const QRect badge(r.left() + 16, r.center().y() - 14, 28, 28);
+    const QRect badge = visual(QRect(r.left() + 16, badgeY - 14, 28, 28));
     const QString flag = index.data(ServerListModel::FlagRole).toString();
     p->setPen(Qt::NoPen);
     const qreal flagDpr = p->device() != nullptr ? p->device()->devicePixelRatioF() : 1.0;
@@ -521,7 +547,7 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
         p->drawEllipse(QRectF(badge).adjusted(0.5, 0.5, -0.5, -0.5));
     }
 
-    const int textLeft = badge.right() + 12;
+    const int textLeft = r.left() + 55;
     const QRect infoR = ServerItemDelegate::infoButtonRect(r);
     const bool picking = option.widget != nullptr && option.widget->property("picker").toBool();
     const QString latency = index.data(ServerListModel::LatencyTextRole).toString();
@@ -532,8 +558,13 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
     const int buttonsLeft = picking ? infoR.left() : ServerItemDelegate::refreshButtonRect(r).left();
     const int textRight = buttonsLeft - latW - 4;
 
-    drawTitleAndSubtitle(p, base, textLeft, textRight, r.top() + 8, r.top() + 27, text, muted,
-                         index.data(Qt::DisplayRole).toString(), index.data(ServerListModel::SubtitleRole).toString());
+    const int top = r.top() + (traffic.isEmpty() ? (r.height() - 50) / 2 : 0);
+    drawTitleAndSubtitle(p, base, visual(QRect(textLeft, r.top(), textRight - textLeft, r.height())), top + 8, top + 27, text, muted,
+                         index.data(Qt::DisplayRole).toString(), index.data(ServerListModel::SubtitleRole).toString(), separateLine ? QString() : traffic);
+    if (separateLine) {
+        // Use the entire bottom line, independent of the latency and protocol lengths.
+        p->drawText(r.adjusted(16, 47, -16, -4), Qt::AlignAbsolute | (rtl ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignVCenter, traffic);
+    }
 
     if (!latency.isEmpty()) {
         QColor lc = muted;
@@ -546,15 +577,16 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
         }
         p->setFont(lat);
         p->setPen(lc);
-        p->drawText(QRect(buttonsLeft - latW - 2, r.top(), latW, r.height()), Qt::AlignRight | Qt::AlignVCenter, latency);
+        p->drawText(visual(QRect(buttonsLeft - latW - 2, r.top(), latW, r.height())), Qt::AlignTrailing | Qt::AlignVCenter, latency);
     }
     if (!picking)
-        drawRowButton(p, option, index, ServerListView::RowButton::Test, QStringLiteral("zap"), ServerItemDelegate::refreshButtonRect(r), muted);
-    drawRowButton(p, option, index, ServerListView::RowButton::Info, picking ? QStringLiteral("zap") : QStringLiteral("info"), infoR, muted);
+        drawRowButton(p, option, index, ServerListView::RowButton::Test, QStringLiteral("zap"), visual(refreshButtonRect(r)), muted);
+    drawRowButton(p, option, index, ServerListView::RowButton::Info, picking ? QStringLiteral("zap") : QStringLiteral("info"), visual(infoR), muted);
 
     if (!last) {
         p->setPen(QPen(line, 1));
-        p->drawLine(textLeft - 10, r.bottom(), r.right() - 14, r.bottom());
+        const auto separator = visual(r.adjusted(45, 0, -14, 0));
+        p->drawLine(separator.bottomLeft(), separator.bottomRight());
     }
     p->restore();
 }
@@ -630,6 +662,14 @@ void ServerListView::expandGroup(int gid) {
     }
 }
 
+void ServerListView::resizeEvent(QResizeEvent *event) {
+    QTreeView::resizeEvent(event);
+    if (profileHeight(event->oldSize().width()) != profileHeight(event->size().width())) {
+        scheduleDelayedItemsLayout();
+        fitHeight();
+    }
+}
+
 void ServerListView::mousePressEvent(QMouseEvent *event) {
     const QModelIndex idx = indexAt(event->pos());
     auto *m = qobject_cast<ServerListModel *>(model());
@@ -637,20 +677,18 @@ void ServerListView::mousePressEvent(QMouseEvent *event) {
         QTreeView::mousePressEvent(event);
         return;
     }
-    const QRect rect = visualRect(idx);
+    const auto button = buttonAt(idx, event->pos());
     const int gid = m->groupIdAt(idx);
     if (ServerListModel::isGroup(idx)) {
-        const QRect content = rect.adjusted(0, kGroupGap, 0, 0);
-        if (!property("picker").toBool() && idx.data(ServerListModel::IsSubscriptionRole).toBool() &&
-            ServerItemDelegate::updateButtonRect(content).contains(event->pos())) {
+        if (button == RowButton::Update) {
             emit groupRefreshClicked(gid);
             return;
         }
-        if (!property("picker").toBool() && ServerItemDelegate::refreshButtonRect(content).contains(event->pos())) {
+        if (button == RowButton::Test) {
             emit groupTestClicked(gid);
             return;
         }
-        if (ServerItemDelegate::infoButtonRect(content).contains(event->pos())) {
+        if (button == RowButton::Info) {
             emit groupInfoClicked(gid);
             return;
         }
@@ -664,12 +702,12 @@ void ServerListView::mousePressEvent(QMouseEvent *event) {
         return;
     }
     // Testing a config must not select it, so the press stops here.
-    if (!property("picker").toBool() && ServerItemDelegate::refreshButtonRect(rect).contains(event->pos())) {
+    if (button == RowButton::Test) {
         emit profileTestClicked(gid, idx.data(ServerListModel::ProfileIdRole).toInt());
         return;
     }
     QTreeView::mousePressEvent(event);
-    if (ServerItemDelegate::infoButtonRect(rect).contains(event->pos())) {
+    if (button == RowButton::Info) {
         emit profileInfoClicked(gid, idx.data(ServerListModel::ProfileIdRole).toInt());
     }
 }
@@ -698,10 +736,11 @@ ServerListView::RowButton ServerListView::buttonAt(const QModelIndex &index, con
     const bool group = ServerListModel::isGroup(index);
     const bool picker = property("picker").toBool();
     const QRect row = group ? visualRect(index).adjusted(0, kGroupGap, 0, 0) : visualRect(index);
-    if (ServerItemDelegate::infoButtonRect(row).contains(pos)) return RowButton::Info;
+    const QPoint logical = QStyle::visualPos(layoutDirection(), row, pos);
+    if (ServerItemDelegate::infoButtonRect(row).contains(logical)) return RowButton::Info;
     if (picker) return RowButton::None;
-    if (ServerItemDelegate::refreshButtonRect(row).contains(pos)) return RowButton::Test;
-    if (group && index.data(ServerListModel::IsSubscriptionRole).toBool() && ServerItemDelegate::updateButtonRect(row).contains(pos))
+    if (ServerItemDelegate::refreshButtonRect(row).contains(logical)) return RowButton::Test;
+    if (group && index.data(ServerListModel::IsSubscriptionRole).toBool() && ServerItemDelegate::updateButtonRect(row).contains(logical))
         return RowButton::Update;
     return RowButton::None;
 }
@@ -736,10 +775,7 @@ void ServerListView::mouseDoubleClickEvent(QMouseEvent *event) {
     const QModelIndex idx = indexAt(event->pos());
     if (idx.isValid() && !ServerListModel::isGroup(idx) && event->button() == Qt::LeftButton) {
         // A quick second press on a row button is not a request to connect.
-        const QRect rect = visualRect(idx);
-        if (ServerItemDelegate::infoButtonRect(rect).contains(event->pos()) ||
-            ServerItemDelegate::refreshButtonRect(rect).contains(event->pos()))
-            return;
+        if (buttonAt(idx, event->pos()) != RowButton::None) return;
         auto *m = qobject_cast<ServerListModel *>(model());
         emit profileActivated(m->groupIdAt(idx), idx.data(ServerListModel::ProfileIdRole).toInt());
         return;
@@ -804,7 +840,7 @@ void ServerListView::fitHeight() {
         for (int row = 0; row < m->rowCount(); ++row) {
             const QModelIndex idx = m->index(row, 0);
             total += kGroupHeight;
-            if (isExpanded(idx)) total += m->rowCount(idx) * kProfileHeight;
+            if (isExpanded(idx)) total += m->rowCount(idx) * profileHeight(viewport()->width());
         }
         setFixedHeight(total);
     }, Qt::QueuedConnection);

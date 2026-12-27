@@ -97,9 +97,11 @@ void MainWindow::openRouteProfileEditor(int routeId) {
     if (profile == nullptr) return;
     setDialogInUse(true);
 
-    const auto onSaved = [](const std::shared_ptr<Configs::RouteProfile>& chain) {
+    const auto onSaved = [this](const std::shared_ptr<Configs::RouteProfile>& chain) {
         if (const auto error = Engine::RouteService::Save(chain))
             MessageBoxWarning(software_name, SaveRefusalText(*error, QObject::tr("The routing profile no longer exists.")));
+        else if (ui->pages->currentWidget() == pageRouting)
+            rebuildRoutingPage();
     };
     QDialog* editor;
     if (profile->isRaw) {
@@ -111,7 +113,6 @@ void MainWindow::openRouteProfileEditor(int routeId) {
         connect(item, &RouteItem::settingsChanged, this, onSaved);
         editor = item;
     }
-    editor->setProperty("rebconnectReloadRoute", routeId);
     // The API must not edit what this editor saves back on OK.
     auto routeLock = std::make_shared<Engine::EditLock>(Engine::EditTarget::Routes, routeId);
     connect(editor, &QDialog::finished, this, [this, editor, routeLock]() mutable {
@@ -119,7 +120,7 @@ void MainWindow::openRouteProfileEditor(int routeId) {
         editor->deleteLater();
         setDialogInUse(false);
     });
-    embedDialog(editor);
+    editor->open();
 }
 
 void MainWindow::openNewRouteProfileEditor(int kind) {
