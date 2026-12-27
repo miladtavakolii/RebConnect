@@ -251,6 +251,8 @@ QVariant ServerListModel::data(const QModelIndex &index, int role) const {
         const QString sec = profile->outbound->DisplaySecurity();
         if (!sec.isEmpty()) text += QStringLiteral(" / ") + sec;
         text = text.replace(QLatin1Char('+'), QStringLiteral(" / ")).toUpper();
+        const auto traffic = profile->DisplayTraffic();
+        if (!traffic.isEmpty()) text += QStringLiteral("  ·  ") + traffic;
         return text;
     }
     case LatencyTextRole: {
