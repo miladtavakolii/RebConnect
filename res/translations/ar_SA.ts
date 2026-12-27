@@ -12035,6 +12035,130 @@ Update now?</source>
         <source>These routing profiles are already added.</source>
         <translation>ملفات التوجيه هذه مضافة بالفعل.</translation>
     </message>
+    <message>
+        <source>Test: %1</source>
+        <translation>اختبار: %1</translation>
+    </message>
+    <message>
+        <source>Find a setting or command with Ctrl+K</source>
+        <translation>ابحث عن إعداد أو أمر باستخدام Ctrl+K</translation>
+    </message>
+    <message>
+        <source>IPv6, routing and TUN addresses</source>
+        <translation>IPv6 والتوجيه وعناوين TUN</translation>
+    </message>
+    <message>
+        <source>Defaults for multiplexing and TLS fragmentation</source>
+        <translation>القيم الافتراضية لتعدد الإرسال وتجزئة TLS</translation>
+    </message>
+    <message>
+        <source>Global hotkeys and the RebConnect API</source>
+        <translation>مفاتيح الاختصار العامة وواجهة RebConnect البرمجية</translation>
+    </message>
+    <message>
+        <source>Customize keys for in-app commands</source>
+        <translation>تخصيص مفاتيح أوامر التطبيق</translation>
+    </message>
+    <message>
+        <source>Import accounts and generate one-time codes</source>
+        <translation>استيراد الحسابات وتوليد رموز لمرة واحدة</translation>
+    </message>
+    <message>
+        <source>Share the local proxy on your network</source>
+        <translation>مشاركة الوكيل المحلي على شبكتك</translation>
+    </message>
+    <message>
+        <source>Block traffic outside RebConnect while it runs</source>
+        <translation>حظر حركة البيانات خارج RebConnect أثناء تشغيله</translation>
+    </message>
+    <message>
+        <source>Reconnect on launch if connected at exit</source>
+        <translation>إعادة الاتصال عند التشغيل إذا كان متصلاً عند الخروج</translation>
+    </message>
+    <message>
+        <source>Launch RebConnect when you sign in</source>
+        <translation>تشغيل RebConnect عند تسجيل الدخول</translation>
+    </message>
+    <message>
+        <source>Reload the core without closing the app</source>
+        <translation>إعادة تحميل النواة دون إغلاق التطبيق</translation>
+    </message>
+    <message>
+        <source>Compare profiles in automatic selection groups</source>
+        <translation>مقارنة الملفات في مجموعات الاختيار التلقائي</translation>
+    </message>
+    <message>
+        <source>Monitor connections in your browser</source>
+        <translation>مراقبة الاتصالات في المتصفح</translation>
+    </message>
+    <message>
+        <source>Usage history by profile and app</source>
+        <translation>سجل الاستخدام حسب الملف والتطبيق</translation>
+    </message>
+    <message>
+        <source>See which rule matches a destination</source>
+        <translation>معرفة القاعدة المطابقة لوجهة ما</translation>
+    </message>
+    <message>
+        <source>Download the latest routing rules</source>
+        <translation>تنزيل أحدث قواعد التوجيه</translation>
+    </message>
+    <message>
+        <source>Keep RebConnect running in the background</source>
+        <translation>إبقاء RebConnect يعمل في الخلفية</translation>
+    </message>
+    <message>
+        <source>Language and startup</source>
+        <translation>اللغة وبدء التشغيل</translation>
+    </message>
+    <message>
+        <source>Theme, fonts and icons</source>
+        <translation>السمة والخطوط والأيقونات</translation>
+    </message>
+    <message>
+        <source>Local proxy and ports</source>
+        <translation>الوكيل المحلي والمنافذ</translation>
+    </message>
+    <message>
+        <source>Latency and speed tests</source>
+        <translation>اختبارات التأخير والسرعة</translation>
+    </message>
+    <message>
+        <source>Automatic updates and filters</source>
+        <translation>التحديث التلقائي والمرشحات</translation>
+    </message>
+    <message>
+        <source>Traffic statistics and time sync</source>
+        <translation>إحصاءات البيانات ومزامنة الوقت</translation>
+    </message>
+    <message>
+        <source>Log levels, fonts and history</source>
+        <translation>مستويات السجل وخطوطه وتاريخه</translation>
+    </message>
+    <message>
+        <source>Kill switch and certificates</source>
+        <translation>مفتاح الإيقاف والشهادات</translation>
+    </message>
+    <message>
+        <source>Create or restore a backup</source>
+        <translation>إنشاء نسخة احتياطية أو استعادتها</translation>
+    </message>
+    <message>
+        <source>Troubleshoot the connection</source>
+        <translation>استكشاف مشكلات الاتصال</translation>
+    </message>
+    <message>
+        <source>Quick settings</source>
+        <translation>إعدادات سريعة</translation>
+    </message>
+    <message>
+        <source>Preferences</source>
+        <translation>التفضيلات</translation>
+    </message>
+    <message>
+        <source>More settings</source>
+        <translation>إعدادات أخرى</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>

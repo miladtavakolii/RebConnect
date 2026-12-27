@@ -12049,6 +12049,130 @@ Update now?</source>
         <source>These routing profiles are already added.</source>
         <translation>这些路由配置已经添加。</translation>
     </message>
+    <message>
+        <source>Test: %1</source>
+        <translation>测试：%1</translation>
+    </message>
+    <message>
+        <source>Find a setting or command with Ctrl+K</source>
+        <translation>按 Ctrl+K 查找设置或命令</translation>
+    </message>
+    <message>
+        <source>IPv6, routing and TUN addresses</source>
+        <translation>IPv6、路由和 TUN 地址</translation>
+    </message>
+    <message>
+        <source>Defaults for multiplexing and TLS fragmentation</source>
+        <translation>多路复用和 TLS 分片的默认值</translation>
+    </message>
+    <message>
+        <source>Global hotkeys and the RebConnect API</source>
+        <translation>全局热键和 RebConnect API</translation>
+    </message>
+    <message>
+        <source>Customize keys for in-app commands</source>
+        <translation>自定义应用内命令的按键</translation>
+    </message>
+    <message>
+        <source>Import accounts and generate one-time codes</source>
+        <translation>导入账户并生成一次性验证码</translation>
+    </message>
+    <message>
+        <source>Share the local proxy on your network</source>
+        <translation>在局域网内共享本地代理</translation>
+    </message>
+    <message>
+        <source>Block traffic outside RebConnect while it runs</source>
+        <translation>运行时阻止 RebConnect 之外的流量</translation>
+    </message>
+    <message>
+        <source>Reconnect on launch if connected at exit</source>
+        <translation>若退出时处于连接状态，启动时重新连接</translation>
+    </message>
+    <message>
+        <source>Launch RebConnect when you sign in</source>
+        <translation>登录系统时启动 RebConnect</translation>
+    </message>
+    <message>
+        <source>Reload the core without closing the app</source>
+        <translation>不关闭应用即可重新加载核心</translation>
+    </message>
+    <message>
+        <source>Compare profiles in automatic selection groups</source>
+        <translation>比较自动选择分组中的配置</translation>
+    </message>
+    <message>
+        <source>Monitor connections in your browser</source>
+        <translation>在浏览器中查看连接</translation>
+    </message>
+    <message>
+        <source>Usage history by profile and app</source>
+        <translation>按配置和应用统计的使用记录</translation>
+    </message>
+    <message>
+        <source>See which rule matches a destination</source>
+        <translation>查看哪条规则匹配目标地址</translation>
+    </message>
+    <message>
+        <source>Download the latest routing rules</source>
+        <translation>下载最新的路由规则</translation>
+    </message>
+    <message>
+        <source>Keep RebConnect running in the background</source>
+        <translation>让 RebConnect 在后台继续运行</translation>
+    </message>
+    <message>
+        <source>Language and startup</source>
+        <translation>语言和启动</translation>
+    </message>
+    <message>
+        <source>Theme, fonts and icons</source>
+        <translation>主题、字体和图标</translation>
+    </message>
+    <message>
+        <source>Local proxy and ports</source>
+        <translation>本地代理和端口</translation>
+    </message>
+    <message>
+        <source>Latency and speed tests</source>
+        <translation>延迟和速度测试</translation>
+    </message>
+    <message>
+        <source>Automatic updates and filters</source>
+        <translation>自动更新和过滤器</translation>
+    </message>
+    <message>
+        <source>Traffic statistics and time sync</source>
+        <translation>流量统计和时间同步</translation>
+    </message>
+    <message>
+        <source>Log levels, fonts and history</source>
+        <translation>日志级别、字体和历史</translation>
+    </message>
+    <message>
+        <source>Kill switch and certificates</source>
+        <translation>断网开关和证书</translation>
+    </message>
+    <message>
+        <source>Create or restore a backup</source>
+        <translation>创建或恢复备份</translation>
+    </message>
+    <message>
+        <source>Troubleshoot the connection</source>
+        <translation>排查连接问题</translation>
+    </message>
+    <message>
+        <source>Quick settings</source>
+        <translation>快捷设置</translation>
+    </message>
+    <message>
+        <source>Preferences</source>
+        <translation>偏好设置</translation>
+    </message>
+    <message>
+        <source>More settings</source>
+        <translation>更多设置</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>

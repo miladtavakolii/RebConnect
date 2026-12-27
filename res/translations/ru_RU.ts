@@ -12115,6 +12115,130 @@ Update now?</source>
         <source>These routing profiles are already added.</source>
         <translation>Эти профили маршрутизации уже добавлены.</translation>
     </message>
+    <message>
+        <source>Test: %1</source>
+        <translation>Тест: %1</translation>
+    </message>
+    <message>
+        <source>Find a setting or command with Ctrl+K</source>
+        <translation>Поиск настроек и команд: Ctrl+K</translation>
+    </message>
+    <message>
+        <source>IPv6, routing and TUN addresses</source>
+        <translation>IPv6, маршрутизация и адреса TUN</translation>
+    </message>
+    <message>
+        <source>Defaults for multiplexing and TLS fragmentation</source>
+        <translation>Параметры по умолчанию для мультиплексирования и фрагментации TLS</translation>
+    </message>
+    <message>
+        <source>Global hotkeys and the RebConnect API</source>
+        <translation>Глобальные горячие клавиши и API RebConnect</translation>
+    </message>
+    <message>
+        <source>Customize keys for in-app commands</source>
+        <translation>Настройка клавиш для команд приложения</translation>
+    </message>
+    <message>
+        <source>Import accounts and generate one-time codes</source>
+        <translation>Импорт аккаунтов и генерация одноразовых кодов</translation>
+    </message>
+    <message>
+        <source>Share the local proxy on your network</source>
+        <translation>Общий доступ к локальному прокси в вашей сети</translation>
+    </message>
+    <message>
+        <source>Block traffic outside RebConnect while it runs</source>
+        <translation>Блокировать трафик вне RebConnect, пока он работает</translation>
+    </message>
+    <message>
+        <source>Reconnect on launch if connected at exit</source>
+        <translation>Подключаться при запуске, если при выходе было подключение</translation>
+    </message>
+    <message>
+        <source>Launch RebConnect when you sign in</source>
+        <translation>Запускать RebConnect при входе в систему</translation>
+    </message>
+    <message>
+        <source>Reload the core without closing the app</source>
+        <translation>Перезагрузить ядро, не закрывая приложение</translation>
+    </message>
+    <message>
+        <source>Compare profiles in automatic selection groups</source>
+        <translation>Сравнение профилей в группах автовыбора</translation>
+    </message>
+    <message>
+        <source>Monitor connections in your browser</source>
+        <translation>Наблюдение за соединениями в браузере</translation>
+    </message>
+    <message>
+        <source>Usage history by profile and app</source>
+        <translation>История трафика по профилям и приложениям</translation>
+    </message>
+    <message>
+        <source>See which rule matches a destination</source>
+        <translation>Узнать, какое правило подходит для адреса назначения</translation>
+    </message>
+    <message>
+        <source>Download the latest routing rules</source>
+        <translation>Загрузить свежие правила маршрутизации</translation>
+    </message>
+    <message>
+        <source>Keep RebConnect running in the background</source>
+        <translation>RebConnect продолжит работать в фоне</translation>
+    </message>
+    <message>
+        <source>Language and startup</source>
+        <translation>Язык и запуск</translation>
+    </message>
+    <message>
+        <source>Theme, fonts and icons</source>
+        <translation>Тема, шрифты и значки</translation>
+    </message>
+    <message>
+        <source>Local proxy and ports</source>
+        <translation>Локальный прокси и порты</translation>
+    </message>
+    <message>
+        <source>Latency and speed tests</source>
+        <translation>Тесты задержки и скорости</translation>
+    </message>
+    <message>
+        <source>Automatic updates and filters</source>
+        <translation>Автообновление и фильтры</translation>
+    </message>
+    <message>
+        <source>Traffic statistics and time sync</source>
+        <translation>Статистика трафика и синхронизация времени</translation>
+    </message>
+    <message>
+        <source>Log levels, fonts and history</source>
+        <translation>Уровни, шрифты и история журнала</translation>
+    </message>
+    <message>
+        <source>Kill switch and certificates</source>
+        <translation>Kill switch и сертификаты</translation>
+    </message>
+    <message>
+        <source>Create or restore a backup</source>
+        <translation>Создать или восстановить резервную копию</translation>
+    </message>
+    <message>
+        <source>Troubleshoot the connection</source>
+        <translation>Диагностика соединения</translation>
+    </message>
+    <message>
+        <source>Quick settings</source>
+        <translation>Быстрые настройки</translation>
+    </message>
+    <message>
+        <source>Preferences</source>
+        <translation>Параметры</translation>
+    </message>
+    <message>
+        <source>More settings</source>
+        <translation>Другие настройки</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
