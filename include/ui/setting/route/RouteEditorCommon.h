@@ -10,6 +10,7 @@
 
 #include "include/database/entities/RouteProfile.h"
 
+class QWidget;
 class QFontMetrics;
 class QPainter;
 class QRect;
@@ -17,6 +18,9 @@ class QSize;
 
 // The routing profile editor's shared vocabulary: rows, quick lists, Then, tones and conditions.
 namespace RouteEditor {
+    // Publish the editor's changes only after the repository accepts them.
+    [[nodiscard]] bool SaveProfile(QWidget* editor, const std::shared_ptr<Configs::RouteProfile>& profile);
+
     enum class RowKind { Rule, QuickList, Endpoint };
 
     // One custom or endpoint rule, or one run of adjacent rules of the same quick list.

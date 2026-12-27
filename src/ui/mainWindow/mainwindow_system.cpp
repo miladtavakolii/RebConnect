@@ -28,7 +28,6 @@
 #include "include/engine/app/ExitController.h"
 #include "include/engine/connection/ConnectionManager.h"
 #include "include/engine/services/Dashboard.h"
-#include "include/engine/services/RouteService.h"
 #include "include/engine/supervisor/CoreSupervisor.h"
 #include "include/global/Configs.hpp"
 #include "include/global/HTTPRequestHelper.hpp"
@@ -97,11 +96,8 @@ void MainWindow::openRouteProfileEditor(int routeId) {
     if (profile == nullptr) return;
     setDialogInUse(true);
 
-    const auto onSaved = [this](const std::shared_ptr<Configs::RouteProfile>& chain) {
-        if (const auto error = Engine::RouteService::Save(chain))
-            MessageBoxWarning(software_name, SaveRefusalText(*error, QObject::tr("The routing profile no longer exists.")));
-        else if (ui->pages->currentWidget() == pageRouting)
-            rebuildRoutingPage();
+    const auto onSaved = [this] {
+        if (ui->pages->currentWidget() == pageRouting) rebuildRoutingPage();
     };
     QDialog* editor;
     if (profile->isRaw) {
@@ -129,18 +125,14 @@ void MainWindow::openNewRouteProfileEditor(int kind) {
     if (kind == 1) profile->isRaw = true;
     if (kind == 2) profile->isRemote = true;
     setDialogInUse(true);
-    const auto onCreated = [this](const std::shared_ptr<Configs::RouteProfile> &chain) {
-        if (const auto error = Engine::RouteService::Commit({chain}, {})) MW_show_log(error->message);
-        else rebuildRoutingPage();
-    };
     QDialog *editor;
     if (profile->isRaw) {
         auto *raw = new RawRouteItem(this, profile);
-        connect(raw, &RawRouteItem::settingsChanged, this, onCreated);
+        connect(raw, &RawRouteItem::settingsChanged, this, &MainWindow::rebuildRoutingPage);
         editor = raw;
     } else {
         auto *item = new RouteItem(this, profile);
-        connect(item, &RouteItem::settingsChanged, this, onCreated);
+        connect(item, &RouteItem::settingsChanged, this, &MainWindow::rebuildRoutingPage);
         editor = item;
     }
     auto routeLock = std::make_shared<Engine::EditLock>(Engine::EditTarget::Routes);

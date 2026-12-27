@@ -152,8 +152,7 @@ void RouteDnsEditor::bindTo(Validation::Form* form) {
     connect(customRadio, &QRadioButton::toggled, form, [form] { form->refresh(); });
 }
 
-void RouteDnsEditor::applyTo(Configs::RouteProfile& profile) const {
-    writeTo(profile);
+void RouteDnsEditor::rememberServers(const Configs::RouteProfile& profile) const {
     if (!profile.dns) return;
     const auto& values = *profile.dns;
 

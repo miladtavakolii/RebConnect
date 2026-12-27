@@ -207,8 +207,9 @@ RawRouteItem::~RawRouteItem() {
 
 void RawRouteItem::accept() {
     if (!dnsForm->validateAll()) return;
-    chain->name = nameEdit->text().trimmed();
-    if (chain->name.isEmpty()) {
+    auto candidate = std::make_shared<Configs::RouteProfile>(*chain);
+    candidate->name = nameEdit->text().trimmed();
+    if (candidate->name.isEmpty()) {
         MessageBoxWarning(tr("Invalid operation"), tr("Cannot create routing profile with empty name"));
         return;
     }
@@ -228,10 +229,12 @@ void RawRouteItem::accept() {
         box.setDefaultButton(QMessageBox::Cancel);
         if (box.exec() != QMessageBox::Save) return;
     }
-    chain->isRaw = true;
-    chain->preventModifications = preventCheck->isChecked();
-    chain->rawRoute = QJsonObject2QString(doc.object(), false);
-    dnsEditor->applyTo(*chain);
-    emit settingsChanged(chain);
+    candidate->isRaw = true;
+    candidate->preventModifications = preventCheck->isChecked();
+    candidate->rawRoute = QJsonObject2QString(doc.object(), false);
+    dnsEditor->writeTo(*candidate);
+    if (!RouteEditor::SaveProfile(this, candidate)) return;
+    dnsEditor->rememberServers(*candidate);
+    emit settingsChanged(candidate);
     QDialog::accept();
 }

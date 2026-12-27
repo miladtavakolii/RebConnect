@@ -4,6 +4,9 @@
 #include "include/database/GroupsRepo.h"
 #include "include/database/ProfilesRepo.h"
 #include "include/global/Configs.hpp"
+#include "include/engine/services/RouteService.h"
+#include "include/ui/utils/GuiUtils.hpp"
+#include <QMessageBox>
 #include "include/ui/setting/ThemeManager.hpp"
 
 #include <QCoreApplication>
@@ -28,6 +31,15 @@
 #include <tuple>
 
 namespace RouteEditor {
+    bool SaveProfile(QWidget* editor, const std::shared_ptr<Configs::RouteProfile>& profile) {
+        const auto error = profile->id < 0 ? Engine::RouteService::Commit({profile}, {})
+                                           : Engine::RouteService::Save(profile);
+        if (!error) return true;
+        QMessageBox::warning(editor, editor->windowTitle(),
+                             SaveRefusalText(*error, QObject::tr("The routing profile no longer exists.")));
+        return false;
+    }
+
     namespace {
         QString tr(const char* text) {
             return QCoreApplication::translate("RouteEditor", text);

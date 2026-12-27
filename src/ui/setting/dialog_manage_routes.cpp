@@ -976,8 +976,6 @@ void DialogManageRoutes::on_new_route_clicked() {
     auto newProfile = Configs::dataManager->routesRepo->NewRouteProfile();
     auto onCreated = [=, this](const std::shared_ptr<Configs::RouteProfile>& chain) {
         chainList << chain;
-        // Saved at once: Cancel here must not undo the editor's Save.
-        if (const auto error = Engine::RouteService::Commit({chain}, {})) MessageBoxWarning(windowTitle(), SaveRefusalText(*error));
         reloadProfileItems();
     };
     if (chosen == rawAct) {
@@ -1032,8 +1030,6 @@ void DialogManageRoutes::applyImportedProfile(const std::shared_ptr<Configs::Rou
         routeChainWidget->show();
         connect(routeChainWidget, &RouteItem::settingsChanged, this, [=, this](const std::shared_ptr<Configs::RouteProfile>& chain) {
             chainList << chain;
-            // Saved at once: Cancel here must not undo the editor's Save.
-            if (const auto error = Engine::RouteService::Commit({chain}, {})) MessageBoxWarning(windowTitle(), SaveRefusalText(*error));
             reloadProfileItems();
         });
     } else {
@@ -1167,13 +1163,7 @@ void DialogManageRoutes::on_edit_route_clicked() {
     auto onEdited = [=, this](const std::shared_ptr<Configs::RouteProfile>& chain) {
         if (currentRoute == chainList[idx]) currentRoute = chain;
         chainList[idx] = chain;
-        // Saved at once: Cancel here must not undo the editor's Save.
-        if (const auto error = Engine::RouteService::Commit({chain}, {})) {
-            editedIds.insert(chain->id);
-            MessageBoxWarning(windowTitle(), SaveRefusalText(*error));
-        } else {
-            editedIds.remove(chain->id);
-        }
+        editedIds.remove(chain->id);
         reloadProfileItems();
     };
 

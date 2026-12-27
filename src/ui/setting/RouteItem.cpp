@@ -533,15 +533,13 @@ void RouteItem::setEndpointRowInnerHops(int profileId, bool innerHops) {
     syncEndpointRules();
 }
 
-void RouteItem::syncEndpointRules() {
-    chain->endpointProfileIDs = listedEndpointIDs();
-    chain->innerHopEndpointIDs = listedInnerHopEndpointIDs();
-    const QList<int> targets = chain->endpointRuleTargets();
+static void syncProfileEndpoints(Configs::RouteProfile& profile) {
+    const QList<int> targets = profile.endpointRuleTargets();
 
     QSet<int> paired;
     QSet<QString> names;
     QList<std::shared_ptr<Configs::RouteRule>> kept;
-    for (const auto& rule : chain->Rules) {
+    for (const auto& rule : profile.Rules) {
         if (routeItemIsEndpointRule(rule)) {
             if (!targets.contains(rule->outboundID) || paired.contains(rule->outboundID)) continue;
             paired.insert(rule->outboundID);
@@ -550,19 +548,24 @@ void RouteItem::syncEndpointRules() {
         }
         kept << rule;
     }
-    chain->Rules = kept;
+    profile.Rules = kept;
 
     for (const int id : targets) {
-        if (!paired.contains(id)) chain->Rules << Configs::RouteProfile::MakeEndpointRule(id);
+        if (!paired.contains(id)) profile.Rules << Configs::RouteProfile::MakeEndpointRule(id);
     }
 
-    for (const auto& rule : chain->Rules) {
+    for (const auto& rule : profile.Rules) {
         if (!routeItemIsEndpointRule(rule)) continue;
         rule->name = Configs::RouteProfile::NumberedRuleName(
             RouteItem::tr("%1 route prefer").arg(routeItemEndpointName(rule->outboundID)), names);
         names.insert(rule->name);
     }
+}
 
+void RouteItem::syncEndpointRules() {
+    chain->endpointProfileIDs = listedEndpointIDs();
+    chain->innerHopEndpointIDs = listedInnerHopEndpointIDs();
+    syncProfileEndpoints(*chain);
     reloadRules();
     refreshEndpointSubtitles();
     recordStep();
@@ -739,25 +742,32 @@ void RouteItem::accept() {
     if (QWidget* focused = focusWidget()) focused->clearFocus();
     if (!form->validateAll()) return;
 
-    chain->name = ui->nameEdit->text().trimmed();
-    if (chain->isRemote) {
-        chain->remoteURL = ui->remoteUrlEdit->text().trimmed();
-        chain->autoUpdate = ui->autoUpdateCheck->isChecked();
+    // Normalizing rules must not change the draft or its undo history on a failed write.
+    auto candidate = std::make_shared<Configs::RouteProfile>(*chain);
+    candidate->name = ui->nameEdit->text().trimmed();
+    if (candidate->isRemote) {
+        candidate->remoteURL = ui->remoteUrlEdit->text().trimmed();
+        candidate->autoUpdate = ui->autoUpdateCheck->isChecked();
     }
-    chain->defaultOutboundID = defaultOutbound();
+    candidate->defaultOutboundID = defaultOutbound();
 
     // Disabled custom rules stay even when empty: they never block saving.
     QList<std::shared_ptr<Configs::RouteRule>> kept;
-    for (const auto& rule : chain->Rules) {
+    for (const auto& rule : candidate->Rules) {
         if (rule->isEmpty() && !(rule->type == Configs::custom && rule->disabled)) continue;
         kept << rule;
     }
-    chain->Rules = kept;
-    routeItemNameRules(*chain, false);
+    candidate->Rules = kept;
+    routeItemNameRules(*candidate, false);
 
-    // Endpoints whose profile is gone drop out here, and syncEndpointRules() drops their rules with them.
+    // Endpoints whose profile is gone drop out here, and syncProfileEndpoints() drops their rules with them.
     const int missingEndpoints = static_cast<int>(endpointRows.size() - listedEndpointIDs().size());
-    syncEndpointRules();
+    candidate->endpointProfileIDs = listedEndpointIDs();
+    candidate->innerHopEndpointIDs = listedInnerHopEndpointIDs();
+    syncProfileEndpoints(*candidate);
+    dnsEditor->writeTo(*candidate);
+    if (!RouteEditor::SaveProfile(this, candidate)) return;
+    dnsEditor->rememberServers(*candidate);
 
     if (missingEndpoints > 0) {
         MessageBoxInfo(tr("Endpoints"),
@@ -765,9 +775,7 @@ void RouteItem::accept() {
                            .arg(missingEndpoints));
     }
 
-    dnsEditor->applyTo(*chain);
-
-    emit settingsChanged(chain);
+    emit settingsChanged(candidate);
 
     QDialog::accept();
 }
