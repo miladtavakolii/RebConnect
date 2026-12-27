@@ -296,9 +296,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     // Menu mirrors of settings that the API can change as well.
     const auto syncSettingsMirrors = [this] {
         const auto &settings = Configs::dataManager->settingsRepo;
-        const QSignalBlocker rememberBlocker(ui->actionRemember_last_proxy);
-        const QSignalBlocker lanBlocker(ui->actionAllow_LAN);
-        const QSignalBlocker killBlocker(m_killSwitchAction);
+        // setChecked updates the Settings switches via toggled. Only triggered writes settings.
         ui->actionRemember_last_proxy->setChecked(settings->remember_enable);
         ui->actionAllow_LAN->setChecked(QStringList{"::", "0.0.0.0"}.contains(settings->inbound_address));
         if (m_killSwitchAction) m_killSwitchAction->setChecked(settings->kill_switch);
