@@ -114,7 +114,6 @@ namespace {
         }
     }
 
-    // A row's two text lines: a semi-bold title and a small muted subtitle, each elided to the space between left and right.
     int drawUsage(QPainter *p, const QRect &area, const QString &traffic, bool trailing) {
         const auto &tokens = themeManager()->tokens;
         const auto parts = traffic.split(QStringLiteral("↑ "));
@@ -131,7 +130,7 @@ namespace {
         const int up = fm.horizontalAdvance(upload) + 2 * padding;
         const int down = fm.horizontalAdvance(download) + 2 * padding;
         const int width = up + down + gap;
-        const int left = right ? area.right() - width + 1 : area.left();
+        const int left = !trailing ? area.left() + (area.width() - width) / 2 : right ? area.right() - width + 1 : area.left();
         p->save();
         p->setClipRect(area, Qt::IntersectClip);
         auto chip = [&](int x, int w, const QString &value, QColor color) {
@@ -153,25 +152,29 @@ namespace {
 
     void drawTitleAndSubtitle(QPainter *p, const QFont &base, QRect area, int titleTop, int subtitleTop,
                               const QColor &titleColor, const QColor &subtitleColor, const QString &title, const QString &subtitle, const QString &traffic = {}) {
+        const bool rtl = p->layoutDirection() == Qt::RightToLeft;
+        const auto align = Qt::AlignAbsolute | (rtl ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignVCenter;
+        QFont subFont = base;
+        subFont.setPixelSize(11);
+        if (!traffic.isEmpty()) {
+            p->setFont(subFont);
+            p->setPen(subtitleColor);
+            const QRect usage(area.left(), area.top() + (area.height() - 19) / 2, area.width(), 19);
+            const int reserved = drawUsage(p, usage, traffic, true) + 10;
+            area.adjust(rtl ? reserved : 0, 0, rtl ? 0 : -reserved, 0);
+        }
+
         QFont titleFont = base;
         titleFont.setWeight(QFont::DemiBold);
         titleFont.setPixelSize(14);
         p->setFont(titleFont);
         p->setPen(titleColor);
-        const bool rtl = p->layoutDirection() == Qt::RightToLeft;
-        const auto align = Qt::AlignAbsolute | (rtl ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignVCenter;
         const QRect titleRect(area.left(), titleTop, area.width(), 19);
         p->drawText(titleRect, align, QFontMetrics(titleFont).elidedText(title, Qt::ElideRight, titleRect.width()));
 
-        QFont subFont = base;
-        subFont.setPixelSize(11);
         p->setFont(subFont);
         p->setPen(subtitleColor);
-        QRect subRect(area.left(), subtitleTop, area.width(), 15);
-        if (!traffic.isEmpty()) {
-            const int width = drawUsage(p, subRect.adjusted(0, -2, 0, 2), traffic, true);
-            subRect.adjust(rtl ? width + 10 : 0, 0, rtl ? 0 : -width - 10, 0);
-        }
+        const QRect subRect(area.left(), subtitleTop, area.width(), 15);
         p->drawText(subRect, align, QFontMetrics(subFont).elidedText(subtitle, Qt::ElideRight, subRect.width()));
     }
 }
