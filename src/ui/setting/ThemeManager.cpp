@@ -391,10 +391,10 @@ static QString shellStyleSheet(const QPalette &pal) {
         "QWidget#contentPane{background:transparent;}"
         "QWidget#headerBar{background:transparent;}"
         "QStackedWidget#pages{background:%10;}"
-        "QFrame#sidebar{background:%9;border:none;border-top-left-radius:14px;border-bottom-left-radius:14px;margin:4px 0px 0px 0px;}"
-        "QFrame#sidebar QPushButton{background:transparent;border:none;border-radius:6px;padding:7px 10px;text-align:left;color:%4;font-weight:500;}"
+        "QFrame#sidebar{background:%1;border:1px solid %3;border-radius:12px;margin:8px 6px;}"
+        "QFrame#sidebar QPushButton{background:transparent;border:none;border-radius:8px;padding:8px 10px;text-align:left;color:%4;font-weight:500;}"
         "QFrame#sidebar QPushButton:hover{background:%2;color:%5;}"
-        "QFrame#sidebar QPushButton:checked{background:%2;color:%5;}"
+        "QFrame#sidebar QPushButton:checked{background:%9;color:%5;font-weight:600;}"
         "QFrame#sidebarStatus{background:%6;border:1px solid %3;border-radius:8px;}"
         "QFrame#sidebarStatus QLabel{color:%4;font-size:11px;background:transparent;}"
         "QFrame#sidebarStatus QLabel[statusRole=\"title\"]{color:%5;font-size:12px;font-weight:600;}"
@@ -459,7 +459,7 @@ static QString shellStyleSheet(const QPalette &pal) {
         "QTableView#profilesTableView QTableCornerButton::section{background:transparent;border:none;}"
         "QTreeView#serverList{background:transparent;border:none;}"
         "QTreeView#serverList::item,QTreeView#serverList::item:hover,QTreeView#serverList::item:selected{background:transparent;border:none;padding:0;}")
-        .arg(n(c.surface), n(c.hover), n(c.border), n(c.muted), n(c.text), n(ShellColors::mix(c.window, c.text, c.dark ? 0.03 : 0.02)), n(c.accent), n(ShellColors::mix(c.surface, c.text, 0.05)), n(ShellColors::mix(c.window, c.surface, 0.3)), n(ShellColors::mix(c.window, QColor(Qt::black), 0.6)));
+        .arg(n(c.surface), n(c.hover), n(c.border), n(c.muted), n(c.text), n(ShellColors::mix(c.window, c.text, c.dark ? 0.03 : 0.02)), n(c.accent), n(ShellColors::mix(c.surface, c.text, 0.05)), n(ShellColors::mix(c.surface, c.accent, c.dark ? 0.24 : 0.14)), n(ShellColors::mix(c.window, QColor(Qt::black), 0.6)));
 }
 
 // windows11 insets the first tab, never opens the selected one into the pane (zero base overlap) and marks it with a 45% fill.

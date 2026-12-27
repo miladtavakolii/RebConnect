@@ -379,8 +379,12 @@ void MainWindow::setupShell() {
         ui->label_running->setProperty("statusRole", "title");
         // The spacer from the .ui file does not expand, so without an explicit
         // stretch the layout spreads the nav buttons over the whole sidebar.
+        ui->sidebarLayout->setContentsMargins(7, 8, 7, 8);
+        ui->sidebarLayout->setSpacing(4);
+        ui->sidebarLayout->removeWidget(ui->sideBtn_settings);
         ui->sidebarLayout->addStretch(1);
         ui->sidebarLayout->addWidget(box);
+        ui->sidebarLayout->addWidget(ui->sideBtn_settings);
         ui->horizontalLayout->setContentsMargins(0, 0, 0, 0);
     }
     // Settings pages need room: the old 800x600 floor clips the wider dialogs.
@@ -487,7 +491,7 @@ void MainWindow::setupShell() {
     });
     pageTraffic = traffic;
     ui->pages->addWidget(pageTraffic);
-    ui->rootLayout->setContentsMargins(4, 0, 0, 0);
+    ui->rootLayout->setContentsMargins(0, 0, 0, 0);
     ui->rootLayout->setSpacing(0);
 
     // Host page for dialogs.
@@ -556,11 +560,14 @@ void MainWindow::setupShell() {
     const auto paintIcons = [entries] {
         const auto sc = ShellColors::from(qApp->palette());
         for (const auto &e : entries) {
-            e.button->setIcon(Lucide::icon(QString::fromLatin1(e.icon), sc.muted, sc.accent, 16));
-            e.button->setIconSize(QSize(16, 16));
+            e.button->setIcon(Lucide::icon(QString::fromLatin1(e.icon), sc.muted, sc.accent, 18));
+            e.button->setIconSize(QSize(18, 18));
         }
     };
-    for (const auto &e : entries) e.button->setText(e.text);
+    for (const auto &e : entries) {
+        e.button->setText(e.text);
+        e.button->setCursor(Qt::PointingHandCursor);
+    }
     paintIcons();
     connect(themeManager(), &ThemeManager::themeChanged, this, paintIcons);
     // A little air between the sidebar and every page, as in the rest of the app.
@@ -600,7 +607,7 @@ void MainWindow::applyCompactSidebar() {
         b->setText(compact ? QString() : b->property("fullText").toString());
         b->setStyleSheet(compact ? QStringLiteral("padding:8px 0px;text-align:center;") : QString());
     }
-    ui->sidebar->setFixedWidth(compact ? 52 : 200);
+    ui->sidebar->setFixedWidth(compact ? 64 : 200);
     if (m_sidebarStatus != nullptr) m_sidebarStatus->setVisible(!compact);
     if (m_brokenRoutes != nullptr) m_brokenRoutes->setVisible(!compact && m_brokenRoutes->property("broken").toBool());
 }
