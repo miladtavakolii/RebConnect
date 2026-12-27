@@ -128,8 +128,9 @@ void MainWindow::openNewRouteProfileEditor(int kind) {
     if (kind == 1) profile->isRaw = true;
     if (kind == 2) profile->isRemote = true;
     setDialogInUse(true);
-    const auto onCreated = [](const std::shared_ptr<Configs::RouteProfile> &chain) {
+    const auto onCreated = [this](const std::shared_ptr<Configs::RouteProfile> &chain) {
         if (const auto error = Engine::RouteService::Commit({chain}, {})) MW_show_log(error->message);
+        else rebuildRoutingPage();
     };
     QDialog *editor;
     if (profile->isRaw) {
@@ -141,14 +142,13 @@ void MainWindow::openNewRouteProfileEditor(int kind) {
         connect(item, &RouteItem::settingsChanged, this, onCreated);
         editor = item;
     }
-    editor->setProperty("rebconnectCreates", true);
     auto routeLock = std::make_shared<Engine::EditLock>(Engine::EditTarget::Routes);
     connect(editor, &QDialog::finished, this, [this, editor, routeLock]() mutable {
         routeLock.reset();
         editor->deleteLater();
         setDialogInUse(false);
     });
-    embedDialog(editor);
+    editor->open();
 }
 
 void MainWindow::on_menu_vpn_settings_triggered() {
