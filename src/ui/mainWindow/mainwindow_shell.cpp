@@ -381,7 +381,7 @@ void MainWindow::setupShell() {
         stack->addWidget(box);
         auto *sl = new QVBoxLayout(box);
         sl->setContentsMargins(7, 6, 7, 6);
-        sl->setSpacing(1);
+        sl->setSpacing(3);
         for (QLabel *l : {static_cast<QLabel *>(ui->label_running), ui->label_inbound, ui->label_speed}) {
             l->setParent(box);
             l->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
@@ -401,6 +401,10 @@ void MainWindow::setupShell() {
         });
         m_runningExitIp->hide();
         sl->insertWidget(1, m_runningExitIp);
+        auto *divider = new QFrame(box);
+        divider->setObjectName(QStringLiteral("cardSeparator"));
+        divider->setFixedHeight(1);
+        sl->insertWidget(sl->indexOf(ui->label_speed), divider);
         // What the app is busy with (tests, downloads, scans) with its progress; hidden while idle.
         auto *activity = new DataView(box);
         m_sidebarActivity = activity;
@@ -417,7 +421,6 @@ void MainWindow::setupShell() {
         testError->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
         testError->setWordWrap(true);
         testError->setTextFormat(Qt::RichText);
-        testError->setStyleSheet(QStringLiteral("color:#FF453A;font-size:11px;"));
         testError->hide();
         sl->addWidget(testError);
         // Where the last tested config really exits: IP and country.
@@ -427,7 +430,6 @@ void MainWindow::setupShell() {
         exitInfo->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
         exitInfo->setWordWrap(true);
         exitInfo->setTextFormat(Qt::PlainText);
-        exitInfo->setStyleSheet(QStringLiteral("color:#30D158;font-size:11px;"));
         exitInfo->hide();
         sl->addWidget(exitInfo);
         ui->label_running->setProperty("statusRole", "title");
@@ -604,6 +606,7 @@ void MainWindow::setupShell() {
     dialogTitle->setObjectName(QStringLiteral("pageTitle"));
     dialogTitle->setAlignment(Qt::AlignCenter);
     dialogApply = new QPushButton(tr("Apply"), pageDialog);
+    dialogApply->setObjectName(QStringLiteral("dialogApply"));
     dialogApply->setCursor(Qt::PointingHandCursor);
     dialogApply->setDefault(false);
     dialogApply->setAutoDefault(false);

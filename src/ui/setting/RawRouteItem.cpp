@@ -108,6 +108,7 @@ void RawRouteEdit::keyPressEvent(QKeyEvent* e) {
 }
 
 RawRouteItem::RawRouteItem(QWidget* parent, const std::shared_ptr<Configs::RouteProfile>& routeChain) : QDialog(parent) {
+    setObjectName(QStringLiteral("RawRouteItem"));
     RouteEditor::EditorOpened();
     setWindowTitle(tr("Raw Routing Profile"));
     chain = std::make_shared<Configs::RouteProfile>(*routeChain);

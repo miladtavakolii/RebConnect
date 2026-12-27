@@ -1,3 +1,4 @@
+#include "include/ui/setting/ThemeManager.hpp"
 #include "include/ui/utils/ServerListView.h"
 
 #include <QTimer>
@@ -113,6 +114,42 @@ namespace {
     }
 
     // A row's two text lines: a semi-bold title and a small muted subtitle, each elided to the space between left and right.
+    int drawUsage(QPainter *p, const QRect &area, const QString &traffic, bool trailing) {
+        const auto &tokens = themeManager()->tokens;
+        const auto parts = traffic.split(QStringLiteral("↑ "));
+        const auto fm = p->fontMetrics();
+        const bool right = trailing != (p->layoutDirection() == Qt::RightToLeft);
+        if (parts.size() != 2) {
+            p->drawText(area, Qt::AlignAbsolute | Qt::AlignVCenter | (right ? Qt::AlignRight : Qt::AlignLeft), traffic);
+            return fm.horizontalAdvance(traffic);
+        }
+        const QString upload = parts.first() + QStringLiteral("↑");
+        const QString download = parts.last();
+        const int gap = 5;
+        const int padding = qBound(0, (area.width() - fm.horizontalAdvance(upload) - fm.horizontalAdvance(download) - gap) / 4, 6);
+        const int up = fm.horizontalAdvance(upload) + 2 * padding;
+        const int down = fm.horizontalAdvance(download) + 2 * padding;
+        const int width = up + down + gap;
+        const int left = right ? area.right() - width + 1 : area.left();
+        p->save();
+        p->setClipRect(area, Qt::IntersectClip);
+        auto chip = [&](int x, int w, const QString &value, QColor color) {
+            const QRect box(x, area.top(), w, area.height());
+            if (!color.isValid()) color = p->pen().color();
+            QColor fill = color;
+            fill.setAlpha(30);
+            p->setPen(Qt::NoPen);
+            p->setBrush(fill);
+            p->drawRoundedRect(box, 6, 6);
+            p->setPen(color);
+            p->drawText(box, Qt::AlignCenter | Qt::TextForceLeftToRight, value);
+        };
+        chip(left, up, upload, tokens.info);
+        chip(left + up + gap, down, download, tokens.success);
+        p->restore();
+        return width;
+    }
+
     void drawTitleAndSubtitle(QPainter *p, const QFont &base, QRect area, int titleTop, int subtitleTop,
                               const QColor &titleColor, const QColor &subtitleColor, const QString &title, const QString &subtitle, const QString &traffic = {}) {
         QFont titleFont = base;
@@ -131,11 +168,8 @@ namespace {
         p->setPen(subtitleColor);
         QRect subRect(area.left(), subtitleTop, area.width(), 15);
         if (!traffic.isEmpty()) {
-            const int width = p->fontMetrics().horizontalAdvance(traffic);
-            const QRect trailing(subRect.right() - width + 1, subRect.top(), width, subRect.height());
-            const QRect usage = QStyle::visualRect(p->layoutDirection(), subRect, trailing);
+            const int width = drawUsage(p, subRect.adjusted(0, -2, 0, 2), traffic, true);
             subRect.adjust(rtl ? width + 10 : 0, 0, rtl ? 0 : -width - 10, 0);
-            p->drawText(usage, align, traffic);
         }
         p->drawText(subRect, align, QFontMetrics(subFont).elidedText(subtitle, Qt::ElideRight, subRect.width()));
     }
@@ -424,7 +458,8 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
     const QColor header = sc.surface;
     const QColor text = sc.text;
     const QColor muted = ShellColors::mix(sc.window, sc.text, 0.66);
-    const QColor accent = sc.accent;
+    const QColor accent = themeManager()->tokens.accent.isValid() ? themeManager()->tokens.accent : sc.accent;
+    const auto &status = themeManager()->tokens;
     // Neutral, never blue: a faint wash on hover, a bit stronger once selected.
     const auto wash = [&](int alpha) { QColor c = sc.text; c.setAlpha(alpha); return c; };
     const bool hovered = option.state & QStyle::State_MouseOver;
@@ -479,7 +514,7 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
             p->translate(box.center().x() + 1, box.center().y() + 1);
             p->rotate(angle);
             p->translate(-(box.center().x() + 1), -(box.center().y() + 1));
-            drawLucide(p, QStringLiteral("refresh-cw"), box, QColor(0x0A, 0x84, 0xFF), 15);
+            drawLucide(p, QStringLiteral("refresh-cw"), box, accent, 15);
             p->restore();
         } else {
             drawRowButton(p, option, index, ServerListView::RowButton::Update, QStringLiteral("refresh-cw"), visual(updateButtonRect(r)), muted);
@@ -488,12 +523,12 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
         const bool announcement = !picker && index.data(ServerListModel::AnnouncementUnseenRole).toBool();
         const QRect infoBox = visual(infoButtonRect(r));
         drawRowButton(p, option, index, ServerListView::RowButton::Info, picker ? QStringLiteral("zap") : QStringLiteral("info"), infoBox,
-                      announcement ? QColor(0x0A, 0x84, 0xFF) : muted);
+                      announcement ? accent : muted);
         if (announcement) {
             // A new announcement from the provider: a dot on the info button until the details are opened.
             p->setRenderHint(QPainter::Antialiasing, true);
             p->setPen(Qt::NoPen);
-            p->setBrush(QColor(0xFF, 0x45, 0x3A));
+            p->setBrush(status.danger);
             p->drawEllipse(QPointF(infoBox.center().x() + (rtl ? -7 : 7), infoBox.center().y() - 7), 3.5, 3.5);
         }
         p->restore();
@@ -525,7 +560,7 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
     const int badgeY = separateLine ? r.top() + 25 : r.center().y();
     if (running) {
         p->setPen(Qt::NoPen);
-        p->setBrush(QColor(0xFF, 0x9F, 0x0A));
+        p->setBrush(status.warning);
         p->drawEllipse(QPointF(rtl ? r.right() - 8 : r.left() + 8, badgeY), 3.5, 3.5);
     }
 
@@ -536,14 +571,14 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
     const qreal flagDpr = p->device() != nullptr ? p->device()->devicePixelRatioF() : 1.0;
     const QPixmap flagPm = flag.isEmpty() ? QPixmap() : flagPixmap(flag, badge.width(), flagDpr);
     if (flagPm.isNull()) {
-        p->setBrush(QColor(0x2F, 0x7B, 0xDB));
+        p->setBrush(accent);
         p->drawEllipse(badge);
         p->setBrush(Qt::white);
         p->drawEllipse(QRectF(badge).adjusted(7, 9, -7, -7));
     } else {
         p->drawPixmap(badge.topLeft(), flagPm);
         p->setBrush(Qt::NoBrush);
-        p->setPen(QPen(QColor(255, 255, 255, sc.dark ? 28 : 0), 1));
+        p->setPen(QPen(sc.border, 1));
         p->drawEllipse(QRectF(badge).adjusted(0.5, 0.5, -0.5, -0.5));
     }
 
@@ -563,15 +598,15 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
                          index.data(Qt::DisplayRole).toString(), index.data(ServerListModel::SubtitleRole).toString(), separateLine ? QString() : traffic);
     if (separateLine) {
         // Use the entire bottom line, independent of the latency and protocol lengths.
-        p->drawText(r.adjusted(16, 47, -16, -4), Qt::AlignAbsolute | (rtl ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignVCenter, traffic);
+        drawUsage(p, r.adjusted(12, 45, -12, -4), traffic, false);
     }
 
     if (!latency.isEmpty()) {
         QColor lc = muted;
         switch (index.data(ServerListModel::LatencyKindRole).toInt()) {
-        case 1: lc = QColor(0x30, 0xD1, 0x58); break;
-        case 2: lc = QColor(0xFF, 0x9F, 0x0A); break;
-        case 3: lc = QColor(0xFF, 0x45, 0x3A); break;
+        case 1: lc = status.success; break;
+        case 2: lc = status.warning; break;
+        case 3: lc = status.danger; break;
         case 4: lc = accent; break;
         default: break;
         }

@@ -93,7 +93,7 @@ namespace {
             sync();
         }
 
-        QSize sizeHint() const override { return {200, m_detail.isEmpty() ? 38 : 54}; }
+        QSize sizeHint() const override { return {200, 54}; }
 
     protected:
         bool event(QEvent *event) override {
@@ -113,7 +113,7 @@ namespace {
             p.setRenderHint(QPainter::Antialiasing);
             const bool hovered = window()->underMouse() && rect().contains(mapFromGlobal(QCursor::pos()));
             if (hovered || isDown()) {
-                p.fillRect(rect(), palette().color(QPalette::Button).lighter(isDown() ? 125 : 108));
+                p.fillRect(rect(), isDown() ? ShellColors::from(palette()).border : ShellColors::from(palette()).hover);
             }
             if (hasFocus()) {
                 p.setPen(QPen(palette().color(QPalette::Link), 2));
@@ -125,8 +125,8 @@ namespace {
             p.setFont(f);
             p.setPen(text);
             const bool rtl = isRightToLeft();
-            p.drawPixmap(rtl ? width() - 30 : 14, (height() - 16) / 2,
-                         Lucide::pixmap(m_icon, palette().color(QPalette::Link), 16, devicePixelRatioF()));
+            p.drawPixmap(rtl ? width() - 32 : 14, (height() - 18) / 2,
+                         Lucide::pixmap(m_icon, palette().color(QPalette::Link), 18, devicePixelRatioF()));
             const int end = m_toggle ? 60 : 40;
             const int available = qMax(0, width() - 44 - end);
             const int left = rtl ? end : 44;
@@ -262,7 +262,7 @@ SettingsPage::SettingsPage(const QList<Section> &sections, QWidget *parent) : QW
         if (section.themePicker) {
             const auto addPicker = [this, frame, card](const QString &iconName, const QString &title) {
                 auto *row = new QWidget(frame);
-                row->setMinimumHeight(42);
+                row->setMinimumHeight(54);
                 auto *form = new QFormLayout(row);
                 form->setContentsMargins(14, 4, 12, 4);
                 form->setHorizontalSpacing(10);
@@ -276,7 +276,7 @@ SettingsPage::SettingsPage(const QList<Section> &sections, QWidget *parent) : QW
                 line->setContentsMargins(0, 0, 0, 0);
                 line->setSpacing(10);
                 auto *icon = new QLabel(label);
-                icon->setPixmap(Lucide::pixmap(iconName, palette().color(QPalette::Link), 16, devicePixelRatioF()));
+                icon->setPixmap(Lucide::pixmap(iconName, palette().color(QPalette::Link), 18, devicePixelRatioF()));
                 icon->setFixedWidth(22);
                 line->addWidget(icon);
                 line->addWidget(new QLabel(title, label));
@@ -346,7 +346,9 @@ QWidget *SettingsPage::cardOf(const QList<QAction *> &actions, QWidget *parent) 
 ListRow::ListRow(const QPixmap &leading, const QString &title, const QString &detail, int minHeight, bool wrapDetail,
                  const QString &badge, QWidget *parent) : QWidget(parent) {
     setCursor(Qt::PointingHandCursor);
-    setMinimumHeight(minHeight);
+    setObjectName(QStringLiteral("listRow"));
+    setAttribute(Qt::WA_StyledBackground);
+    setMinimumHeight(qMax(54, minHeight));
     auto *h = new QHBoxLayout(this);
     h->setContentsMargins(14, 6, 8, 6);
     h->setSpacing(12);
@@ -355,7 +357,7 @@ ListRow::ListRow(const QPixmap &leading, const QString &title, const QString &de
     icon->setFixedWidth(24);
     h->addWidget(icon);
     auto *col = new QVBoxLayout;
-    col->setSpacing(1);
+    col->setSpacing(3);
     auto *titleLabel = new QLabel(title, this);
     titleLabel->setObjectName(QStringLiteral("cardTitle"));
     auto *sub = new QLabel(detail, this);

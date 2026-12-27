@@ -330,6 +330,7 @@ void MainWindow::setupConnectionFilter()
 
     auto buttonGroup = [this](std::initializer_list<QWidget*> buttons) {
         auto* group = new QWidget(this);
+        group->setObjectName(QStringLiteral("viewTools"));
         auto* layout = new QHBoxLayout(group);
         layout->setContentsMargins(0, 0, 0, 0);
         layout->setSpacing(2);

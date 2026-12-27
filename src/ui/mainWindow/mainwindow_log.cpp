@@ -179,8 +179,8 @@ void MainWindow::setLogHighlighter(bool darkMode) {
     colors.connections = connectionColors(tokens.surface);
     // Cyan, so it never reads as the blue INFO word.
     colors.address = ContrastSeparated(calmLogColor(QColor::fromHslF(190.0f / 360.0f, 0.6f, 0.5f), tokens.onSurface, 0.5f), tokens.surface, 4.5);
-    colors.searchBackground = darkMode ? QColor(150, 110, 0) : QColor(255, 225, 90);
-    colors.searchForeground = darkMode ? QColor(Qt::white) : QColor(Qt::black);
+    colors.searchBackground = calmLogColor(tokens.warning, tokens.surface, darkMode ? 0.45f : 0.3f);
+    colors.searchForeground = ContrastSeparated(tokens.onSurface, colors.searchBackground, 4.5);
 
     // A QSyntaxHighlighter is never evicted by constructing another, so the old one must be deleted.
     delete logHighlighter;
@@ -481,7 +481,7 @@ void MainWindow::applyLogSearch() {
         if (!ui->logSearchCase->isChecked()) search.setPatternOptions(QRegularExpression::CaseInsensitiveOption);
         if (!search.isValid()) {
             // Keep the last valid filter rather than blanking the view while a pattern is half-typed.
-            ui->logSearchEdit->setStyleSheet(QStringLiteral("QLineEdit { color: #e05252; }"));
+            ui->logSearchEdit->setStyleSheet(QStringLiteral("QLineEdit { color: %1; }").arg(themeManager()->tokens.danger.name()));
             ui->logSearchEdit->setToolTip(search.errorString());
             return;
         }
