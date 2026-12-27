@@ -66,11 +66,11 @@ void MainWindow::setupSubscriptionsPage() {
     });
 }
 
-void MainWindow::editGroupEmbedded(int gid) {
+void MainWindow::openGroupEditor(int gid) {
     auto ent = Configs::dataManager->groupsRepo->GetGroup(gid);
     if (ent == nullptr) return;
     auto *dialog = new DialogEditGroup(ent, this);
-    const int ret = execEmbedded(dialog);
+    const int ret = dialog->exec();
     const bool restart = dialog->RestartNeeded();
     const bool refresh = dialog->RefreshNeeded();
     dialog->deleteLater();
@@ -181,7 +181,7 @@ void MainWindow::rebuildSubscriptionsPage() {
             });
         }
         auto *edit = row->addButton(QStringLiteral("pencil"), tr("Edit"));
-        connect(edit, &QToolButton::clicked, this, [this, gid] { editGroupEmbedded(gid); });
+        connect(edit, &QToolButton::clicked, this, [this, gid] { openGroupEditor(gid); });
         auto *more = row->addButton(QStringLiteral("ellipsis"), tr("More"));
         connect(more, &QToolButton::clicked, this, [this, more, gid, isSub, canDelete, openOnHome] {
             const auto g = Configs::dataManager->groupsRepo->GetGroup(gid);

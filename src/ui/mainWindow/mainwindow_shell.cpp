@@ -1,5 +1,4 @@
 #include "include/ui/split/TrafficMapPage.h"
-#include <QEventLoop>
 #include "include/ui/mainWindow/MainWindowInternal.h"
 #include <QLibrary>
 #include <QPointer>
@@ -723,18 +722,6 @@ void MainWindow::embedDialog(QDialog *dialog) {
     });
 }
 
-int MainWindow::execEmbedded(QDialog *dialog) {
-    QEventLoop loop;
-    int result = QDialog::Rejected;
-    connect(dialog, &QDialog::finished, &loop, [&](int r) {
-        result = r;
-        loop.quit();
-    });
-    dialog->setProperty("rebconnectCreates", true);
-    embedDialog(dialog);
-    loop.exec();
-    return result;
-}
 
 void MainWindow::updateConnectCard() {
     if (connectCard == nullptr) return;

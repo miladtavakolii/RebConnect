@@ -221,7 +221,6 @@ DialogEditProfile::DialogEditProfile(const QString &_type, int profileOrGroupId,
     });
 
     newEnt = !_type.isEmpty();
-    setProperty("rebconnectCreates", newEnt);
     if (newEnt) {
         groupId = profileOrGroupId;
         type = _type;
@@ -245,8 +244,7 @@ DialogEditProfile::DialogEditProfile(const QString &_type, int profileOrGroupId,
     runOnThread([self = QPointer<DialogEditProfile>(this)] {
         if (self == nullptr) return;
         self->fitToContent();
-        if (auto *mw = qobject_cast<MainWindow *>(self->parentWidget())) mw->embedDialog(self);
-        else self->show();
+        self->open();
     }, this);
 }
 

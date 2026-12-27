@@ -133,7 +133,7 @@ public:
     class QVBoxLayout *subscriptionsBody = nullptr;
     void setupSubscriptionsPage();
     void rebuildSubscriptionsPage();
-    void editGroupEmbedded(int gid);
+    void openGroupEditor(int gid);
     void openSubscriptionSettings();
     void rebuildRoutingPage();
     void openNewRouteProfileEditor(int kind); // 0 structured, 1 raw, 2 remote
@@ -157,7 +157,6 @@ protected:
 private:
 public:
     // Shows a dialog as a page of the main window instead of a separate window.
-    int execEmbedded(QDialog *dialog);
     void embedDialog(QDialog *dialog);
     void attachApplyButton(QDialog *dialog);
     bool dialogStayAfterAccept = false;

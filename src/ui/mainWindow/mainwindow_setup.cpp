@@ -1067,7 +1067,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(ui->actionAdd_New_Group, &QAction::triggered, this, [=,this]{
         auto ent = Configs::dataManager->groupsRepo->NewGroup();
         auto dialog = new DialogEditGroup(ent, this);
-        int ret = execEmbedded(dialog);
+        int ret = dialog->exec();
         dialog->deleteLater();
 
         if (ret == QDialog::Accepted) {
