@@ -598,6 +598,7 @@ void MainWindow::setupShell() {
     bar->addWidget(dialogApply);
     v->addLayout(bar);
     dialogScroll = new QScrollArea(pageDialog);
+    dialogScroll->setObjectName(QStringLiteral("dialogScroll"));
     dialogScroll->setWidgetResizable(true);
     dialogScroll->setFrameShape(QFrame::NoFrame);
     v->addWidget(dialogScroll, 1);
@@ -774,6 +775,7 @@ void MainWindow::embedDialog(QDialog *dialog) {
     dialog->setMinimumWidth(0);
     dialog->setSizePolicy(QSizePolicy::Ignored, dialog->sizePolicy().verticalPolicy());
     dialogScroll->setWidget(dialog);
+    dialog->setAutoFillBackground(false);
     attachApplyButton(dialog);
     ui->pages->setCurrentWidget(pageDialog);
     dialog->show();

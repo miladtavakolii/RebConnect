@@ -414,6 +414,7 @@ static QString shellStyleSheet(const QPalette &pal) {
         "QLabel#appTitle{font-size:15px;font-weight:700;color:%5;background:transparent;}"
         "QToolButton#plusButton{background:transparent;border:none;border-radius:15px;}"
         "QToolButton#plusButton:hover{background:%2;}"
+        "QScrollArea#dialogScroll,QScrollArea#dialogScroll > QWidget,QScrollArea#dialogScroll > QWidget > QDialog{background:transparent;border:none;}"
         "QDialog QScrollArea,QDialog QScrollArea > QWidget > QWidget{background:transparent;border:none;}"
         "#DialogBasicSettings QGroupBox{background:%1;border:1px solid %3;border-radius:12px;margin-top:24px;padding:14px 12px 10px 12px;}"
         "#DialogBasicSettings QGroupBox::title{subcontrol-origin:margin;subcontrol-position:top left;left:6px;top:-21px;padding:0;color:%4;font-size:11px;font-weight:600;}"
