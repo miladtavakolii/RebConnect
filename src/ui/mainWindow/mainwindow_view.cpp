@@ -157,9 +157,6 @@ void MainWindow::testPanelSeeded(Engine::TestKind kind, int totalProfiles, const
     });
     if (column < 0 || profileIds.isEmpty()) return;
     runOnUiThread([this, kind, column, profileIds] {
-        if (kind == Engine::TestKind::Ip) {
-            for (const int id : profileIds) m_exitShown.remove(id);
-        }
         if (kind == Engine::TestKind::Latency || kind == Engine::TestKind::Ip) {
             ui->profilesTableView->motion()->beginTests(column, profileIds);
         }
@@ -250,17 +247,15 @@ void MainWindow::speedTestProgress(const QString &profileName, const libcore::Sp
     dataViewGenerator_.setSpeedtestProgress(profileName, result);
 }
 
-void MainWindow::testedProfilesChanged(const QList<int> &profileIds)
+void MainWindow::testedProfilesChanged(const QList<int> &profileIds, bool exitIpUpdated)
 {
     ui->profilesTableView->motion()->testsApplied(profileIds);
     refresh_proxy_list(profileIds);
-    // A fresh exit IP / country result goes to the sidebar.
+    // Latency and speed updates can carry a previous run's stored IP.
+    if (!exitIpUpdated) return;
     for (const int id : profileIds) {
         const auto profile = Configs::dataManager->profilesRepo->GetProfile(id);
         if (!profile || profile->ip_out.isEmpty()) continue;
-        const auto key = profile->ip_out + QLatin1Char('|') + profile->test_country;
-        if (m_exitShown.value(id) == key) continue;
-        m_exitShown.insert(id, key);
         const auto country = profile->test_country.trimmed().toUpper();
         const auto name = profile->outbound ? profile->outbound->name.simplified() : QString();
         const auto suffix = country.isEmpty() ? QString() : QStringLiteral(" · ") + country;

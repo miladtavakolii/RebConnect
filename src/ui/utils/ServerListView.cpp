@@ -15,6 +15,7 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QRegularExpression>
+#include <QScrollArea>
 #include <QScrollBar>
 #include <QResizeEvent>
 #include <QStyle>
@@ -694,6 +695,23 @@ bool ServerListView::updatingAngle(const QModelIndex &group, qreal *angle) const
 void ServerListView::expandGroup(int gid) {
     if (auto *m = qobject_cast<ServerListModel *>(model())) {
         if (const auto idx = m->indexOfGroup(gid); idx.isValid()) expand(idx);
+    }
+}
+
+void ServerListView::keyPressEvent(QKeyEvent *event) {
+    const auto previous = currentIndex();
+    QTreeView::keyPressEvent(event);
+    const auto current = currentIndex();
+    if (!current.isValid() || current == previous) return;
+
+    // The full-height tree cannot scroll itself. Reveal the row in the enclosing page.
+    for (auto *parent = parentWidget(); parent; parent = parent->parentWidget()) {
+        auto *area = qobject_cast<QScrollArea *>(parent);
+        if (!area || !area->widget()) continue;
+        const auto row = visualRect(current);
+        const auto center = viewport()->mapTo(area->widget(), row.center());
+        area->ensureVisible(center.x(), center.y(), 0, row.height() / 2 + 4);
+        break;
     }
 }
 

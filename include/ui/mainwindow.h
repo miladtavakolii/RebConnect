@@ -449,7 +449,6 @@ private:
     class QLabel *m_compactExitIp = nullptr;
     QWidget *pageConnections = nullptr;
     QPushButton *sideBtnConnections = nullptr;
-    QHash<int, QString> m_exitShown;
     void showSidebarExitInfo(const QString &title, const QString &result);
     void runUrlTestsWithExit(const QList<int> &ids);
     void showSidebarTestError(const QString &text);
@@ -782,7 +781,7 @@ private:
 
     void speedTestProgress(const QString &profileName, const libcore::SpeedTestResult &result) override;
 
-    void testedProfilesChanged(const QList<int> &profileIds) override;
+    void testedProfilesChanged(const QList<int> &profileIds, bool exitIpUpdated) override;
 
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;

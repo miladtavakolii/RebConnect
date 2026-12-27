@@ -6,6 +6,7 @@
 #include <QScopedValueRollback>
 #include <QItemSelectionModel>
 #include <QMenu>
+#include <QToolButton>
 #include <QLabel>
 #include <QVBoxLayout>
 #include <utility>
@@ -106,6 +107,13 @@ void MainWindow::applyHomeView() {
     header->setDefaultSectionSize(44);
     ui->profilesTableView->setShowGrid(false);
     ui->profilesTableView->setAlternatingRowColors(false);
+    // List actions use the table selection. Flush its debounced filters before mapping rows.
+    if (!table && profileFilterButton) {
+        profileFilterButton->setChecked(false);
+        if (m_filterRefreshDebounce) m_filterRefreshDebounce->stop();
+        applyProfileFilters();
+        syncServerSelectionToTable();
+    }
     serverList->setVisible(!table);
     if (table) {
         homeSearch->clear();

@@ -32,6 +32,6 @@ namespace Engine {
 
         // Main thread.
         virtual void speedTestProgress(const QString &profileName, const libcore::SpeedTestResult &result) = 0;
-        virtual void testedProfilesChanged(const QList<int> &profileIds) = 0;
+        virtual void testedProfilesChanged(const QList<int> &profileIds, bool exitIpUpdated = false) = 0;
     };
 } // namespace Engine
