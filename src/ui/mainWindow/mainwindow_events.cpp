@@ -219,7 +219,7 @@ void MainWindow::openTrayOtpCodes() {
 
 void MainWindow::keyPressEvent(QKeyEvent *event) {
     if (event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) {
-        if (!qobject_cast<QLineEdit *>(QApplication::focusWidget())) {
+        if (ui->pages->currentWidget() == ui->pageHome && !qobject_cast<QLineEdit *>(QApplication::focusWidget())) {
             profile_start();
             return;
         }
@@ -229,6 +229,16 @@ void MainWindow::keyPressEvent(QKeyEvent *event) {
 
 bool MainWindow::eventFilter(QObject *obj, QEvent *event) {
     const QEvent::Type type = event->type();
+
+    if ((type == QEvent::ShortcutOverride || type == QEvent::KeyPress) && obj->parent() == ui->sidebar) {
+        auto *key = static_cast<QKeyEvent *>(event);
+        auto *button = qobject_cast<QPushButton *>(obj);
+        if (button && (key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter)) {
+            event->accept();
+            if (type == QEvent::KeyPress && !key->isAutoRepeat()) button->click();
+            return true;
+        }
+    }
 
     // Accepting the override keeps any window-level Esc shortcut from taking the key first.
     if ((type == QEvent::ShortcutOverride || type == QEvent::KeyPress) && static_cast<QKeyEvent *>(event)->key() == Qt::Key_Escape

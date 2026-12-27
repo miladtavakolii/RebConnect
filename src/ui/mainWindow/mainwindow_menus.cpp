@@ -109,7 +109,7 @@ void MainWindow::fillMoveToGroupMenu() {
         const auto ids = get_now_selected_list();
         auto ent = Configs::dataManager->groupsRepo->NewGroup();
         auto dialog = new DialogEditGroup(ent, this);
-        int ret = execEmbedded(dialog);
+        int ret = dialog->exec();
         dialog->deleteLater();
 
         if (ret == QDialog::Accepted) {
@@ -141,7 +141,7 @@ void MainWindow::on_menu_add_subscription_triggered() {
     auto ent = Configs::dataManager->groupsRepo->NewGroup();
     auto dialog = new DialogEditGroup(ent, this);
     dialog->StartAsSubscription();
-    int ret = execEmbedded(dialog);
+    int ret = dialog->exec();
     dialog->deleteLater();
 
     if (ret == QDialog::Accepted) {

@@ -33,11 +33,10 @@ public:
     // The server fields are disabled while the global settings apply, so the form skips them then.
     void bindTo(Validation::Form* form);
 
-    // Also remembers the servers typed into the fields.
-    void applyTo(Configs::RouteProfile& profile) const;
-
-    // applyTo without touching the server history.
     void writeTo(Configs::RouteProfile& profile) const;
+
+    // Only update server history after the profile was saved.
+    void rememberServers(const Configs::RouteProfile& profile) const;
 
 private:
     void showDns(const Configs::RouteDns& dns) const;

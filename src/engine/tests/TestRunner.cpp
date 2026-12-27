@@ -273,7 +273,7 @@ namespace Engine {
                     ids << update.ent->id;
                 }
                 Configs::dataManager->profilesRepo->SaveColumns(applied, columns);
-                observer->testedProfilesChanged(ids);
+                observer->testedProfilesChanged(ids, columns.testFlag(Configs::ProfileColumn::ExitIp));
                 if (!onResult) return;
                 // A ranking sweep must not count a no-network result as measured.
                 for (const auto& update : updates) {
@@ -506,7 +506,7 @@ namespace Engine {
             void testPanelsCleared(bool) override {}
             void testViewChanged(bool) override {}
             void speedTestProgress(const QString&, const libcore::SpeedTestResult&) override {}
-            void testedProfilesChanged(const QList<int>&) override {}
+            void testedProfilesChanged(const QList<int>&, bool) override {}
         };
 
         TestObserver* testRunnerNullObserver() {

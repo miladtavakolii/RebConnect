@@ -244,7 +244,8 @@ DataView::DataView(QWidget *parent) : QWidget(parent) {
 }
 
 QSize DataView::sizeHint() const {
-    return {256, 2 * fontMetrics().lineSpacing() + 2 * kMargin};
+    const int lines = std::max(2, m_current.layout.rowCount);
+    return {256, lines * fontMetrics().lineSpacing() + 2 * kMargin};
 }
 
 QSize DataView::minimumSizeHint() const {
@@ -255,6 +256,7 @@ QSize DataView::minimumSizeHint() const {
 
 void DataView::setContent(const DataViewContent &content) {
     if (content == m_current.content) return;
+    const int previousHeight = sizeHint().height();
     const QString focusAction = focusedAction();
     const bool animate = canRun() && MotionPrefs::enabled();
     if (!animate) settle();
@@ -264,6 +266,7 @@ void DataView::setContent(const DataViewContent &content) {
     } else {
         replace(content, animate, t);
     }
+    if (sizeHint().height() != previousHeight) updateGeometry();
     linksChanged(focusAction);
     const QString description = plainText(content);
     if (description != accessibleDescription()) setAccessibleDescription(description);

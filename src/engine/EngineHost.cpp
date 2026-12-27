@@ -188,8 +188,8 @@ namespace Engine {
             if (auto *target = m_target.load()) target->speedTestProgress(profileName, result);
         }
 
-        void testedProfilesChanged(const QList<int> &profileIds) override {
-            if (auto *target = m_target.load()) target->testedProfilesChanged(profileIds);
+        void testedProfilesChanged(const QList<int> &profileIds, bool exitIpUpdated) override {
+            if (auto *target = m_target.load()) target->testedProfilesChanged(profileIds, exitIpUpdated);
         }
 
     private:

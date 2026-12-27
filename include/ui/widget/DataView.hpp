@@ -13,7 +13,7 @@
 
 class QPainter;
 
-// The top bar's status, painted: up to two rows, each toned text with links or a segmented bar with its caption.
+// Activity status, painted: up to five rows, each toned text with links or a segmented bar with its caption.
 // Its 25 fps timer runs only while something moves; hidden, minimized or with animations off, every change lands at once.
 class DataView : public QWidget {
     Q_OBJECT
@@ -47,7 +47,7 @@ protected:
     bool focusNextPrevChild(bool next) override;
 
 private:
-    static constexpr int kMaxRows = 2;
+    static constexpr int kMaxRows = 5;
 
     struct SpanBox {
         QString text;

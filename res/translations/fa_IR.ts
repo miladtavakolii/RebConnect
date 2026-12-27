@@ -9526,6 +9526,130 @@ Close without saving?</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Test: %1</source>
+        <translation>تست: %1</translation>
+    </message>
+    <message>
+        <source>Find a setting or command with Ctrl+K</source>
+        <translation>جست‌وجوی تنظیمات و فرمان‌ها با Ctrl+K</translation>
+    </message>
+    <message>
+        <source>IPv6, routing and TUN addresses</source>
+        <translation>مسیریابی، IPv6 و آدرس‌های تونل</translation>
+    </message>
+    <message>
+        <source>Defaults for multiplexing and TLS fragmentation</source>
+        <translation>پیش‌فرض‌های مالتی‌پلکس و قطعه‌بندی TLS</translation>
+    </message>
+    <message>
+        <source>Global hotkeys and the RebConnect API</source>
+        <translation>کلیدهای سراسری و API برنامه</translation>
+    </message>
+    <message>
+        <source>Customize keys for in-app commands</source>
+        <translation>تغییر میانبرهای فرمان‌های داخل برنامه</translation>
+    </message>
+    <message>
+        <source>Import accounts and generate one-time codes</source>
+        <translation>افزودن حساب و تولید رمز یک‌بارمصرف</translation>
+    </message>
+    <message>
+        <source>Share the local proxy on your network</source>
+        <translation>اشتراک پروکسی با دستگاه‌های شبکهٔ محلی</translation>
+    </message>
+    <message>
+        <source>Block traffic outside RebConnect while it runs</source>
+        <translation>مسدود کردن ترافیک خارج از برنامه</translation>
+    </message>
+    <message>
+        <source>Reconnect on launch if connected at exit</source>
+        <translation>بازیابی اتصال قبلی هنگام اجرای برنامه</translation>
+    </message>
+    <message>
+        <source>Launch RebConnect when you sign in</source>
+        <translation>اجرای برنامه هنگام ورود به سیستم</translation>
+    </message>
+    <message>
+        <source>Reload the core without closing the app</source>
+        <translation>راه‌اندازی دوبارهٔ هسته بدون بستن برنامه</translation>
+    </message>
+    <message>
+        <source>Compare profiles in automatic selection groups</source>
+        <translation>مقایسهٔ کانفیگ‌های گروه‌های انتخاب خودکار</translation>
+    </message>
+    <message>
+        <source>Monitor connections in your browser</source>
+        <translation>مشاهدهٔ اتصال‌ها در مرورگر</translation>
+    </message>
+    <message>
+        <source>Usage history by profile and app</source>
+        <translation>سابقهٔ مصرف هر کانفیگ و برنامه</translation>
+    </message>
+    <message>
+        <source>See which rule matches a destination</source>
+        <translation>پیدا کردن قانون مسیریابی برای یک مقصد</translation>
+    </message>
+    <message>
+        <source>Download the latest routing rules</source>
+        <translation>دانلود آخرین نسخهٔ قوانین مسیریابی</translation>
+    </message>
+    <message>
+        <source>Keep RebConnect running in the background</source>
+        <translation>ادامهٔ اجرای برنامه در پس‌زمینه</translation>
+    </message>
+    <message>
+        <source>Language and startup</source>
+        <translation>زبان و راه‌اندازی</translation>
+    </message>
+    <message>
+        <source>Theme, fonts and icons</source>
+        <translation>پوسته، قلم و آیکون‌ها</translation>
+    </message>
+    <message>
+        <source>Local proxy and ports</source>
+        <translation>پروکسی محلی و پورت‌ها</translation>
+    </message>
+    <message>
+        <source>Latency and speed tests</source>
+        <translation>تست تأخیر و سرعت</translation>
+    </message>
+    <message>
+        <source>Automatic updates and filters</source>
+        <translation>به‌روزرسانی خودکار و فیلترها</translation>
+    </message>
+    <message>
+        <source>Traffic statistics and time sync</source>
+        <translation>آمار ترافیک و همگام‌سازی ساعت</translation>
+    </message>
+    <message>
+        <source>Log levels, fonts and history</source>
+        <translation>سطح گزارش، قلم و تاریخچه</translation>
+    </message>
+    <message>
+        <source>Kill switch and certificates</source>
+        <translation>قطع اضطراری و گواهی‌ها</translation>
+    </message>
+    <message>
+        <source>Create or restore a backup</source>
+        <translation>ساخت یا بازیابی نسخهٔ پشتیبان</translation>
+    </message>
+    <message>
+        <source>Troubleshoot the connection</source>
+        <translation>عیب‌یابی اتصال</translation>
+    </message>
+    <message>
+        <source>Quick settings</source>
+        <translation>تنظیمات سریع</translation>
+    </message>
+    <message>
+        <source>Preferences</source>
+        <translation>تنظیمات</translation>
+    </message>
+    <message>
+        <source>More settings</source>
+        <translation>سایر تنظیمات</translation>
+    </message>
+    <message>
         <source>Changing the order will prevent you from restoring the order before sorting. Are you sure you want to change the order?</source>
         <translation>پس از تغییر ترتیب، دیگر نمی‌توانید ترتیب پیش از مرتب‌سازی را بازیابی کنید. آیا مطمئن هستید که می‌خواهید ترتیب را تغییر دهید؟</translation>
     </message>
@@ -9611,7 +9735,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Stop</source>
-        <translation>متوقف کردن</translation>
+        <translation>توقف</translation>
     </message>
     <message>
         <source>Network Settings</source>

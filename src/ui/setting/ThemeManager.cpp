@@ -383,19 +383,21 @@ static QColor paneBorder(const ThemeTokens &t) {
 
 
 // Sidebar, connect card, settings cards and chips: drawn from the active palette so every theme gets them.
-static QString shellStyleSheet(const QPalette &pal) {
+static QString shellStyleSheet(const QPalette &pal, const ThemeTokens &tokens) {
     const auto c = ShellColors::from(pal);
     const auto n = [](const QColor &x) { return x.name(); };
     return QStringLiteral(
         "QWidget#centralwidget{background:%8;}"
         "QWidget#contentPane{background:transparent;}"
         "QWidget#headerBar{background:transparent;}"
-        "QStackedWidget#pages{background:%10;}"
-        "QFrame#sidebar{background:%9;border:none;border-top-left-radius:14px;border-bottom-left-radius:14px;margin:4px 0px 0px 0px;}"
-        "QFrame#sidebar QPushButton{background:transparent;border:none;border-radius:6px;padding:7px 10px;text-align:left;color:%4;font-weight:500;}"
+        "QStackedWidget#pages{background:%10;border:1px solid %3;border-radius:14px;margin:8px 6px;}"
+        "QFrame#sidebar{background:%1;border:1px solid %3;border-radius:12px;margin:8px 6px;}"
+        "QFrame#sidebar QPushButton{background:transparent;border:none;border-radius:8px;padding:8px 10px;text-align:left;color:%4;font-weight:500;}"
         "QFrame#sidebar QPushButton:hover{background:%2;color:%5;}"
-        "QFrame#sidebar QPushButton:checked{background:%2;color:%5;}"
+        "QFrame#sidebar QPushButton:checked{background:%9;color:%5;font-weight:600;}"
+        "QFrame#sidebar QPushButton:focus{border:2px solid %7;}"
         "QFrame#sidebarStatus{background:%6;border:1px solid %3;border-radius:8px;}"
+        "QWidget#sidebarActivity{font-size:12px;}"
         "QFrame#sidebarStatus QLabel{color:%4;font-size:11px;background:transparent;}"
         "QFrame#sidebarStatus QLabel[statusRole=\"title\"]{color:%5;font-size:12px;font-weight:600;}"
         "QFrame#connectCard,QFrame#settingsCard{background:%1;border:1px solid %3;border-radius:10px;}"
@@ -405,28 +407,34 @@ static QString shellStyleSheet(const QPalette &pal) {
         "QFrame#cardSeparator{background:%3;border:none;}"
         "QLabel#settingsHeading{color:%4;font-size:11px;font-weight:600;padding:6px 4px 0 4px;background:transparent;}"
         "QLabel#pageTitle{font-size:14px;font-weight:600;color:%5;background:transparent;}"
-        "QPushButton#backButton{background:transparent;border:none;color:%5;padding:4px 8px;border-radius:6px;}"
+        "QFrame#sidebarStatus QLabel#sidebarTestError,QFrame#sidebarStatus QLabel#sidebarExitInfo{border-top:1px solid %3;padding-top:4px;color:%11;}"
+        "QFrame#sidebarStatus QLabel#sidebarTestError{color:%12;}"
+        "QWidget#listRow{background:transparent;border-radius:9px;}"
+        "QWidget#listRow:hover{background:%2;}"
+        "QWidget#listRow QToolButton{background:transparent;border:1px solid transparent;border-radius:8px;padding:0;}"
+        "QWidget#listRow QToolButton:hover,QWidget#listRow QToolButton:focus{background:%1;border-color:%3;}"
+        "QDialogButtonBox QPushButton,QPushButton#backButton,QPushButton#dialogApply{border:1px solid %3;border-radius:8px;padding:6px 12px;}"
+        "QDialogButtonBox QPushButton:enabled,QPushButton#backButton{background:%1;color:%5;}"
+        "QDialogButtonBox QPushButton:default:enabled,QPushButton#dialogApply:enabled{background:%9;color:%5;border-color:%7;font-weight:600;}"
+        "QDialogButtonBox QPushButton:enabled:hover,QPushButton#dialogApply:enabled:hover{background:%2;border-color:%7;}"
+        "QPushButton#backButton:focus,QDialogButtonBox QPushButton:focus{border-color:%7;}"
         "QPushButton#backButton:hover{background:%2;}"
         "QPushButton#chip{background:%1;border:1px solid %3;border-radius:12px;padding:3px 12px;color:%5;font-size:12px;}"
         "QPushButton#chip:hover{background:%2;}"
         "QScrollArea#homeScroll,QWidget#homeBody,QWidget#settingsPage,QWidget#settingsBody{background:transparent;border:none;}"
-        "QLabel#activeBadge{background:%7;color:white;border-radius:9px;padding:2px 10px;font-size:11px;font-weight:600;}"
+        "QLabel#activeBadge{background:%9;color:%5;border-radius:9px;padding:2px 10px;font-size:11px;font-weight:600;}"
         "QLabel#appTitle{font-size:15px;font-weight:700;color:%5;background:transparent;}"
         "QToolButton#plusButton{background:transparent;border:none;border-radius:15px;}"
         "QToolButton#plusButton:hover{background:%2;}"
+        "QScrollArea#dialogScroll,QScrollArea#dialogScroll > QWidget,QScrollArea#dialogScroll > QWidget > QDialog{background:transparent;border:none;}"
         "QDialog QScrollArea,QDialog QScrollArea > QWidget > QWidget{background:transparent;border:none;}"
-        "QListWidget#basicNav{background:transparent;border:none;outline:0;}"
-        "QListWidget#basicNav::item{padding:8px 10px;border-radius:8px;color:%4;margin:1px 0;}"
-        "QListWidget#basicNav::item:selected{background:%2;color:%5;}"
-        "QListWidget#basicNav::item:hover:!selected{background:%1;}"
         "#DialogBasicSettings QGroupBox{background:%1;border:1px solid %3;border-radius:12px;margin-top:24px;padding:14px 12px 10px 12px;}"
         "#DialogBasicSettings QGroupBox::title{subcontrol-origin:margin;subcontrol-position:top left;left:6px;top:-21px;padding:0;color:%4;font-size:11px;font-weight:600;}"
-        "#DialogBasicSettings QLineEdit#basicSearch{border-radius:8px;padding:6px 10px;}"
         "QTabWidget#tabWidget::pane{border:none;background:transparent;margin:0;}"
-        "#RouteItem QTabBar::tab{background:transparent;border:none;border-radius:14px;padding:6px 18px;color:%4;font-weight:500;margin:2px 3px 6px 0;}"
-        "#RouteItem QTabBar::tab:selected{background:%2;color:%5;}"
-        "#RouteItem QTabBar::tab:hover:!selected{background:%1;color:%5;}"
-        "#RouteItem QLineEdit,#RouteItem QComboBox{background:%1;border:1px solid %3;border-radius:10px;padding:7px 10px;}"
+        "#RawRouteItem QTabBar::tab,#RouteItem QTabBar::tab{background:transparent;border:none;border-radius:14px;padding:6px 18px;color:%4;font-weight:500;margin:2px 3px 6px 0;}"
+        "#RawRouteItem QTabBar::tab:selected,#RouteItem QTabBar::tab:selected{background:%2;color:%5;}"
+        "#RawRouteItem QTabBar::tab:hover:!selected,#RouteItem QTabBar::tab:hover:!selected{background:%1;color:%5;}"
+        "#RawRouteItem QLineEdit,#RouteItem QLineEdit,#RouteItem QComboBox{background:%1;border:1px solid %3;border-radius:10px;padding:7px 10px;}"
         "#RouteItem QLabel#nameLabel,#RouteItem QLabel#defaultLabel{color:%5;font-weight:500;background:transparent;}"
         "#RouteItem QFrame#settingsCard QLineEdit,#RouteItem QFrame#settingsCard QComboBox{background:%2;border:1px solid %3;border-radius:8px;padding:5px 10px;}"
         "QWidget#quickListCard{background:%1;border:1px solid %3;border-radius:12px;}"
@@ -434,7 +442,7 @@ static QString shellStyleSheet(const QPalette &pal) {
         "QLabel#countChip{background:%2;color:%4;border-radius:9px;padding:1px 9px;font-size:11px;font-weight:600;}"
         "#RouteItem QAbstractScrollArea{background:%1;border:1px solid %3;border-radius:12px;}"
         "#RouteItem QListView,#RouteItem QTreeView{padding:4px;}"
-        "#RouteItem QPushButton{border-radius:10px;padding:7px 14px;}"
+        "#RawRouteItem QPushButton,#RouteItem QPushButton{border-radius:10px;padding:7px 14px;}"
         "#RouteItem QFrame#remoteBox{background:%1;border:1px solid %3;border-radius:12px;}"
         "QTabWidget#stats_widget::pane{border:none;background:transparent;margin-top:6px;}"
         "QTabWidget#stats_widget > QTabBar::tab{background:transparent;border:none;border-radius:14px;padding:6px 16px;color:%4;font-weight:500;margin-right:2px;}"
@@ -443,9 +451,16 @@ static QString shellStyleSheet(const QPalette &pal) {
         "QTabBar#logCategoryBar::tab{background:transparent;border:none;border-bottom:2px solid transparent;border-radius:0;padding:6px 12px;color:%4;margin-right:2px;}"
         "QTabBar#logCategoryBar::tab:selected{background:transparent;border-bottom:2px solid %7;color:%5;}"
         "QTabBar#logCategoryBar::tab:hover:!selected{color:%5;}"
-        "QLineEdit#homeSearch{background:%1;border:1px solid %3;border-radius:9px;padding:4px 8px;color:%5;selection-background-color:%7;}"
-        "QLineEdit#homeSearch:hover{border-color:%4;}"
-        "QLineEdit#homeSearch:focus{border:1px solid %7;background:%1;}"
+        "#RawRouteItem QLineEdit:focus,#RouteItem QLineEdit:focus{border-color:%7;}"
+        "#logToolbar QToolButton,#viewTools QToolButton{background:%1;border:1px solid %3;border-radius:7px;padding:4px;}"
+        "#logToolbar QToolButton:hover,#viewTools QToolButton:hover{background:%2;}"
+        "#logToolbar QToolButton:checked,#viewTools QToolButton:checked{background:%9;border-color:%7;}"
+        "#logToolbar QToolButton:focus,#viewTools QToolButton:focus{border-color:%7;}"
+        "QLabel#logMatchCount{background:transparent;color:%4;}"
+        "#connections QLineEdit{background:%1;color:%5;border:1px solid %3;border-radius:6px;padding:1px 5px;}"
+        "QLineEdit#logSearchEdit,QLineEdit#homeSearch{background:%1;border:1px solid %3;border-radius:9px;padding:4px 8px;color:%5;selection-background-color:%7;}"
+        "#connections QLineEdit:hover,QLineEdit#logSearchEdit:hover,QLineEdit#homeSearch:hover{border-color:%4;}"
+        "#connections QLineEdit:focus,QLineEdit#logSearchEdit:focus,QLineEdit#homeSearch:focus{border:1px solid %7;background:%1;}"
         "QTabWidget#tabWidget > QTabBar::tab{background:transparent;border:none;border-radius:14px;padding:6px 16px;color:%4;font-weight:500;margin:0 3px 8px 0;}"
         "QTabWidget#tabWidget > QTabBar::tab:selected{background:%2;color:%5;}"
         "QTabWidget#tabWidget > QTabBar::tab:hover:!selected{background:%1;color:%5;}"
@@ -459,7 +474,7 @@ static QString shellStyleSheet(const QPalette &pal) {
         "QTableView#profilesTableView QTableCornerButton::section{background:transparent;border:none;}"
         "QTreeView#serverList{background:transparent;border:none;}"
         "QTreeView#serverList::item,QTreeView#serverList::item:hover,QTreeView#serverList::item:selected{background:transparent;border:none;padding:0;}")
-        .arg(n(c.surface), n(c.hover), n(c.border), n(c.muted), n(c.text), n(ShellColors::mix(c.window, c.text, c.dark ? 0.03 : 0.02)), n(c.accent), n(ShellColors::mix(c.surface, c.text, 0.05)), n(ShellColors::mix(c.window, c.surface, 0.3)), n(ShellColors::mix(c.window, QColor(Qt::black), 0.6)));
+        .arg(n(c.surface), n(c.hover), n(c.border), n(c.muted), n(c.text), n(ShellColors::mix(c.window, c.text, c.dark ? 0.03 : 0.02)), n(c.accent), n(ShellColors::mix(c.surface, c.text, 0.05)), n(ShellColors::mix(c.surface, c.accent, c.dark ? 0.24 : 0.14)), n(ShellColors::mix(c.window, c.accent, c.dark ? 0.055 : 0.025)), n(tokens.success), n(tokens.danger));
 }
 
 // windows11 insets the first tab, never opens the selected one into the pane (zero base overlap) and marks it with a 45% fill.
@@ -627,7 +642,7 @@ void ThemeManager::ApplyTheme(const QString &theme, bool force) {
         tokens.onRunningMark = contrastRatio(light, colors.link) >= contrastRatio(dark, colors.link) ? light : dark;
     }
     resolveRowText(tokens, qApp->palette(), lowerTheme == "qdarkstyle");
-    QString sheet = themeSheet + overlayStyleSheet(tokens) + shellStyleSheet(qApp->palette());
+    QString sheet = themeSheet + overlayStyleSheet(tokens) + shellStyleSheet(qApp->palette(), tokens);
     if (windows11Tabs) sheet += windows11TabStyleSheet(qApp->palette(), tokens);
     if (macosPane) sheet += macPaneStyleSheet(tokens);
     qApp->setStyleSheet(sheet);

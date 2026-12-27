@@ -20,6 +20,7 @@ public:
     enum Role {
         ProfileIdRole = Qt::UserRole, // same value as ProfilesTableModel::ProfileIdRole
         SubtitleRole,
+        TrafficRole,
         LatencyTextRole,
         LatencyKindRole, // 0 none, 1 good, 2 slow, 3 failed, 4 info
         FlagRole,        // emoji flag, may be empty
@@ -112,6 +113,8 @@ signals:
     void profileActivated(int gid, int profileId);
 
 protected:
+    void keyPressEvent(QKeyEvent *event) override;
+    void resizeEvent(QResizeEvent *event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void mouseDoubleClickEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;

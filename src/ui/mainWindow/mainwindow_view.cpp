@@ -1,6 +1,5 @@
 #include "include/ui/widget/DataView.hpp"
 #include "include/engine/tests/TestRunner.h"
-#include "include/global/CountryHelper.hpp"
 #include "include/ui/mainwindow.h"
 #include "NkrVersion.h"
 
@@ -46,6 +45,11 @@
 #include "include/ui/widget/StartStopButton.hpp"
 
 namespace {
+    QString sidebarIp(QString ip) {
+        // Let long IPv6 addresses wrap at group boundaries in the narrow card.
+        return ip.replace(QLatin1Char(':'), QStringLiteral(":\u200b"));
+    }
+
     struct RunningContext {
         QString groupName;
         QString detail;
@@ -243,29 +247,28 @@ void MainWindow::speedTestProgress(const QString &profileName, const libcore::Sp
     dataViewGenerator_.setSpeedtestProgress(profileName, result);
 }
 
-void MainWindow::testedProfilesChanged(const QList<int> &profileIds)
+void MainWindow::testedProfilesChanged(const QList<int> &profileIds, bool exitIpUpdated)
 {
     ui->profilesTableView->motion()->testsApplied(profileIds);
     refresh_proxy_list(profileIds);
-    // A fresh exit IP / country result goes to the sidebar.
+    // Latency and speed updates can carry a previous run's stored IP.
+    if (!exitIpUpdated) return;
     for (const int id : profileIds) {
         const auto profile = Configs::dataManager->profilesRepo->GetProfile(id);
         if (!profile || profile->ip_out.isEmpty()) continue;
-        const auto key = profile->ip_out + QLatin1Char('|') + profile->test_country;
-        if (m_exitShown.value(id) == key) continue;
-        m_exitShown.insert(id, key);
         const auto country = profile->test_country.trimmed().toUpper();
-        QString text = tr("Exit IP of %1: %2").arg(profile->outbound ? profile->outbound->name : QString(), profile->ip_out);
-        if (!country.isEmpty()) text += QStringLiteral(" · %1 %2").arg(country, CountryCodeToFlag(country));
-        showSidebarExitInfo(text);
+        const auto name = profile->outbound ? profile->outbound->name.simplified() : QString();
+        const auto suffix = country.isEmpty() ? QString() : QStringLiteral(" · ") + country;
+        showSidebarExitInfo(tr("Test: %1").arg(name), profile->ip_out + suffix);
     }
 }
 
-void MainWindow::showSidebarExitInfo(const QString &text)
+void MainWindow::showSidebarExitInfo(const QString &title, const QString &result)
 {
     if (auto *label = m_sidebarExitInfo) {
-        label->setText(text);
-        label->setToolTip(text);
+        const int width = label->parentWidget()->layout()->contentsRect().width();
+        label->setText(label->fontMetrics().elidedText(title, Qt::ElideRight, qMax(80, width)) + QLatin1Char('\n') + sidebarIp(result));
+        label->setToolTip((title + QLatin1Char('\n') + result).toHtmlEscaped());
         label->show();
     }
 }
@@ -364,6 +367,16 @@ void MainWindow::refresh_status(const QString &traffic_update) {
 
     const auto running = runningSnapshot();
     const auto [group_name, runningDetail] = runningContextOf(running.get(), vpnAuth()->exitStateText());
+
+    if (m_runningExitIp) {
+        const auto ip = running ? running->runningExitIp : QString();
+        m_runningExitIp->setText(tr("Exit IP") + QStringLiteral(": ") + sidebarIp(ip));
+        m_runningExitIp->setToolTip(ip);
+        m_runningExitIp->setVisible(!ip.isEmpty());
+        m_compactExitIp->setText(ip.isEmpty() ? QString() : m_runningExitIp->text());
+        m_compactExitIp->setToolTip(ip);
+        m_compactExitIp->setVisible(m_compactSidebar && !ip.isEmpty());
+    }
 
     if (QDateTime::currentSecsSinceEpoch() - last_test_time > 2) {
         QString runningLabelText;

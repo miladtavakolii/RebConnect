@@ -4,13 +4,16 @@
 #include <QApplication>
 #include <QAbstractButton>
 #include <QComboBox>
+#include <QCursor>
 #include <QStyleFactory>
 #include <QAction>
 #include <QFrame>
+#include <QFormLayout>
 #include <QHash>
 #include <functional>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QKeyEvent>
 #include <QMenu>
 #include <QMouseEvent>
 #include <QPainter>
@@ -28,6 +31,7 @@ namespace {
     // Lucide icon per well-known action; anything else gets a generic one so the text still lines up.
     QString iconFor(const QString &name) {
         static const QHash<QString, QString> map = {
+            {"searchSettings", "search"},
             {"menu_basic_settings", "settings"},        {"menu_routing_settings", "route"},     {"menu_vpn_settings", "shield-check"},
             {"menu_preset_settings", "puzzle"},         {"menu_integration_settings", "link"},  {"menu_otp_manager", "key-round"}, {"menu_keyboard_shortcuts", "keyboard"},
             {"menu_manage_groups", "folders"},          {"menu_add_subscription", "rss"},       {"actionAdd_New_Group", "plus"},
@@ -50,12 +54,33 @@ namespace {
         return text.trimmed();
     }
 
+    class SettingsScrollArea : public QScrollArea {
+    public:
+        using QScrollArea::QScrollArea;
+
+    protected:
+        void scrollContentsBy(int dx, int dy) override {
+            // Qt can move cached pixels without sending a mouse move to the rows.
+            const QPoint pos = viewport()->mapFromGlobal(QCursor::pos());
+            QPointer<QWidget> previous = viewport()->childAt(pos);
+            QScrollArea::scrollContentsBy(dx, dy);
+            auto *current = viewport()->childAt(pos);
+            if (previous == current) return;
+            if (previous) previous->update();
+            if (current) current->update();
+        }
+    };
+
     class Row : public QAbstractButton {
     public:
         Row(QAction *action, QWidget *parent) : QAbstractButton(parent), m_action(action) {
             setCursor(Qt::PointingHandCursor);
-            setFocusPolicy(Qt::NoFocus);
-            setMinimumHeight(38);
+            setFocusPolicy(Qt::StrongFocus);
+            setAttribute(Qt::WA_Hover);
+            m_detail = action->property("settingsDetail").toString();
+            m_icon = action->property("settingsIcon").toString();
+            if (m_icon.isEmpty()) m_icon = iconFor(action->objectName());
+            setMinimumHeight(sizeHint().height());
             setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
             if (action->isCheckable()) {
                 m_toggle = new ToggleSwitch(this);
@@ -68,36 +93,72 @@ namespace {
             sync();
         }
 
-        QSize sizeHint() const override { return {200, 38}; }
+        QSize sizeHint() const override { return {200, 54}; }
 
     protected:
+        bool event(QEvent *event) override {
+            if (event->type() == QEvent::ShortcutOverride || event->type() == QEvent::KeyPress) {
+                auto *key = static_cast<QKeyEvent *>(event);
+                if (key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter) {
+                    event->accept();
+                    if (event->type() == QEvent::KeyPress && !key->isAutoRepeat()) click();
+                    return true;
+                }
+            }
+            return QAbstractButton::event(event);
+        }
+
         void paintEvent(QPaintEvent *) override {
             QPainter p(this);
             p.setRenderHint(QPainter::Antialiasing);
-            if (underMouse() || isDown()) {
-                p.fillRect(rect(), palette().color(QPalette::Button).lighter(isDown() ? 125 : 108));
+            const bool hovered = window()->underMouse() && rect().contains(mapFromGlobal(QCursor::pos()));
+            if (hovered || isDown()) {
+                p.fillRect(rect(), isDown() ? ShellColors::from(palette()).border : ShellColors::from(palette()).hover);
+            }
+            if (hasFocus()) {
+                p.setPen(QPen(palette().color(QPalette::Link), 2));
+                p.drawRoundedRect(rect().adjusted(2, 2, -2, -2), 7, 7);
             }
             const QColor text = isEnabled() ? palette().color(QPalette::Text) : palette().color(QPalette::PlaceholderText);
             QFont f = font();
             f.setPixelSize(13);
             p.setFont(f);
             p.setPen(text);
-            p.drawPixmap(14, (height() - 16) / 2, Lucide::pixmap(iconFor(m_action->objectName()), palette().color(QPalette::Link), 16, devicePixelRatioF()));
-            p.drawText(QRect(44, 0, width() - 44 - 60, height()), Qt::AlignLeft | Qt::AlignVCenter,
-                       fontMetrics().elidedText(m_label, Qt::ElideRight, width() - 44 - 60));
+            const bool rtl = isRightToLeft();
+            p.drawPixmap(rtl ? width() - 32 : 14, (height() - 18) / 2,
+                         Lucide::pixmap(m_icon, palette().color(QPalette::Link), 18, devicePixelRatioF()));
+            const int end = m_toggle ? 60 : 40;
+            const int available = qMax(0, width() - 44 - end);
+            const int left = rtl ? end : 44;
+            const auto align = Qt::AlignLeading | Qt::AlignVCenter;
+            p.drawText(QRect(left, m_detail.isEmpty() ? 0 : 6, available, m_detail.isEmpty() ? height() : 21), align,
+                       p.fontMetrics().elidedText(m_label, Qt::ElideRight, available));
+            if (!m_detail.isEmpty()) {
+                f.setPixelSize(11);
+                p.setFont(f);
+                p.setPen(ShellColors::from(palette()).muted);
+                p.drawText(QRect(left, 27, available, 20), align, p.fontMetrics().elidedText(m_detail, Qt::ElideRight, available));
+            }
             if (!m_toggle) {
+                if (rtl) {
+                    p.translate(width(), 0);
+                    p.scale(-1, 1);
+                }
                 p.drawPixmap(width() - 30, (height() - 16) / 2,
                              Lucide::pixmap(QStringLiteral("chevron-right"), palette().color(QPalette::PlaceholderText), 16, devicePixelRatioF()));
             }
         }
 
         void resizeEvent(QResizeEvent *) override {
-            if (m_toggle) m_toggle->move(width() - m_toggle->width() - 12, (height() - m_toggle->height()) / 2);
+            if (m_toggle) m_toggle->move(isRightToLeft() ? 12 : width() - m_toggle->width() - 12, (height() - m_toggle->height()) / 2);
         }
 
     private:
         void sync() {
             m_label = cleaned(m_action->text());
+            setAccessibleName(m_label);
+            setAccessibleDescription(m_detail);
+            if (!m_detail.isEmpty()) setToolTip(m_detail);
             setEnabled(m_action->isEnabled());
             setVisible(m_action->isVisible());
             update();
@@ -105,7 +166,7 @@ namespace {
 
         QPointer<QAction> m_action;
         ToggleSwitch *m_toggle = nullptr;
-        QString m_label;
+        QString m_label, m_detail, m_icon;
     };
 }
 
@@ -129,7 +190,8 @@ void SettingsPage::addCardSeparator(QVBoxLayout *card, int leftMargin) {
     sep->setObjectName(QStringLiteral("cardSeparator"));
     sep->setFixedHeight(1);
     auto *wrap = new QHBoxLayout;
-    wrap->setContentsMargins(leftMargin, 0, 0, 0);
+    const bool rtl = card->parentWidget()->isRightToLeft();
+    wrap->setContentsMargins(rtl ? 0 : leftMargin, 0, rtl ? leftMargin : 0, 0);
     wrap->addWidget(sep);
     card->addLayout(wrap);
 }
@@ -139,7 +201,7 @@ QWidget *SettingsPage::newScrollPage(QStackedWidget *pages, QVBoxLayout *&body) 
     page->setObjectName(QStringLiteral("settingsPage"));
     auto *outer = new QVBoxLayout(page);
     outer->setContentsMargins(0, 0, 0, 0);
-    auto *scroll = new QScrollArea(page);
+    auto *scroll = new SettingsScrollArea(page);
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -172,7 +234,7 @@ SettingsPage::SettingsPage(const QList<Section> &sections, QWidget *parent) : QW
     auto *outer = new QVBoxLayout(this);
     outer->setContentsMargins(0, 0, 0, 0);
 
-    auto *scroll = new QScrollArea(this);
+    auto *scroll = new SettingsScrollArea(this);
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -198,48 +260,53 @@ SettingsPage::SettingsPage(const QList<Section> &sections, QWidget *parent) : QW
         };
 
         if (section.themePicker) {
-            auto *row = new QWidget(frame);
-            row->setMinimumHeight(42);
-            auto *h = new QHBoxLayout(row);
-            h->setContentsMargins(14, 4, 12, 4);
-            h->setSpacing(10);
-            auto *icon = new QLabel(row);
-            icon->setPixmap(Lucide::pixmap(QStringLiteral("palette"), palette().color(QPalette::Link), 16, devicePixelRatioF()));
-            icon->setFixedWidth(22);
-            h->addWidget(icon);
-            h->addWidget(new QLabel(tr("Theme"), row), 1);
-            themeCombo = new QComboBox(row);
-            themeCombo->setMinimumWidth(170);
+            const auto addPicker = [this, frame, card](const QString &iconName, const QString &title) {
+                auto *row = new QWidget(frame);
+                row->setMinimumHeight(54);
+                auto *form = new QFormLayout(row);
+                form->setContentsMargins(14, 4, 12, 4);
+                form->setHorizontalSpacing(10);
+                form->setVerticalSpacing(4);
+                form->setRowWrapPolicy(QFormLayout::WrapLongRows);
+                form->setFormAlignment(Qt::AlignLeading | Qt::AlignVCenter);
+                form->setLabelAlignment(Qt::AlignLeading | Qt::AlignVCenter);
+                form->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
+                auto *label = new QWidget(row);
+                auto *line = new QHBoxLayout(label);
+                line->setContentsMargins(0, 0, 0, 0);
+                line->setSpacing(10);
+                auto *icon = new QLabel(label);
+                icon->setPixmap(Lucide::pixmap(iconName, palette().color(QPalette::Link), 18, devicePixelRatioF()));
+                icon->setFixedWidth(22);
+                line->addWidget(icon);
+                line->addWidget(new QLabel(title, label));
+                auto *field = new QWidget(row);
+                auto *controls = new QHBoxLayout(field);
+                controls->setContentsMargins(0, 0, 0, 0);
+                controls->addStretch();
+                auto *combo = new QComboBox(field);
+                combo->setMinimumWidth(150);
+                combo->setMaximumWidth(170);
+                combo->setAccessibleName(title);
+                controls->addWidget(combo);
+                form->addRow(label, field);
+                card->addWidget(row);
+                return combo;
+            };
+            themeCombo = addPicker(QStringLiteral("palette"), tr("Theme"));
             themeCombo->addItem(QStringLiteral("Default"));
             themeCombo->addItem(QStringLiteral("System"));
             themeCombo->addItems(QStyleFactory::keys());
             themeCombo->addItems({QStringLiteral("QDarkStyle"), QStringLiteral("FlatGray"), QStringLiteral("LightBlue"),
                                   QStringLiteral("SoftPink"), QStringLiteral("BlackSoft")});
             connect(themeCombo, &QComboBox::activated, this, [this](int i) { emit themePicked(themeCombo->itemText(i)); });
-            h->addWidget(themeCombo);
-            card->addWidget(row);
             first = false;
-
-            // How Home lists the configs: cards, or the table with sorting, filters and columns.
             addSeparator();
-            auto *layoutRow = new QWidget(frame);
-            layoutRow->setMinimumHeight(42);
-            auto *lh = new QHBoxLayout(layoutRow);
-            lh->setContentsMargins(14, 4, 12, 4);
-            lh->setSpacing(10);
-            auto *layoutIcon = new QLabel(layoutRow);
-            layoutIcon->setPixmap(Lucide::pixmap(QStringLiteral("layout-dashboard"), palette().color(QPalette::Link), 16, devicePixelRatioF()));
-            layoutIcon->setFixedWidth(22);
-            lh->addWidget(layoutIcon);
-            lh->addWidget(new QLabel(tr("Home layout"), layoutRow), 1);
-            homeLayoutCombo = new QComboBox(layoutRow);
-            homeLayoutCombo->setMinimumWidth(170);
+            homeLayoutCombo = addPicker(QStringLiteral("layout-dashboard"), tr("Home layout"));
             homeLayoutCombo->addItem(tr("Cards"));
             homeLayoutCombo->addItem(tr("Table"));
             homeLayoutCombo->setToolTip(tr("Table adds sorting, filters and choosable columns"));
             connect(homeLayoutCombo, &QComboBox::activated, this, [this](int i) { emit homeLayoutPicked(i == 1); });
-            lh->addWidget(homeLayoutCombo);
-            card->addWidget(layoutRow);
         }
         for (QAction *action : section.actions) {
             if (action == nullptr) continue;
@@ -279,7 +346,9 @@ QWidget *SettingsPage::cardOf(const QList<QAction *> &actions, QWidget *parent) 
 ListRow::ListRow(const QPixmap &leading, const QString &title, const QString &detail, int minHeight, bool wrapDetail,
                  const QString &badge, QWidget *parent) : QWidget(parent) {
     setCursor(Qt::PointingHandCursor);
-    setMinimumHeight(minHeight);
+    setObjectName(QStringLiteral("listRow"));
+    setAttribute(Qt::WA_StyledBackground);
+    setMinimumHeight(qMax(54, minHeight));
     auto *h = new QHBoxLayout(this);
     h->setContentsMargins(14, 6, 8, 6);
     h->setSpacing(12);
@@ -288,7 +357,7 @@ ListRow::ListRow(const QPixmap &leading, const QString &title, const QString &de
     icon->setFixedWidth(24);
     h->addWidget(icon);
     auto *col = new QVBoxLayout;
-    col->setSpacing(1);
+    col->setSpacing(3);
     auto *titleLabel = new QLabel(title, this);
     titleLabel->setObjectName(QStringLiteral("cardTitle"));
     auto *sub = new QLabel(detail, this);

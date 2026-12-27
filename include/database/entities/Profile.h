@@ -74,6 +74,7 @@ namespace Configs {
         QString service_checks;
 
         QString runningCountryInfo; // volatile, not saved to db
+        QString runningExitIp; // Current connection only, independent of stored test results.
 
         Profile() = default;
         Profile(Configs::outbound *outbound, const QString &type_);

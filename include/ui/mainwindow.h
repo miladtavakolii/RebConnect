@@ -137,8 +137,8 @@ public:
     class QVBoxLayout *subscriptionsBody = nullptr;
     void setupSubscriptionsPage();
     void rebuildSubscriptionsPage();
-    void editGroupEmbedded(int gid);
-    void openSubscriptionSettings();
+    void openGroupEditor(int gid);
+    void openBasicSettings(const QString &category);
     void rebuildRoutingPage();
     // The downloaded ready-made profiles of one country.
     QList<std::shared_ptr<Configs::RouteProfile>> presetProfiles(const QString &country) const;
@@ -165,7 +165,6 @@ protected:
 private:
 public:
     // Shows a dialog as a page of the main window instead of a separate window.
-    int execEmbedded(QDialog *dialog);
     void embedDialog(QDialog *dialog);
     void attachApplyButton(QDialog *dialog);
     bool dialogStayAfterAccept = false;
@@ -177,6 +176,7 @@ public:
     // Home shows either the card list or the profile table with its sorting, filters and columns; the user picks.
     void applyHomeView();
     class QToolButton *homeSearchButton = nullptr;
+    class QLabel *homeTitle = nullptr;
     class QLineEdit *homeSearch = nullptr;
     void scheduleServerListSync(bool structural);
     void syncServerSelectionToTable();
@@ -452,10 +452,12 @@ private:
     class DataView *m_sidebarActivity = nullptr;
     class QLabel *m_sidebarTestError = nullptr;
     class QLabel *m_sidebarExitInfo = nullptr;
+    class QLabel *m_runningExitIp = nullptr;
+    class QLabel *m_compactStatus = nullptr;
+    class QLabel *m_compactExitIp = nullptr;
     QWidget *pageConnections = nullptr;
     QPushButton *sideBtnConnections = nullptr;
-    QHash<int, QString> m_exitShown;
-    void showSidebarExitInfo(const QString &text);
+    void showSidebarExitInfo(const QString &title, const QString &result);
     void runUrlTestsWithExit(const QList<int> &ids);
     void showSidebarTestError(const QString &text);
     void clearSidebarTestError();
@@ -787,7 +789,7 @@ private:
 
     void speedTestProgress(const QString &profileName, const libcore::SpeedTestResult &result) override;
 
-    void testedProfilesChanged(const QList<int> &profileIds) override;
+    void testedProfilesChanged(const QList<int> &profileIds, bool exitIpUpdated) override;
 
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;

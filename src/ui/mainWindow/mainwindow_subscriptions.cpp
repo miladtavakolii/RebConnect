@@ -5,14 +5,12 @@
 #include <QClipboard>
 #include <QHBoxLayout>
 #include <QLabel>
-#include <QListWidget>
 #include <QMenu>
 #include <QMessageBox>
 #include <QMouseEvent>
 #include <QPointer>
 #include <QPushButton>
 #include <QScrollArea>
-#include <QTabWidget>
 #include <QToolButton>
 #include <QVBoxLayout>
 
@@ -26,7 +24,6 @@
 #include "include/global/Utils.hpp"
 #include "include/ui/group/dialog_edit_group.h"
 #include "include/ui/mainWindow/MainWindowInternal.h"
-#include "include/ui/setting/dialog_basic_settings.h"
 #include "include/ui/utils/GuiUtils.hpp"
 #include "include/ui/utils/LucideIcon.h"
 #include "include/ui/utils/ShellColors.h"
@@ -66,11 +63,11 @@ void MainWindow::setupSubscriptionsPage() {
     });
 }
 
-void MainWindow::editGroupEmbedded(int gid) {
+void MainWindow::openGroupEditor(int gid) {
     auto ent = Configs::dataManager->groupsRepo->GetGroup(gid);
     if (ent == nullptr) return;
     auto *dialog = new DialogEditGroup(ent, this);
-    const int ret = execEmbedded(dialog);
+    const int ret = dialog->exec();
     const bool restart = dialog->RestartNeeded();
     const bool refresh = dialog->RefreshNeeded();
     dialog->deleteLater();
@@ -82,26 +79,6 @@ void MainWindow::editGroupEmbedded(int gid) {
         }
     }
     if (ui->pages->currentWidget() == pageSubscriptions) rebuildSubscriptionsPage();
-}
-
-void MainWindow::openSubscriptionSettings() {
-    if (dialog_is_using) return;
-    setDialogInUse(true);
-    auto *dialog = new DialogBasicSettings(this);
-    if (auto *tabs = dialog->findChild<QTabWidget *>(QStringLiteral("tabWidget"))) {
-        if (auto *tab = dialog->findChild<QWidget *>(QStringLiteral("tab_subscriptions"))) {
-            const int index = tabs->indexOf(tab);
-            if (index >= 0) {
-                tabs->setCurrentIndex(index);
-                if (auto *nav = dialog->findChild<QListWidget *>(QStringLiteral("basicNav"))) nav->setCurrentRow(index);
-            }
-        }
-    }
-    connect(dialog, &QDialog::finished, this, [this, dialog] {
-        dialog->deleteLater();
-        setDialogInUse(false);
-    });
-    embedDialog(dialog);
 }
 
 void MainWindow::rebuildSubscriptionsPage() {
@@ -181,7 +158,7 @@ void MainWindow::rebuildSubscriptionsPage() {
             });
         }
         auto *edit = row->addButton(QStringLiteral("pencil"), tr("Edit"));
-        connect(edit, &QToolButton::clicked, this, [this, gid] { editGroupEmbedded(gid); });
+        connect(edit, &QToolButton::clicked, this, [this, gid] { openGroupEditor(gid); });
         auto *more = row->addButton(QStringLiteral("ellipsis"), tr("More"));
         connect(more, &QToolButton::clicked, this, [this, more, gid, isSub, canDelete, openOnHome] {
             const auto g = Configs::dataManager->groupsRepo->GetGroup(gid);
@@ -212,7 +189,7 @@ void MainWindow::rebuildSubscriptionsPage() {
     // Settings that used to live in a tab of Basic Settings.
     auto *settings = new QAction(tr("Update interval, request options and notifications"), body);
     settings->setObjectName(QStringLiteral("menu_update_subscription"));
-    connect(settings, &QAction::triggered, this, [this] { openSubscriptionSettings(); });
+    connect(settings, &QAction::triggered, this, [this] { openBasicSettings(QStringLiteral("tab_subscriptions")); });
     subscriptionsBody->addSpacing(8);
     subscriptionsBody->addWidget(SettingsPage::heading(tr("Subscription settings"), body));
     subscriptionsBody->addWidget(SettingsPage::cardOf({settings}, body));

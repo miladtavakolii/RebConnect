@@ -1,5 +1,4 @@
 #include "include/ui/split/TrafficMapPage.h"
-#include <QEventLoop>
 #include "include/ui/mainWindow/MainWindowInternal.h"
 #include <QLibrary>
 #include <QPointer>
@@ -9,9 +8,11 @@
 #include <QGroupBox>
 #include <QTimer>
 #include "include/ui/widget/DataView.hpp"
+#include "include/ui/widget/ElidingLabel.hpp"
 #include "include/ui/mainwindow.h"
 
 #include <QApplication>
+#include <QClipboard>
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QCoreApplication>
@@ -32,6 +33,7 @@
 #include <QVBoxLayout>
 
 #include "include/configs/common/Outbound.h"
+#include "include/database/ProfilesRepo.h"
 #include "include/database/RoutesRepo.h"
 #include "include/engine/connection/ConnectionManager.h"
 #include "include/global/RunningProfiles.hpp"
@@ -190,7 +192,7 @@ void MainWindow::setupShell() {
     // Top bar: title and the "+" menu for adding configs and subscriptions.
     {
         auto *bar = new QHBoxLayout;
-        bar->setContentsMargins(6, 2, 6, 10);
+        bar->setContentsMargins(0, 0, 0, 0);
         auto *scan = new QToolButton(ui->pageHome);
         scan->setObjectName(QStringLiteral("plusButton"));
         scan->setCursor(Qt::PointingHandCursor);
@@ -207,6 +209,7 @@ void MainWindow::setupShell() {
         bar->addWidget(scan);
         bar->addStretch(1);
         auto *title = new QLabel(software_name, ui->pageHome);
+        homeTitle = title;
         title->setObjectName(QStringLiteral("appTitle"));
         title->setAlignment(Qt::AlignCenter);
         bar->addWidget(title);
@@ -303,14 +306,25 @@ void MainWindow::setupShell() {
         });
         bar->addWidget(homeSearchButton);
         bar->addWidget(plus);
-        // The title bar belongs to the window chrome (it sits above every page), not to the Home page.
         auto *header = new QWidget(ui->contentPane);
         header->setObjectName(QStringLiteral("headerBar"));
-        header->setLayout(bar);
-        bar->setContentsMargins(10, 6, 6, 6);
-        setupFramelessChrome(bar);
+        auto *row = new QHBoxLayout(header);
+        row->setContentsMargins(10, 6, 6, 6);
+        auto *homeTools = new QWidget(header);
+        homeTools->setLayout(bar);
+        row->addWidget(homeTools, 1);
+        // Keep the Windows title buttons and draggable area on every page.
+        row->addStretch(0);
+        setupFramelessChrome(row);
         if (m_frameless) header->installEventFilter(new DragFilter(this));
         ui->verticalLayout_3->insertWidget(1, header);
+        const auto syncHeader = [this, header, homeTools] {
+            const bool home = ui->pages->currentWidget() == ui->pageHome;
+            homeTools->setVisible(home);
+            header->setVisible(home || m_frameless);
+        };
+        connect(ui->pages, &QStackedWidget::currentChanged, this, syncHeader);
+        syncHeader();
         applyHomeView();
         ui->verticalLayout_3->setContentsMargins(0, 0, 0, 0);
         ui->verticalLayout_3->setSpacing(0);
@@ -332,55 +346,99 @@ void MainWindow::setupShell() {
         menu.exec(row->mapToGlobal(QPoint(row->width() - menu.sizeHint().width() - 8, row->height())));
     });
 
+    // Retain the running profile and exit address when the sidebar folds to icons.
+    m_compactStatus = new ElidingLabel(ui->contentPane);
+    m_compactExitIp = new QLabel(ui->contentPane);
+    m_compactExitIp->setWordWrap(true);
+    for (auto *label : {m_compactStatus, m_compactExitIp}) {
+        label->setTextFormat(Qt::PlainText);
+        label->setObjectName(QStringLiteral("cardSubtitle"));
+        label->setMargin(3);
+        label->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
+        label->hide();
+        ui->verticalLayout_3->addWidget(label);
+    }
+
     // Running state, inbound address and traffic live in the sidebar now.
     {
-        auto *box = new QFrame(ui->sidebar);
-        m_sidebarStatus = box;
+        // A short window can run out of space during tests. Scroll the status
+        // area instead of squeezing the labels below their line heights.
+        auto *status = new QScrollArea(ui->sidebar);
+        m_sidebarStatus = status;
+        status->setFrameShape(QFrame::NoFrame);
+        status->setWidgetResizable(true);
+        status->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        status->setStyleSheet(QStringLiteral("QScrollArea { background: transparent; }"));
+        auto *body = new QWidget;
+        status->setWidget(body);
+        body->setAutoFillBackground(false);
+        auto *stack = new QVBoxLayout(body);
+        stack->setContentsMargins(0, 0, 0, 0);
+        stack->setSpacing(0);
+        stack->addStretch();
+        auto *box = new QFrame(body);
         box->setObjectName(QStringLiteral("sidebarStatus"));
-        // Keep the card at its natural height at the bottom of the sidebar;
-        // without this it stretches over the whole empty sidebar area.
-        box->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
+        stack->addWidget(box);
         auto *sl = new QVBoxLayout(box);
-        sl->setContentsMargins(10, 8, 10, 8);
-        sl->setSpacing(2);
+        sl->setContentsMargins(7, 6, 7, 6);
+        sl->setSpacing(3);
         for (QLabel *l : {static_cast<QLabel *>(ui->label_running), ui->label_inbound, ui->label_speed}) {
             l->setParent(box);
-            l->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
+            l->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
             l->setWordWrap(l != static_cast<QLabel *>(ui->label_running));
             sl->addWidget(l);
         }
+        m_runningExitIp = new QLabel(box);
+        m_runningExitIp->setTextFormat(Qt::PlainText);
+        m_runningExitIp->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
+        m_runningExitIp->setWordWrap(true);
+        m_runningExitIp->setContextMenuPolicy(Qt::ActionsContextMenu);
+        auto *copyExit = new QAction(tr("Copy"), m_runningExitIp);
+        m_runningExitIp->addAction(copyExit);
+        connect(copyExit, &QAction::triggered, this, [this] {
+            if (const auto running = runningSnapshot(); running && !running->runningExitIp.isEmpty())
+                QApplication::clipboard()->setText(running->runningExitIp);
+        });
+        m_runningExitIp->hide();
+        sl->insertWidget(1, m_runningExitIp);
+        auto *divider = new QFrame(box);
+        divider->setObjectName(QStringLiteral("cardSeparator"));
+        divider->setFixedHeight(1);
+        sl->insertWidget(sl->indexOf(ui->label_speed), divider);
         // What the app is busy with (tests, downloads, scans) with its progress; hidden while idle.
         auto *activity = new DataView(box);
         m_sidebarActivity = activity;
         activity->setObjectName(QStringLiteral("sidebarActivity"));
+        activity->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
         activity->hide();
         // Its links (stop tests, restart…) go through the same handler as the top bar's view.
         connect(activity, &DataView::actionTriggered, ui->data_view, &DataView::actionTriggered);
-        sl->addSpacing(4);
         sl->addWidget(activity);
         // The latest test failure (e.g. a timeout); clears itself.
         auto *testError = new QLabel(box);
         m_sidebarTestError = testError;
         testError->setObjectName(QStringLiteral("sidebarTestError"));
+        testError->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
         testError->setWordWrap(true);
         testError->setTextFormat(Qt::RichText);
-        testError->setStyleSheet(QStringLiteral("color:#FF453A;font-size:11px;"));
         testError->hide();
         sl->addWidget(testError);
         // Where the last tested config really exits: IP and country.
         auto *exitInfo = new QLabel(box);
         m_sidebarExitInfo = exitInfo;
         exitInfo->setObjectName(QStringLiteral("sidebarExitInfo"));
+        exitInfo->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
         exitInfo->setWordWrap(true);
         exitInfo->setTextFormat(Qt::PlainText);
-        exitInfo->setStyleSheet(QStringLiteral("color:#30D158;font-size:11px;"));
         exitInfo->hide();
         sl->addWidget(exitInfo);
         ui->label_running->setProperty("statusRole", "title");
-        // The spacer from the .ui file does not expand, so without an explicit
-        // stretch the layout spreads the nav buttons over the whole sidebar.
-        ui->sidebarLayout->addStretch(1);
-        ui->sidebarLayout->addWidget(box);
+        ui->sidebarLayout->setContentsMargins(7, 8, 7, 8);
+        ui->sidebarLayout->setSpacing(4);
+        ui->sidebarLayout->removeWidget(ui->sideBtn_settings);
+        ui->sidebarSpacer->changeSize(0, 0, QSizePolicy::Minimum, QSizePolicy::Fixed);
+        ui->sidebarLayout->addWidget(status, 1);
+        ui->sidebarLayout->addWidget(ui->sideBtn_settings);
         ui->horizontalLayout->setContentsMargins(0, 0, 0, 0);
     }
     // Settings pages need room: the old 800x600 floor clips the wider dialogs.
@@ -425,18 +483,62 @@ void MainWindow::setupShell() {
         Engine::SettingsService::Update([checked](Configs::SettingsValues &values) { values.kill_switch = checked; }, {.interactive = true});
     });
 
-    // Settings: every entry of the old toolbar menus, as rows.
+    QList<QAction *> categories;
+    const auto addCategory = [this, &categories](const QString &page, const QString &title, const QString &icon, const QString &detail) {
+        auto *action = new QAction(title, this);
+        action->setObjectName(page);
+        action->setProperty("settingsIcon", icon);
+        action->setProperty("settingsDetail", detail);
+        connect(action, &QAction::triggered, this, [this, page] { openBasicSettings(page); });
+        categories.append(action);
+    };
+    addCategory(QStringLiteral("tab_general"), QCoreApplication::translate("DialogBasicSettings", "General"), QStringLiteral("settings"), tr("Language and startup"));
+    addCategory(QStringLiteral("tab_appearance"), QCoreApplication::translate("DialogBasicSettings", "Appearance"), QStringLiteral("palette"), tr("Theme, fonts and icons"));
+    addCategory(QStringLiteral("tab_connection"), QCoreApplication::translate("DialogBasicSettings", "Connection"), QStringLiteral("network"), tr("Local proxy and ports"));
+    addCategory(QStringLiteral("tab_testing"), QCoreApplication::translate("DialogBasicSettings", "Testing"), QStringLiteral("gauge"), tr("Latency and speed tests"));
+    addCategory(QStringLiteral("tab_subscriptions"), QCoreApplication::translate("DialogBasicSettings", "Subscriptions"), QStringLiteral("rss"), tr("Automatic updates and filters"));
+    addCategory(QStringLiteral("tab_core"), QCoreApplication::translate("DialogBasicSettings", "Core"), QStringLiteral("wrench"), tr("Traffic statistics and time sync"));
+    addCategory(QStringLiteral("tab_logs"), QCoreApplication::translate("DialogBasicSettings", "Logs"), QStringLiteral("scroll-text"), tr("Log levels, fonts and history"));
+    addCategory(QStringLiteral("tab_security"), QCoreApplication::translate("DialogBasicSettings", "Security"), QStringLiteral("shield-check"), tr("Kill switch and certificates"));
+    addCategory(QStringLiteral("tab_backup"), QCoreApplication::translate("DialogBasicSettings", "Backup"), QStringLiteral("folders"), tr("Create or restore a backup"));
+    addCategory(QStringLiteral("tab_diagnostics"), QCoreApplication::translate("DialogBasicSettings", "Diagnostics"), QStringLiteral("activity"), tr("Troubleshoot the connection"));
+
+    commandPaletteAction->setProperty("settingsDetail", tr("Find a setting or command with Ctrl+K"));
+    ui->menu_vpn_settings->setProperty("settingsDetail", tr("IPv6, routing and TUN addresses"));
+    ui->menu_preset_settings->setProperty("settingsDetail", tr("Defaults for multiplexing and TLS fragmentation"));
+    ui->menu_integration_settings->setProperty("settingsDetail", tr("Global hotkeys and the RebConnect API"));
+    shortcutsAction->setProperty("settingsDetail", tr("Customize keys for in-app commands"));
+    ui->menu_otp_manager->setProperty("settingsDetail", tr("Import accounts and generate one-time codes"));
+    ui->actionAllow_LAN->setProperty("settingsDetail", tr("Share the local proxy on your network"));
+    killSwitchAction->setProperty("settingsDetail", tr("Block traffic outside RebConnect while it runs"));
+    ui->actionRemember_last_proxy->setProperty("settingsDetail", tr("Reconnect on launch if connected at exit"));
+    ui->actionStart_with_system->setProperty("settingsDetail", tr("Launch RebConnect when you sign in"));
+    ui->actionRestart_Proxy->setProperty("settingsDetail", tr("Reload the core without closing the app"));
+    ui->actionAuto_Selector->setProperty("settingsDetail", tr("Compare profiles in automatic selection groups"));
+    ui->menu_open_dashboard->setProperty("settingsDetail", tr("Monitor connections in your browser"));
+    ui->actionTraffic_Stats->setProperty("settingsDetail", tr("Usage history by profile and app"));
+    ui->actionRule_Tester->setProperty("settingsDetail", tr("See which rule matches a destination"));
+    ui->actionUpdate_Rule_Sets->setProperty("settingsDetail", tr("Download the latest routing rules"));
+    ui->actionHide_window->setProperty("settingsDetail", tr("Keep RebConnect running in the background"));
+
     auto *settingsPage = new SettingsPage(
         {
-            {tr("Appearance"), {}, true},
-            {tr("General"), {ui->menu_basic_settings, ui->menu_vpn_settings, ui->menu_preset_settings, ui->menu_integration_settings, shortcutsAction, ui->menu_otp_manager}},
+            {tr("Quick settings"), {commandPaletteAction}, true},
+            {tr("Preferences"), categories},
+            {tr("More settings"), {ui->menu_vpn_settings, ui->menu_preset_settings, ui->menu_integration_settings, shortcutsAction, ui->menu_otp_manager}},
             {tr("Network"), {ui->actionAllow_LAN, killSwitchAction, ui->actionRemember_last_proxy, ui->actionStart_with_system, ui->actionRestart_Proxy}},
             {tr("Tools"), {ui->actionAuto_Selector, ui->menu_open_dashboard, ui->actionTraffic_Stats, ui->actionRule_Tester, ui->actionUpdate_Rule_Sets, ui->menu_open_config_folder}},
             {tr("About"), {ui->actionCheck_For_Update, ui->actionAbout, ui->actionHide_window, ui->actionRestart_Program, ui->menu_exit}},
         },
         ui->pages);
     pageSettings = settingsPage;
-    settingsPage->setCurrentTheme(Configs::dataManager->settingsRepo->theme);
+    settingsPage->setCurrentTheme(themeManager()->current_theme);
+    connect(ui->pages, &QStackedWidget::currentChanged, settingsPage, [this, settingsPage] {
+        if (ui->pages->currentWidget() == settingsPage) settingsPage->setCurrentTheme(themeManager()->current_theme);
+    });
+    connect(themeManager(), &ThemeManager::themeChanged, settingsPage, [settingsPage](const QString &theme) {
+        settingsPage->setCurrentTheme(theme);
+    });
     connect(settingsPage, &SettingsPage::themePicked, this, [](const QString &theme) {
         themeManager()->ApplyTheme(theme);
         Configs::dataManager->settingsRepo->theme = theme;
@@ -487,7 +589,7 @@ void MainWindow::setupShell() {
     });
     pageTraffic = traffic;
     ui->pages->addWidget(pageTraffic);
-    ui->rootLayout->setContentsMargins(4, 0, 0, 0);
+    ui->rootLayout->setContentsMargins(0, 0, 0, 0);
     ui->rootLayout->setSpacing(0);
 
     // Host page for dialogs.
@@ -504,6 +606,7 @@ void MainWindow::setupShell() {
     dialogTitle->setObjectName(QStringLiteral("pageTitle"));
     dialogTitle->setAlignment(Qt::AlignCenter);
     dialogApply = new QPushButton(tr("Apply"), pageDialog);
+    dialogApply->setObjectName(QStringLiteral("dialogApply"));
     dialogApply->setCursor(Qt::PointingHandCursor);
     dialogApply->setDefault(false);
     dialogApply->setAutoDefault(false);
@@ -520,6 +623,7 @@ void MainWindow::setupShell() {
     bar->addWidget(dialogApply);
     v->addLayout(bar);
     dialogScroll = new QScrollArea(pageDialog);
+    dialogScroll->setObjectName(QStringLiteral("dialogScroll"));
     dialogScroll->setWidgetResizable(true);
     dialogScroll->setFrameShape(QFrame::NoFrame);
     v->addWidget(dialogScroll, 1);
@@ -534,11 +638,17 @@ void MainWindow::setupShell() {
     {
         auto last = std::make_shared<QPointer<QWidget>>(ui->pages->currentWidget());
         connect(ui->pages, &QStackedWidget::currentChanged, this, [this, last] {
-            QWidget *now = ui->pages->currentWidget();
-            if (last->data() == pageDialog && now != pageDialog) {
-                if (auto *d = qobject_cast<QDialog *>(dialogScroll->widget())) d->reject();
+            const bool leaving = last->data() == pageDialog && ui->pages->currentWidget() != pageDialog;
+            *last = ui->pages->currentWidget();
+            if (!leaving) return;
+            QPointer<QDialog> editor = qobject_cast<QDialog *>(dialogScroll->widget());
+            if (!editor || editor->isHidden()) return;
+            editor->reject();
+            // The page is hidden already, but Keep editing leaves the editor itself open.
+            if (editor && !editor->isHidden() && dialogScroll->widget() == editor) {
+                ui->pages->setCurrentWidget(pageDialog);
+                syncSidebar();
             }
-            *last = now;
         });
     }
 
@@ -556,11 +666,23 @@ void MainWindow::setupShell() {
     const auto paintIcons = [entries] {
         const auto sc = ShellColors::from(qApp->palette());
         for (const auto &e : entries) {
-            e.button->setIcon(Lucide::icon(QString::fromLatin1(e.icon), sc.muted, sc.accent, 16));
-            e.button->setIconSize(QSize(16, 16));
+            e.button->setIcon(Lucide::icon(QString::fromLatin1(e.icon), sc.muted, sc.accent, 18));
+            e.button->setIconSize(QSize(18, 18));
         }
     };
-    for (const auto &e : entries) e.button->setText(e.text);
+    QPushButton *previous = nullptr;
+    for (const auto &e : entries) {
+        // Qt treats auto-exclusive siblings as a single Tab stop.
+        e.button->setAutoExclusive(false);
+        if (previous) QWidget::setTabOrder(previous, e.button);
+        previous = e.button;
+        connect(e.button, &QPushButton::clicked, this, &MainWindow::syncSidebar);
+        e.button->setText(e.text);
+        e.button->setAccessibleName(e.text);
+        e.button->setFocusPolicy(Qt::StrongFocus);
+        e.button->installEventFilter(this);
+        e.button->setCursor(Qt::PointingHandCursor);
+    }
     paintIcons();
     connect(themeManager(), &ThemeManager::themeChanged, this, paintIcons);
     // A little air between the sidebar and every page, as in the rest of the app.
@@ -600,22 +722,24 @@ void MainWindow::applyCompactSidebar() {
         b->setText(compact ? QString() : b->property("fullText").toString());
         b->setStyleSheet(compact ? QStringLiteral("padding:8px 0px;text-align:center;") : QString());
     }
-    ui->sidebar->setFixedWidth(compact ? 52 : 200);
+    ui->sidebar->setFixedWidth(compact ? 64 : 200);
     if (m_sidebarStatus != nullptr) m_sidebarStatus->setVisible(!compact);
+    if (m_compactStatus) m_compactStatus->setVisible(compact);
+    if (m_compactExitIp) m_compactExitIp->setVisible(compact && !m_compactExitIp->text().isEmpty());
+    ui->sidebarSpacer->changeSize(0, 0, QSizePolicy::Minimum, compact ? QSizePolicy::Expanding : QSizePolicy::Fixed);
     if (m_brokenRoutes != nullptr) m_brokenRoutes->setVisible(!compact && m_brokenRoutes->property("broken").toBool());
 }
 
 void MainWindow::syncSidebar() {
     QWidget *page = ui->pages->currentWidget();
-    if (page == ui->pageHome) ui->sideBtn_home->setChecked(true);
-    else if (page == pageSettings) ui->sideBtn_settings->setChecked(true);
-    else if (page == pageRouting) ui->sideBtn_config->setChecked(true);
-    else if (page == pageTraffic && sideBtnTraffic) sideBtnTraffic->setChecked(true);
-    else if (page == pageSubscriptions) ui->sideBtn_data->setChecked(true);
-    else if (page == pageConnections && sideBtnConnections) sideBtnConnections->setChecked(true);
-    else if (page == ui->pageLogs) {
-        ui->sideBtn_logs->setChecked(true);
-    }
+    if (page == pageDialog) page = pageBeforeDialog;
+    ui->sideBtn_home->setChecked(page == ui->pageHome);
+    ui->sideBtn_settings->setChecked(page == pageSettings);
+    ui->sideBtn_config->setChecked(page == pageRouting);
+    sideBtnTraffic->setChecked(page == pageTraffic);
+    ui->sideBtn_data->setChecked(page == pageSubscriptions);
+    sideBtnConnections->setChecked(page == pageConnections);
+    ui->sideBtn_logs->setChecked(page == ui->pageLogs);
 }
 
 namespace {
@@ -692,6 +816,7 @@ void MainWindow::embedDialog(QDialog *dialog) {
     dialog->setMinimumWidth(0);
     dialog->setSizePolicy(QSizePolicy::Ignored, dialog->sizePolicy().verticalPolicy());
     dialogScroll->setWidget(dialog);
+    dialog->setAutoFillBackground(false);
     attachApplyButton(dialog);
     ui->pages->setCurrentWidget(pageDialog);
     dialog->show();
@@ -699,11 +824,6 @@ void MainWindow::embedDialog(QDialog *dialog) {
     connect(dialog, &QDialog::finished, this, [this, dialog] {
         // Apply on an existing item: the callers' handlers already ran (and queued the dialog's deletion); keep it.
         if (dialogStayAfterAccept) {
-            // Saving reshapes a routing profile (empty rules are dropped), so its editor is opened afresh on the saved one.
-            if (const auto route = dialog->property("rebconnectReloadRoute"); route.isValid()) {
-                QTimer::singleShot(0, this, [this, id = route.toInt()] { openRouteProfileEditor(id); });
-                return;
-            }
             QCoreApplication::removePostedEvents(dialog, QEvent::DeferredDelete);
             dialog->show();
             dialogStayPending = true;
@@ -716,18 +836,6 @@ void MainWindow::embedDialog(QDialog *dialog) {
     });
 }
 
-int MainWindow::execEmbedded(QDialog *dialog) {
-    QEventLoop loop;
-    int result = QDialog::Rejected;
-    connect(dialog, &QDialog::finished, &loop, [&](int r) {
-        result = r;
-        loop.quit();
-    });
-    dialog->setProperty("rebconnectCreates", true);
-    embedDialog(dialog);
-    loop.exec();
-    return result;
-}
 
 void MainWindow::updateConnectCard() {
     if (connectCard == nullptr) return;
@@ -746,6 +854,10 @@ void MainWindow::updateConnectCard() {
 
     if (running != nullptr && !connecting && !disconnecting) {
         subtitle = settings->spmode_vpn ? tr("Tun mode") : settings->spmode_system_proxy ? tr("System proxy") : tr("Local proxy only");
+    }
+    if (m_compactStatus) {
+        m_compactStatus->setText(subtitle.isEmpty() ? title : title + QStringLiteral(" · ") + subtitle);
+        m_compactStatus->setToolTip(title.toHtmlEscaped());
     }
     {
         auto name = Configs::dataManager->routesRepo->GetRouteProfileName(Configs::ActiveRouteId());

@@ -293,14 +293,6 @@ void DataViewGenerator::appendStop(QList<Span> &spans) const {
     else spans << Span{MainWindowTr::tr("Stop"), Tone::Accent, QString::fromLatin1(StopTestsActionUrl)};
 }
 
-void DataViewGenerator::appendSpeeds(QList<Span> &spans) const {
-    const auto &dl = speedtest_.dlSpeed;
-    const auto &ul = speedtest_.ulSpeed;
-    if (!dl.isEmpty()) spans << Span{QStringLiteral("↓ ") + dl, Tone::Info};
-    if (!dl.isEmpty() && !ul.isEmpty()) spans << Span{QStringLiteral("   ")};
-    if (!ul.isEmpty()) spans << Span{QStringLiteral("↑ ") + ul, Tone::Success};
-}
-
 DataViewContent DataViewGenerator::latencyTestContent() const {
     const auto kind = latencyTest_.kind;
     const int total = latencyTest_.totalProfiles;
@@ -336,33 +328,28 @@ DataViewContent DataViewGenerator::latencyTestContent() const {
 DataViewContent DataViewGenerator::speedTestContent() const {
     const int total = speedtest_.totalProfiles;
     const auto &counts = testCounts_;
-    const bool speedsKnown = !speedtest_.dlSpeed.isEmpty() || !speedtest_.ulSpeed.isEmpty();
     DataViewContent res;
     res.key = QStringLiteral("test:speed");
-    Row row;
-    // The first probe has no profile name until its first poll.
-    row.spans << Span{.text = speedtest_.profileName.isEmpty() ? MainWindowTr::tr("Running speed test")
-                                                               : MainWindowTr::tr("Running speed test: %1").arg(speedtest_.profileName),
-                      .elidable = true};
     if (total > 1) {
-        // Progress counts started probes, and the last one is still running.
+        // Keep the bar first so it animates into the summary bar.
         res.rows << testBar(Engine::TestKind::Speed, counts, qMax(0, counts.tested - 1), total);
-        row.spans << Span{dataViewCount(counts.tested, total)};
-        if (speedsKnown) {
-            row.spans << dataViewSeparator();
-            appendSpeeds(row.spans);
-        }
-        appendStop(row.spans);
-        res.rows << row;
-    } else {
-        appendStop(row.spans);
-        res.rows << row;
-        if (speedsKnown) {
-            Row speeds;
-            appendSpeeds(speeds.spans);
-            res.rows << speeds;
-        }
     }
+    Row header;
+    header.spans << Span{.text = MainWindowTr::tr("Speed test"), .elidable = true};
+    appendStop(header.spans);
+    res.rows << header;
+
+    // Only the profile name should give up space to the batch counter.
+    Row profile;
+    if (!speedtest_.profileName.isEmpty())
+        profile.spans << Span{.text = speedtest_.profileName, .tone = Tone::Faded, .elidable = true};
+    if (total > 1) profile.spans << Span{QChar(0x200e) + dataViewCount(counts.tested, total)};
+    if (!profile.spans.isEmpty()) res.rows << profile;
+
+    if (!speedtest_.dlSpeed.isEmpty())
+        res.rows << Row{.spans = {Span{QStringLiteral("↓ ") + speedtest_.dlSpeed, Tone::Info}}};
+    if (!speedtest_.ulSpeed.isEmpty())
+        res.rows << Row{.spans = {Span{QStringLiteral("↑ ") + speedtest_.ulSpeed, Tone::Success}}};
     if (!speedtest_.serverName.isEmpty()) {
         res.toolTip = MainWindowTr::tr("Server: %1%2, %3").arg(speedtest_.serverCountryFlag, speedtest_.serverCountry, speedtest_.serverName);
     }
@@ -398,7 +385,8 @@ DataViewContent DataViewGenerator::testSummaryContent() const {
     Row row;
     row.spans << Span{title};
     if (speed) {
-        row.spans << dataViewSeparator() << Span{MainWindowTr::tr("%1 tested").arg(counts.passed)};
+        res.rows << row;
+        row.spans = {Span{MainWindowTr::tr("%1 tested").arg(counts.passed), Tone::Faded}};
     } else {
         appendVerdicts(row.spans, counts);
     }
