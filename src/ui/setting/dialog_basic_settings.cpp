@@ -13,10 +13,7 @@
 #include "include/ui/widget/json/JsonEditorDialog.h"
 #include "include/ui/widget/json/SchemaStore.h"
 #include "include/ui/setting/ThemeManager.hpp"
-#include "include/ui/utils/LucideIcon.h"
-#include "include/ui/utils/ShellColors.h"
 #include <QGridLayout>
-#include <QListWidget>
 #include <QTabBar>
 #include "include/ui/setting/Icon.hpp"
 #include "include/ui/utils/GuiUtils.hpp"
@@ -246,84 +243,14 @@ struct DialogBasicSettings::WebDavChooser {
     QList<Engine::WebDavBackup::Entry> entries;
 };
 
-// Categories as a list on the left (like a phone's Settings) instead of a row of tabs.
-void DialogBasicSettings::setupCategoryNav() {
+void DialogBasicSettings::selectCategory(const QString &category) {
     auto *tabs = ui->tabWidget;
-    auto *grid = qobject_cast<QGridLayout *>(layout());
-    if (grid == nullptr || tabs == nullptr) return;
-    int row = 0, col = 0, rowSpan = 1, colSpan = 1;
-    const int index = grid->indexOf(tabs);
-    if (index < 0) return;
-    grid->getItemPosition(index, &row, &col, &rowSpan, &colSpan);
-    grid->removeWidget(tabs);
-
-    auto *holder = new QWidget(this);
-    auto *h = new QHBoxLayout(holder);
-    h->setContentsMargins(0, 0, 0, 0);
-    h->setSpacing(14);
-    auto *nav = new QListWidget(holder);
-    nav->setObjectName(QStringLiteral("basicNav"));
-    nav->setFixedWidth(150);
-    nav->setIconSize(QSize(16, 16));
-    nav->setFrameShape(QFrame::NoFrame);
-    nav->setFocusPolicy(Qt::NoFocus);
-    static const char *icons[] = {"settings", "palette", "network", "gauge", "rss", "wrench", "scroll-text", "shield-check", "folders", "puzzle"};
-    const auto colors = ShellColors::from(qApp->palette());
     for (int i = 0; i < tabs->count(); ++i) {
-        new QListWidgetItem(Lucide::icon(QString::fromLatin1(icons[i % 10]), colors.muted, colors.accent, 16), tabs->tabText(i).remove('&'), nav);
-    }
-    // Keep each page in the tab widget for navigation and validation. Only
-    // its fields scroll, independently of the search box and category list.
-    for (int i = 0; i < tabs->count(); ++i) {
-        auto *page = tabs->widget(i);
-        if (!page->layout()) continue;
-        auto *scroll = new QScrollArea(page);
-        scroll->setFrameShape(QFrame::NoFrame);
-        scroll->setWidgetResizable(true);
-        auto *body = new QWidget;
-        body->setLayout(page->layout());
-        scroll->setWidget(body);
-        auto *pageLayout = new QVBoxLayout(page);
-        pageLayout->setContentsMargins(0, 0, 0, 0);
-        pageLayout->addWidget(scroll);
-    }
-    tabs->tabBar()->hide();
-    tabs->setObjectName(QStringLiteral("tabWidget"));
-    // Left column: a search box over the category list. Typing hides categories that have no matching setting.
-    auto *column = new QWidget(holder);
-    auto *columnLayout = new QVBoxLayout(column);
-    columnLayout->setContentsMargins(0, 0, 0, 0);
-    columnLayout->setSpacing(8);
-    auto *search = new QLineEdit(column);
-    search->setObjectName(QStringLiteral("basicSearch"));
-    search->setPlaceholderText(tr("Search settings"));
-    search->setClearButtonEnabled(true);
-    columnLayout->addWidget(search);
-    columnLayout->addWidget(nav, 1);
-    column->setFixedWidth(150);
-    h->addWidget(column);
-    h->addWidget(tabs, 1);
-    for (auto *group : tabs->findChildren<QGroupBox *>()) group->setTitle(group->title().toUpper());
-    connect(search, &QLineEdit::textChanged, this, [tabs, nav](const QString &text) {
-        const QString needle = text.trimmed();
-        int firstVisible = -1;
-        for (int i = 0; i < tabs->count(); ++i) {
-            bool match = needle.isEmpty() || nav->item(i)->data(Qt::UserRole).toString().contains(needle, Qt::CaseInsensitive) ||
-                         nav->item(i)->text().contains(needle, Qt::CaseInsensitive);
-            if (!match) {
-                auto *page = tabs->widget(i);
-                for (auto *l : page->findChildren<QLabel *>()) match = match || l->text().contains(needle, Qt::CaseInsensitive);
-                for (auto *b : page->findChildren<QAbstractButton *>()) match = match || b->text().contains(needle, Qt::CaseInsensitive);
-                for (auto *g : page->findChildren<QGroupBox *>()) match = match || g->title().contains(needle, Qt::CaseInsensitive);
-            }
-            nav->item(i)->setHidden(!match);
-            if (match && firstVisible < 0) firstVisible = i;
+        if (tabs->widget(i)->objectName() == category) {
+            tabs->setCurrentIndex(i);
+            return;
         }
-        if (firstVisible >= 0 && nav->item(nav->currentRow())->isHidden()) nav->setCurrentRow(firstVisible);
-    });
-    nav->setCurrentRow(tabs->currentIndex());
-    connect(nav, &QListWidget::currentRowChanged, tabs, &QTabWidget::setCurrentIndex);
-    grid->addWidget(holder, row, col, rowSpan, colSpan);
+    }
 }
 
 namespace {
@@ -626,26 +553,6 @@ namespace {
     }
 }
 
-// Narrow window: the category list folds to icons so the fields keep the room.
-void DialogBasicSettings::resizeEvent(QResizeEvent *event) {
-    QDialog::resizeEvent(event);
-    auto *nav = findChild<QListWidget *>(QStringLiteral("basicNav"));
-    if (nav == nullptr) return;
-    const bool compact = width() < 600;
-    if (compact == (nav->width() < 100) && nav->width() != 0) return;
-    for (int i = 0; i < nav->count(); ++i) {
-        auto *item = nav->item(i);
-        if (item->data(Qt::UserRole).isNull()) item->setData(Qt::UserRole, item->text());
-        item->setToolTip(item->data(Qt::UserRole).toString());
-        item->setText(compact ? QString() : item->data(Qt::UserRole).toString());
-    }
-    nav->setFixedWidth(compact ? 44 : 150);
-    if (auto *search = findChild<QLineEdit *>(QStringLiteral("basicSearch"))) {
-        search->setVisible(!compact);
-        search->parentWidget()->setFixedWidth(compact ? 44 : 150);
-    }
-}
-
 DialogBasicSettings::DialogBasicSettings(QWidget *parent)
     : QDialog(parent), ui(new Ui::DialogBasicSettings) {
     snapshot_ = *Configs::dataManager->settingsRepo;
@@ -915,8 +822,29 @@ DialogBasicSettings::DialogBasicSettings(QWidget *parent)
     ui->tls_engine->addItem(tr("System"), Configs::tlsEngineSystem);
     ui->tls_engine->setCurrentIndex(snapshot_.tls_engine == Configs::tlsEngineSystem ? 1 : 0);
 
-    ui->tabWidget->addTab(new DiagnosticsTab(ui->tabWidget), tr("Diagnostics"));
-    setupCategoryNav();
+    auto *tabs = ui->tabWidget;
+    auto *diagnostics = new DiagnosticsTab(tabs);
+    diagnostics->setObjectName(QStringLiteral("tab_diagnostics"));
+    tabs->addTab(diagnostics, tr("Diagnostics"));
+    // Keep each page in the tab widget for navigation and validation. Only
+    // its fields scroll, without moving the page header.
+    for (int i = 0; i < tabs->count(); ++i) {
+        auto *page = tabs->widget(i);
+        if (!page->layout()) continue;
+        auto *scroll = new QScrollArea(page);
+        scroll->setFrameShape(QFrame::NoFrame);
+        scroll->setWidgetResizable(true);
+        auto *body = new QWidget;
+        body->setLayout(page->layout());
+        scroll->setWidget(body);
+        auto *pageLayout = new QVBoxLayout(page);
+        pageLayout->setContentsMargins(0, 0, 0, 0);
+        pageLayout->addWidget(scroll);
+    }
+    tabs->tabBar()->hide();
+    const auto updateTitle = [this, tabs](int index) { setWindowTitle(tabs->tabText(index)); };
+    connect(tabs, &QTabWidget::currentChanged, this, updateTitle);
+    updateTitle(tabs->currentIndex());
     bindValidation();
 
     // The .ui geometry underruns real font metrics/translations and Qt then overlaps the rows (#1671).

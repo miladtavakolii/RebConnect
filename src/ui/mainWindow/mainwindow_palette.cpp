@@ -19,6 +19,7 @@
 
 void MainWindow::setupCommandPalette() {
     commandPaletteAction = new QAction(tr("Search Settings"), this);
+    commandPaletteAction->setObjectName(QStringLiteral("searchSettings"));
     commandPaletteAction->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_K));
     connect(commandPaletteAction, &QAction::triggered, this, &MainWindow::showCommandPalette);
     addAction(commandPaletteAction);
@@ -93,7 +94,7 @@ void MainWindow::showCommandPalette() {
         if (!dialog_is_using) return {};
         QString openClass;
         QString closeFirst = tr("close the open settings window first");
-        for (auto *dialog : findChildren<QDialog *>(QString(), Qt::FindDirectChildrenOnly)) {
+        for (auto *dialog : findChildren<QDialog *>()) {
             if (!dialog->isVisible() || !settingsDialogOpeners.contains(QLatin1String(dialog->metaObject()->className()))) continue;
             openClass = dialog->metaObject()->className();
             closeFirst = tr("close \"%1\" first").arg(dialog->windowTitle());
@@ -112,8 +113,8 @@ void MainWindow::setDialogInUse(bool inUse) {
 }
 
 void MainWindow::revealSetting(const SettingsIndex::Item &item) {
-    // Settings dialogs are parented to the main window; a busy slot leaves the open one in place.
-    for (auto *dialog : findChildren<QDialog *>(QString(), Qt::FindDirectChildrenOnly)) {
+    // Embedded settings dialogs live under the scroll area, alongside standalone dialogs.
+    for (auto *dialog : findChildren<QDialog *>()) {
         if (!dialog->isVisible() || item.dialogClass != QLatin1String(dialog->metaObject()->className())) continue;
         dialog->raise();
         dialog->activateWindow();

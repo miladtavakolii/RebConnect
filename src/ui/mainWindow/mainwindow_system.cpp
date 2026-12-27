@@ -60,7 +60,19 @@
 #endif
 
 void MainWindow::on_menu_basic_settings_triggered() {
-    USE_DIALOG(DialogBasicSettings)
+    openBasicSettings(QStringLiteral("tab_general"));
+}
+
+void MainWindow::openBasicSettings(const QString &category) {
+    if (dialog_is_using) return;
+    setDialogInUse(true);
+    auto *dialog = new DialogBasicSettings(this);
+    dialog->selectCategory(category);
+    connect(dialog, &QDialog::finished, this, [this, dialog] {
+        dialog->deleteLater();
+        setDialogInUse(false);
+    });
+    embedDialog(dialog);
 }
 
 void MainWindow::on_menu_manage_groups_triggered() {

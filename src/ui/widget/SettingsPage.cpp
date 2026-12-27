@@ -28,6 +28,7 @@ namespace {
     // Lucide icon per well-known action; anything else gets a generic one so the text still lines up.
     QString iconFor(const QString &name) {
         static const QHash<QString, QString> map = {
+            {"searchSettings", "search"},
             {"menu_basic_settings", "settings"},        {"menu_routing_settings", "route"},     {"menu_vpn_settings", "shield-check"},
             {"menu_preset_settings", "puzzle"},         {"menu_integration_settings", "link"},  {"menu_otp_manager", "key-round"}, {"menu_keyboard_shortcuts", "keyboard"},
             {"menu_manage_groups", "folders"},          {"menu_add_subscription", "rss"},       {"actionAdd_New_Group", "plus"},
@@ -55,7 +56,10 @@ namespace {
         Row(QAction *action, QWidget *parent) : QAbstractButton(parent), m_action(action) {
             setCursor(Qt::PointingHandCursor);
             setFocusPolicy(Qt::NoFocus);
-            setMinimumHeight(38);
+            m_detail = action->property("settingsDetail").toString();
+            m_icon = action->property("settingsIcon").toString();
+            if (m_icon.isEmpty()) m_icon = iconFor(action->objectName());
+            setMinimumHeight(sizeHint().height());
             setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
             if (action->isCheckable()) {
                 m_toggle = new ToggleSwitch(this);
@@ -68,7 +72,7 @@ namespace {
             sync();
         }
 
-        QSize sizeHint() const override { return {200, 38}; }
+        QSize sizeHint() const override { return {200, m_detail.isEmpty() ? 38 : 54}; }
 
     protected:
         void paintEvent(QPaintEvent *) override {
@@ -82,22 +86,41 @@ namespace {
             f.setPixelSize(13);
             p.setFont(f);
             p.setPen(text);
-            p.drawPixmap(14, (height() - 16) / 2, Lucide::pixmap(iconFor(m_action->objectName()), palette().color(QPalette::Link), 16, devicePixelRatioF()));
-            p.drawText(QRect(44, 0, width() - 44 - 60, height()), Qt::AlignLeft | Qt::AlignVCenter,
-                       fontMetrics().elidedText(m_label, Qt::ElideRight, width() - 44 - 60));
+            const bool rtl = isRightToLeft();
+            p.drawPixmap(rtl ? width() - 30 : 14, (height() - 16) / 2,
+                         Lucide::pixmap(m_icon, palette().color(QPalette::Link), 16, devicePixelRatioF()));
+            const int end = m_toggle ? 60 : 40;
+            const int available = qMax(0, width() - 44 - end);
+            const int left = rtl ? end : 44;
+            const auto align = Qt::AlignLeading | Qt::AlignVCenter;
+            p.drawText(QRect(left, m_detail.isEmpty() ? 0 : 6, available, m_detail.isEmpty() ? height() : 21), align,
+                       p.fontMetrics().elidedText(m_label, Qt::ElideRight, available));
+            if (!m_detail.isEmpty()) {
+                f.setPixelSize(11);
+                p.setFont(f);
+                p.setPen(ShellColors::from(palette()).muted);
+                p.drawText(QRect(left, 27, available, 20), align, p.fontMetrics().elidedText(m_detail, Qt::ElideRight, available));
+            }
             if (!m_toggle) {
+                if (rtl) {
+                    p.translate(width(), 0);
+                    p.scale(-1, 1);
+                }
                 p.drawPixmap(width() - 30, (height() - 16) / 2,
                              Lucide::pixmap(QStringLiteral("chevron-right"), palette().color(QPalette::PlaceholderText), 16, devicePixelRatioF()));
             }
         }
 
         void resizeEvent(QResizeEvent *) override {
-            if (m_toggle) m_toggle->move(width() - m_toggle->width() - 12, (height() - m_toggle->height()) / 2);
+            if (m_toggle) m_toggle->move(isRightToLeft() ? 12 : width() - m_toggle->width() - 12, (height() - m_toggle->height()) / 2);
         }
 
     private:
         void sync() {
             m_label = cleaned(m_action->text());
+            setAccessibleName(m_label);
+            setAccessibleDescription(m_detail);
+            if (!m_detail.isEmpty()) setToolTip(m_detail);
             setEnabled(m_action->isEnabled());
             setVisible(m_action->isVisible());
             update();
@@ -105,7 +128,7 @@ namespace {
 
         QPointer<QAction> m_action;
         ToggleSwitch *m_toggle = nullptr;
-        QString m_label;
+        QString m_label, m_detail, m_icon;
     };
 }
 
@@ -129,7 +152,8 @@ void SettingsPage::addCardSeparator(QVBoxLayout *card, int leftMargin) {
     sep->setObjectName(QStringLiteral("cardSeparator"));
     sep->setFixedHeight(1);
     auto *wrap = new QHBoxLayout;
-    wrap->setContentsMargins(leftMargin, 0, 0, 0);
+    const bool rtl = card->parentWidget()->isRightToLeft();
+    wrap->setContentsMargins(rtl ? 0 : leftMargin, 0, rtl ? leftMargin : 0, 0);
     wrap->addWidget(sep);
     card->addLayout(wrap);
 }

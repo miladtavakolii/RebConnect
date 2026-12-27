@@ -439,11 +439,49 @@ void MainWindow::setupShell() {
         Engine::SettingsService::Update([checked](Configs::SettingsValues &values) { values.kill_switch = checked; }, {.interactive = true});
     });
 
-    // Settings: every entry of the old toolbar menus, as rows.
+    QList<QAction *> categories;
+    const auto addCategory = [this, &categories](const QString &page, const QString &title, const QString &icon, const QString &detail) {
+        auto *action = new QAction(title, this);
+        action->setObjectName(page);
+        action->setProperty("settingsIcon", icon);
+        action->setProperty("settingsDetail", detail);
+        connect(action, &QAction::triggered, this, [this, page] { openBasicSettings(page); });
+        categories.append(action);
+    };
+    addCategory(QStringLiteral("tab_general"), QCoreApplication::translate("DialogBasicSettings", "General"), QStringLiteral("settings"), tr("Language and startup"));
+    addCategory(QStringLiteral("tab_appearance"), QCoreApplication::translate("DialogBasicSettings", "Appearance"), QStringLiteral("palette"), tr("Theme, fonts and icons"));
+    addCategory(QStringLiteral("tab_connection"), QCoreApplication::translate("DialogBasicSettings", "Connection"), QStringLiteral("network"), tr("Local proxy and ports"));
+    addCategory(QStringLiteral("tab_testing"), QCoreApplication::translate("DialogBasicSettings", "Testing"), QStringLiteral("gauge"), tr("Latency and speed tests"));
+    addCategory(QStringLiteral("tab_subscriptions"), QCoreApplication::translate("DialogBasicSettings", "Subscriptions"), QStringLiteral("rss"), tr("Automatic updates and filters"));
+    addCategory(QStringLiteral("tab_core"), QCoreApplication::translate("DialogBasicSettings", "Core"), QStringLiteral("wrench"), tr("Traffic statistics and time sync"));
+    addCategory(QStringLiteral("tab_logs"), QCoreApplication::translate("DialogBasicSettings", "Logs"), QStringLiteral("scroll-text"), tr("Log levels, fonts and history"));
+    addCategory(QStringLiteral("tab_security"), QCoreApplication::translate("DialogBasicSettings", "Security"), QStringLiteral("shield-check"), tr("Kill switch and certificates"));
+    addCategory(QStringLiteral("tab_backup"), QCoreApplication::translate("DialogBasicSettings", "Backup"), QStringLiteral("folders"), tr("Create or restore a backup"));
+    addCategory(QStringLiteral("tab_diagnostics"), QCoreApplication::translate("DialogBasicSettings", "Diagnostics"), QStringLiteral("activity"), tr("Troubleshoot the connection"));
+
+    commandPaletteAction->setProperty("settingsDetail", tr("Find a setting or command with Ctrl+K"));
+    ui->menu_vpn_settings->setProperty("settingsDetail", tr("IPv6, routing and TUN addresses"));
+    ui->menu_preset_settings->setProperty("settingsDetail", tr("Defaults for multiplexing and TLS fragmentation"));
+    ui->menu_integration_settings->setProperty("settingsDetail", tr("Global hotkeys and the RebConnect API"));
+    shortcutsAction->setProperty("settingsDetail", tr("Customize keys for in-app commands"));
+    ui->menu_otp_manager->setProperty("settingsDetail", tr("Import accounts and generate one-time codes"));
+    ui->actionAllow_LAN->setProperty("settingsDetail", tr("Share the local proxy on your network"));
+    killSwitchAction->setProperty("settingsDetail", tr("Block traffic outside RebConnect while it runs"));
+    ui->actionRemember_last_proxy->setProperty("settingsDetail", tr("Reconnect on launch if connected at exit"));
+    ui->actionStart_with_system->setProperty("settingsDetail", tr("Launch RebConnect when you sign in"));
+    ui->actionRestart_Proxy->setProperty("settingsDetail", tr("Reload the core without closing the app"));
+    ui->actionAuto_Selector->setProperty("settingsDetail", tr("Compare profiles in automatic selection groups"));
+    ui->menu_open_dashboard->setProperty("settingsDetail", tr("Monitor connections in your browser"));
+    ui->actionTraffic_Stats->setProperty("settingsDetail", tr("Usage history by profile and app"));
+    ui->actionRule_Tester->setProperty("settingsDetail", tr("See which rule matches a destination"));
+    ui->actionUpdate_Rule_Sets->setProperty("settingsDetail", tr("Download the latest routing rules"));
+    ui->actionHide_window->setProperty("settingsDetail", tr("Keep RebConnect running in the background"));
+
     auto *settingsPage = new SettingsPage(
         {
-            {tr("Appearance"), {}, true},
-            {tr("General"), {ui->menu_basic_settings, ui->menu_vpn_settings, ui->menu_preset_settings, ui->menu_integration_settings, shortcutsAction, ui->menu_otp_manager}},
+            {tr("Quick settings"), {commandPaletteAction}, true},
+            {tr("Preferences"), categories},
+            {tr("More settings"), {ui->menu_vpn_settings, ui->menu_preset_settings, ui->menu_integration_settings, shortcutsAction, ui->menu_otp_manager}},
             {tr("Network"), {ui->actionAllow_LAN, killSwitchAction, ui->actionRemember_last_proxy, ui->actionStart_with_system, ui->actionRestart_Proxy}},
             {tr("Tools"), {ui->actionAuto_Selector, ui->menu_open_dashboard, ui->actionTraffic_Stats, ui->actionRule_Tester, ui->actionUpdate_Rule_Sets, ui->menu_open_config_folder}},
             {tr("About"), {ui->actionCheck_For_Update, ui->actionAbout, ui->actionHide_window, ui->actionRestart_Program, ui->menu_exit}},

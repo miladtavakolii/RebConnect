@@ -134,7 +134,7 @@ public:
     void setupSubscriptionsPage();
     void rebuildSubscriptionsPage();
     void openGroupEditor(int gid);
-    void openSubscriptionSettings();
+    void openBasicSettings(const QString &category);
     void rebuildRoutingPage();
     void openNewRouteProfileEditor(int kind); // 0 structured, 1 raw, 2 remote
     QWidget *pageDialog = nullptr;
