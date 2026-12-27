@@ -397,6 +397,7 @@ static QString shellStyleSheet(const QPalette &pal, const ThemeTokens &tokens) {
         "QFrame#sidebar QPushButton:checked{background:%9;color:%5;font-weight:600;}"
         "QFrame#sidebar QPushButton:focus{border:2px solid %7;}"
         "QFrame#sidebarStatus{background:%6;border:1px solid %3;border-radius:8px;}"
+        "QWidget#sidebarActivity{font-size:12px;}"
         "QFrame#sidebarStatus QLabel{color:%4;font-size:11px;background:transparent;}"
         "QFrame#sidebarStatus QLabel[statusRole=\"title\"]{color:%5;font-size:12px;font-weight:600;}"
         "QFrame#connectCard,QFrame#settingsCard{background:%1;border:1px solid %3;border-radius:10px;}"

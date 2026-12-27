@@ -5,7 +5,7 @@
 
 #include <optional>
 
-// What the data view shows: at most two rows. DataViewGenerator builds it on any thread; DataView paints it.
+// What the data view shows: text and progress rows. DataViewGenerator builds it on any thread; DataView paints it.
 struct DataViewContent {
     // Resolved against the theme when painted, so a theme switch needs no rebuild.
     enum class Tone {

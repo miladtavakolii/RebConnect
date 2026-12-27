@@ -9735,7 +9735,7 @@ Close without saving?</source>
     </message>
     <message>
         <source>Stop</source>
-        <translation>متوقف کردن</translation>
+        <translation>توقف</translation>
     </message>
     <message>
         <source>Network Settings</source>

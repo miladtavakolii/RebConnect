@@ -154,7 +154,6 @@ private:
 
     void appendStop(QList<Span> &spans) const;
 
-    void appendSpeeds(QList<Span> &spans) const;
 
     // done feeds the caption, and a speed test's one segment.
     static Row testBar(Engine::TestKind kind, const TestCounts &counts, qint64 done, int total);
