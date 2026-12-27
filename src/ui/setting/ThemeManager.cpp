@@ -390,7 +390,7 @@ static QString shellStyleSheet(const QPalette &pal) {
         "QWidget#centralwidget{background:%8;}"
         "QWidget#contentPane{background:transparent;}"
         "QWidget#headerBar{background:transparent;}"
-        "QStackedWidget#pages{background:%10;}"
+        "QStackedWidget#pages{background:%10;border:1px solid %3;border-radius:14px;margin:8px 6px;}"
         "QFrame#sidebar{background:%1;border:1px solid %3;border-radius:12px;margin:8px 6px;}"
         "QFrame#sidebar QPushButton{background:transparent;border:none;border-radius:8px;padding:8px 10px;text-align:left;color:%4;font-weight:500;}"
         "QFrame#sidebar QPushButton:hover{background:%2;color:%5;}"
@@ -454,7 +454,7 @@ static QString shellStyleSheet(const QPalette &pal) {
         "QTableView#profilesTableView QTableCornerButton::section{background:transparent;border:none;}"
         "QTreeView#serverList{background:transparent;border:none;}"
         "QTreeView#serverList::item,QTreeView#serverList::item:hover,QTreeView#serverList::item:selected{background:transparent;border:none;padding:0;}")
-        .arg(n(c.surface), n(c.hover), n(c.border), n(c.muted), n(c.text), n(ShellColors::mix(c.window, c.text, c.dark ? 0.03 : 0.02)), n(c.accent), n(ShellColors::mix(c.surface, c.text, 0.05)), n(ShellColors::mix(c.surface, c.accent, c.dark ? 0.24 : 0.14)), n(ShellColors::mix(c.window, QColor(Qt::black), 0.6)));
+        .arg(n(c.surface), n(c.hover), n(c.border), n(c.muted), n(c.text), n(ShellColors::mix(c.window, c.text, c.dark ? 0.03 : 0.02)), n(c.accent), n(ShellColors::mix(c.surface, c.text, 0.05)), n(ShellColors::mix(c.surface, c.accent, c.dark ? 0.24 : 0.14)), n(ShellColors::mix(c.window, c.accent, c.dark ? 0.055 : 0.025)));
 }
 
 // windows11 insets the first tab, never opens the selected one into the pane (zero base overlap) and marks it with a 45% fill.
