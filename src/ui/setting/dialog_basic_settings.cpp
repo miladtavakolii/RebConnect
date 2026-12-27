@@ -57,6 +57,7 @@
 #include <QLocale>
 #include <QPointer>
 #include <QProgressDialog>
+#include <QScrollArea>
 #include <QScrollBar>
 #include <QSpinBox>
 #include <QSysInfo>
@@ -270,6 +271,21 @@ void DialogBasicSettings::setupCategoryNav() {
     const auto colors = ShellColors::from(qApp->palette());
     for (int i = 0; i < tabs->count(); ++i) {
         new QListWidgetItem(Lucide::icon(QString::fromLatin1(icons[i % 10]), colors.muted, colors.accent, 16), tabs->tabText(i).remove('&'), nav);
+    }
+    // Keep each page in the tab widget for navigation and validation. Only
+    // its fields scroll, independently of the search box and category list.
+    for (int i = 0; i < tabs->count(); ++i) {
+        auto *page = tabs->widget(i);
+        if (!page->layout()) continue;
+        auto *scroll = new QScrollArea(page);
+        scroll->setFrameShape(QFrame::NoFrame);
+        scroll->setWidgetResizable(true);
+        auto *body = new QWidget;
+        body->setLayout(page->layout());
+        scroll->setWidget(body);
+        auto *pageLayout = new QVBoxLayout(page);
+        pageLayout->setContentsMargins(0, 0, 0, 0);
+        pageLayout->addWidget(scroll);
     }
     tabs->tabBar()->hide();
     tabs->setObjectName(QStringLiteral("tabWidget"));
@@ -634,7 +650,6 @@ DialogBasicSettings::DialogBasicSettings(QWidget *parent)
     : QDialog(parent), ui(new Ui::DialogBasicSettings) {
     snapshot_ = *Configs::dataManager->settingsRepo;
     ui->setupUi(this);
-    setupCategoryNav();
     form = new Validation::Form(this);
     form->attachStatus(ui->buttonBox);
     ADD_ASTERISK(this);
@@ -901,6 +916,7 @@ DialogBasicSettings::DialogBasicSettings(QWidget *parent)
     ui->tls_engine->setCurrentIndex(snapshot_.tls_engine == Configs::tlsEngineSystem ? 1 : 0);
 
     ui->tabWidget->addTab(new DiagnosticsTab(ui->tabWidget), tr("Diagnostics"));
+    setupCategoryNav();
     bindValidation();
 
     // The .ui geometry underruns real font metrics/translations and Qt then overlaps the rows (#1671).
