@@ -8,6 +8,7 @@
 #include <QStyleFactory>
 #include <QAction>
 #include <QFrame>
+#include <QFormLayout>
 #include <QHash>
 #include <functional>
 #include <QHBoxLayout>
@@ -242,48 +243,53 @@ SettingsPage::SettingsPage(const QList<Section> &sections, QWidget *parent) : QW
         };
 
         if (section.themePicker) {
-            auto *row = new QWidget(frame);
-            row->setMinimumHeight(42);
-            auto *h = new QHBoxLayout(row);
-            h->setContentsMargins(14, 4, 12, 4);
-            h->setSpacing(10);
-            auto *icon = new QLabel(row);
-            icon->setPixmap(Lucide::pixmap(QStringLiteral("palette"), palette().color(QPalette::Link), 16, devicePixelRatioF()));
-            icon->setFixedWidth(22);
-            h->addWidget(icon);
-            h->addWidget(new QLabel(tr("Theme"), row), 1);
-            themeCombo = new QComboBox(row);
-            themeCombo->setMinimumWidth(170);
+            const auto addPicker = [this, frame, card](const QString &iconName, const QString &title) {
+                auto *row = new QWidget(frame);
+                row->setMinimumHeight(42);
+                auto *form = new QFormLayout(row);
+                form->setContentsMargins(14, 4, 12, 4);
+                form->setHorizontalSpacing(10);
+                form->setVerticalSpacing(4);
+                form->setRowWrapPolicy(QFormLayout::WrapLongRows);
+                form->setFormAlignment(Qt::AlignLeading | Qt::AlignVCenter);
+                form->setLabelAlignment(Qt::AlignLeading | Qt::AlignVCenter);
+                form->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
+                auto *label = new QWidget(row);
+                auto *line = new QHBoxLayout(label);
+                line->setContentsMargins(0, 0, 0, 0);
+                line->setSpacing(10);
+                auto *icon = new QLabel(label);
+                icon->setPixmap(Lucide::pixmap(iconName, palette().color(QPalette::Link), 16, devicePixelRatioF()));
+                icon->setFixedWidth(22);
+                line->addWidget(icon);
+                line->addWidget(new QLabel(title, label));
+                auto *field = new QWidget(row);
+                auto *controls = new QHBoxLayout(field);
+                controls->setContentsMargins(0, 0, 0, 0);
+                controls->addStretch();
+                auto *combo = new QComboBox(field);
+                combo->setMinimumWidth(150);
+                combo->setMaximumWidth(170);
+                combo->setAccessibleName(title);
+                controls->addWidget(combo);
+                form->addRow(label, field);
+                card->addWidget(row);
+                return combo;
+            };
+            themeCombo = addPicker(QStringLiteral("palette"), tr("Theme"));
             themeCombo->addItem(QStringLiteral("Default"));
             themeCombo->addItem(QStringLiteral("System"));
             themeCombo->addItems(QStyleFactory::keys());
             themeCombo->addItems({QStringLiteral("QDarkStyle"), QStringLiteral("FlatGray"), QStringLiteral("LightBlue"),
                                   QStringLiteral("SoftPink"), QStringLiteral("BlackSoft")});
             connect(themeCombo, &QComboBox::activated, this, [this](int i) { emit themePicked(themeCombo->itemText(i)); });
-            h->addWidget(themeCombo);
-            card->addWidget(row);
             first = false;
-
-            // How Home lists the configs: cards, or the table with sorting, filters and columns.
             addSeparator();
-            auto *layoutRow = new QWidget(frame);
-            layoutRow->setMinimumHeight(42);
-            auto *lh = new QHBoxLayout(layoutRow);
-            lh->setContentsMargins(14, 4, 12, 4);
-            lh->setSpacing(10);
-            auto *layoutIcon = new QLabel(layoutRow);
-            layoutIcon->setPixmap(Lucide::pixmap(QStringLiteral("layout-dashboard"), palette().color(QPalette::Link), 16, devicePixelRatioF()));
-            layoutIcon->setFixedWidth(22);
-            lh->addWidget(layoutIcon);
-            lh->addWidget(new QLabel(tr("Home layout"), layoutRow), 1);
-            homeLayoutCombo = new QComboBox(layoutRow);
-            homeLayoutCombo->setMinimumWidth(170);
+            homeLayoutCombo = addPicker(QStringLiteral("layout-dashboard"), tr("Home layout"));
             homeLayoutCombo->addItem(tr("Cards"));
             homeLayoutCombo->addItem(tr("Table"));
             homeLayoutCombo->setToolTip(tr("Table adds sorting, filters and choosable columns"));
             connect(homeLayoutCombo, &QComboBox::activated, this, [this](int i) { emit homeLayoutPicked(i == 1); });
-            lh->addWidget(homeLayoutCombo);
-            card->addWidget(layoutRow);
         }
         for (QAction *action : section.actions) {
             if (action == nullptr) continue;

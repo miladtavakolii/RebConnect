@@ -1096,6 +1096,9 @@ void DialogBasicSettings::accept() {
         MessageBoxWarning(windowTitle(), SettingsApplyErrorText(*error));
         return;
     }
+    // Apply keeps this editor open. Back should undo only subsequent previews.
+    CACHE.openTheme = themeManager()->current_theme;
+    CACHE.openFont = qApp->font();
     if (registrationTurnedOn) UrlScheme_RegisterIfNeeded();
     QDialog::accept();
 }

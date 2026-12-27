@@ -32,8 +32,8 @@ namespace Engine::SettingsService {
                                       ApplyResult *result = nullptr);
 
     // A settings window opened on snapshot and the user edited it into proposed: only the keys that differ are applied, so values
-    // changed elsewhere while it was open survive.
-    std::optional<ServiceError> ApplyEdit(const Configs::SettingsValues &snapshot, const Configs::SettingsValues &proposed,
+    // changed elsewhere while it was open survive. On success, proposed becomes the baseline for the next Apply.
+    std::optional<ServiceError> ApplyEdit(Configs::SettingsValues &snapshot, const Configs::SettingsValues &proposed,
                                           const ApplyOptions &options = {}, ApplyResult *result = nullptr);
 
     // One-off writes such as menu toggles: edit changes a copy of the current values.

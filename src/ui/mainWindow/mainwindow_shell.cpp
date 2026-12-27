@@ -32,6 +32,7 @@
 #include <QVBoxLayout>
 
 #include "include/configs/common/Outbound.h"
+#include "include/database/ProfilesRepo.h"
 #include "include/database/RoutesRepo.h"
 #include "include/engine/connection/ConnectionManager.h"
 #include "include/global/RunningProfiles.hpp"
@@ -515,6 +516,9 @@ void MainWindow::setupShell() {
         ui->pages);
     pageSettings = settingsPage;
     settingsPage->setCurrentTheme(Configs::dataManager->settingsRepo->theme);
+    connect(themeManager(), &ThemeManager::themeChanged, settingsPage, [settingsPage](const QString &theme) {
+        settingsPage->setCurrentTheme(theme);
+    });
     connect(settingsPage, &SettingsPage::themePicked, this, [](const QString &theme) {
         themeManager()->ApplyTheme(theme);
         Configs::dataManager->settingsRepo->theme = theme;
@@ -613,11 +617,17 @@ void MainWindow::setupShell() {
     {
         auto last = std::make_shared<QPointer<QWidget>>(ui->pages->currentWidget());
         connect(ui->pages, &QStackedWidget::currentChanged, this, [this, last] {
-            QWidget *now = ui->pages->currentWidget();
-            if (last->data() == pageDialog && now != pageDialog) {
-                if (auto *d = qobject_cast<QDialog *>(dialogScroll->widget())) d->reject();
+            const bool leaving = last->data() == pageDialog && ui->pages->currentWidget() != pageDialog;
+            *last = ui->pages->currentWidget();
+            if (!leaving) return;
+            QPointer<QDialog> editor = qobject_cast<QDialog *>(dialogScroll->widget());
+            if (!editor || editor->isHidden()) return;
+            editor->reject();
+            // The page is hidden already, but Keep editing leaves the editor itself open.
+            if (editor && !editor->isHidden() && dialogScroll->widget() == editor) {
+                ui->pages->setCurrentWidget(pageDialog);
+                syncSidebar();
             }
-            *last = now;
         });
     }
 
@@ -690,6 +700,7 @@ void MainWindow::applyCompactSidebar() {
 
 void MainWindow::syncSidebar() {
     QWidget *page = ui->pages->currentWidget();
+    if (page == pageDialog) page = pageBeforeDialog;
     if (page == ui->pageHome) ui->sideBtn_home->setChecked(true);
     else if (page == pageSettings) ui->sideBtn_settings->setChecked(true);
     else if (page == pageRouting) ui->sideBtn_config->setChecked(true);

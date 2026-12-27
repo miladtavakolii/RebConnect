@@ -45,9 +45,11 @@ namespace Engine::SettingsService {
         return std::nullopt;
     }
 
-    std::optional<ServiceError> ApplyEdit(const Configs::SettingsValues &snapshot, const Configs::SettingsValues &proposed,
+    std::optional<ServiceError> ApplyEdit(Configs::SettingsValues &snapshot, const Configs::SettingsValues &proposed,
                                           const ApplyOptions &options, ApplyResult *result) {
-        return Apply(proposed, Schema::Diff(snapshot, proposed), options, result);
+        auto error = Apply(proposed, Schema::Diff(snapshot, proposed), options, result);
+        if (!error) snapshot = proposed;
+        return error;
     }
 
     std::optional<ServiceError> Update(const std::function<void(Configs::SettingsValues &)> &edit, const ApplyOptions &options,
