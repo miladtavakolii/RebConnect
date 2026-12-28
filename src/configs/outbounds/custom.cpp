@@ -691,14 +691,21 @@ namespace Configs
 
     QString Custom::DisplayAddress()
     {
-        if (type == CustomOutbound) {
-            const auto obj = QString2QJsonObject(config);
-            return ::DisplayAddress(obj["server"].toString(), obj["server_port"].toInt());
+        const auto root = QString2QJsonObject(config);
+        const auto format = [](const QString& host, const QJsonValue& port) -> QString {
+            if (host.isEmpty()) return {};
+            const int number = port.isString() ? port.toString().toInt() : port.toInt();
+            return number > 0 && number <= 65535 ? ::DisplayAddress(host, number) : host;
+        };
+        if (type == CustomOutbound || type == CustomFullConfig) {
+            const auto target = type == CustomOutbound ? root :
+                resolveSingBoxEgress(root["outbounds"].toArray(), OutboundReferenceTag(root["route"]["final"]), 5);
+            return format(target["server"].toString(), target["server_port"]);
         }
-        if (type == CustomXrayOutbound) {
-            if (const auto peer = xrayOutboundPeer(QString2QJsonObject(config)); !peer.isEmpty()) {
-                return ::DisplayAddress(xrayAgreed(peer, "address").toString(), xrayAgreed(peer, "port").toInt());
-            }
+        if (type == CustomXrayOutbound || type == CustomXrayFullConfig) {
+            const auto target = type == CustomXrayOutbound ? root : firstXrayEgress(xrayAgreed(root, "outbounds").toArray());
+            const auto peer = xrayOutboundPeer(target);
+            return format(xrayAgreed(peer, "address").toString(), xrayAgreed(peer, "port"));
         }
         return {};
     }
