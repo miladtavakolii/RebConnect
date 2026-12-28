@@ -17,6 +17,7 @@
 #include "include/configs/sub/GroupUpdater.hpp"
 #include "include/configs/sub/RouteUpdater.hpp"
 #include "include/database/GroupsRepo.h"
+#include "include/database/RoutesRepo.h"
 #include "include/database/SettingsSchema.h"
 #include "include/engine/EditLocks.h"
 #include "include/engine/EngineEvents.h"

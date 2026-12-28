@@ -203,6 +203,7 @@ namespace Configs {
         QStringList sub_announce_seen = {};
         // Home shows the redesigned profile table (sorting, filters, columns) instead of the card list.
         bool home_table_view = false;
+        bool home_card_details = false;
 
         // Remember
         bool remember_system_proxy = false;

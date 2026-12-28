@@ -521,9 +521,21 @@ void MainWindow::setupShell() {
     ui->actionUpdate_Rule_Sets->setProperty("settingsDetail", tr("Download the latest routing rules"));
     ui->actionHide_window->setProperty("settingsDetail", tr("Keep RebConnect running in the background"));
 
+    auto *cardDetails = new QAction(tr("Show config details on cards"), this);
+    cardDetails->setProperty("settingsDetail", tr("Server address, port and exit IP"));
+    cardDetails->setProperty("settingsIcon", QStringLiteral("info"));
+    cardDetails->setCheckable(true);
+    cardDetails->setChecked(Configs::dataManager->settingsRepo->home_card_details);
+    connect(cardDetails, &QAction::toggled, this, [this](bool show) {
+        auto &settings = *Configs::dataManager->settingsRepo;
+        settings.home_card_details = show;
+        settings.Save();
+        serverList->setShowDetails(show);
+    });
+
     auto *settingsPage = new SettingsPage(
         {
-            {tr("Quick settings"), {commandPaletteAction}, true},
+            {tr("Quick settings"), {cardDetails, commandPaletteAction}, true},
             {tr("Preferences"), categories},
             {tr("More settings"), {ui->menu_vpn_settings, ui->menu_preset_settings, ui->menu_integration_settings, shortcutsAction, ui->menu_otp_manager}},
             {tr("Network"), {ui->actionAllow_LAN, killSwitchAction, ui->actionRemember_last_proxy, ui->actionStart_with_system, ui->actionRestart_Proxy}},

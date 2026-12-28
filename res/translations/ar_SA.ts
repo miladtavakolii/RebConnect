@@ -9680,6 +9680,14 @@ Close without saving?</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Show config details on cards</source>
+        <translation>عرض تفاصيل الإعداد على البطاقات</translation>
+    </message>
+    <message>
+        <source>Server address, port and exit IP</source>
+        <translation>عنوان الخادم والمنفذ وعنوان IP للخروج</translation>
+    </message>
+    <message>
         <source>Changing the order will prevent you from restoring the order before sorting. Are you sure you want to change the order?</source>
         <translation>سيمنعك تغيير الترتيب من استعادة الترتيب الأصلي قبل الفرز. هل أنت متأكد أنك تريد تغيير الترتيب؟</translation>
     </message>
@@ -16800,6 +16808,13 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Find resolvers</source>
         <translation>إيجاد المحلِّلات</translation>
+    </message>
+</context>
+<context>
+    <name>ServerItemDelegate</name>
+    <message>
+        <source>Exit IP</source>
+        <translation>عنوان IP للخروج</translation>
     </message>
 </context>
 <context>

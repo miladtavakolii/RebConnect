@@ -9714,6 +9714,14 @@ Close without saving?</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Show config details on cards</source>
+        <translation>在卡片上显示配置详情</translation>
+    </message>
+    <message>
+        <source>Server address, port and exit IP</source>
+        <translation>服务器地址、端口和出口 IP</translation>
+    </message>
+    <message>
         <source>Changing the order will prevent you from restoring the order before sorting. Are you sure you want to change the order?</source>
         <translation>更改顺序后，将无法恢复排序前的顺序。确定想要更改顺序吗？</translation>
     </message>
@@ -16658,6 +16666,13 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Find resolvers</source>
         <translation>查找解析器</translation>
+    </message>
+</context>
+<context>
+    <name>ServerItemDelegate</name>
+    <message>
+        <source>Exit IP</source>
+        <translation>出口 IP</translation>
     </message>
 </context>
 <context>

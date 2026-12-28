@@ -178,6 +178,7 @@ namespace Configs::SettingsSchema {
                 {"backup_dir", &SettingsValues::backup_dir, Device},
                 {"sub_announce_seen", &SettingsValues::sub_announce_seen, Device},
                 {"home_table_view", &SettingsValues::home_table_view, Device},
+                {"home_card_details", &SettingsValues::home_card_details, Device},
                 {"system_proxy_enabled", &SettingsValues::remember_system_proxy, Host},
                 {"tun_mode_enabled", &SettingsValues::remember_tun, Host},
                 {"remember_id", &SettingsValues::remember_id},
