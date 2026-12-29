@@ -27,7 +27,7 @@ env:
   # rebctl's source for the Linux zips and packages and the Docker image; the commit must be pushed to
   # ppouria/rebconnect-api.
   # A REBCONNECT_API_REF repository variable overrides it.
-  REBCONNECT_API_REF: ${{ vars.REBCONNECT_API_REF || '4ed382ffcc5b06378d4c7da9dcc1296a45f3680c' }}
+  REBCONNECT_API_REF: ${{ vars.REBCONNECT_API_REF || '0f7d10a6d766b1112098023f47c941e194a3ca6b' }}
   # Part of the Qt archive cache keys: bump it whenever ppouria/buildqt republishes a Qt_<version> release.
   QT_BUILD_REV: "3"
 jobs:
