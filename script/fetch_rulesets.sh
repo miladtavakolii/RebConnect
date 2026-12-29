@@ -28,5 +28,5 @@ done
 for name in "${PROFILES[@]}"; do
     url="https://raw.githubusercontent.com/ppouria/routeprofiles/profile/$name"
     curl -fLsS --retry 3 -o "$DIR/$name" "$url"
-    [[ "$(head -c 9 "$DIR/$name")" == rebconnect:// ]] || { echo "$url is not a route profile link" >&2; exit 1; }
+    [[ "$(head -c 13 "$DIR/$name")" == rebconnect:// ]] || { echo "$url is not a route profile link" >&2; exit 1; }
 done
