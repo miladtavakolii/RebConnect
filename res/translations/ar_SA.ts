@@ -14753,6 +14753,30 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <source>[Auto selector] The routing rules that use &quot;%1&quot; block their traffic: %2</source>
         <translation>[المحدّد التلقائي] قواعد التوجيه التي تستخدم &quot;%1&quot; تحظر حركة مرورها: %2</translation>
     </message>
+    <message>
+        <source>Invalid</source>
+        <translation>غير صالح</translation>
+    </message>
+    <message>
+        <source>Refused</source>
+        <translation>مرفوض</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>أعيد الضبط</translation>
+    </message>
+    <message>
+        <source>Unreachable</source>
+        <translation>تعذر الوصول</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>انتهت المهلة</translation>
+    </message>
+    <message>
+        <source>The reason was not kept. Test this config again to see it.</source>
+        <translation>لم يُحفظ السبب. اختبر هذا الإعداد مرة أخرى لرؤيته.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>

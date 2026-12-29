@@ -13302,6 +13302,30 @@ O RebConnect continua tentando em segundo plano, e reiniciar o RebConnect també
         <source>[Auto selector] The routing rules that use &quot;%1&quot; block their traffic: %2</source>
         <translation>[Seletor automático] As regras de roteamento que usam &quot;%1&quot; bloqueiam o tráfego delas: %2</translation>
     </message>
+    <message>
+        <source>Invalid</source>
+        <translation>Inválido</translation>
+    </message>
+    <message>
+        <source>Refused</source>
+        <translation>Recusado</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Redefinido</translation>
+    </message>
+    <message>
+        <source>Unreachable</source>
+        <translation>Inacessível</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>Tempo limite</translation>
+    </message>
+    <message>
+        <source>The reason was not kept. Test this config again to see it.</source>
+        <translation>O motivo não foi guardado. Teste esta configuração novamente para vê-lo.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>

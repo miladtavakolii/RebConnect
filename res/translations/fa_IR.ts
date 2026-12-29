@@ -14388,6 +14388,30 @@ Deleted %5 Profiles:
         <source>[Auto selector] The routing rules that use &quot;%1&quot; block their traffic: %2</source>
         <translation>[انتخابگر خودکار] قوانین مسیریابی که از «%1» استفاده می‌کنند ترافیک خود را مسدود می‌کنند: %2</translation>
     </message>
+    <message>
+        <source>Invalid</source>
+        <translation>نامعتبر</translation>
+    </message>
+    <message>
+        <source>Refused</source>
+        <translation>رد شد</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>قطع شد</translation>
+    </message>
+    <message>
+        <source>Unreachable</source>
+        <translation>دور از دسترس</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>مهلت تمام شد</translation>
+    </message>
+    <message>
+        <source>The reason was not kept. Test this config again to see it.</source>
+        <translation>دلیل خطا نگه داشته نشده است. برای دیدن آن این کانفیگ را دوباره تست کنید.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>

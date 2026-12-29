@@ -328,7 +328,7 @@ QVariant ServerListModel::data(const QModelIndex &index, int role) const {
         if (ms > 0) return QStringLiteral("%1ms").arg(ms);
         if (ms == Configs::kLatencyConnectOnly) return QStringLiteral("OK");
         if (ms == Configs::kLatencyInconclusive) return QStringLiteral("?");
-        if (ms < 0) return tr("Timeout");
+        if (ms < 0) return profile->FailureLabel();
         return QString();
     }
     case LatencyKindRole: {
@@ -463,6 +463,18 @@ QSize ServerItemDelegate::sizeHint(const QStyleOptionViewItem &option, const QMo
 }
 
 bool ServerItemDelegate::helpEvent(QHelpEvent *event, QAbstractItemView *view, const QStyleOptionViewItem &option, const QModelIndex &index) {
+    // Ahead of the details tooltip, which covers the whole row.
+    if (event->type() == QEvent::ToolTip && index.isValid() && !ServerListModel::isGroup(index) &&
+        index.data(ServerListModel::LatencyKindRole).toInt() == 3) {
+        const bool picking = option.widget != nullptr && option.widget->property("picker").toBool();
+        const QRect rect = QStyle::visualRect(option.direction, option.rect,
+                                              latencyRect(option.rect, option.font, index.data(ServerListModel::LatencyTextRole).toString(), picking));
+        const auto profile = Configs::dataManager->profilesRepo->GetProfile(index.data(ServerListModel::ProfileIdRole).toInt());
+        if (profile && rect.contains(event->pos())) {
+            QToolTip::showText(event->globalPos(), profile->FailureToolTip(), view->viewport(), rect);
+            return true;
+        }
+    }
     const auto *list = qobject_cast<const ServerListView *>(view);
     if (event->type() == QEvent::ToolTip && list && list->showDetails() && index.isValid() && !ServerListModel::isGroup(index)) {
         const QString address = detailValue(index, ServerListModel::AddressRole);
@@ -483,6 +495,15 @@ QRect ServerItemDelegate::updateButtonRect(const QRect &content) {
 
 QRect ServerItemDelegate::infoButtonRect(const QRect &content) {
     return QRect(content.right() - 32, content.center().y() - 12, 24, 24);
+}
+
+QRect ServerItemDelegate::latencyRect(const QRect &row, const QFont &font, const QString &text, bool picking) {
+    QFont sized = font;
+    sized.setPixelSize(12);
+    const int width = text.isEmpty() ? 0 : QFontMetrics(sized).horizontalAdvance(text) + 8;
+    // A list that is not a picker tests from its own button, left of the details one.
+    const int buttonsLeft = picking ? infoButtonRect(row).left() : refreshButtonRect(row).left();
+    return QRect(buttonsLeft - width - 2, row.top(), width, row.height());
 }
 
 void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, const QModelIndex &index) const {
@@ -625,10 +646,8 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
     const QString latency = index.data(ServerListModel::LatencyTextRole).toString();
     QFont lat = base;
     lat.setPixelSize(12);
-    const int latW = latency.isEmpty() ? 0 : QFontMetrics(lat).horizontalAdvance(latency) + 8;
-    // A list that is not a picker tests from its own button, left of the details one.
-    const int buttonsLeft = picking ? infoR.left() : ServerItemDelegate::refreshButtonRect(r).left();
-    const int textRight = buttonsLeft - latW - 4;
+    const QRect latencyBox = ServerItemDelegate::latencyRect(r, base, latency, picking);
+    const int textRight = latencyBox.left() - 2;
 
     const int top = r.top() + (traffic.isEmpty() ? (baseHeight - 50) / 2 : 0);
     drawTitleAndSubtitle(p, base, visual(QRect(textLeft, r.top(), textRight - textLeft, baseHeight)), top + 8, top + 27, text, muted,
@@ -663,7 +682,7 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
         }
         p->setFont(lat);
         p->setPen(lc);
-        p->drawText(visual(QRect(buttonsLeft - latW - 2, r.top(), latW, r.height())), Qt::AlignTrailing | Qt::AlignVCenter, latency);
+        p->drawText(visual(latencyBox), Qt::AlignTrailing | Qt::AlignVCenter, latency);
     }
     if (!picking)
         drawRowButton(p, option, index, ServerListView::RowButton::Test, QStringLiteral("zap"), visual(refreshButtonRect(r)), muted);

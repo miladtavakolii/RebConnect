@@ -14804,6 +14804,30 @@ RebConnect продолжает попытки в фоне; перезапуск
         <source>[Auto selector] The routing rules that use &quot;%1&quot; block their traffic: %2</source>
         <translation>[Автовыбор] Правила маршрутизации, использующие «%1», блокируют свой трафик: %2</translation>
     </message>
+    <message>
+        <source>Invalid</source>
+        <translation>Неверный</translation>
+    </message>
+    <message>
+        <source>Refused</source>
+        <translation>Отклонено</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Сброс</translation>
+    </message>
+    <message>
+        <source>Unreachable</source>
+        <translation>Недоступен</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>Тайм-аут</translation>
+    </message>
+    <message>
+        <source>The reason was not kept. Test this config again to see it.</source>
+        <translation>Причина не сохранена. Проверьте эту конфигурацию ещё раз, чтобы увидеть её.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>

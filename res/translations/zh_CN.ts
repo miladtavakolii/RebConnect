@@ -14716,6 +14716,30 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <source>[Auto selector] The routing rules that use &quot;%1&quot; block their traffic: %2</source>
         <translation>[自动选择器] 使用“%1”的路由规则会阻止其流量：%2</translation>
     </message>
+    <message>
+        <source>Invalid</source>
+        <translation>无效</translation>
+    </message>
+    <message>
+        <source>Refused</source>
+        <translation>已拒绝</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>连接重置</translation>
+    </message>
+    <message>
+        <source>Unreachable</source>
+        <translation>无法访问</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>超时</translation>
+    </message>
+    <message>
+        <source>The reason was not kept. Test this config again to see it.</source>
+        <translation>未保留失败原因。请重新测试此配置以查看。</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>

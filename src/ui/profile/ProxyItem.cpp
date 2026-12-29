@@ -38,7 +38,7 @@ void ProxyItem::refresh_data() {
     ui->address->setText(Configs::DisplayEffectiveAddress(ent));
     ui->traffic->setText(ent->DisplayTraffic());
     ui->test_result->setText(ent->DisplayTestResult());
-    ui->test_result->setToolTip({});
+    ui->test_result->setToolTip(ent->FailureToolTip());
     setColorRole(ui->test_result, {});
 
     runOnThread(

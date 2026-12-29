@@ -102,6 +102,16 @@ namespace Configs {
         // Untested and inconclusive profiles have none: a no-network result counts as never measured.
         [[nodiscard]] bool HasLatencyResult() const { return latency != 0 && latency != kLatencyInconclusive; }
 
+        // Why the latest latency test failed. Kept in memory only, keyed by profile id, and valid for that measurement
+        // alone: set it right after SetLatency(-1).
+        void SetTestError(const QString &error) const;
+        [[nodiscard]] QString TestError() const;
+        // "Timeout", "EOF", "Refused"... for an unavailable profile.
+        [[nodiscard]] QString FailureLabel() const;
+        [[nodiscard]] static QString FailureLabelOf(const QString &error);
+        // FailureLabel()'s tooltip: the whole error, as rich text so that a long one wraps. Empty while available.
+        [[nodiscard]] QString FailureToolTip() const;
+
         [[nodiscard]] QString DisplayLatency() const;
 
         [[nodiscard]] QString DisplayExitIP() const;

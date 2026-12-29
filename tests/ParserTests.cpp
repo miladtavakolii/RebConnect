@@ -9,6 +9,7 @@
 #include "include/configs/outbounds/openvpn.h"
 #include "include/configs/sub/SubscriptionParser.hpp"
 #include "include/configs/sub/vpnFileImport.hpp"
+#include "include/database/entities/Profile.h"
 #include "include/global/Configs.hpp"
 
 namespace {
@@ -641,6 +642,28 @@ private slots:
         QCOMPARE(plan.warnings.size(), 1);
         QVERIFY(plan.outbounds.isEmpty());
         QCOMPARE(plan.rules[0].toObject()["outbound"].toString(), QStringLiteral("proxy"));
+    }
+
+    void testFailureIsLabelled_data() {
+        QTest::addColumn<QString>("error");
+        QTest::addColumn<QString>("label");
+        QTest::newRow("deadline") << "Get \"https://x\": context deadline exceeded" << "Timeout";
+        QTest::newRow("dial timeout") << "dial tcp 1.2.3.4:443: i/o timeout" << "Timeout";
+        QTest::newRow("eof") << "Get \"https://x\": EOF" << "EOF";
+        QTest::newRow("unexpected eof") << "unexpected EOF" << "EOF";
+        QTest::newRow("refused") << "dial tcp 1.2.3.4:443: connect: connection refused" << "Refused";
+        QTest::newRow("refused, Windows") << "connectex: No connection could be made because the target machine actively refused it." << "Refused";
+        QTest::newRow("reset, Windows") << "wsarecv: An existing connection was forcibly closed by the remote host." << "Reset";
+        QTest::newRow("dns") << "lookup example.invalid: no such host" << "DNS";
+        QTest::newRow("tls") << "remote error: tls: handshake failure" << "TLS";
+        QTest::newRow("other") << "unexpected HTTP response status: 403" << "Failed";
+        QTest::newRow("unknown") << "" << "Failed";
+    }
+
+    void testFailureIsLabelled() {
+        QFETCH(QString, error);
+        QFETCH(QString, label);
+        QCOMPARE(Configs::Profile::FailureLabelOf(error), label);
     }
 };
 

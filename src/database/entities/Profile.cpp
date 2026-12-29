@@ -3,11 +3,25 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QMutex>
+#include <QRegularExpression>
 
 #include "include/global/Configs.hpp"
 
 namespace Configs
 {
+    namespace
+    {
+        struct ProfileTestError {
+            QString error;
+            qint64 at = 0;
+        };
+
+        QMutex profileTestErrorsMutex;
+        // Outlives the profile objects, which the repo drops from its cache and loads again.
+        QHash<int, ProfileTestError> profileTestErrors;
+    } // namespace
+
     Profile::Profile(Configs::outbound *outbound, const QString &type_)
     {
         if (!type_.isEmpty()) this->type = type_;
@@ -38,11 +52,51 @@ namespace Configs
         latency_at = ms == 0 ? 0 : measuredAt > 0 ? measuredAt : QDateTime::currentSecsSinceEpoch();
     }
 
+    void Profile::SetTestError(const QString &error) const {
+        QMutexLocker locker(&profileTestErrorsMutex);
+        profileTestErrors.insert(id, {error.trimmed(), latency_at});
+    }
+
+    QString Profile::TestError() const {
+        if (!IsUnavailable()) return {};
+        QMutexLocker locker(&profileTestErrorsMutex);
+        const auto it = profileTestErrors.constFind(id);
+        return it != profileTestErrors.cend() && it->at == latency_at ? it->error : QString();
+    }
+
+    QString Profile::FailureLabelOf(const QString &error) {
+        if (error.isEmpty()) return QObject::tr("Failed");
+        const auto has = [&error](const char *pattern) {
+            return error.contains(QRegularExpression(QString::fromLatin1(pattern), QRegularExpression::CaseInsensitiveOption));
+        };
+        // The first match wins, so the more telling causes come first. Windows words its socket errors its own way.
+        if (has("^invalid config")) return QObject::tr("Invalid");
+        if (has("refused")) return QObject::tr("Refused");
+        if (has("reset by peer|connection reset|forcibly closed")) return QObject::tr("Reset");
+        if (has("\\bEOF\\b")) return QStringLiteral("EOF");
+        if (has("no such host|\\blookup\\b|name resolution")) return QStringLiteral("DNS");
+        if (has("unreachable|no route to host")) return QObject::tr("Unreachable");
+        if (has("time(d )?[ -]?out|deadline exceeded|did not properly respond")) return QObject::tr("Timeout");
+        if (has("\\btls\\b|x509|certificate|handshake|reality")) return QStringLiteral("TLS");
+        return QObject::tr("Failed");
+    }
+
+    QString Profile::FailureLabel() const {
+        return FailureLabelOf(TestError());
+    }
+
+    QString Profile::FailureToolTip() const {
+        if (!IsUnavailable()) return {};
+        const QString error = TestError();
+        const QString text = error.isEmpty() ? QObject::tr("The reason was not kept. Test this config again to see it.") : error;
+        return QStringLiteral("<p>%1</p>").arg(text.toHtmlEscaped());
+    }
+
     QString Profile::DisplayLatency() const {
         if (latency == kLatencyConnectOnly) return QObject::tr("Connect OK");
         if (latency == kLatencyInconclusive) return QObject::tr("Unknown");
         if (latency == kLatencyStalled) return QObject::tr("Stalls");
-        if (latency < 0) return QObject::tr("Unavailable");
+        if (latency < 0) return FailureLabel();
         return latency > 0 ? QStringLiteral("%1 ms").arg(latency) : QString();
     }
 

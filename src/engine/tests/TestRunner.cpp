@@ -350,7 +350,11 @@ namespace Engine {
             QList<TestRunnerAnswer> answers;
             for (const auto& res : results) {
                 const int latency = testRunnerLatency(res, connectedVpns);
-                auto answer = testRunnerAnswer(res, [latency](Configs::Profile& p) { p.SetLatency(latency); }, res.latency_ms.value());
+                const auto reason = QString::fromStdString(res.error.value());
+                auto answer = testRunnerAnswer(res, [latency, reason](Configs::Profile& p) {
+                    p.SetLatency(latency);
+                    if (latency == -1) p.SetTestError(reason);
+                }, res.latency_ms.value());
                 if (latency == Configs::kLatencyStalled) answer.outcome.verdict = TestOutcome::Verdict::Stalled;
                 // Neither a connected VPN nor a dead network is an error of the profile.
                 if (latency != -1) answer.error.clear();
@@ -752,7 +756,10 @@ namespace Engine {
                 for (const int id : build->rejected) {
                     const auto ent = Configs::dataManager->profilesRepo->GetProfile(id);
                     if (ent == nullptr) continue;
-                    rejected.append({ent, pathKeys.value(id), [](Configs::Profile& p) { p.SetLatency(-1); }});
+                    rejected.append({ent, pathKeys.value(id), [](Configs::Profile& p) {
+                        p.SetLatency(-1);
+                        p.SetTestError(QStringLiteral("invalid config: it was rejected while building the test, see the log"));
+                    }});
                     noteFailed(id, pathKeys.value(id));
                 }
                 // Without the hook, like an inconclusive result: a rejected member was not measured.

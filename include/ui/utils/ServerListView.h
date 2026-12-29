@@ -88,6 +88,8 @@ public:
     // Left of the test button, on subscription headers.
     static QRect updateButtonRect(const QRect &row);
     static QRect infoButtonRect(const QRect &row);
+    // Where a config row writes its latency or failure, before any right-to-left mirroring.
+    static QRect latencyRect(const QRect &row, const QFont &font, const QString &text, bool picking);
 };
 
 class ServerListView : public QTreeView {
