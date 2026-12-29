@@ -497,6 +497,14 @@ Outbound: %4</translation>
         <source>Using tier %1: %2.</source>
         <translation>Используется уровень %1: %2.</translation>
     </message>
+    <message>
+        <source>%1 (routing rules)</source>
+        <translation>%1 (правила маршрутизации)</translation>
+    </message>
+    <message>
+        <source>Only routing rules use this selector, so it keeps up with %1 profiles at a time and moves on to the next ones when all of them fail.</source>
+        <translation>Этот автовыбор используют только правила маршрутизации, поэтому он следит сразу за %1 профилями и переходит к следующим, когда все они перестают работать.</translation>
+    </message>
 </context>
 <context>
     <name>DialogBasicSettings</name>
@@ -2272,6 +2280,14 @@ RebConnect will restart to complete the restore.</source>
     <message>
         <source>Tailscale</source>
         <translation>Tailscale</translation>
+    </message>
+    <message>
+        <source>Sudoku</source>
+        <translation>Sudoku</translation>
+    </message>
+    <message>
+        <source>NetBird</source>
+        <translation>NetBird</translation>
     </message>
 </context>
 <context>
@@ -5576,6 +5592,22 @@ Close without saving?</source>
         <source>Submitting...</source>
         <translation>Отправка...</translation>
     </message>
+    <message>
+        <source>Get a new code</source>
+        <translation>Получить новый код</translation>
+    </message>
+    <message>
+        <source>Sign in at the address below. This window closes once the server accepts it.</source>
+        <translation>Войдите по адресу ниже. Это окно закроется, как только сервер примет вход.</translation>
+    </message>
+    <message>
+        <source>The sign-in code expired.</source>
+        <translation>Срок действия кода входа истек.</translation>
+    </message>
+    <message>
+        <source>Code: %1</source>
+        <translation>Код: %1</translation>
+    </message>
 </context>
 <context>
     <name>DialogWarpFinder</name>
@@ -5705,6 +5737,18 @@ Close without saving?</source>
     <message>
         <source>Add at least one server.</source>
         <translation>Добавьте хотя бы один сервер.</translation>
+    </message>
+    <message>
+        <source>Edit as text</source>
+        <translation>Редактировать как текст</translation>
+    </message>
+    <message>
+        <source>One server per line</source>
+        <translation>По одному серверу в строке</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Готово</translation>
     </message>
 </context>
 <context>
@@ -6406,6 +6450,10 @@ Close without saving?</source>
     <message>
         <source>Waiting for the core...</source>
         <translation>Ожидание ядра...</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Дополнительно</translation>
     </message>
 </context>
 <context>
@@ -7395,6 +7443,10 @@ Close without saving?</source>
     <message>
         <source>Search for a WARP endpoint that works on this network.</source>
         <translation>Найти конечную точку WARP, которая работает в этой сети.</translation>
+    </message>
+    <message>
+        <source>Works only with HTTP/3.</source>
+        <translation>Работает только с HTTP/3.</translation>
     </message>
 </context>
 <context>
@@ -12247,6 +12299,18 @@ Update now?</source>
         <source>More settings</source>
         <translation>Другие настройки</translation>
     </message>
+    <message>
+        <source>Cannot write to: %1</source>
+        <translation>Не удается записать файл: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Routing rules use %n auto selector(s), %1 with a working profile</source>
+        <translation>
+            <numerusform>Правила маршрутизации используют %n автовыбор, с рабочим профилем: %1</numerusform>
+            <numerusform>Правила маршрутизации используют %n автовыбора, с рабочим профилем: %1</numerusform>
+            <numerusform>Правила маршрутизации используют %n автовыборов, с рабочим профилем: %1</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -14696,6 +14760,50 @@ RebConnect продолжает попытки в фоне; перезапуск
         <source>Traffic map: the location of &quot;%1&quot; cannot be used, so it goes through the main VPN.</source>
         <translation>Карта трафика: локацию «%1» нельзя использовать, поэтому трафик идёт через основной VPN.</translation>
     </message>
+    <message>
+        <source>%1 is listed as a routing profile endpoint, so its last hop must be an OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale or NetBird profile</source>
+        <translation>%1 указан как конечная точка профиля маршрутизации, поэтому его последним звеном должен быть профиль OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale или NetBird</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2, SSTP or NetBird profile</source>
+        <translation>профиль OpenVPN, OpenConnect, IKEv2, SSTP или NetBird</translation>
+    </message>
+    <message>
+        <source>%1 would run twice in this configuration, but a Tailscale or NetBird profile can only run once</source>
+        <translation>%1 запустился бы в этой конфигурации дважды, но профиль Tailscale или NetBird может работать только в одном экземпляре</translation>
+    </message>
+    <message>
+        <source>Tailscale and NetBird profiles cannot be tested</source>
+        <translation>Профили Tailscale и NetBird нельзя протестировать</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; has no usable profile, so the routing rules that use it block their traffic</source>
+        <translation>В «%1» нет пригодных профилей, поэтому правила маршрутизации с ним блокируют свой трафик</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is idle — checks resume with the next connection</source>
+        <translation>«%1» простаивает — проверки возобновятся со следующим подключением</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is looking for a working profile among %2</source>
+        <translation>«%1» ищет рабочий профиль среди %2</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is on %2 (%3 working)</source>
+        <translation>«%1»: %2 (работает %3)</translation>
+    </message>
+    <message numerus="yes">
+        <source>[Auto selector] Left out %n profile(s) of &quot;%1&quot;: routing rules run at most %2 tunnels and Xray profiles of one selector.</source>
+        <translation>
+            <numerusform>[Автовыбор] Исключён %n профиль из «%1»: правила маршрутизации запускают не более %2 туннелей и профилей Xray одного автовыбора.</numerusform>
+            <numerusform>[Автовыбор] Исключено %n профиля из «%1»: правила маршрутизации запускают не более %2 туннелей и профилей Xray одного автовыбора.</numerusform>
+            <numerusform>[Автовыбор] Исключено %n профилей из «%1»: правила маршрутизации запускают не более %2 туннелей и профилей Xray одного автовыбора.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>[Auto selector] The routing rules that use &quot;%1&quot; block their traffic: %2</source>
+        <translation>[Автовыбор] Правила маршрутизации, использующие «%1», блокируют свой трафик: %2</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -15772,6 +15880,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>OpenVPN, OpenConnect, IKEv2 and SSTP profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
         <translation>Профили OpenVPN, OpenConnect, IKEv2 и SSTP, которые запускаются вместе с этим профилем маршрутизации. Каждый из них добавляет в список правило конечной точки: его можно перемещать, но не изменять.</translation>
+    </message>
+    <message>
+        <source>Add a rule for each OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale or NetBird hop behind this exit.</source>
+        <translation>Добавить правило для каждого звена OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale или NetBird перед этим выходом.</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale and NetBird profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
+        <translation>Профили OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale и NetBird, которые запускаются вместе с этим профилем маршрутизации. Каждый из них добавляет в список правило конечной точки: его можно перемещать, но не изменять.</translation>
     </message>
 </context>
 <context>
@@ -20832,6 +20948,46 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>This transport has no share-link format. Import the JSON configuration instead.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>&quot;%1&quot; cannot carry the handshake of &quot;%2&quot;, because it runs through that profile itself.</source>
+        <translation>«%1» не может передавать рукопожатие «%2», потому что сам работает через этот профиль.</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; cannot carry the handshake of &quot;%2&quot;, because it does not support UDP.</source>
+        <translation>«%1» не может передавать рукопожатие «%2», потому что не поддерживает UDP.</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; cannot carry the handshake of &quot;%2&quot;; pick another profile.</source>
+        <translation>«%1» не может передавать рукопожатие «%2»; выберите другой профиль.</translation>
+    </message>
+    <message>
+        <source>The profile that carries the handshake of &quot;%1&quot; has been deleted; pick another one.</source>
+        <translation>Профиль, через который шло рукопожатие «%1», удален; выберите другой.</translation>
+    </message>
+    <message>
+        <source>Must be a number from 0 to 1, for example 0.1.</source>
+        <translation>Должно быть числом от 0 до 1, например 0.1.</translation>
+    </message>
+    <message>
+        <source>With the HTTP mask, everything over QUIC means HTTP/3, which needs TLS.</source>
+        <translation>С HTTP-маскировкой «Всё через QUIC» означает HTTP/3, а ему нужен TLS.</translation>
+    </message>
+    <message>
+        <source>Only Sudoku v2 is supported; this profile is for v1.</source>
+        <translation>Поддерживается только Sudoku v2, а этот профиль для v1.</translation>
+    </message>
+    <message>
+        <source>The path of the HTTP mask address is not supported, so it was ignored.</source>
+        <translation>Путь в адресе HTTP-маскировки не поддерживается, поэтому он проигнорирован.</translation>
+    </message>
+    <message>
+        <source>TLS is used only with the HTTP mask, so it is ignored.</source>
+        <translation>TLS используется только с HTTP-маскировкой, поэтому он игнорируется.</translation>
+    </message>
+    <message>
+        <source>Removed the NetBird state folder from the imported configuration: it could reuse the NetBird device of another profile. The default state folder is used instead.</source>
+        <translation>Папка состояния NetBird удалена из импортированной конфигурации: из-за нее могло бы повторно использоваться устройство NetBird другого профиля. Вместо нее используется папка состояния по умолчанию.</translation>
+    </message>
 </context>
 <context>
     <name>XhttpExtraPanel</name>
@@ -21300,6 +21456,187 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>XUDP Concurrency</source>
         <translation>Кол-во потоков XUDP</translation>
+    </message>
+</context>
+<context>
+    <name>HandshakePicker</name>
+    <message>
+        <source>Proxy handshake through</source>
+        <translation>Рукопожатие через</translation>
+    </message>
+    <message>
+        <source>Select a profile</source>
+        <translation>Выберите профиль</translation>
+    </message>
+    <message>
+        <source>Select the profile that carries the handshake.</source>
+        <translation>Выберите профиль, через который пойдет рукопожатие.</translation>
+    </message>
+    <message>
+        <source>Only the handshake goes through that profile; the traffic goes straight to the server.</source>
+        <translation>Через этот профиль идет только рукопожатие, а трафик идет на сервер напрямую.</translation>
+    </message>
+</context>
+<context>
+    <name>EditNetBird</name>
+    <message>
+        <source>Management URL</source>
+        <translation>URL сервера управления</translation>
+    </message>
+    <message>
+        <source>Setup key</source>
+        <translation>Ключ установки</translation>
+    </message>
+    <message>
+        <source>Empty: sign in through the browser.</source>
+        <translation>Пусто: вход через браузер.</translation>
+    </message>
+    <message>
+        <source>Hostname</source>
+        <translation>Имя хоста</translation>
+    </message>
+    <message>
+        <source>Exit node</source>
+        <translation>Выходной узел</translation>
+    </message>
+    <message>
+        <source>Network ID, or a peer&apos;s name or address. Empty: the one the server applies.</source>
+        <translation>ID сети либо имя или адрес узла. Пусто: узел, который назначает сервер.</translation>
+    </message>
+    <message>
+        <source>Tunnel DNS</source>
+        <translation>DNS туннеля</translation>
+    </message>
+    <message>
+        <source>How DNS uses the resolvers the management server pushes.</source>
+        <translation>Как DNS использует резолверы, которые передает сервер управления.</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Доп. настройки</translation>
+    </message>
+    <message>
+        <source>Pre-shared key</source>
+        <translation>Общий ключ (PSK)</translation>
+    </message>
+    <message>
+        <source>Must be the same on every peer.</source>
+        <translation>Должен совпадать на всех узлах.</translation>
+    </message>
+    <message>
+        <source>Post-quantum</source>
+        <translation>Постквантовая защита</translation>
+    </message>
+    <message>
+        <source>Preferred also connects to peers without it.</source>
+        <translation>«Предпочтительно» подключается и к узлам без нее.</translation>
+    </message>
+    <message>
+        <source>Extra DNS labels</source>
+        <translation>Дополнительные DNS-имена</translation>
+    </message>
+    <message>
+        <source>More DNS names for this device, comma-separated.</source>
+        <translation>Другие DNS-имена этого устройства через запятую.</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>Prefer</source>
+        <translation>Предпочитать</translation>
+    </message>
+    <message>
+        <source>Strict</source>
+        <translation>Строго</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Выкл.</translation>
+    </message>
+    <message>
+        <source>Preferred</source>
+        <translation>Предпочтительно</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Обязательно</translation>
+    </message>
+</context>
+<context>
+    <name>EditSudoku</name>
+    <message>
+        <source>Private Key</source>
+        <translation>Приватный ключ (Private Key)</translation>
+    </message>
+    <message>
+        <source>Server Public Key</source>
+        <translation>Публичный ключ сервера</translation>
+    </message>
+    <message>
+        <source>With the HTTP mask, UDP goes inside it and QUIC means HTTP/3.</source>
+        <translation>С HTTP-маскировкой UDP идёт внутри неё, а QUIC означает HTTP/3.</translation>
+    </message>
+    <message>
+        <source>UDP Mode</source>
+        <translation>Режим UDP</translation>
+    </message>
+    <message>
+        <source>UDP over QUIC</source>
+        <translation>UDP через QUIC</translation>
+    </message>
+    <message>
+        <source>Everything over TCP</source>
+        <translation>Всё через TCP</translation>
+    </message>
+    <message>
+        <source>Everything over QUIC</source>
+        <translation>Всё через QUIC</translation>
+    </message>
+    <message>
+        <source>Carries the traffic in HTTP requests; the server must have it enabled.</source>
+        <translation>Передаёт трафик в HTTP-запросах; должно быть включено и на сервере.</translation>
+    </message>
+    <message>
+        <source>HTTP mask</source>
+        <translation>HTTP-маскировка</translation>
+    </message>
+    <message>
+        <source>Host header, and the TLS name if SNI is unset. Empty: the server.</source>
+        <translation>Заголовок Host и имя TLS, если SNI не задан. Пусто: сервер.</translation>
+    </message>
+    <message>
+        <source>HTTP Mask Host</source>
+        <translation>Хост HTTP-маскировки</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Дополнительно</translation>
+    </message>
+    <message>
+        <source>TCP connections that share the traffic. Empty: 2.</source>
+        <translation>Число TCP-соединений, между которыми делится трафик. Пусто: 2.</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Соединения</translation>
+    </message>
+    <message>
+        <source>Padding added to the traffic, from 0 to 1; at most 0.2 is recommended.</source>
+        <translation>Доля дополнения в трафике, от 0 до 1; рекомендуется не больше 0.2.</translation>
+    </message>
+    <message>
+        <source>Padding Rate</source>
+        <translation>Доля дополнения (Padding)</translation>
+    </message>
+    <message>
+        <source>How the encrypted bytes look on the wire; the server accepts both.</source>
+        <translation>Как выглядят зашифрованные байты в сети; сервер принимает оба варианта.</translation>
+    </message>
+    <message>
+        <source>Table Type</source>
+        <translation>Тип таблицы</translation>
     </message>
 </context>
 </TS>

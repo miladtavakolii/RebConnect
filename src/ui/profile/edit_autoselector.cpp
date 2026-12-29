@@ -8,6 +8,7 @@
 #include "include/database/entities/Profile.h"
 #include "include/stats/autoselector/AutoSelectorMonitor.hpp"
 #include "include/ui/setting/ServiceCheckSelector.h"
+#include "include/ui/utils/Disclosure.hpp"
 #include "include/ui/utils/NoWheelComboBox.h"
 #include "include/ui/utils/ValidationForm.h"
 
@@ -51,12 +52,7 @@ EditAutoSelector::EditAutoSelector(QWidget *parent) : QWidget(parent), ui(new Ui
     fitTierTable();
     updateTierButtons();
 
-    ui->advanced_area->setVisible(false);
-    connect(ui->advanced_toggle, &QPushButton::toggled, this, [this](bool on) {
-        ui->advanced_area->setVisible(on);
-        ui->advanced_toggle->setText(on ? tr("Advanced ▴") : tr("Advanced ▾"));
-        resizeDialogToContent();
-    });
+    Disclosure::Setup(ui->advanced_toggle, ui->advanced_area, [this] { resizeDialogToContent(); });
 
     mirrorTooltipsToLabels();
 
@@ -69,7 +65,8 @@ EditAutoSelector::EditAutoSelector(QWidget *parent) : QWidget(parent), ui(new Ui
         stored->AutoSelector()->pinnedID = -1;
         Configs::dataManager->profilesRepo->Save(stored);
         // The running core holds its own copy of the pin.
-        if (Stats::autoSelectorMonitor->Snapshot().profileID == stored->id) Stats::autoSelectorMonitor->RequestSelect({});
+        for (const auto &view : Stats::autoSelectorMonitor->Snapshots())
+            if (view.profileID == stored->id) Stats::autoSelectorMonitor->RequestSelect(view.groupTag, {});
     });
 
     connect(ui->balance, &QCheckBox::toggled, this, [this] { updateBalanceEnabled(); });

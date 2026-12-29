@@ -219,14 +219,20 @@ namespace GuiStartup {
             if (!launchDeeplink.isEmpty() && !pendingDeeplink.isEmpty()) LOG_WARN("dropped the handed-off deeplink: " + pendingDeeplink);
             const auto elevatedArguments = ElevatedRelaunchArguments(arguments, launchDeeplink.isEmpty() ? pendingDeeplink : launchDeeplink,
                                                                      launchFiles + pendingFiles);
-            if (WinCommander::runProcessElevated(QApplication::applicationFilePath(), elevatedArguments, "", 1, false) == 0) return true;
+            if (WinCommander::runProcessElevated(QApplication::applicationFilePath(), elevatedArguments, "", 1, false) == 0) {
+                settings->windows_set_admin = true;
+                settings->Save();
+                return true;
+            }
             if (!server.listen()) LOG_WARN("could not restart the instance server: " + server.errorString());
             Deeplink_Submit(pendingDeeplink);
             LaunchFiles_Submit(pendingFiles);
         }
-        // An elevated session is remembered, so the next start elevates again (or grants the core in its place).
-        if (const bool elevated = Windows_IsInAdmin(); settings->windows_set_admin != elevated) {
-            settings->windows_set_admin = elevated;
+        // An elevated session is remembered, so the next start elevates again (or grants the core in its place). One the user ran
+        // as administrator beside a working grant is not: only RebConnect's own elevated restarts set the flag then.
+        const bool remember = Windows_IsInAdmin() && (settings->windows_set_admin || elevationStatus != Sys::CoreElevation::Status::Granted);
+        if (settings->windows_set_admin != remember) {
+            settings->windows_set_admin = remember;
             settings->Save();
         }
         return false;
@@ -245,6 +251,8 @@ namespace GuiStartup {
                 return "ru_RU";
             case 5:
                 return "ar_SA";
+            case 6:
+                return "pt_BR";
             default:
                 break;
         }
@@ -261,6 +269,8 @@ namespace GuiStartup {
                 return "ru_RU";
             case QLocale::Arabic:
                 return "ar_SA";
+            case QLocale::Portuguese:
+                return "pt_BR";
             default:
                 return {};
         }

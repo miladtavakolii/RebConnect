@@ -495,6 +495,14 @@ Outbound: %4</source>
         <source>Using tier %1: %2.</source>
         <translation>正在使用层级 %1: %2。</translation>
     </message>
+    <message>
+        <source>%1 (routing rules)</source>
+        <translation>%1（路由规则）</translation>
+    </message>
+    <message>
+        <source>Only routing rules use this selector, so it keeps up with %1 profiles at a time and moves on to the next ones when all of them fail.</source>
+        <translation>只有路由规则使用此选择器，因此它一次只跟踪 %1 个配置档，全部失败时换到下一批。</translation>
+    </message>
 </context>
 <context>
     <name>DialogBasicSettings</name>
@@ -2266,6 +2274,14 @@ Included: %2</source>
     <message>
         <source>Tailscale</source>
         <translation>Tailscale</translation>
+    </message>
+    <message>
+        <source>Sudoku</source>
+        <translation>Sudoku</translation>
+    </message>
+    <message>
+        <source>NetBird</source>
+        <translation>NetBird</translation>
     </message>
 </context>
 <context>
@@ -5528,6 +5544,22 @@ Close without saving?</source>
         <source>Submitting...</source>
         <translation>正在提交...</translation>
     </message>
+    <message>
+        <source>Get a new code</source>
+        <translation>获取新代码</translation>
+    </message>
+    <message>
+        <source>Sign in at the address below. This window closes once the server accepts it.</source>
+        <translation>在下方地址登录。服务器接受后，此窗口会自动关闭。</translation>
+    </message>
+    <message>
+        <source>The sign-in code expired.</source>
+        <translation>登录代码已过期。</translation>
+    </message>
+    <message>
+        <source>Code: %1</source>
+        <translation>代码：%1</translation>
+    </message>
 </context>
 <context>
     <name>DialogWarpFinder</name>
@@ -5653,6 +5685,18 @@ Close without saving?</source>
     <message>
         <source>Add at least one server.</source>
         <translation>至少添加一个服务器。</translation>
+    </message>
+    <message>
+        <source>Edit as text</source>
+        <translation>以文本编辑</translation>
+    </message>
+    <message>
+        <source>One server per line</source>
+        <translation>每行一个服务器</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>完成</translation>
     </message>
 </context>
 <context>
@@ -6352,6 +6396,10 @@ Close without saving?</source>
     <message>
         <source>Waiting for the core...</source>
         <translation>正在等待核心...</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>高级</translation>
     </message>
 </context>
 <context>
@@ -7339,6 +7387,10 @@ Close without saving?</source>
     <message>
         <source>Search for a WARP endpoint that works on this network.</source>
         <translation>搜索在这个网络上可用的 WARP 端点。</translation>
+    </message>
+    <message>
+        <source>Works only with HTTP/3.</source>
+        <translation>仅适用于 HTTP/3。</translation>
     </message>
 </context>
 <context>
@@ -12181,6 +12233,16 @@ Update now?</source>
         <source>More settings</source>
         <translation>更多设置</translation>
     </message>
+    <message>
+        <source>Cannot write to: %1</source>
+        <translation>无法写到: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Routing rules use %n auto selector(s), %1 with a working profile</source>
+        <translation>
+            <numerusform>路由规则正在使用 %n 个自动选择器，其中 %1 个有可用的配置档</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -14612,6 +14674,48 @@ RebConnect 会在后台持续重试；重启 RebConnect 也会触发重试。</t
         <source>Traffic map: the location of &quot;%1&quot; cannot be used, so it goes through the main VPN.</source>
         <translation>流量地图：“%1”的节点无法使用，改走主 VPN。</translation>
     </message>
+    <message>
+        <source>%1 is listed as a routing profile endpoint, so its last hop must be an OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale or NetBird profile</source>
+        <translation>%1 被列为路由配置档端点，因此它的最后一跳节点必须是 OpenVPN、OpenConnect、IKEv2、SSTP、Tailscale 或 NetBird 配置档</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2, SSTP or NetBird profile</source>
+        <translation>OpenVPN、OpenConnect、IKEv2、SSTP 或 NetBird 配置档</translation>
+    </message>
+    <message>
+        <source>%1 would run twice in this configuration, but a Tailscale or NetBird profile can only run once</source>
+        <translation>%1 在此配置中会运行两次，但一个 Tailscale 或 NetBird 配置档只能运行一次</translation>
+    </message>
+    <message>
+        <source>Tailscale and NetBird profiles cannot be tested</source>
+        <translation>Tailscale 和 NetBird 配置档无法测试</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; has no usable profile, so the routing rules that use it block their traffic</source>
+        <translation>“%1”没有可用的配置档，因此使用它的路由规则会阻止其流量</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is idle — checks resume with the next connection</source>
+        <translation>“%1”处于空闲状态 — 下一个连接到来时恢复检查</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is looking for a working profile among %2</source>
+        <translation>“%1”正在 %2 个配置档中寻找可用的配置档</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is on %2 (%3 working)</source>
+        <translation>“%1”在使用「%2」（可用 %3 个）</translation>
+    </message>
+    <message numerus="yes">
+        <source>[Auto selector] Left out %n profile(s) of &quot;%1&quot;: routing rules run at most %2 tunnels and Xray profiles of one selector.</source>
+        <translation>
+            <numerusform>[自动选择器] 已排除“%1”的 %n 个配置档：路由规则最多为一个选择器运行 %2 个隧道和 Xray 配置档。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>[Auto selector] The routing rules that use &quot;%1&quot; block their traffic: %2</source>
+        <translation>[自动选择器] 使用“%1”的路由规则会阻止其流量：%2</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -15684,6 +15788,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>OpenVPN, OpenConnect, IKEv2 and SSTP profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
         <translation>OpenVPN、OpenConnect、IKEv2 和 SSTP 配置档会与这个路由配置档一起启动。每个都会向列表中添加一个端点规则，你可以移动它，但不能编辑。</translation>
+    </message>
+    <message>
+        <source>Add a rule for each OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale or NetBird hop behind this exit.</source>
+        <translation>为这个出口后的每个 OpenVPN、OpenConnect、IKEv2、SSTP、Tailscale 或 NetBird 跳点添加规则。</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale and NetBird profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
+        <translation>OpenVPN、OpenConnect、IKEv2、SSTP、Tailscale 和 NetBird 配置档会与这个路由配置档一起启动。每个都会向列表中添加一个端点规则，你可以移动它，但不能编辑。</translation>
     </message>
 </context>
 <context>
@@ -20674,6 +20786,46 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>This transport has no share-link format. Import the JSON configuration instead.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>&quot;%1&quot; cannot carry the handshake of &quot;%2&quot;, because it runs through that profile itself.</source>
+        <translation>“%1”本身就经过“%2”，因此无法承载其握手。</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; cannot carry the handshake of &quot;%2&quot;, because it does not support UDP.</source>
+        <translation>“%1”不支持 UDP，因此无法承载“%2”的握手。</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; cannot carry the handshake of &quot;%2&quot;; pick another profile.</source>
+        <translation>“%1”无法承载“%2”的握手，请选择其他配置档。</translation>
+    </message>
+    <message>
+        <source>The profile that carries the handshake of &quot;%1&quot; has been deleted; pick another one.</source>
+        <translation>承载“%1”握手的配置档已被删除，请选择其他配置档。</translation>
+    </message>
+    <message>
+        <source>Must be a number from 0 to 1, for example 0.1.</source>
+        <translation>必须是 0 到 1 之间的数字，例如 0.1。</translation>
+    </message>
+    <message>
+        <source>With the HTTP mask, everything over QUIC means HTTP/3, which needs TLS.</source>
+        <translation>启用 HTTP 伪装时，“全部经由 QUIC”即为 HTTP/3，需要 TLS。</translation>
+    </message>
+    <message>
+        <source>Only Sudoku v2 is supported; this profile is for v1.</source>
+        <translation>仅支持 Sudoku v2；此配置用于 v1。</translation>
+    </message>
+    <message>
+        <source>The path of the HTTP mask address is not supported, so it was ignored.</source>
+        <translation>不支持 HTTP 伪装地址中的路径，因此已忽略。</translation>
+    </message>
+    <message>
+        <source>TLS is used only with the HTTP mask, so it is ignored.</source>
+        <translation>TLS 仅与 HTTP 伪装一起使用，因此被忽略。</translation>
+    </message>
+    <message>
+        <source>Removed the NetBird state folder from the imported configuration: it could reuse the NetBird device of another profile. The default state folder is used instead.</source>
+        <translation>已从导入的配置中移除 NetBird 状态文件夹：它可能会复用另一个配置档的 NetBird 设备。现在改用默认状态文件夹。</translation>
+    </message>
 </context>
 <context>
     <name>XhttpExtraPanel</name>
@@ -21142,6 +21294,187 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Custom Multiplex</source>
         <translation>自定义复用</translation>
+    </message>
+</context>
+<context>
+    <name>HandshakePicker</name>
+    <message>
+        <source>Proxy handshake through</source>
+        <translation>握手经由</translation>
+    </message>
+    <message>
+        <source>Select a profile</source>
+        <translation>选择配置档</translation>
+    </message>
+    <message>
+        <source>Select the profile that carries the handshake.</source>
+        <translation>请选择承载握手的配置档。</translation>
+    </message>
+    <message>
+        <source>Only the handshake goes through that profile; the traffic goes straight to the server.</source>
+        <translation>只有握手经过该配置档，流量直接发往服务器。</translation>
+    </message>
+</context>
+<context>
+    <name>EditNetBird</name>
+    <message>
+        <source>Management URL</source>
+        <translation>管理服务器 URL</translation>
+    </message>
+    <message>
+        <source>Setup key</source>
+        <translation>设置密钥</translation>
+    </message>
+    <message>
+        <source>Empty: sign in through the browser.</source>
+        <translation>留空：通过浏览器登录。</translation>
+    </message>
+    <message>
+        <source>Hostname</source>
+        <translation>主机名</translation>
+    </message>
+    <message>
+        <source>Exit node</source>
+        <translation>出口节点</translation>
+    </message>
+    <message>
+        <source>Network ID, or a peer&apos;s name or address. Empty: the one the server applies.</source>
+        <translation>网络 ID，或对等节点的名称或地址。留空：使用服务器指定的出口节点。</translation>
+    </message>
+    <message>
+        <source>Tunnel DNS</source>
+        <translation>隧道 DNS</translation>
+    </message>
+    <message>
+        <source>How DNS uses the resolvers the management server pushes.</source>
+        <translation>DNS 如何使用管理服务器推送的解析器。</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>高级</translation>
+    </message>
+    <message>
+        <source>Pre-shared key</source>
+        <translation>预共享密钥</translation>
+    </message>
+    <message>
+        <source>Must be the same on every peer.</source>
+        <translation>每个对等节点上都必须相同。</translation>
+    </message>
+    <message>
+        <source>Post-quantum</source>
+        <translation>后量子</translation>
+    </message>
+    <message>
+        <source>Preferred also connects to peers without it.</source>
+        <translation>“优先”也会连接到不支持它的对等节点。</translation>
+    </message>
+    <message>
+        <source>Extra DNS labels</source>
+        <translation>额外 DNS 标签</translation>
+    </message>
+    <message>
+        <source>More DNS names for this device, comma-separated.</source>
+        <translation>此设备的其他 DNS 名称，以逗号分隔。</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Prefer</source>
+        <translation>优先</translation>
+    </message>
+    <message>
+        <source>Strict</source>
+        <translation>严格</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Preferred</source>
+        <translation>优先</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>必需</translation>
+    </message>
+</context>
+<context>
+    <name>EditSudoku</name>
+    <message>
+        <source>Private Key</source>
+        <translation>私钥</translation>
+    </message>
+    <message>
+        <source>Server Public Key</source>
+        <translation>服务器公钥</translation>
+    </message>
+    <message>
+        <source>With the HTTP mask, UDP goes inside it and QUIC means HTTP/3.</source>
+        <translation>启用 HTTP 伪装时，UDP 在其中传输，QUIC 即为 HTTP/3。</translation>
+    </message>
+    <message>
+        <source>UDP Mode</source>
+        <translation>UDP 模式</translation>
+    </message>
+    <message>
+        <source>UDP over QUIC</source>
+        <translation>UDP 经由 QUIC</translation>
+    </message>
+    <message>
+        <source>Everything over TCP</source>
+        <translation>全部经由 TCP</translation>
+    </message>
+    <message>
+        <source>Everything over QUIC</source>
+        <translation>全部经由 QUIC</translation>
+    </message>
+    <message>
+        <source>Carries the traffic in HTTP requests; the server must have it enabled.</source>
+        <translation>通过 HTTP 请求传输流量；服务器也须启用。</translation>
+    </message>
+    <message>
+        <source>HTTP mask</source>
+        <translation>HTTP 伪装</translation>
+    </message>
+    <message>
+        <source>Host header, and the TLS name if SNI is unset. Empty: the server.</source>
+        <translation>Host 标头；未设置 SNI 时也用作 TLS 名称。留空：服务器地址。</translation>
+    </message>
+    <message>
+        <source>HTTP Mask Host</source>
+        <translation>HTTP 伪装主机</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>高级</translation>
+    </message>
+    <message>
+        <source>TCP connections that share the traffic. Empty: 2.</source>
+        <translation>分担流量的 TCP 连接数。留空：2。</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>连接数</translation>
+    </message>
+    <message>
+        <source>Padding added to the traffic, from 0 to 1; at most 0.2 is recommended.</source>
+        <translation>向流量添加的填充比例，0 到 1；建议不超过 0.2。</translation>
+    </message>
+    <message>
+        <source>Padding Rate</source>
+        <translation>填充率</translation>
+    </message>
+    <message>
+        <source>How the encrypted bytes look on the wire; the server accepts both.</source>
+        <translation>加密字节在线路上的外观；服务器两种都接受。</translation>
+    </message>
+    <message>
+        <source>Table Type</source>
+        <translation>表类型</translation>
     </message>
 </context>
 </TS>

@@ -58,6 +58,7 @@ namespace Configs {
             constexpr auto auxEndpointPrefix = "aux";
             constexpr auto poolChainPrefix = "pool";
             constexpr auto selectorUpstreamPrefix = "upstream";
+            constexpr auto handshakePrefix = "handshake";
             constexpr auto chainSelector = "auto-selector";
             constexpr auto testChainPrefix = "proxy";
             constexpr auto bridgePrefix = "bridge";
@@ -106,6 +107,8 @@ namespace Configs {
                 QList<int> hopIDs;
                 std::shared_ptr<Profile> chainWrapper;
                 std::shared_ptr<Profile> profile;
+                // Of its first tag; the hops take one each.
+                int suffix = 0;
             };
             QList<RouteOutboundGroup> routeOutboundGroups;
             struct AuxEndpointGroup {
@@ -188,7 +191,7 @@ namespace Configs {
             QMap<QString, QString> echResolvers;     // insert; a tag always names one resolver
             // DNS tunnel domains; a loopback stub resolver forwarding them back through the Tun must not reach dns-remote.
             QStringList dnsTunnelDomains;            // append-unique
-            // tag -> "openvpn" | "openconnect" | "ikev2" | "sstp", which is also its DNS server type.
+            // tag -> "openvpn" | "openconnect" | "ikev2" | "sstp" | "tailscale" | "netbird", which is also its DNS server type.
             QMap<QString, QString> vpnEndpointTags;  // insert, last wins
             // The main-profile tunnel set to Strict tunnel DNS; its resolvers take every remote query.
             QString vpnStrictTag;                    // last non-empty writer wins
@@ -228,8 +231,10 @@ namespace Configs {
             mutable BridgePorts ports;
             // For later paths to share.
             FirstTunnels tunnels;
-            // Filled by selectorPlan(): a selector is planned once per build, so the prerequisites and its group agree on members.
-            QHash<int, AutoSelectorPlan> selectorPlans;
+            // Profile id -> tag, of the outbounds that carry handshakes.
+            QHash<int, QString> carriers;
+            // Filled by selectorPlan(): a selector is planned once per build and use, so the prerequisites and its group agree on members.
+            QHash<std::pair<int, bool>, AutoSelectorPlan> selectorPlans;
             std::shared_ptr<BuildConfigResult> result = std::make_shared<BuildConfigResult>();
         };
 
@@ -299,6 +304,7 @@ namespace Configs {
             // VPN and Tailscale hops with their tags, exit first.
             QList<std::pair<QString, std::shared_ptr<Profile>>> vpnHops;
             FirstTunnels tunnels;
+            QHash<int, QString> carriers;
             HopNeeds needs;
             QString error;
         };
@@ -323,7 +329,9 @@ namespace Configs {
         QString scanCloneBlocker(const std::shared_ptr<Profile> &profile);
         std::shared_ptr<Profile> scanDeepClone(const std::shared_ptr<Profile> &base);
 
-        AutoSelectorPlan selectorPlan(BuildContext &ctx, const std::shared_ptr<Profile> &selectorEnt);
+        // A ScopedOfflineValidation is alive on this thread.
+        bool offlineValidation();
+        AutoSelectorPlan selectorPlan(BuildContext &ctx, const std::shared_ptr<Profile> &selectorEnt, bool forRule = false);
         void calculatePrerequisites(BuildContext &ctx);
 
         bool isCanonicalDecimal(const QString &text, int maxDigits);

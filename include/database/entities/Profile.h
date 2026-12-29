@@ -7,6 +7,7 @@
 #include "include/configs/outbounds/anyTLS.h"
 #include "include/configs/outbounds/mieru.h"
 #include "include/configs/outbounds/snell.h"
+#include "include/configs/outbounds/sudoku.h"
 #include "include/configs/outbounds/direct.h"
 #include "include/configs/outbounds/chain.h"
 #include "include/configs/outbounds/autoselector.h"
@@ -23,6 +24,7 @@
 #include "include/configs/outbounds/tuic.h"
 #include "include/configs/outbounds/trusttunnel.h"
 #include "include/configs/outbounds/naive.h"
+#include "include/configs/outbounds/netbird.h"
 #include "include/configs/outbounds/openvpn.h"
 #include "include/configs/outbounds/openconnect.h"
 #include "include/configs/outbounds/ikev2.h"
@@ -64,6 +66,8 @@ namespace Configs {
         std::shared_ptr<Configs::outbound> outbound;
         // Inherit, Own or IpList.
         EndpointSource endpoint;
+        // The profile that carries this one's handshakes, -1 for none; read it through HandshakeCarrier().
+        int handshake_via = -1;
 
         qint64 traffic_downlink = 0;
         qint64 traffic_uplink = 0;
@@ -155,6 +159,10 @@ namespace Configs {
             return dynamic_cast<Configs::snell *>(outbound.get());
         };
 
+        [[nodiscard]] Configs::sudoku *Sudoku() const {
+            return dynamic_cast<Configs::sudoku *>(outbound.get());
+        };
+
         [[nodiscard]] Configs::hysteria *Hysteria() const {
             return dynamic_cast<Configs::hysteria *>(outbound.get());
         };
@@ -209,6 +217,10 @@ namespace Configs {
 
         [[nodiscard]] Configs::sstp *SSTP() const {
             return dynamic_cast<Configs::sstp *>(outbound.get());
+        };
+
+        [[nodiscard]] Configs::netbird *NetBird() const {
+            return dynamic_cast<Configs::netbird *>(outbound.get());
         };
 
         [[nodiscard]] Configs::Custom *Custom() const {

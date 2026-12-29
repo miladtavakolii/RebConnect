@@ -251,6 +251,7 @@ namespace Engine {
                     challenge.banner = QString::fromStdString(raw.banner.value());
                     challenge.error = QString::fromStdString(raw.error.value());
                     challenge.url = QString::fromStdString(raw.url.value());
+                    challenge.userCode = QString::fromStdString(raw.user_code.value());
                     challenge.echo = raw.echo.value();
                     challenge.deadline = raw.deadline.value();
                     for (const auto &rawField : raw.fields) {
@@ -274,7 +275,7 @@ namespace Engine {
             runOnUiThread([=, this] {
                 m_vpnChallengeBusy.store(false);
                 if (m_vpnChallengeTimer == nullptr || !m_vpnChallengeTimer->isActive()) return;
-                // The core lists every OpenVPN/OpenConnect/IKEv2/SSTP endpoint of the box, custom configs included, so none means this run
+                // The core lists every OpenVPN/OpenConnect/IKEv2/SSTP/Tailscale/NetBird endpoint of the box, custom configs included, so none means this run
                 // has nothing to poll (#2171). The serial keeps an answer from the previous run from stopping this one.
                 if (rpcOK && endpointStates.isEmpty() && runSerial == m_vpnRunSerial) {
                     m_vpnChallengeTimer->stop();
@@ -286,6 +287,7 @@ namespace Engine {
                     if (autoAnswer(challenge)) continue;
                     showChallenge(challenge);
                 }
+                if (rpcOK) emit pendingChallengesPolled();
                 for (const auto &[tag, error] : authFailures) showAuthFailure(tag, error);
             });
         });
@@ -302,7 +304,7 @@ namespace Engine {
 
         const auto exitTag = Stats::VpnExitTag();
         // Behind WARP or a landing proxy, a connected VPN gives way to the country of the real exit.
-        const bool holdsExit = Stats::VpnEndpointProfileID(QStringLiteral("proxy")) >= 0;
+        const bool holdsExit = Stats::VpnStateHidesCountry(QStringLiteral("proxy"));
         for (const auto &state : states) {
             const auto name = Stats::VpnEndpointDisplayName(state.tag);
             const auto text = Stats::VpnExitStateText(state.state, state.error);
@@ -319,7 +321,11 @@ namespace Engine {
             seenStates.insert(state.tag, state.state);
             if (previous != state.state && !previous.isEmpty()) MW_show_log(MainWindowTr::tr("[VPN] %1: %2").arg(name, text));
 
-            if (state.connected && previous != state.state) cameUp = true;
+            if (state.connected && previous != state.state) {
+                cameUp = true;
+                // Every Tailscale sign-in has the same id, so a later one (an expired key) has to count as new.
+                m_vpnChallengeSeen.remove(state.tag + QChar(0x1F) + QStringLiteral("tailscale-login"));
+            }
             if (state.connected) continue;
             if (state.authFailed || state.state == QStringLiteral("error")) problem = true;
             summaryParts << QStringLiteral("%1: %2").arg(name, Stats::VpnStateText(state.state));

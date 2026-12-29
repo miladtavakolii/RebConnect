@@ -235,8 +235,7 @@ namespace Configs {
             request.prefix = hopTag(options.chainPrefix, suffix++);
             // A tunnel on its own shares its copy as well: no traffic is counted here.
             const bool alone = request.hopIDs.size() == 1;
-            const std::pair ownTunnel{request.hopIDs.last(), QString()};
-            if (const auto tunnel = ctx.tunnels.value(ownTunnel).first; alone && !tunnel.isEmpty() && !res->tag2entID.contains(tunnel)) {
+            if (const auto tunnel = ctx.tunnels.value({request.hopIDs.last(), QString()}).first; alone && !tunnel.isEmpty() && !res->tag2entID.contains(tunnel)) {
                 addTested(tunnel, item->id, request.hopIDs.first());
                 continue;
             }
@@ -253,13 +252,19 @@ namespace Configs {
                 }
                 const auto problem = GroupPathProblem(item, getProfile);
                 logSkipped(item->outbound->DisplayTypeAndName(), problem.isEmpty() ? out.error : problem);
-                // One that builds without its group's proxies and without ports is not at fault itself.
+                // One that builds without its group's proxies and without ports is not at fault itself, nor for the profile that carries its handshakes.
+                const auto dialed = getProfile(request.hopIDs.last());
+                if (dialed != nullptr && !HandshakeProblem(dialed, getProfile).isEmpty()) continue;
                 if (!trialBuildError(ownHops).isEmpty()) res->rejected.insert(item->id);
                 continue;
             }
+            // The first box to run a node locks its state folder, so a second one fails to start.
+            if (std::any_of(out.vpnHops.cbegin(), out.vpnHops.cend(), [](const auto &hop) { return hop.second->Tailscale() != nullptr || hop.second->NetBird() != nullptr; }))
+            {
+                logSkipped(item->outbound->DisplayTypeAndName(), QObject::tr("Tailscale and NetBird profiles cannot be tested"));
+                continue;
+            }
             absorbChain(ctx, out);
-            if (alone && !out.endpoints.isEmpty() && !ctx.tunnels.contains(ownTunnel))
-                ctx.tunnels.insert(ownTunnel, {out.ingressTag, getProfile(ownTunnel.first)});
             addTested(out.ingressTag, item->id, request.hopIDs.first());
         }
         buildXrayConfig(ctx);

@@ -17,6 +17,7 @@
 #include <QSet>
 #include <algorithm>
 #include <optional>
+#include <utility>
 
 namespace Configs
 {
@@ -440,7 +441,7 @@ namespace Configs
             case AutoSelectorSkip::FullConfig: return QObject::tr("full config profile");
             case AutoSelectorSkip::Malformed: return QObject::tr("config does not parse");
             case AutoSelectorSkip::Tailscale: return QObject::tr("Tailscale profile");
-            case AutoSelectorSkip::ManagementEndpoint: return QObject::tr("OpenVPN, OpenConnect, IKEv2 or SSTP profile");
+            case AutoSelectorSkip::ManagementEndpoint: return QObject::tr("OpenVPN, OpenConnect, IKEv2, SSTP or NetBird profile");
             case AutoSelectorSkip::NameFilter: return QObject::tr("filtered out by name");
             case AutoSelectorSkip::CountryFilter: return QObject::tr("filtered out by country");
             case AutoSelectorSkip::ServiceFilter: return QObject::tr("filtered out by service");
@@ -466,6 +467,25 @@ namespace Configs
             return plan;
         }
         planSelector(plan, ent, &*settings, outerGid);
+        return plan;
+    }
+
+    AutoSelectorPlan PlanRuleAutoSelector(const std::shared_ptr<Profile> &ent)
+    {
+        auto settings = normalizedSettings(ent);
+        if (!settings) return PlanAutoSelector(ent);
+        settings->pool.clear();
+        settings->buildLimit = autoSelector::kPoolCap;
+        AutoSelectorPlan plan;
+        planSelector(plan, ent, &*settings, ent->gid);
+        if (!settings->Prioritized()) return plan;
+        auto rest = std::exchange(plan.build, {});
+        while (!rest.isEmpty()) {
+            const auto next = capByTier(rest, autoSelector::kRulePoolSize, plan.tierOf, static_cast<int>(settings->tiers.size()));
+            plan.build << next;
+            const QSet<int> taken(next.cbegin(), next.cend());
+            rest.removeIf([&taken](int id) { return taken.contains(id); });
+        }
         return plan;
     }
 

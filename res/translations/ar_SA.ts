@@ -500,6 +500,14 @@ Outbound: %4</source>
         <source>Using tier %1: %2.</source>
         <translation>يُستخدم المستوى %1: %2.</translation>
     </message>
+    <message>
+        <source>%1 (routing rules)</source>
+        <translation>%1 (قواعد التوجيه)</translation>
+    </message>
+    <message>
+        <source>Only routing rules use this selector, so it keeps up with %1 profiles at a time and moves on to the next ones when all of them fail.</source>
+        <translation>لا تستخدم هذا المحدّد إلا قواعد التوجيه، لذلك يتابع %1 من ملفات التعريف في كل مرة وينتقل إلى التالية عندما تفشل كلها.</translation>
+    </message>
 </context>
 <context>
     <name>DialogBasicSettings</name>
@@ -2273,6 +2281,14 @@ Included: %2</source>
     <message>
         <source>IKEv2</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sudoku</source>
+        <translation>Sudoku</translation>
+    </message>
+    <message>
+        <source>NetBird</source>
+        <translation>NetBird</translation>
     </message>
 </context>
 <context>
@@ -5636,6 +5652,22 @@ Close without saving?</source>
         <source>Submitting...</source>
         <translation>جارٍ الإرسال...</translation>
     </message>
+    <message>
+        <source>Get a new code</source>
+        <translation>الحصول على رمز جديد</translation>
+    </message>
+    <message>
+        <source>Sign in at the address below. This window closes once the server accepts it.</source>
+        <translation>سجّل الدخول على العنوان أدناه. تُغلق هذه النافذة بمجرد أن يقبله الخادم.</translation>
+    </message>
+    <message>
+        <source>The sign-in code expired.</source>
+        <translation>انتهت صلاحية رمز تسجيل الدخول.</translation>
+    </message>
+    <message>
+        <source>Code: %1</source>
+        <translation>الرمز: %1</translation>
+    </message>
 </context>
 <context>
     <name>DialogWarpFinder</name>
@@ -5771,6 +5803,18 @@ Close without saving?</source>
     <message>
         <source>Add at least one server.</source>
         <translation>أضف خادمًا واحدًا على الأقل.</translation>
+    </message>
+    <message>
+        <source>Edit as text</source>
+        <translation>تعديل كنص</translation>
+    </message>
+    <message>
+        <source>One server per line</source>
+        <translation>خادم واحد في كل سطر</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>تم</translation>
     </message>
 </context>
 <context>
@@ -6467,6 +6511,10 @@ Close without saving?</source>
     <message>
         <source>Waiting for the core...</source>
         <translation>بانتظار النواة...</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>متقدم</translation>
     </message>
 </context>
 <context>
@@ -12167,6 +12215,21 @@ Update now?</source>
         <source>More settings</source>
         <translation>إعدادات أخرى</translation>
     </message>
+    <message>
+        <source>Cannot write to: %1</source>
+        <translation>تعذّر الكتابة إلى: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Routing rules use %n auto selector(s), %1 with a working profile</source>
+        <translation>
+            <numerusform>عدد المحدّدات التلقائية التي تستخدمها قواعد التوجيه: %n، منها %1 لديها ملف تعريف يعمل</numerusform>
+            <numerusform>عدد المحدّدات التلقائية التي تستخدمها قواعد التوجيه: %n، منها %1 لديها ملف تعريف يعمل</numerusform>
+            <numerusform>عدد المحدّدات التلقائية التي تستخدمها قواعد التوجيه: %n، منها %1 لديها ملف تعريف يعمل</numerusform>
+            <numerusform>عدد المحدّدات التلقائية التي تستخدمها قواعد التوجيه: %n، منها %1 لديها ملف تعريف يعمل</numerusform>
+            <numerusform>عدد المحدّدات التلقائية التي تستخدمها قواعد التوجيه: %n، منها %1 لديها ملف تعريف يعمل</numerusform>
+            <numerusform>عدد المحدّدات التلقائية التي تستخدمها قواعد التوجيه: %n، منها %1 لديها ملف تعريف يعمل</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -14643,6 +14706,53 @@ RebConnect keeps retrying in the background, and restarting RebConnect retries a
         <source>Traffic map: the location of &quot;%1&quot; cannot be used, so it goes through the main VPN.</source>
         <translation>خريطة الحركة: لا يمكن استخدام موقع «%1»، لذا يمر عبر VPN الرئيسي.</translation>
     </message>
+    <message>
+        <source>%1 is listed as a routing profile endpoint, so its last hop must be an OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale or NetBird profile</source>
+        <translation>%1 مُدرَج كنقطة نهاية لملف تعريف التوجيه، لذلك يجب أن تكون آخر قفزة فيه ملف تعريف OpenVPN أو OpenConnect أو IKEv2 أو SSTP أو Tailscale أو NetBird.</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2, SSTP or NetBird profile</source>
+        <translation>ملف تعريف OpenVPN أو OpenConnect أو IKEv2 أو SSTP أو NetBird</translation>
+    </message>
+    <message>
+        <source>%1 would run twice in this configuration, but a Tailscale or NetBird profile can only run once</source>
+        <translation>سيعمل %1 مرتين في هذا التكوين، لكن ملف تعريف Tailscale أو NetBird لا يمكن أن يعمل إلا مرة واحدة</translation>
+    </message>
+    <message>
+        <source>Tailscale and NetBird profiles cannot be tested</source>
+        <translation>لا يمكن اختبار ملفات تعريف Tailscale و NetBird</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; has no usable profile, so the routing rules that use it block their traffic</source>
+        <translation>لا يوجد في &quot;%1&quot; ملف تعريف صالح للاستخدام، لذلك تحظر قواعد التوجيه التي تستخدمه حركة مرورها</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is idle — checks resume with the next connection</source>
+        <translation>&quot;%1&quot; خامل — تُستأنف عمليات الفحص مع الاتصال التالي</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is looking for a working profile among %2</source>
+        <translation>يبحث &quot;%1&quot; عن ملف تعريف يعمل من بين %2</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is on %2 (%3 working)</source>
+        <translation>&quot;%1&quot; على %2 (يعمل منها: %3)</translation>
+    </message>
+    <message numerus="yes">
+        <source>[Auto selector] Left out %n profile(s) of &quot;%1&quot;: routing rules run at most %2 tunnels and Xray profiles of one selector.</source>
+        <translation>
+            <numerusform>[المحدّد التلقائي] عدد ملفات التعريف المستبعدة من &quot;%1&quot;: %n. تشغّل قواعد التوجيه %2 كحد أقصى من الأنفاق وملفات تعريف Xray لمحدّد واحد.</numerusform>
+            <numerusform>[المحدّد التلقائي] عدد ملفات التعريف المستبعدة من &quot;%1&quot;: %n. تشغّل قواعد التوجيه %2 كحد أقصى من الأنفاق وملفات تعريف Xray لمحدّد واحد.</numerusform>
+            <numerusform>[المحدّد التلقائي] عدد ملفات التعريف المستبعدة من &quot;%1&quot;: %n. تشغّل قواعد التوجيه %2 كحد أقصى من الأنفاق وملفات تعريف Xray لمحدّد واحد.</numerusform>
+            <numerusform>[المحدّد التلقائي] عدد ملفات التعريف المستبعدة من &quot;%1&quot;: %n. تشغّل قواعد التوجيه %2 كحد أقصى من الأنفاق وملفات تعريف Xray لمحدّد واحد.</numerusform>
+            <numerusform>[المحدّد التلقائي] عدد ملفات التعريف المستبعدة من &quot;%1&quot;: %n. تشغّل قواعد التوجيه %2 كحد أقصى من الأنفاق وملفات تعريف Xray لمحدّد واحد.</numerusform>
+            <numerusform>[المحدّد التلقائي] عدد ملفات التعريف المستبعدة من &quot;%1&quot;: %n. تشغّل قواعد التوجيه %2 كحد أقصى من الأنفاق وملفات تعريف Xray لمحدّد واحد.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>[Auto selector] The routing rules that use &quot;%1&quot; block their traffic: %2</source>
+        <translation>[المحدّد التلقائي] قواعد التوجيه التي تستخدم &quot;%1&quot; تحظر حركة مرورها: %2</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -15725,6 +15835,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>OpenVPN, OpenConnect, IKEv2 and SSTP profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
         <translation>ملفات تعريف OpenVPN و OpenConnect و IKEv2 و SSTP التي تُشغَّل مع ملف تعريف التوجيه هذا. يضيف كل منها قاعدة نقطة نهاية إلى القائمة، ويمكن نقلها ولكن لا يمكن تعديلها.</translation>
+    </message>
+    <message>
+        <source>Add a rule for each OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale or NetBird hop behind this exit.</source>
+        <translation>أضف قاعدة لكل قفزة OpenVPN أو OpenConnect أو IKEv2 أو SSTP أو Tailscale أو NetBird خلف هذا الخروج.</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale and NetBird profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
+        <translation>ملفات تعريف OpenVPN و OpenConnect و IKEv2 و SSTP و Tailscale و NetBird التي تُشغَّل مع ملف تعريف التوجيه هذا. يضيف كل منها قاعدة نقطة نهاية إلى القائمة، ويمكن نقلها ولكن لا يمكن تعديلها.</translation>
     </message>
 </context>
 <context>
@@ -20854,6 +20972,30 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Only TCP fallback uses this port, so it is ignored.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Must be a number from 0 to 1, for example 0.1.</source>
+        <translation>يجب أن يكون رقمًا من 0 إلى 1، مثل 0.1.</translation>
+    </message>
+    <message>
+        <source>With the HTTP mask, everything over QUIC means HTTP/3, which needs TLS.</source>
+        <translation>مع قناع HTTP، يعني «كل شيء عبر QUIC» استخدام HTTP/3 الذي يحتاج إلى TLS.</translation>
+    </message>
+    <message>
+        <source>Only Sudoku v2 is supported; this profile is for v1.</source>
+        <translation>لا يُدعم إلا Sudoku v2؛ هذا الملف الشخصي مخصص لـ v1.</translation>
+    </message>
+    <message>
+        <source>The path of the HTTP mask address is not supported, so it was ignored.</source>
+        <translation>المسار في عنوان قناع HTTP غير مدعوم، لذلك تم تجاهله.</translation>
+    </message>
+    <message>
+        <source>TLS is used only with the HTTP mask, so it is ignored.</source>
+        <translation>يُستخدم TLS مع قناع HTTP فقط، لذلك يُتجاهل.</translation>
+    </message>
+    <message>
+        <source>Removed the NetBird state folder from the imported configuration: it could reuse the NetBird device of another profile. The default state folder is used instead.</source>
+        <translation>تمت إزالة مجلد حالة NetBird من التكوين المستورد: فقد يعيد استخدام جهاز NetBird الخاص بملف تعريف آخر. يُستخدم مجلد الحالة الافتراضي بدلًا منه.</translation>
+    </message>
 </context>
 <context>
     <name>XhttpExtraPanel</name>
@@ -21322,6 +21464,168 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Custom Multiplex</source>
         <translation>تعدد الإرسال المخصص</translation>
+    </message>
+</context>
+<context>
+    <name>EditNetBird</name>
+    <message>
+        <source>Management URL</source>
+        <translation>عنوان URL للإدارة</translation>
+    </message>
+    <message>
+        <source>Setup key</source>
+        <translation>مفتاح الإعداد</translation>
+    </message>
+    <message>
+        <source>Empty: sign in through the browser.</source>
+        <translation>فارغ: تسجيل الدخول عبر المتصفح.</translation>
+    </message>
+    <message>
+        <source>Hostname</source>
+        <translation>اسم المضيف</translation>
+    </message>
+    <message>
+        <source>Exit node</source>
+        <translation>عقدة الخروج</translation>
+    </message>
+    <message>
+        <source>Network ID, or a peer&apos;s name or address. Empty: the one the server applies.</source>
+        <translation>معرّف الشبكة، أو اسم نظير أو عنوانه. فارغ: ما يطبّقه الخادم.</translation>
+    </message>
+    <message>
+        <source>Tunnel DNS</source>
+        <translation>DNS النفق</translation>
+    </message>
+    <message>
+        <source>How DNS uses the resolvers the management server pushes.</source>
+        <translation>كيفية استخدام DNS للمحلّلات التي يرسلها خادم الإدارة.</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>متقدم</translation>
+    </message>
+    <message>
+        <source>Pre-shared key</source>
+        <translation>المفتاح المشترك مسبقًا</translation>
+    </message>
+    <message>
+        <source>Must be the same on every peer.</source>
+        <translation>يجب أن يكون نفسه على كل نظير.</translation>
+    </message>
+    <message>
+        <source>Post-quantum</source>
+        <translation>ما بعد الكم</translation>
+    </message>
+    <message>
+        <source>Preferred also connects to peers without it.</source>
+        <translation>«مفضّل» يتصل أيضًا بالنظراء الذين لا يدعمونه.</translation>
+    </message>
+    <message>
+        <source>Extra DNS labels</source>
+        <translation>تسميات DNS إضافية</translation>
+    </message>
+    <message>
+        <source>More DNS names for this device, comma-separated.</source>
+        <translation>أسماء DNS أخرى لهذا الجهاز، مفصولة بفواصل.</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>لا شيء</translation>
+    </message>
+    <message>
+        <source>Prefer</source>
+        <translation>تفضيل</translation>
+    </message>
+    <message>
+        <source>Strict</source>
+        <translation>صارم</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Preferred</source>
+        <translation>مفضّل</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>مطلوب</translation>
+    </message>
+</context>
+<context>
+    <name>EditSudoku</name>
+    <message>
+        <source>Private Key</source>
+        <translation>المفتاح الخاص</translation>
+    </message>
+    <message>
+        <source>Server Public Key</source>
+        <translation>المفتاح العام للخادم</translation>
+    </message>
+    <message>
+        <source>With the HTTP mask, UDP goes inside it and QUIC means HTTP/3.</source>
+        <translation>مع قناع HTTP يمر UDP بداخله، ويعني QUIC استخدام HTTP/3.</translation>
+    </message>
+    <message>
+        <source>UDP Mode</source>
+        <translation>وضع UDP</translation>
+    </message>
+    <message>
+        <source>UDP over QUIC</source>
+        <translation>UDP عبر QUIC</translation>
+    </message>
+    <message>
+        <source>Everything over TCP</source>
+        <translation>كل شيء عبر TCP</translation>
+    </message>
+    <message>
+        <source>Everything over QUIC</source>
+        <translation>كل شيء عبر QUIC</translation>
+    </message>
+    <message>
+        <source>Carries the traffic in HTTP requests; the server must have it enabled.</source>
+        <translation>ينقل حركة البيانات داخل طلبات HTTP؛ يجب أن يكون مفعّلًا على الخادم.</translation>
+    </message>
+    <message>
+        <source>HTTP mask</source>
+        <translation>قناع HTTP</translation>
+    </message>
+    <message>
+        <source>Host header, and the TLS name if SNI is unset. Empty: the server.</source>
+        <translation>ترويسة Host، واسم TLS إن لم يُحدَّد SNI. فارغ: الخادم.</translation>
+    </message>
+    <message>
+        <source>HTTP Mask Host</source>
+        <translation>مضيف قناع HTTP</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>متقدم</translation>
+    </message>
+    <message>
+        <source>TCP connections that share the traffic. Empty: 2.</source>
+        <translation>عدد اتصالات TCP التي تتقاسم حركة البيانات. فارغ: 2.</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>الاتصالات</translation>
+    </message>
+    <message>
+        <source>Padding added to the traffic, from 0 to 1; at most 0.2 is recommended.</source>
+        <translation>الحشو المضاف إلى حركة البيانات، من 0 إلى 1؛ يُنصح بألا يتجاوز 0.2.</translation>
+    </message>
+    <message>
+        <source>Padding Rate</source>
+        <translation>معدل الحشو</translation>
+    </message>
+    <message>
+        <source>How the encrypted bytes look on the wire; the server accepts both.</source>
+        <translation>شكل البايتات المشفّرة على الشبكة؛ يقبل الخادم النوعين.</translation>
+    </message>
+    <message>
+        <source>Table Type</source>
+        <translation>نوع الجدول</translation>
     </message>
 </context>
 </TS>

@@ -61,6 +61,17 @@ namespace {
         const auto group = Configs::dataManager->groupsRepo->GetGroup(running->gid);
         return {group != nullptr ? group->name : QString(), vpnExitState.isEmpty() ? running->runningCountryInfo : vpnExitState};
     }
+
+    // Empty when the profiles are not all of one group.
+    QString testGroupName(const QList<int> &profileIds) {
+        if (profileIds.isEmpty()) return {};
+        const auto first = Configs::dataManager->profilesRepo->GetProfile(profileIds.first());
+        const auto group = first != nullptr ? Configs::dataManager->groupsRepo->GetGroup(first->gid) : nullptr;
+        if (group == nullptr) return {};
+        const auto members = group->Profiles();
+        const QSet<int> known(members.cbegin(), members.cend());
+        return std::ranges::all_of(profileIds, [&known](int id) { return known.contains(id); }) ? group->name : QString();
+    }
 }
 
 bool MainWindow::usesTightLabels() const {
@@ -126,26 +137,27 @@ void MainWindow::UpdateDataView(bool force)
 
 void MainWindow::testPanelSeeded(Engine::TestKind kind, int totalProfiles, const QList<int> &profileIds)
 {
+    const QString groupName = testGroupName(profileIds);
     {
         QMutexLocker lock(&m_testPanelMu);
-        m_testPanel = {kind, profileIds, totalProfiles, QDateTime::currentSecsSinceEpoch()};
+        m_testPanel = {kind, profileIds, totalProfiles, QDateTime::currentSecsSinceEpoch(), groupName};
     }
     int column = -1;
     switch (kind) {
         case Engine::TestKind::Latency:
-            dataViewGenerator_.seedLatencyTest(kind, totalProfiles);
+            dataViewGenerator_.seedLatencyTest(kind, totalProfiles, groupName);
             column = ProfilesTableModel::ColLatency;
             break;
         case Engine::TestKind::Ip:
-            dataViewGenerator_.seedLatencyTest(kind, totalProfiles);
+            dataViewGenerator_.seedLatencyTest(kind, totalProfiles, groupName);
             column = ProfilesTableModel::ColExitIP;
             break;
         case Engine::TestKind::Service:
-            dataViewGenerator_.seedLatencyTest(kind, totalProfiles);
+            dataViewGenerator_.seedLatencyTest(kind, totalProfiles, groupName);
             column = ProfilesTableModel::ColExitIP;
             break;
         case Engine::TestKind::Speed:
-            dataViewGenerator_.seedSpeedTest(totalProfiles);
+            dataViewGenerator_.seedSpeedTest(totalProfiles, groupName);
             column = ProfilesTableModel::ColSpeed;
             break;
     }
@@ -204,6 +216,7 @@ std::optional<DataViewGenerator::TestSummary> MainWindow::testSummary()
     }
     DataViewGenerator::TestSummary summary;
     summary.kind = seed.kind;
+    summary.groupName = seed.groupName;
     summary.stopped = dataViewGenerator_.testsStopping();
     summary.total = seed.total;
     summary.counts = dataViewGenerator_.testCounts();
@@ -318,10 +331,18 @@ void MainWindow::setDownloadReport(const DownloadProgressReport& report, bool sh
 
 void MainWindow::refresh_auto_selector_view()
 {
-    const auto view = Stats::autoSelectorMonitor->Snapshot();
-    dataViewGenerator_.setAutoSelectorStatus(view.valid ? view.summary() : QString(),
-                                                 view.valid ? view.detail() : QString());
-    ui->actionAuto_Selector->setVisible(view.valid);
+    const auto views = Stats::autoSelectorMonitor->Snapshots();
+    QString summary, detail;
+    // The main profile's comes first.
+    if (views.size() == 1 || (!views.isEmpty() && !views.first().forRule)) {
+        summary = views.first().summary();
+        detail = views.first().detail();
+    } else if (!views.isEmpty()) {
+        const auto working = std::ranges::count_if(views, [](const Stats::AutoSelectorView &view) { return view.membersAlive > 0; });
+        summary = tr("Routing rules use %n auto selector(s), %1 with a working profile", nullptr, static_cast<int>(views.size())).arg(working);
+    }
+    dataViewGenerator_.setAutoSelectorStatus(summary, detail);
+    ui->actionAuto_Selector->setVisible(!views.isEmpty());
     UpdateDataView();
     if (m_autoSelectorDialog != nullptr) m_autoSelectorDialog->refresh();
 }
