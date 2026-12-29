@@ -2,6 +2,7 @@
 #include "include/ui/utils/ServerListView.h"
 
 #include <QTimer>
+#include <QToolTip>
 #include <cmath>
 #include "include/configs/sub/GroupUpdater.hpp"
 #include <QItemSelectionModel>
@@ -40,9 +41,24 @@
 namespace {
     constexpr int kGroupHeight = 56;   // includes the 6px gap above the card
     constexpr int kGroupGap = 6;
-    int profileHeight(int width) {
-        return width < 440 ? 68 : 50;
+    constexpr int kDetailHeight = 18;
+    int detailLines(int width, bool show) {
+        return show ? (width < 560 ? 2 : 1) : 0;
     }
+
+    int profileHeight(int width, bool show) {
+        return (width < 440 ? 68 : 50) + detailLines(width, show) * kDetailHeight;
+    }
+    QString detailValue(const QModelIndex &index, int role) {
+        const QString value = index.data(role).toString();
+        return value.isEmpty() ? QStringLiteral("—") : value;
+    }
+
+    QString exitLabel(const QModelIndex &index) {
+        // Keep IPv6 addresses in reading order alongside RTL labels.
+        return ServerItemDelegate::tr("Exit IP") + QStringLiteral("  \u2066") + detailValue(index, ServerListModel::ExitIpRole) + QChar(0x2069);
+    }
+
     constexpr int kRadius = 12;
 
     // A leading regional-indicator pair (an emoji flag) and the spaces after it.
@@ -280,6 +296,8 @@ QVariant ServerListModel::data(const QModelIndex &index, int role) const {
 
     const auto profile = profileOf(id);
     if (!profile) return {};
+    if (role == AddressRole) return profile->outbound ? profile->outbound->DisplayAddress() : QString();
+    if (role == ExitIpRole) return profile->ip_out;
     if (role == TrafficRole) return profile->DisplayTraffic();
     const QString rawName = profile->outbound ? profile->outbound->name : QString();
     QString flag, rest;
@@ -439,8 +457,20 @@ void ServerListModel::syncAll() {
 // ---------------------------------------------------------------- delegate
 
 QSize ServerItemDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const {
-    const auto *view = qobject_cast<const QTreeView *>(option.widget);
-    return QSize(100, ServerListModel::isGroup(index) ? kGroupHeight : profileHeight(view ? view->viewport()->width() : option.rect.width()));
+    const auto *view = qobject_cast<const ServerListView *>(option.widget);
+    const int width = view ? view->viewport()->width() : option.rect.width();
+    return QSize(100, ServerListModel::isGroup(index) ? kGroupHeight : profileHeight(width, view && view->showDetails()));
+}
+
+bool ServerItemDelegate::helpEvent(QHelpEvent *event, QAbstractItemView *view, const QStyleOptionViewItem &option, const QModelIndex &index) {
+    const auto *list = qobject_cast<const ServerListView *>(view);
+    if (event->type() == QEvent::ToolTip && list && list->showDetails() && index.isValid() && !ServerListModel::isGroup(index)) {
+        const QString address = detailValue(index, ServerListModel::AddressRole);
+        QToolTip::showText(event->globalPos(), QStringLiteral("\u2066") + address + QStringLiteral("\u2069\n") + exitLabel(index),
+                           view->viewport(), option.rect);
+        return true;
+    }
+    return QStyledItemDelegate::helpEvent(event, view, option, index);
 }
 
 QRect ServerItemDelegate::refreshButtonRect(const QRect &content) {
@@ -560,7 +590,10 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
                              : index.data(ServerListModel::RunningRole).toBool() ||
                                    (selected && option.widget != nullptr && static_cast<const QAbstractItemView *>(option.widget)->currentIndex() == index);
     const auto traffic = index.data(ServerListModel::TrafficRole).toString();
-    const bool separateLine = r.height() > 50 && !traffic.isEmpty();
+    const auto *view = qobject_cast<const ServerListView *>(option.widget);
+    const int lines = detailLines(view ? view->viewport()->width() : r.width(), view && view->showDetails());
+    const int baseHeight = r.height() - lines * kDetailHeight;
+    const bool separateLine = baseHeight > 50 && !traffic.isEmpty();
     const int badgeY = separateLine ? r.top() + 25 : r.center().y();
     if (running) {
         p->setPen(Qt::NoPen);
@@ -597,12 +630,26 @@ void ServerItemDelegate::paint(QPainter *p, const QStyleOptionViewItem &option, 
     const int buttonsLeft = picking ? infoR.left() : ServerItemDelegate::refreshButtonRect(r).left();
     const int textRight = buttonsLeft - latW - 4;
 
-    const int top = r.top() + (traffic.isEmpty() ? (r.height() - 50) / 2 : 0);
-    drawTitleAndSubtitle(p, base, visual(QRect(textLeft, r.top(), textRight - textLeft, r.height())), top + 8, top + 27, text, muted,
+    const int top = r.top() + (traffic.isEmpty() ? (baseHeight - 50) / 2 : 0);
+    drawTitleAndSubtitle(p, base, visual(QRect(textLeft, r.top(), textRight - textLeft, baseHeight)), top + 8, top + 27, text, muted,
                          index.data(Qt::DisplayRole).toString(), index.data(ServerListModel::SubtitleRole).toString(), separateLine ? QString() : traffic);
     if (separateLine) {
         // Use the entire bottom line, independent of the latency and protocol lengths.
-        drawUsage(p, r.adjusted(12, 45, -12, -4), traffic, false);
+        drawUsage(p, r.adjusted(12, 45 + lines * kDetailHeight, -12, -4), traffic, false);
+    }
+
+    if (lines) {
+        const QString address = detailValue(index, ServerListModel::AddressRole);
+        const QString exitText = exitLabel(index);
+        const QFontMetrics metrics(p->font());
+        const int width = qMax(0, textRight - textLeft);
+        const int exitWidth = lines == 2 ? width : qMin(width / 2, metrics.horizontalAdvance(exitText) + 4);
+        const int addressWidth = lines == 2 ? width : qMax(0, width - exitWidth - 14);
+        const int align = Qt::AlignAbsolute | Qt::AlignVCenter | (rtl ? Qt::AlignRight : Qt::AlignLeft);
+        const QRect endpoint(textLeft, top + 43, addressWidth, kDetailHeight);
+        p->drawText(visual(endpoint), align | Qt::TextForceLeftToRight, metrics.elidedText(address, Qt::ElideMiddle, addressWidth));
+        const QRect exitRect(textRight - exitWidth, endpoint.top() + (lines - 1) * kDetailHeight, exitWidth, kDetailHeight);
+        p->drawText(visual(exitRect), align, metrics.elidedText(exitText, Qt::ElideMiddle, exitWidth));
     }
 
     if (!latency.isEmpty()) {
@@ -718,9 +765,16 @@ void ServerListView::keyPressEvent(QKeyEvent *event) {
     }
 }
 
+void ServerListView::setShowDetails(bool show) {
+    if (m_showDetails == show) return;
+    m_showDetails = show;
+    scheduleDelayedItemsLayout();
+    fitHeight();
+}
+
 void ServerListView::resizeEvent(QResizeEvent *event) {
     QTreeView::resizeEvent(event);
-    if (profileHeight(event->oldSize().width()) != profileHeight(event->size().width())) {
+    if (profileHeight(event->oldSize().width(), m_showDetails) != profileHeight(event->size().width(), m_showDetails)) {
         scheduleDelayedItemsLayout();
         fitHeight();
     }
@@ -896,7 +950,7 @@ void ServerListView::fitHeight() {
         for (int row = 0; row < m->rowCount(); ++row) {
             const QModelIndex idx = m->index(row, 0);
             total += kGroupHeight;
-            if (isExpanded(idx)) total += m->rowCount(idx) * profileHeight(viewport()->width());
+            if (isExpanded(idx)) total += m->rowCount(idx) * profileHeight(viewport()->width(), m_showDetails);
         }
         setFixedHeight(total);
     }, Qt::QueuedConnection);

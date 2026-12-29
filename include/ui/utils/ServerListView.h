@@ -20,6 +20,8 @@ public:
     enum Role {
         ProfileIdRole = Qt::UserRole, // same value as ProfilesTableModel::ProfileIdRole
         SubtitleRole,
+        AddressRole,
+        ExitIpRole,
         TrafficRole,
         LatencyTextRole,
         LatencyKindRole, // 0 none, 1 good, 2 slow, 3 failed, 4 info
@@ -79,6 +81,8 @@ public:
     void paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override;
     QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override;
 
+    bool helpEvent(QHelpEvent *event, QAbstractItemView *view, const QStyleOptionViewItem &option, const QModelIndex &index) override;
+
     // Hit areas inside a row's rect.
     static QRect refreshButtonRect(const QRect &row);
     // Left of the test button, on subscription headers.
@@ -94,6 +98,8 @@ public:
     bool isButtonHovered(const QModelIndex &index, RowButton button) const;
     explicit ServerListView(QWidget *parent = nullptr);
 
+    void setShowDetails(bool show);
+    bool showDetails() const { return m_showDetails; }
     void expandGroup(int gid);
     void setModel(QAbstractItemModel *model) override;
     // Sizes the view to all of its rows; the page around it scrolls.
@@ -126,6 +132,7 @@ private:
     void hoverButton(const QModelIndex &index, RowButton button);
     QPersistentModelIndex m_buttonIndex;
     RowButton m_button = RowButton::None;
+    bool m_showDetails = false;
     bool m_fitQueued = false;
     // Configs of a collapsed group that were selected, so opening it again restores them.
     QList<int> m_keptIds;

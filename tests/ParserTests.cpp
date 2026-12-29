@@ -4,6 +4,7 @@
 #include <QtTest>
 
 #include "include/configs/SplitRouting.h"
+#include "include/configs/outbounds/custom.h"
 #include "include/configs/outbounds/openconnect.h"
 #include "include/configs/outbounds/openvpn.h"
 #include "include/configs/sub/SubscriptionParser.hpp"
@@ -67,6 +68,36 @@ private slots:
         QVERIFY(dataDir.isValid());
         Configs::initDB(dataDir.filePath(QStringLiteral("test.db")).toStdString());
         QVERIFY(Configs::dataManager != nullptr);
+    }
+
+    void json_fullXrayDisplaysProxyInsteadOfListener() {
+        const auto result = parseDocument(R"([{
+            "inbounds":[{"listen":"127.0.0.1","port":1080,"protocol":"socks"}],
+            "outbounds":[{"protocol":"freedom"},{"protocol":"vless","settings":{
+                "vnext":[{"address":"192.0.2.1","port":443,"users":[{"id":"12345678-1234-1234-1234-123456789abc"}]}]
+            }}]
+        }])");
+        QCOMPARE(result.profiles.size(), 1);
+        QCOMPARE(result.profiles.first()->outbound->DisplayAddress(), QStringLiteral("192.0.2.1:443"));
+    }
+
+    void json_customAddresses() {
+        Configs::Custom profile;
+        profile.type = Configs::Custom::CustomXrayFullConfig;
+        profile.config = R"({"outbounds":[{"protocol":"trojan","settings":{"servers":[{"address":"2001:db8::1","port":"8443"}]}}]})";
+        QCOMPARE(profile.DisplayAddress(), QStringLiteral("[2001:db8::1]:8443"));
+        profile.config = R"({"outbounds":[{"protocol":"vless","settings":{"address":"example.org","port":443}}]})";
+        QCOMPARE(profile.DisplayAddress(), QStringLiteral("example.org:443"));
+        profile.config = R"({"outbounds":[{"protocol":"blackhole"}]})";
+        QVERIFY(profile.DisplayAddress().isEmpty());
+
+        profile.type = Configs::Custom::CustomFullConfig;
+        profile.config = R"({"route":{"final":"pick"},"outbounds":[
+            {"type":"socks","tag":"a","server":"192.0.2.2","server_port":1080},
+            {"type":"selector","tag":"pick","outbounds":["a","b"],"default":"b"},
+            {"type":"trojan","tag":"b","server":"example.net","server_port":443}
+        ]})";
+        QCOMPARE(profile.DisplayAddress(), QStringLiteral("example.net:443"));
     }
 
     // ---- vpnFileImport: OpenVPN --------------------------------------------------------------------------------------

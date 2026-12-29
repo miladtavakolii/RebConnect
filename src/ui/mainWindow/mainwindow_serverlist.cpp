@@ -30,6 +30,7 @@ void MainWindow::setupServerList() {
     serverModel = new ServerListModel(this);
     serverList = new ServerListView(ui->pageHome);
     serverList->setModel(serverModel);
+    serverList->setShowDetails(Configs::dataManager->settingsRepo->home_card_details);
     ui->pageHomeLayout->addWidget(serverList);
     ui->splitter->hide();
 

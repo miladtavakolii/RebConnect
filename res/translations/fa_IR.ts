@@ -9526,6 +9526,14 @@ Close without saving?</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Show config details on cards</source>
+        <translation>نمایش جزئیات کانفیگ روی کارت‌ها</translation>
+    </message>
+    <message>
+        <source>Server address, port and exit IP</source>
+        <translation>آدرس سرور، پورت و IP خروجی</translation>
+    </message>
+    <message>
         <source>Test: %1</source>
         <translation>تست: %1</translation>
     </message>
@@ -16334,6 +16342,13 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Find resolvers</source>
         <translation>یافتن ریزالور</translation>
+    </message>
+</context>
+<context>
+    <name>ServerItemDelegate</name>
+    <message>
+        <source>Exit IP</source>
+        <translation>IP خروجی</translation>
     </message>
 </context>
 <context>
