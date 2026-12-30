@@ -88,7 +88,10 @@ namespace Engine::ProfileService {
             live->outbound = draft.outbound;
             live->outbound->profile_id = live->id;
             live->name = live->outbound->name;
-            if (profileServiceServer(*live) != profileServiceServer(before)) live->ClearTestResults();
+            // Converting an existing profile keeps its history. Custom outbounds also
+            // report their endpoint differently, so a port comparison is unreliable here.
+            const bool converted = before.type != "custom" && draft.type == "custom";
+            if (!converted && profileServiceServer(*live) != profileServiceServer(before)) live->ClearTestResults();
             auto refusal = Save({live});
             if (refusal) *live = before;
             // A job on another thread may still read it through a plain pointer.

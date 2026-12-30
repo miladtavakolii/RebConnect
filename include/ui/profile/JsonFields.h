@@ -3,9 +3,47 @@
 #include <QJsonArray>
 #include <QJsonObject>
 #include "include/configs/common/Protocols.h"
+#include "include/configs/EndpointOverride.h"
 #include "include/database/ProfilesRepo.h"
 
 namespace JsonFields {
+    inline bool canBuild(const QString &type) {
+        return type != "custom" && !Configs::Protocols::Is(type, Configs::Protocols::Composite)
+               && !Configs::Protocols::Is(type, Configs::Protocols::RunsProgram);
+    }
+
+    // Build just the core's outbound, without routing, generated tags or chain detours.
+    inline Configs::BuildResult build(const Configs::Profile &source) {
+        auto draft = Configs::ProfilesRepo::CloneProfile(source);
+        if (!draft || !canBuild(source.type)) return {};
+        if (Configs::EndpointOverrideBlocker(draft).isEmpty()) {
+            const auto target = Configs::ResolveEndpointSource(draft->endpoint);
+            if (!target.address.isEmpty()) Configs::ReplaceServer(*draft, target.address, target.port);
+        }
+        // Never persist credentials from an in-memory login or a one-time code.
+        if (draft->OpenVPN() || draft->OpenConnect()) {
+            draft->outbound->profile_id = -1;
+            if (draft->OpenVPN()) draft->OpenVPN()->otp_profile_id = -1;
+            if (draft->OpenConnect()) draft->OpenConnect()->otp_profile_id = -1;
+        }
+        if (draft->outbound->IsXray()) return draft->outbound->BuildXray();
+        auto result = draft->outbound->Build();
+        if (result.error.isEmpty() && draft->outbound->HasTLS()) draft->outbound->GetTLS()->ApplyEngine(result.object);
+        return result;
+    }
+
+    inline std::shared_ptr<Configs::Profile> customDraft(const Configs::Profile &source, const QJsonObject &object) {
+        auto result = Configs::ProfilesRepo::NewProfile("custom");
+        result->id = result->outbound->profile_id = source.id;
+        result->gid = source.gid;
+        result->handshake_via = source.handshake_via;
+        result->name = result->outbound->name = source.outbound->name;
+        auto *custom = result->Custom();
+        custom->type = source.outbound->IsXray() ? Configs::Custom::CustomXrayOutbound : Configs::Custom::CustomOutbound;
+        custom->config = QJsonObject2QString(object, false);
+        return result;
+    }
+
     // Compare two snapshots of the same editor, never a normalized export against
     // the user's document. Defaults, extension keys and unmodelled peers survive.
     inline QJsonValue patch(QJsonValue original, QJsonValue before, QJsonValue after) {

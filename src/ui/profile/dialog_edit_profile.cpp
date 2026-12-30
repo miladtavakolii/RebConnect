@@ -53,6 +53,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QPointer>
+#include <QMessageBox>
 #include <QSet>
 
 namespace {
@@ -233,11 +234,17 @@ DialogEditProfile::DialogEditProfile(const QString &_type, int profileOrGroupId,
     jsonOutbound->setMinimumContentsLength(18);
     ui->gridLayout_2->addWidget(jsonOutbound, 0, 1);
     connect(jsonToggle, &QPushButton::clicked, this, [this] {
-        if (ent == jsonProfile) {
+        if (!jsonProfile) {
+            previewJson();
+        } else if (ent == jsonProfile) {
             const auto text = qobject_cast<EditCustom *>(innerWidget)->configText();
             const auto problem = Configs::Checks::CustomConfig(ent->Custom()->type, text);
             if (!problem.isEmpty()) {
                 MessageBoxWarning(software_name, problem);
+                return;
+            }
+            if (restoreUnchangedPreview(text)) {
+                loadEditor();
                 return;
             }
             ent->Custom()->config = text;
@@ -330,10 +337,40 @@ bool DialogEditProfile::typeSelected(const QString &newType) {
         ent->gid = groupId;
         if (editorType == "custom") ent->Custom()->type = newType;
     }
+    conversionSource.reset();
+    generatedJson = {};
     jsonProfile = editorType == "custom" ? ent : nullptr;
     jsonIndex = -1;
     if (jsonProfile && !newEnt && openJsonFields()) return true;
     return loadEditor();
+}
+
+void DialogEditProfile::previewJson() {
+    if (!onEnd()) return;
+    const auto built = JsonFields::build(*ent);
+    if (!built.error.isEmpty() || built.object.isEmpty()) {
+        MessageBoxWarning(software_name, built.error.isEmpty() ? tr("Could not build an outbound for this profile.") : built.error);
+        return;
+    }
+    auto preview = JsonFields::customDraft(*ent, built.object);
+    if (const auto error = Configs::Checks::CustomConfig(preview->Custom()->type, preview->Custom()->config); !error.isEmpty()) {
+        MessageBoxWarning(software_name, error);
+        return;
+    }
+    conversionSource = ent;
+    generatedJson = built.object;
+    ent = jsonProfile = preview;
+    loadEditor();
+}
+
+bool DialogEditProfile::restoreUnchangedPreview(const QString &text) {
+    if (!conversionSource || QJsonDocument::fromJson(text.toUtf8()).object() != generatedJson) return false;
+    ent = conversionSource;
+    ent->name = ent->outbound->name = ui->name->text().trimmed();
+    conversionSource.reset();
+    jsonProfile.reset();
+    generatedJson = {};
+    return true;
 }
 
 bool DialogEditProfile::openJsonFields(int index) {
@@ -393,15 +430,15 @@ bool DialogEditProfile::loadEditor() {
     {
         Validation::Form::Pause pause(*form);
         type = ent->type;
-        jsonToggle->setVisible(bool(jsonProfile));
-        jsonToggle->setText(nativeJson ? tr("Edit JSON") : tr("Edit fields"));
+        jsonToggle->setVisible(jsonProfile || JsonFields::canBuild(type));
+        jsonToggle->setText(ent != jsonProfile ? tr("Edit JSON") : tr("Edit fields"));
         jsonOutbound->setVisible(nativeJson && jsonOutbound->count() > 1);
-        setRowVisible(ui->type_l, ui->type, newEnt && !nativeJson);
+        setRowVisible(ui->type_l, ui->type, newEnt && !nativeJson && !conversionSource);
         CACHE = {};
         const auto [widget, editor] = factory(this);
         if (auto *custom = qobject_cast<EditCustom *>(widget)) custom->preset_core = ent->Custom()->type;
         mountEditor(widget, editor);
-        ui->bean->setTitle(ent->outbound->DisplayType());
+        ui->bean->setTitle(conversionSource && ent == jsonProfile ? tr("JSON preview") : ent->outbound->DisplayType());
 
         loadSingboxStream();
         loadXrayStream();
@@ -540,8 +577,24 @@ bool DialogEditProfile::writeFields() {
 }
 
 void DialogEditProfile::accept() {
-    if (!onEnd()) return;
-    if (jsonProfile && ent != jsonProfile) syncJson();
+    if (conversionSource && ent == jsonProfile && restoreUnchangedPreview(qobject_cast<EditCustom *>(innerWidget)->configText())) {
+        // The form was validated before preview. Re-mount it in case the save fails.
+        loadEditor();
+    } else {
+        if (!onEnd()) return;
+        if (jsonProfile && ent != jsonProfile) syncJson();
+        if (conversionSource && restoreUnchangedPreview(jsonProfile->Custom()->config)) loadEditor();
+    }
+    if (conversionSource) {
+        auto message = tr("Save this profile permanently as Custom JSON? Its current settings will be stored in the JSON. "
+                          "You can still edit supported fields in the protocol form.");
+        if (conversionSource->endpoint.mode == Configs::EndpointSource::Mode::IpList)
+            message += "\n\n" + tr("The current address will be saved instead of following the IP list.");
+        if (conversionSource->OpenVPN() || conversionSource->OpenConnect())
+            message += "\n\n" + tr("Temporary login credentials and linked one-time codes are excluded.");
+        if (QMessageBox::question(this, tr("Convert to Custom JSON"), message,
+                                  QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes) return;
+    }
     const auto &saved = jsonProfile ? jsonProfile : ent;
     if (newEnt) {
         const int gid = groupId >= 0 ? groupId : Configs::dataManager->settingsRepo->current_group;

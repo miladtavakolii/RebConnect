@@ -2560,6 +2560,30 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
 <context>
     <name>DialogEditProfile</name>
     <message>
+        <source>Could not build an outbound for this profile.</source>
+        <translation>ساخت خروجی برای این پروفایل ممکن نشد.</translation>
+    </message>
+    <message>
+        <source>Convert to Custom JSON</source>
+        <translation>تبدیل به JSON سفارشی</translation>
+    </message>
+    <message>
+        <source>Save this profile permanently as Custom JSON? Its current settings will be stored in the JSON. You can still edit supported fields in the protocol form.</source>
+        <translation>این پروفایل برای همیشه به JSON سفارشی تبدیل شود؟ تنظیمات فعلی در JSON ذخیره می‌شوند. همچنان می‌توانید فیلدهای پشتیبانی‌شده را در فرم پروتکل ویرایش کنید.</translation>
+    </message>
+    <message>
+        <source>The current address will be saved instead of following the IP list.</source>
+        <translation>آدرس فعلی ذخیره می‌شود و دیگر با تغییر فهرست IP به‌روز نخواهد شد.</translation>
+    </message>
+    <message>
+        <source>Temporary login credentials and linked one-time codes are excluded.</source>
+        <translation>اطلاعات ورود موقت و کدهای یک‌بارمصرف متصل به پروفایل ذخیره نمی‌شوند.</translation>
+    </message>
+    <message>
+        <source>JSON preview</source>
+        <translation>پیش‌نمایش JSON</translation>
+    </message>
+    <message>
         <source>Edit JSON</source>
         <translation>ویرایش JSON</translation>
     </message>
