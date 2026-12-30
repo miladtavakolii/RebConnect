@@ -10,6 +10,7 @@
 #include "include/ui/profile/edit_autoselector.h"
 #include "include/ui/profile/edit_chain.h"
 #include "include/ui/profile/edit_custom.h"
+#include "include/ui/profile/JsonFields.h"
 #include "include/ui/profile/edit_direct.h"
 #include "include/ui/profile/edit_dnstt.h"
 #include "include/ui/profile/edit_extra_core.h"
@@ -224,6 +225,43 @@ DialogEditProfile::DialogEditProfile(const QString &_type, int profileOrGroupId,
         advanced->show();
     });
 
+    jsonToggle = ui->buttonBox->addButton(tr("Edit JSON"), QDialogButtonBox::ActionRole);
+    jsonToggle->setAutoDefault(false);
+    jsonOutbound = new QComboBox(this);
+    jsonOutbound->setObjectName("jsonOutbound");
+    jsonOutbound->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+    jsonOutbound->setMinimumContentsLength(18);
+    ui->gridLayout_2->addWidget(jsonOutbound, 0, 1);
+    connect(jsonToggle, &QPushButton::clicked, this, [this] {
+        if (ent == jsonProfile) {
+            const auto text = qobject_cast<EditCustom *>(innerWidget)->configText();
+            const auto problem = Configs::Checks::CustomConfig(ent->Custom()->type, text);
+            if (!problem.isEmpty()) {
+                MessageBoxWarning(software_name, problem);
+                return;
+            }
+            ent->Custom()->config = text;
+            ent->outbound->name = ui->name->text();
+            if (!openJsonFields(jsonIndex)) MessageBoxWarning(software_name, tr("No compatible protocol editor for this JSON."));
+        } else {
+            // Raw editing must remain available even for a profile that fails protocol validation.
+            if (!writeFields()) return;
+            syncJson();
+            ent = jsonProfile;
+            loadEditor();
+        }
+    });
+    connect(jsonOutbound, &QComboBox::activated, this, [this](int row) {
+        const int next = jsonOutbound->itemData(row).toInt();
+        if (next == jsonIndex) return;
+        if (!onEnd()) {
+            jsonOutbound->setCurrentIndex(jsonOutbound->findData(jsonIndex));
+            return;
+        }
+        syncJson();
+        openJsonFields(next);
+    });
+
     newEnt = !_type.isEmpty();
     if (newEnt) {
         groupId = profileOrGroupId;
@@ -286,29 +324,82 @@ void DialogEditProfile::setupTypeList() {
 }
 
 bool DialogEditProfile::typeSelected(const QString &newType) {
-    auto editorType = newType;
-    QString customType;
-    if (editorType == "custom" || isCustomSubtype(editorType)) {
-        customType = newEnt ? editorType : ent->Custom()->type;
-        editorType = "custom";
+    const auto editorType = isCustomSubtype(newType) ? QStringLiteral("custom") : newType;
+    if (newEnt) {
+        ent = Configs::ProfilesRepo::NewProfile(editorType);
+        ent->gid = groupId;
+        if (editorType == "custom") ent->Custom()->type = newType;
     }
-    const auto factory = editorFactory(editorType);
-    if (factory == nullptr) {
-        MessageBoxWarning(newType, QCoreApplication::translate("Validation", "Unsupported profile type \"%1\".").arg(newType));
+    jsonProfile = editorType == "custom" ? ent : nullptr;
+    jsonIndex = -1;
+    if (jsonProfile && !newEnt && openJsonFields()) return true;
+    return loadEditor();
+}
+
+bool DialogEditProfile::openJsonFields(int index) {
+    const auto custom = jsonProfile->Custom();
+    const bool xray = custom->type == Configs::Custom::CustomXrayFullConfig || custom->type == Configs::Custom::CustomXrayOutbound;
+    const bool full = custom->type == Configs::Custom::CustomXrayFullConfig || custom->type == Configs::Custom::CustomFullConfig;
+    jsonRoot = QJsonDocument::fromJson(custom->config.toUtf8()).object();
+    auto items = full ? jsonRoot.value("outbounds").toArray() : QJsonArray{jsonRoot};
+    if (full && !xray) items += jsonRoot.value("endpoints").toArray();
+    jsonOutbound->clear();
+    std::shared_ptr<Configs::Profile> selected;
+    for (int i = 0; i < items.size(); ++i) {
+        const auto item = items.at(i).toObject();
+        auto draft = JsonFields::draft(item, xray);
+        if (!draft || !editorFactory(draft->type)) continue;
+        jsonOutbound->addItem(QStringLiteral("%1 · %2   %3").arg(i + 1).arg(draft->outbound->DisplayType(), item.value("tag").toString()), i);
+        if (!selected || index == i) {
+            selected = draft;
+            jsonItem = item;
+            jsonIndex = full ? i : -1;
+        }
+    }
+    if (!selected) return false;
+    jsonOutbound->setCurrentIndex(jsonOutbound->findData(jsonIndex));
+    ent = selected;
+    ent->gid = jsonProfile->gid;
+    ent->outbound->name = jsonProfile->outbound->name;
+    return loadEditor();
+}
+
+void DialogEditProfile::syncJson() {
+    jsonProfile->name = jsonProfile->outbound->name = ent->outbound->name;
+    const auto after = JsonFields::snapshot(*ent, jsonItem);
+    const auto updated = JsonFields::patch(jsonItem, jsonBefore, after).toObject();
+    if (updated == jsonItem) return;
+    if (jsonIndex < 0) {
+        jsonRoot = updated;
+    } else {
+        const int count = jsonRoot.value("outbounds").toArray().size();
+        const auto key = jsonIndex < count ? QStringLiteral("outbounds") : QStringLiteral("endpoints");
+        auto items = jsonRoot.value(key).toArray();
+        items.replace(jsonIndex < count ? jsonIndex : jsonIndex - count, updated);
+        jsonRoot[key] = items;
+    }
+    jsonProfile->Custom()->config = QJsonObject2QString(jsonRoot, false);
+    jsonItem = updated;
+    jsonBefore = after;
+}
+
+bool DialogEditProfile::loadEditor() {
+    const auto factory = editorFactory(ent->type);
+    if (!factory) {
+        MessageBoxWarning(ent->type, QCoreApplication::translate("Validation", "Unsupported profile type \"%1\".").arg(ent->type));
         return false;
     }
-
+    const bool nativeJson = jsonProfile && ent != jsonProfile;
     {
-        // Ends with form->refresh(), which re-checks fields the user marked before a type switch.
         Validation::Form::Pause pause(*form);
-        type = editorType;
-        if (newEnt) {
-            ent = Configs::dataManager->profilesRepo->NewProfile(type);
-            ent->gid = groupId;
-        }
-
+        type = ent->type;
+        jsonToggle->setVisible(bool(jsonProfile));
+        jsonToggle->setText(nativeJson ? tr("Edit JSON") : tr("Edit fields"));
+        jsonOutbound->setVisible(nativeJson && jsonOutbound->count() > 1);
+        setRowVisible(ui->type_l, ui->type, newEnt && !nativeJson);
+        CACHE = {};
         const auto [widget, editor] = factory(this);
-        if (auto *custom = qobject_cast<EditCustom *>(widget)) custom->preset_core = customType;
+        if (auto *custom = qobject_cast<EditCustom *>(widget)) custom->preset_core = ent->Custom()->type;
         mountEditor(widget, editor);
         ui->bean->setTitle(ent->outbound->DisplayType());
 
@@ -323,6 +414,11 @@ bool DialogEditProfile::typeSelected(const QString &newType) {
         ADD_ASTERISK(this)
         editor_cache_updated_impl();
         relayout();
+        if (nativeJson) {
+            // Read back the initial controls to exclude UI normalization from the diff.
+            if (!writeFields()) return false;
+            jsonBefore = JsonFields::snapshot(*ent, jsonItem);
+        }
     }
     if (!newEnt) form->markAll();
     return true;
@@ -426,7 +522,10 @@ void DialogEditProfile::fitToContent() {
 }
 
 bool DialogEditProfile::onEnd() {
-    if (!form->validateAll()) return false;
+    return form->validateAll() && writeFields();
+}
+
+bool DialogEditProfile::writeFields() {
     if (!innerEditor->onEnd()) return false;
 
     ent->outbound->name = ui->name->text().trimmed();
@@ -442,15 +541,17 @@ bool DialogEditProfile::onEnd() {
 
 void DialogEditProfile::accept() {
     if (!onEnd()) return;
+    if (jsonProfile && ent != jsonProfile) syncJson();
+    const auto &saved = jsonProfile ? jsonProfile : ent;
     if (newEnt) {
         const int gid = groupId >= 0 ? groupId : Configs::dataManager->settingsRepo->current_group;
-        if (const auto error = Engine::ProfileService::Add(ent, gid)) {
+        if (const auto error = Engine::ProfileService::Add(saved, gid)) {
             MessageBoxWarning(software_name, SaveRefusalText(*error, QObject::tr("This group no longer exists.")));
             // The next OK adds it to the current group.
             if (error->code == QLatin1String("not_found")) groupId = Configs::dataManager->settingsRepo->current_group;
             return;
         }
-    } else if (const auto error = Engine::ProfileService::Commit(ent)) {
+    } else if (const auto error = Engine::ProfileService::Commit(saved)) {
         MessageBoxWarning(software_name, SaveRefusalText(*error, tr("This profile was deleted while you were editing it.")));
         if (error->code == QLatin1String("not_found")) QDialog::reject();
         return;

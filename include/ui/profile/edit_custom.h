@@ -26,6 +26,7 @@ public:
     void onStart(std::shared_ptr<Configs::Profile> _ent) override;
 
     bool onEnd() override;
+    QString configText() const { return ui->config_simple->toPlainText(); }
 
     void bindValidation(Validation::Form &form) override;
 

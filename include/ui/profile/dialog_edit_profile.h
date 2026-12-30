@@ -75,6 +75,17 @@ private:
     // dialog_edit_profile.cpp: profile type, protocol editor, common fields, layout
     void setupTypeList();
     bool typeSelected(const QString &newType);
+    bool loadEditor();
+    bool openJsonFields(int index = -1);
+    void syncJson();
+    bool writeFields();
+    // Only this original custom draft may be committed while a protocol form edits its outbound.
+    std::shared_ptr<Configs::Profile> jsonProfile;
+    QComboBox *jsonOutbound{};
+    QPushButton *jsonToggle{};
+    QJsonObject jsonRoot, jsonItem, jsonBefore;
+    int jsonIndex = -1;
+
     void mountEditor(QWidget *widget, ProfileEditor *editor);
     void updateControls();
     void updateCommonRows();

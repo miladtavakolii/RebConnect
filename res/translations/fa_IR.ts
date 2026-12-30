@@ -2560,6 +2560,18 @@ RebConnect برای تکمیل بازیابی دوباره راه‌اندازی
 <context>
     <name>DialogEditProfile</name>
     <message>
+        <source>Edit JSON</source>
+        <translation>ویرایش JSON</translation>
+    </message>
+    <message>
+        <source>Edit fields</source>
+        <translation>ویرایش فیلدها</translation>
+    </message>
+    <message>
+        <source>No compatible protocol editor for this JSON.</source>
+        <translation>برای پروتکل این JSON فرم ویرایش سازگاری وجود ندارد.</translation>
+    </message>
+    <message>
         <source>Edit</source>
         <translation>ویرایش کردن</translation>
     </message>
