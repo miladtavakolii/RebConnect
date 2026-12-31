@@ -3240,6 +3240,42 @@ RebConnect will restart to complete the restore.</source>
         <source>Handshake</source>
         <translation>Рукопожатие</translation>
     </message>
+    <message>
+        <source>Could not build an outbound for this profile.</source>
+        <translation>Не удалось собрать исходящее подключение для этого профиля.</translation>
+    </message>
+    <message>
+        <source>Convert to Custom JSON</source>
+        <translation>Преобразовать в пользовательский JSON</translation>
+    </message>
+    <message>
+        <source>Save this profile permanently as Custom JSON? Its current settings will be stored in the JSON. You can still edit supported fields in the protocol form.</source>
+        <translation>Сохранить этот профиль навсегда как пользовательский JSON? Текущие настройки будут записаны в JSON. Поддерживаемые поля по-прежнему можно изменять в форме протокола.</translation>
+    </message>
+    <message>
+        <source>The current address will be saved instead of following the IP list.</source>
+        <translation>Вместо следования списку IP будет сохранён текущий адрес.</translation>
+    </message>
+    <message>
+        <source>Temporary login credentials and linked one-time codes are excluded.</source>
+        <translation>Временные учётные данные и связанные одноразовые коды не включаются.</translation>
+    </message>
+    <message>
+        <source>JSON preview</source>
+        <translation>Предпросмотр JSON</translation>
+    </message>
+    <message>
+        <source>Edit JSON</source>
+        <translation>Изменить JSON</translation>
+    </message>
+    <message>
+        <source>Edit fields</source>
+        <translation>Изменить поля</translation>
+    </message>
+    <message>
+        <source>No compatible protocol editor for this JSON.</source>
+        <translation>Для этого JSON нет подходящей формы протокола.</translation>
+    </message>
 </context>
 <context>
     <name>DialogEndpointDetails</name>

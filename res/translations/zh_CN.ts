@@ -3220,6 +3220,42 @@ Included: %2</source>
         <source>Handshake</source>
         <translation>握手</translation>
     </message>
+    <message>
+        <source>Could not build an outbound for this profile.</source>
+        <translation>无法为此配置生成出站。</translation>
+    </message>
+    <message>
+        <source>Convert to Custom JSON</source>
+        <translation>转换为自定义 JSON</translation>
+    </message>
+    <message>
+        <source>Save this profile permanently as Custom JSON? Its current settings will be stored in the JSON. You can still edit supported fields in the protocol form.</source>
+        <translation>将此配置永久保存为自定义 JSON？当前设置将写入 JSON。受支持的字段仍可在协议表单中编辑。</translation>
+    </message>
+    <message>
+        <source>The current address will be saved instead of following the IP list.</source>
+        <translation>将保存当前地址，而不再跟随 IP 列表。</translation>
+    </message>
+    <message>
+        <source>Temporary login credentials and linked one-time codes are excluded.</source>
+        <translation>不包含临时登录凭据和关联的一次性验证码。</translation>
+    </message>
+    <message>
+        <source>JSON preview</source>
+        <translation>JSON 预览</translation>
+    </message>
+    <message>
+        <source>Edit JSON</source>
+        <translation>编辑 JSON</translation>
+    </message>
+    <message>
+        <source>Edit fields</source>
+        <translation>编辑字段</translation>
+    </message>
+    <message>
+        <source>No compatible protocol editor for this JSON.</source>
+        <translation>没有适用于此 JSON 的协议编辑器。</translation>
+    </message>
 </context>
 <context>
     <name>DialogEndpointDetails</name>

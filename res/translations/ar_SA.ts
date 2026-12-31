@@ -3258,6 +3258,42 @@ Included: %2</source>
         <source>Handshake</source>
         <translation>المصافحة</translation>
     </message>
+    <message>
+        <source>Could not build an outbound for this profile.</source>
+        <translation>تعذّر إنشاء اتصال صادر لهذا الإعداد.</translation>
+    </message>
+    <message>
+        <source>Convert to Custom JSON</source>
+        <translation>التحويل إلى JSON مخصص</translation>
+    </message>
+    <message>
+        <source>Save this profile permanently as Custom JSON? Its current settings will be stored in the JSON. You can still edit supported fields in the protocol form.</source>
+        <translation>هل تريد حفظ هذا الإعداد بشكل دائم بصيغة JSON مخصص؟ ستُخزَّن إعداداته الحالية في JSON، ويمكنك متابعة تعديل الحقول المدعومة في نموذج البروتوكول.</translation>
+    </message>
+    <message>
+        <source>The current address will be saved instead of following the IP list.</source>
+        <translation>سيُحفظ العنوان الحالي بدلاً من اتباع قائمة IP.</translation>
+    </message>
+    <message>
+        <source>Temporary login credentials and linked one-time codes are excluded.</source>
+        <translation>لا تُضمَّن بيانات الدخول المؤقتة ولا الرموز أحادية الاستخدام المرتبطة.</translation>
+    </message>
+    <message>
+        <source>JSON preview</source>
+        <translation>معاينة JSON</translation>
+    </message>
+    <message>
+        <source>Edit JSON</source>
+        <translation>تعديل JSON</translation>
+    </message>
+    <message>
+        <source>Edit fields</source>
+        <translation>تعديل الحقول</translation>
+    </message>
+    <message>
+        <source>No compatible protocol editor for this JSON.</source>
+        <translation>لا يوجد محرر بروتوكول متوافق مع هذا JSON.</translation>
+    </message>
 </context>
 <context>
     <name>DialogEndpointDetails</name>

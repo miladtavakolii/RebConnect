@@ -3052,6 +3052,42 @@ Incluído: %2</translation>
         <source>How to split the ClientHello; Disorder needs a direct connection.</source>
         <translation>Como dividir o ClientHello; &quot;Fora de ordem&quot; precisa de uma conexão direta.</translation>
     </message>
+    <message>
+        <source>Could not build an outbound for this profile.</source>
+        <translation>Não foi possível gerar uma saída para este perfil.</translation>
+    </message>
+    <message>
+        <source>Convert to Custom JSON</source>
+        <translation>Converter em JSON personalizado</translation>
+    </message>
+    <message>
+        <source>Save this profile permanently as Custom JSON? Its current settings will be stored in the JSON. You can still edit supported fields in the protocol form.</source>
+        <translation>Salvar este perfil permanentemente como JSON personalizado? As configurações atuais serão armazenadas no JSON. Os campos compatíveis ainda podem ser editados no formulário do protocolo.</translation>
+    </message>
+    <message>
+        <source>The current address will be saved instead of following the IP list.</source>
+        <translation>O endereço atual será salvo em vez de seguir a lista de IPs.</translation>
+    </message>
+    <message>
+        <source>Temporary login credentials and linked one-time codes are excluded.</source>
+        <translation>Credenciais temporárias de login e códigos de uso único vinculados não são incluídos.</translation>
+    </message>
+    <message>
+        <source>JSON preview</source>
+        <translation>Pré-visualização do JSON</translation>
+    </message>
+    <message>
+        <source>Edit JSON</source>
+        <translation>Editar JSON</translation>
+    </message>
+    <message>
+        <source>Edit fields</source>
+        <translation>Editar campos</translation>
+    </message>
+    <message>
+        <source>No compatible protocol editor for this JSON.</source>
+        <translation>Não há editor de protocolo compatível com este JSON.</translation>
+    </message>
 </context>
 <context>
     <name>DialogEndpointDetails</name>
