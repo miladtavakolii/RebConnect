@@ -144,7 +144,7 @@ void DialogEditProfile::loadSingboxStream() {
         ui->fragment->setCurrentIndex(fragmentLoadedIndex);
         if (!tls->utls->supported || outbound->LimitedTLS()) {
             ui->utlsFingerprint->setCurrentText("");
-        } else if (newEnt) {
+        } else if (newEnt && !jsonProfile) {
             ui->utlsFingerprint->setCurrentText(Configs::dataManager->settingsRepo->utlsFingerprint);
         } else {
             ui->utlsFingerprint->setCurrentText(tls->utls->fingerPrint);

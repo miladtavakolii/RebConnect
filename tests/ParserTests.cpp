@@ -11,6 +11,8 @@
 #include "include/configs/sub/vpnFileImport.hpp"
 #include "include/database/entities/Profile.h"
 #include "include/global/Configs.hpp"
+#include "include/ui/profile/JsonFields.h"
+#include "include/engine/services/ProfileService.h"
 
 namespace {
     struct Parsed {
@@ -69,6 +71,83 @@ private slots:
         QVERIFY(dataDir.isValid());
         Configs::initDB(dataDir.filePath(QStringLiteral("test.db")).toStdString());
         QVERIFY(Configs::dataManager != nullptr);
+    }
+
+    void json_convertOutboundInPlace() {
+        for (const bool xray : {false, true}) {
+            auto profile = Configs::ProfilesRepo::NewProfile(xray ? "xrayvless" : "vless");
+            profile->outbound->name = profile->name = "Original";
+            profile->outbound->SetAddress("example.org");
+            profile->outbound->SetPort(443);
+            const auto uuid = QStringLiteral("12345678-1234-1234-1234-123456789abc");
+            if (xray) {
+                profile->XrayVLESS()->uuid = uuid;
+                profile->XrayVLESS()->encryption = "none";
+            } else {
+                profile->VLESS()->uuid = uuid;
+            }
+            profile->SetLatency(123, 456);
+            profile->traffic_downlink = 789;
+            const int gid = Configs::dataManager->settingsRepo->current_group;
+            const auto repo = Configs::dataManager->profilesRepo.get();
+            QVERIFY(repo->AddProfile(profile, gid));
+            const int id = profile->id;
+            const auto generated = JsonFields::build(*profile);
+            QVERIFY2(generated.error.isEmpty(), qPrintable(generated.error));
+            QCOMPARE(generated.object.value(xray ? "protocol" : "type").toString(), QStringLiteral("vless"));
+            QVERIFY(!generated.object.contains("outbounds"));
+            auto object = generated.object;
+            object["extension"] = true;
+            const auto draft = JsonFields::customDraft(*profile, object);
+            QVERIFY(!profile->Custom());
+            QVERIFY(!Engine::ProfileService::Commit(draft));
+            const auto saved = repo->GetProfile(id);
+            QVERIFY(saved && saved->Custom());
+            QCOMPARE(saved->Custom()->type, QString(xray ? Configs::Custom::CustomXrayOutbound : Configs::Custom::CustomOutbound));
+            QCOMPARE(QJsonDocument::fromJson(saved->Custom()->config.toUtf8()).object(), object);
+            QCOMPARE(saved->name, QStringLiteral("Original"));
+            QCOMPARE(saved->gid, gid);
+            QCOMPARE(saved->latency, 123);
+            QCOMPARE(saved->latency_at, 456);
+            QCOMPARE(saved->traffic_downlink, 789);
+        }
+        for (const auto &type : {"chain", "autoselector", "extracore", "custom"}) QVERIFY(!JsonFields::canBuild(type));
+    }
+
+    void json_nativeXrayEditorPreservesNestedPeers() {
+        const auto text = QByteArray(R"({
+            "protocol":"vless","tag":"proxy","settings":{"vnext":[
+                {"address":"example.org","port":443,"users":[{"id":"first","extra":false},{"id":"second"}]},
+                {"address":"other.example","port":80}
+            ]},"streamSettings":{"network":"tcp","security":"tls","tlsSettings":{"serverName":"a.org","extra":1}}
+        })");
+        const auto item = QJsonDocument::fromJson(text).object();
+        auto profile = JsonFields::draft(item, true);
+        QVERIFY(profile && profile->type == "xrayvless");
+        const auto before = JsonFields::snapshot(*profile, item);
+        profile->outbound->name = "New name";
+        profile->outbound->SetPort(8443);
+        profile->XrayVLESS()->uuid = "changed";
+        profile->XrayVLESS()->streamSetting->TLS->serverName = "b.org";
+        const auto after = JsonFields::snapshot(*profile, item);
+        const auto expected = QByteArray(text).replace("443", "8443").replace("first", "changed").replace("a.org", "b.org");
+        QCOMPARE(JsonFields::patch(item, before, after).toObject(), QJsonDocument::fromJson(expected).object());
+    }
+
+    void json_nativeSingBoxEditorPreservesExtensions() {
+        const auto text = QByteArray(R"({"type":"vless","server":"example.org","server_port":80,
+            "uuid":"one","tls":{"enabled":true,"server_name":"a.org","extra":true},"custom":[1,null]})");
+        const auto item = QJsonDocument::fromJson(text).object();
+        auto profile = JsonFields::draft(item, false);
+        QVERIFY(profile && profile->type == "vless");
+        const auto before = JsonFields::snapshot(*profile, item);
+        QCOMPARE(JsonFields::patch(item, before, before).toObject(), item);
+        profile->outbound->SetAddress("new.example");
+        profile->outbound->GetTLS()->server_name = "b.org";
+        const auto after = JsonFields::snapshot(*profile, item);
+        const auto expected = QByteArray(text).replace("example.org", "new.example").replace("a.org", "b.org");
+        QCOMPARE(JsonFields::patch(item, before, after).toObject(), QJsonDocument::fromJson(expected).object());
+        QVERIFY(!JsonFields::draft({{"type", "unsupported"}}, false));
     }
 
     void json_fullXrayDisplaysProxyInsteadOfListener() {
